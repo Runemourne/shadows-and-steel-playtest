@@ -18,7 +18,8 @@
     open: "Open AIT", back: "‹ Training", next: "Next", list: "‹ AIT list", done: "Done",
     nextDrill: "Next drill", again: "Play it again", listBtn: "AIT list", finish: "Finish AIT", over: "The drill is over",
     count: "{n} of {N} drills done",   // J3: on the Training screen, in this browser
-    send: "✉ Provide Feedback"         // K1: the page's own button (battle.js), on a drill's end screen on the website
+    send: "✉ Provide Feedback",        // K1: the page's own button (battle.js), on a drill's end screen on the website
+    menuLine: "Basic Training and AIT."   // F4: TRAINING's line on the Main Menu once Basic Training is won
   };
   var KEY = "ss.s83ait.done", SEEN = "ss.s83ait.opened", MEM = { done: [], seen: false };
   var BOOK = null, PENDING = null, CUR = null, MET = false, ENDED = false, AFTER = null, ASK = 0, STARTING = false;
@@ -106,7 +107,10 @@
   // ---- the Main Menu (the page check's finding B2): until Basic Training has been won in this browser (ss.trained, battle.js), the
   //      gold button is TRAINING, as the welcome note says and as the page did before the operation's entry took the gold place
   //      (page/30_ops.js). Then, as now: the operation's entry is gold. Only the order and the two buttons' look change; no word. ----
-  function gold() { var nav = document.querySelector("#suBody nav.mm:not(.lib)"); if (!nav || !here()) return;
+  // F4 (v0.23.1): for a browser that has won Basic Training, TRAINING's line on the Main Menu names the AIT (battle.js says "Basic
+  // Training, and more lessons as they come.")
+  function menuLine() { var l = $("md_train"); if (!l || !here() || !trainedHere() || l.textContent === W.menuLine) return; l.textContent = W.menuLine; }
+  function gold() { var nav = document.querySelector("#suBody nav.mm:not(.lib)"); if (!nav || !here()) return; menuLine();
     var trained = false; try { trained = !!localStorage.getItem("ss.trained"); } catch (e) { trained = true; }   // storage refused: as now
     var op = $("s7Op"), tr = nav.querySelector(".mlist [data-go=train]"), list = nav.querySelector(".mlist"); if (trained || !op || !tr || !list || !op.classList.contains("mprim")) return;
     var opL = $("md_s7op"), trL = $("md_train");
@@ -195,7 +199,9 @@
   function toTraining() { var host = $("suBody"), S = window.SS && window.SS.set; if (!host) return; if (S) S.mode = "train";
     var t = document.createElement("button"); t.dataset.go = "train"; t.hidden = true; host.appendChild(t); t.click(); if (t.parentNode) t.remove(); }
 
-  window.S83Ait = { ended: ended, endBox: endBox, inDrill: inDrill, words: W, book: function () { return BOOK; }, done: doneList, current: function () { return CUR; }, met: function () { return MET; }, berm: berm };
+  // F3 (v0.23.1): the end's own title once the drill's standard was met ("Drill complete"), for Provide Feedback's line
+  function endTitle() { var g = G(), t = (g && g.info && g.info.tutorial) || {}, e = t.end || {}, x = MET ? (e.win || e.done || {}) : null; return (x && x.title) || ""; }
+  window.S83Ait = { ended: ended, endBox: endBox, inDrill: inDrill, words: W, endTitle: endTitle, book: function () { return BOOK; }, done: doneList, current: function () { return CUR; }, met: function () { return MET; }, berm: berm };
   if (window.SSHooks) { SSHooks.on("start", startHook); SSHooks.on("pending", check); SSHooks.on("over", check); SSHooks.on("menu", menuHook); }
   fetch("campaign/ait.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { BOOK = j; entry(); gold(); }, function () { BOOK = null; });
   try { new MutationObserver(function () { entry(); gold(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }

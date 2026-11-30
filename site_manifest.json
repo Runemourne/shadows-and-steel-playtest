@@ -1,5 +1,5 @@
 {
-"build": "Battlefield v0.23.0 (playtest website, 2026-11-30) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
+"build": "Battlefield v0.23.1 (playtest website, 2026-11-30) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
 "files": {
 ".nojekyll": [
 0,
@@ -674,8 +674,8 @@
 "5c08fed729b064f290d5ba6767c04f4e06e3bc9f15c1136d6558a46c1f678b24"
 ],
 "battle.js": [
-377171,
-"7b7545a9f298dbf5015c21c49a46f7fa555aa90c60ab420ee614b046703a8863"
+377640,
+"3811e9e6c11d1d62cf9ba221ceffc002d443de8d8c9c35e9017c3226df1c9c2e"
 ],
 "brand.js": [
 25649,
@@ -770,12 +770,12 @@
 "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4"
 ],
 "gamefiles/browser_play.py.txt": [
-96163,
-"1f824caaec3be2461b9f2741a467379bfaf0a6dbc08e996972cd6dfd3e6189b0"
+96884,
+"d72ded950cab74d767a71a5b722e0d10626993f1a2cf3d66303ebfb8b1fcf1d1"
 ],
 "gamefiles/manifest.json": [
 4595,
-"d93f8413fd0f37c471dbe2f1c14ea7674813cea98b37ca187ac64a8d536f2526"
+"d3ab7676768fb5d510e26de6734aca05d1b860ee74a7fd3a326339fd90e0333f"
 ],
 "gamefiles/merged_engine.py.txt": [
 252854,
@@ -787,7 +787,7 @@
 ],
 "index.html": [
 95968,
-"1e2183244327b1c15f0892e74a3daa3694ff730a1332eab311e5b4a93b76665f"
+"3aa6fa4fed2536a27a7e7b80c7afb21f1faec3a030a0a5d5b1477da28172852e"
 ],
 "input.js": [
 3209,
@@ -807,7 +807,7 @@
 ],
 "notices.js": [
 6318,
-"72a8d413643304db8196998d07a38766f82632531d361dc2f8167479ce7c9af3"
+"9adc7440b6666fc44f9558da7def7ef0b752cf57154c78c57269f792c409e300"
 ],
 "opening/opening.js": [
 18108,
@@ -895,7 +895,7 @@
 ],
 "page/50_r2_play.js": [
 7224,
-"f17007077daaf5ddb28bef1c1471a87ac7e023e38a19413ad4767dcd39f41fe3"
+"ff7cb59962b131741cc89ff719ef76a2c32aea07fd1dfff33bf471fc5dafaf60"
 ],
 "page/70_cut_sentence.js": [
 2113,
@@ -938,8 +938,8 @@
 "dc349ae46d1e95fb3770d90bce1e7bf3355289df4d6ddc58c35ca51cbc55fd3d"
 ],
 "page/83_ait.js": [
-22264,
-"1e0a6b2ab5bdd5589585416db9f3fd621b763523d05b0e45759494a2a7e2061c"
+23031,
+"69a062a0f9a044ca60960f3d310f10d0a18ea21506f35c4d84ae5546a78773ba"
 ],
 "page/84_feedback.js": [
 6152,
@@ -971,7 +971,7 @@
 ],
 "site.js": [
 5562,
-"b24fb2011601ce783beb791a754b0406a2cab341bd1fce007a30ed88545c1365"
+"031c2272ee30314ad8480707d47bbfa12d18b1bcf5cfbe98a8c8f1c9bedebf22"
 ],
 "sound.js": [
 11743,
