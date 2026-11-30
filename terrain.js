@@ -6,7 +6,7 @@
 "use strict";
 var KEYS = { "OPEN PLAIN": "open", "URBAN SPRAWL": "urban", "HIGH DESERT": "desert", "MOUNTAIN PASS": "mountain" };
 var OPEN_LOOK = { haze: "#2a302c", skirt: "#4a4c40", dust: "#d8d2c0", dustA: 1, shade: 0, fires: [] };
-function keyOf(name) { return KEYS[String(name || "").toUpperCase()] || "open"; }
+function keyOf(name) { var n = String(name || "").toUpperCase(); return KEYS[n] || (window.SS_GROUND_KEYS || {})[n] || "open"; }
 
 function create(o) {
   var THREE = window.THREE, scene = o.scene, renderer = o.renderer, TX = o.TX, base = o.base || "";

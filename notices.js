@@ -10,6 +10,18 @@ window.SS_NOTICES = {
   },
   "whatsNew": [
     {
+      "id": "2026-11-30-v0-22-0",
+      "date": "2026-11-30",
+      "title": "Campaign, difficulty and two rules",
+      "body": "**Campaign:** PLAY now holds two operations, THUNDER GATE and DESERT ROAD, whose missions are won in order.\n\n**Difficulty:** choose EASY, MEDIUM or HARD before a mission or a Skirmish.\n\n**Table limit:** at most 10 cards on each side of the table.\n\n**Withdraw:** in Command, spend 1 Lift to withdraw a Ready card (not a PINNED card, and not a Frontline card while in Contact): a face-up card goes to your discard pile and you get back half the Supply you paid for it, rounded down, a face-down card returns to your hand, and a withdrawn card cannot come back this round.\n\n**Playtest cards:** every game but Basic Training plays the playtest cards and decks v0.12."
+    },
+    {
+      "id": "2026-11-30-v0-22-0-rules",
+      "date": "2026-11-30",
+      "title": "Rules in this playtest build",
+      "body": "1. At most 10 cards on your table, face-down cards included; Bases and the Mission Track don't count.\n2. Withdraw: in Command, 1 Lift, a Ready card (not PINNED, not Frontline in Contact). Face up: to the discard pile, half the Supply paid back, rounded down. Face down: to your hand. It can't return that round.\n3. The second player draws 1 extra card; the first player gets no extra ISR.\n4. Both players draw first, then set Force Posture in turn, the Active Player first.\n5. If both sides meet a win condition on equal Homefront, the one that met more wins; if still equal, a Stalemate (a Protraction in round 8).\n6. FIRE SUPPORT works at any range.\n7. ADVANCE from space 1 to H-Hour resolves the card at once.\n8. An Operator's H-Hour strike can't target a face-down decoy. An attack can.\n9. Some missions change your start by difficulty, or begin with a card on the Mission Track.\n10. DESERT CITY: each Frontline holds at most 3 cards, and each player gains 1 more ISR in Sustainment."
+    },
+    {
       "id": "2026-11-20-v0-21-1",
       "date": "2026-11-20",
       "title": "Easier to read, and clearer names",

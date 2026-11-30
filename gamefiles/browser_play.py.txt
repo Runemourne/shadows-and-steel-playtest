@@ -690,3 +690,560 @@ def handle(path, body="{}"):
     except Exception as e:
         out = {"error": "%s: %s\n%s" % (type(e).__name__, e, traceback.format_exc()[-1500:])}
     return json.dumps(out)
+
+
+# ===== session/00_slice.py =====
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 7, the vertical slice test page: the frame's session code (owner: the frame; changes are asked of the Studio Lead).
+# stage.py appends this first, then every other file in session/ in sorted order, to the released browser_play.py in the
+# STAGED COPY only. It changes no rule of its own: it sets the rules the slice starts every game with (slice_rules.json), the
+# way the step display page set as_printed:
+#   - before each run, every switch in slice_rules.json "rules" is set on the session's rules (Basic Training: as_printed only), and
+#     instant_end is dropped, so the Play screen's "The game ends: the instant a condition is met" cannot override them;
+#     a switch the engine does not know yet is passed through as it is (the engine reads only the switches it knows);
+#   - info["slice"]: the build record (label, name, rules line, rules, engine sha256 and commit); info["as_printed"].
+SLICE = json.loads('{"as_printed": true, "cards": "SS_Merged_Cards_v0.17.2.csv", "decks": "SS_Merged_Decks_v0.17.2.csv", "engine": {"branch_head": "2307034d", "commit": "3823d614", "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py", "sha256": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43"}, "label": "Battlefield v0.22.0 \\u00b7 playtest cards and decks v0.12", "lanes": {"page_css": ["10_table.css", "20_moments.css", "30_ops.css", "40_brief.css", "50_library_short.css", "50_r2_play.css", "70_reader_step.css", "80_ops.css", "81_end.css"], "page_js": ["00_hooks.js", "10_enemy.js", "20_moments.js", "30_ops.js", "40_brief.js", "40_nav.js", "50_library_short.js", "50_mission.js", "50_r2_play.js", "70_cut_sentence.js", "70_reader_step.js", "80_ground.js", "80_ops.js", "81_end.js", "81_slip.js"], "patches": ["patches_00_hooks.py", "patches_10_table.py", "patches_20_moments.py", "patches_40_nav.py", "patches_50_art.py", "patches_50_r2_play.py", "patches_70_round_two.py", "patches_80_ops.py", "patches_82_release.py"], "session": ["00_slice.py", "10_steps.py", "20_engine.py", "50_mission.py", "50_trial.py", "60_provision.py", "80_lists.py", "80_rules.py", "80_why.py", "81_slip.py", "82_release.py"]}, "name": "Battlefield v0.22.0", "release": "0.22.0", "rules": {"as_printed": 1, "bot_fair": 1, "bot_level": 0, "break_riposte": 1, "collapse_track": 1, "command_together": 1, "draw_fire": 2, "hits_frontline": 1, "inject_hhour": 1, "jam_card_name": 1, "log_words": 1, "more_conditions_win": 1, "ops_start_after_track": 1, "person_targets": 1, "plan_copies": 1, "push_off_edge": 1, "retransmit_hhour": 3, "riposte_close": 1, "sitrep_support": 1, "start_bonus": 1, "tw_react": 1}, "rules_line": "the playtest rules", "rules_not_in_engine_defaults": ["as_printed", "bot_fair", "bot_level", "break_riposte", "collapse_track", "command_together", "draw_fire", "hits_frontline", "inject_hhour", "jam_card_name", "log_words", "more_conditions_win", "ops_start_after_track", "person_targets", "plan_copies", "push_off_edge", "retransmit_hhour", "riposte_close", "sitrep_support", "start_bonus", "tw_react"], "trial": {"cards": "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv", "cards_count": 98, "cards_version": "0.12", "concepts": ["BULWARK", "KILL CHAIN", "SPEARHEAD", "SPECTRUM"], "decks": "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv", "decks_version": "0.12", "key": "playtest", "label": "Playtest cards and decks v0.12"}}')
+SLICE_RULES = dict(SLICE.get("rules") or {})
+
+_slice_released_init, _slice_released_run = Session.__init__, Session.run
+
+
+def _slice_init(self, b):
+    _slice_released_init(self, b)
+    self.info["slice"] = dict(SLICE)
+    self.info["as_printed"] = bool(SLICE_RULES.get("as_printed"))
+
+
+def _slice_rules_for(self):   # Basic Training is a scripted lesson: it plays the printed rules only, as on the step display
+    if getattr(self, "train", None):   # page; a ruling that adds a question or a card to the hand would put its script out of step
+        return dict((k, v) for k, v in SLICE_RULES.items() if k == "as_printed")
+    return SLICE_RULES
+
+
+def _slice_run(self, emit=True):
+    rules = _slice_rules_for(self)
+    if rules:
+        self.rules.update(rules); self.rules.pop("instant_end", None)
+    return _slice_released_run(self, emit)
+
+
+Session.__init__, Session.run = _slice_init, _slice_run
+
+
+# ===== session/10_steps.py =====
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# The table lane's session code (carried over from Sprint 6 package 3b, the step display test page; owner: the table lane).
+# The vertical slice page's stage.py appends it, after session/00_slice.py, to the released browser_play.py in the STAGED COPY
+# only. It changes no rule and no frame: the engine (merged_engine.py at this branch's head) already sends each printed step
+# and each step account through on_event, so they arrive as frames with fx.kind "step" or "step_account". This adds:
+#   - info["round_steps"]: the engine's own list ROUND_STEPS, so the page can show all fifteen steps without typing a name;
+#   - pending["step"]: the step the game is in when it asks the person (the engine's open step, without its private
+#     "before" table), so the tracker is right after Undo, which replays the game without frames;
+#   - over["step"]: the step the game ended in (F2: a game can end inside Assessment, and the later steps never begin);
+#   - info["win_conditions"]: the engine's win conditions, [code, name] (Sprint 7, for the end's table of what was weighed);
+#   - info["step_page"]: the slice's build record (SLICE, from session/00_slice.py). The printed rules (as_printed on, instant_end
+#     dropped, info["as_printed"]) are now set by session/00_slice.py from slice_rules.json, before each run, as this file did.
+STEP_PAGE = json.dumps(SLICE, sort_keys=True)
+
+
+def _open_step(g):
+    st = getattr(g, "open_step", None) or getattr(g, "_last_step", None)
+    return None if not st else dict((k, v) for k, v in st.items() if k != "before")
+
+
+_released_init, _released_run = Session.__init__, Session.run
+
+
+def _steps_init(self, b):
+    _released_init(self, b)
+    self.info["round_steps"] = [dict(s) for s in getattr(E, "ROUND_STEPS", ())]
+    self.info["step_page"] = json.loads(STEP_PAGE)
+    codes = getattr(E.Game, "MET_CODE", {})   # Sprint 7: the win conditions' names, for the end's table of what was weighed (the engine's words)
+    self.info["win_conditions"] = [[codes[w[0]], w[0]] for w in getattr(E.Game, "WIN_CONDITIONS", ()) if w[0] in codes]
+
+
+def _steps_run(self, emit=True):
+    g0 = None
+    try:
+        _released_run(self, emit)
+    finally:
+        g0 = self.g
+    st = _open_step(g0) if g0 is not None else None
+    if self.pending is not None and st: self.pending["step"] = st
+    if self.over is not None and st: self.over["step"] = st
+
+
+def _remember_step(fn):   # keep the last step told, so the end of the game can name it after step_ends has closed it
+    def wrapped(s, number, player=None):
+        fn(s, number, player)
+        if getattr(s, "open_step", None): s._last_step = s.open_step
+    return wrapped
+
+
+Session.__init__, Session.run = _steps_init, _steps_run
+if hasattr(E.Game, "step_begins"): E.Game.step_begins = _remember_step(E.Game.step_begins)
+
+
+_released_on_step, _released_account = E.Game.step_begins, E.Game.tell_account
+
+
+def _told_step(s, number, player=None):
+    _released_on_step(s, number, player)
+    if s.on_event and not getattr(s, "_la", False):
+        s.__dict__.setdefault("_ss_told", []).append(dict(kind="step", round=s.round, number=number, player=None if player is None else player.i))
+
+
+def _told_account(s, step, text):
+    _released_account(s, step, text)
+    if s.on_event and not getattr(s, "_la", False):
+        s.__dict__.setdefault("_ss_told", []).append(dict(kind="step_account", round=s.round, number=step.get("number"), text=text))
+
+
+E.Game.step_begins, E.Game.tell_account = _told_step, _told_account
+_released_handle = handle
+
+
+def handle(path, body="{}"):
+    if path.replace("/api/merged", "") == "/play/steps":   # the proofs' count: every step event and account of the game so far, in order, from the engine
+        s = PLAY.get("game"); g = s.g if s else None
+        return json.dumps(dict(told=list(getattr(g, "_ss_told", []) if g is not None else []), over=s.over if s else None))
+    return _released_handle(path, body)
+
+
+# ===== session/20_engine.py =====
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 7, package 2 (rules-data): the engine's part of the vertical slice page's session. The frame lane's stage script
+# appends this file to the STAGED COPY of the page's session code (browser_play.py) only. It changes no rule by itself:
+#   - the start request may carry "scenario": a mission's starting situation as data (docs/plans/Sprint_7_Engine_Contract_v0.1.md,
+#     section 3), given to the engine's Game; its "first" (seat 0 is "you") sets the first Active Player;
+#   - the start request may carry "engine_rules": rule switch names to whole numbers (the contract, section 4), added to the game's
+#     rules, so the page can play the slice's switches;
+#   - over["result"]: the engine's Game.result (the result as data and in plain words; None unless rule as_printed is on).
+_engine_released_init, _engine_released_run, _engine_released_replay = Session.__init__, Session.run, Session.replay
+
+
+def _engine_rules_from(b):
+    rules = b.get("engine_rules") or {}
+    if not isinstance(rules, dict): raise ValueError("engine_rules must name rule switches and whole numbers.")
+    return dict((str(name), int(value)) for name, value in rules.items())
+
+
+def _engine_init(self, b):
+    self.scenario = E.checked_scenario(b.get("scenario")) if hasattr(E, "checked_scenario") else None
+    self.engine_rules = _engine_rules_from(b)
+    if self.scenario and "first" in self.scenario: b = dict(b, first=("you", "bot")[self.scenario["first"]])
+    _engine_released_init(self, b)
+    self.info["scenario"] = self.scenario or None
+
+
+class _GameWithScenario(object):
+    """For one call of the released run or replay: E.Game, given this session's scenario."""
+    def __init__(self, session): self.session = session; self.released_game = E.Game
+
+    def __enter__(self):
+        released, scenario = self.released_game, self.session.scenario
+        class GameFromScenario(released):
+            def __init__(game, *args, **keys): keys["scenario"] = scenario; released.__init__(game, *args, **keys)
+        if scenario: E.Game = GameFromScenario
+
+    def __exit__(self, *problem): E.Game = self.released_game
+
+
+def _engine_run(self, emit=True):
+    self.rules.update(getattr(self, "engine_rules", {}))
+    with _GameWithScenario(self):
+        _engine_released_run(self, emit)
+    if self.over is not None and self.g is not None: self.over["result"] = getattr(self.g, "result", None)
+
+
+def _engine_replay(self):
+    with _GameWithScenario(self):
+        return _engine_released_replay(self)
+
+
+Session.__init__, Session.run, Session.replay = _engine_init, _engine_run, _engine_replay
+
+
+# Sprint 7 fix round: a card in hand that is not offered because it has no legal target says so in the hand's "why not" notes.
+_engine_released_why_hand = why_hand
+
+
+def why_hand(g, p, kind, labels):
+    notes = _engine_released_why_hand(g, p, kind, labels)
+    for card in p.hand:
+        if kind != "deploy" and not card.cap and hasattr(g, "no_legal_target") and g.no_legal_target(p, card):
+            notes[card.name] = "%s has no legal target: no enemy card it may hit can be targeted now." % card.name
+    return notes
+
+
+# ===== session/50_mission.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 9 (ui-frontend): a campaign game says which mission it was. The page (page/50_mission.js) puts the mission's id and title on
+# the start request as "mission" when a mission is started (page/30_ops.js sets the rest of that request). This file keeps them in the
+# game's info and in its record, with the scenario the game was started from, so the feedback form's game code replays as that mission
+# (the backlog item of 26 Nov: his mission 2 game read as a Skirmish and would not replay). It changes no rule. A Skirmish, a watched
+# game and Basic Training carry no "mission" key, as before.
+_mission_released_init, _mission_released_record = Session.__init__, Session.record
+
+
+def _mission_from(b):
+    mi = b.get("mission")
+    if not isinstance(mi, dict) or not b.get("scenario") or b.get("tutorial"): return None
+    return dict(id=str(mi.get("id") or "")[:40], title=str(mi.get("title") or "")[:80])
+
+
+def _mission_init(self, b):
+    _mission_released_init(self, b)
+    self.mission = _mission_from(b)
+    self.info["mission"] = self.mission
+
+
+def _mission_record(self):
+    rec = _mission_released_record(self)
+    if getattr(self, "mission", None): rec["mission"] = dict(self.mission, scenario=getattr(self, "scenario", None))
+    return rec
+
+
+Session.__init__, Session.record = _mission_init, _mission_record
+
+
+# ===== session/50_trial.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 8, package 7 (ui-frontend): the test page plays a trial's cards and decks. stage.py appends this file only when it is
+# given --cards and --decks (the files numbered 50 are the trial's), after 00_slice.py, so SLICE["trial"] names the two files.
+# The Sprint 4 trial page's way, reused: one more build, first in the list, so the Play screen, the campaign, watched games and the
+# Card Library use it; Basic Training keeps the released build "merged" (cards and decks v0.17.2). No rule is changed here: the
+# rule switches come from the rules file, through 00_slice.py, as before. Adds to the trial build's glossary the one keyword its
+# cards print that the page's glossary lacks (RIPOSTE, an Ability). Reads the game, never writes it. Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+S8_TRIAL = SLICE.get("trial") or None
+
+if S8_TRIAL:
+    VERSION = VERSION + "+s8-trial-page-0.1"
+    S8_KEY = S8_TRIAL["key"]
+    S8_GLOSSARY = [  # [term, pattern, meaning, kind]: the meaning is the printed line's own rule, in the glossary's words
+        ["RIPOSTE", "\\bRIPOSTE \\d", "An Ability: it works even while this card is Exhausted. After an enemy unit makes a Close attack on your Frontline, that unit takes that much damage. Only your highest RIPOSTE counts.", "keyword"]]
+
+    _s8_builds = builds
+    def builds():
+        """The trial build first (a game the page starts without naming a build plays the first one), then the released one."""
+        out = []
+        if os.path.isfile(os.path.join(E.HERE, S8_TRIAL["cards"])) and os.path.isfile(os.path.join(E.HERE, S8_TRIAL["decks"])):
+            out.append(dict(key=S8_KEY, label=S8_TRIAL["label"], cards=S8_TRIAL["cards"], decks=S8_TRIAL["decks"]))
+        return out + [b for b in _s8_builds() if b["key"] != S8_KEY]
+
+    _s8_init = Session.__init__
+    def _s8_session_init(self, b):
+        """Every game but Basic Training plays the trial build; Basic Training plays the released build (its script names released cards)."""
+        if b.get("tutorial"): b = dict(b, build="merged")
+        elif not b.get("build"): b = dict(b, build=S8_KEY)
+        _s8_init(self, b)
+        self.info["trial"] = dict(on=self.build["key"] == S8_KEY, label=S8_TRIAL["label"], cards_version=S8_TRIAL["cards_version"], decks_version=S8_TRIAL["decks_version"])
+    Session.__init__ = _s8_session_init
+
+    _s8_setup = setup
+    def setup():
+        out = _s8_setup()
+        for b in out.get("builds") or []:
+            if b.get("key") == S8_KEY:
+                have = set(x[0] for x in b.get("glossary") or [])
+                b["glossary"] = list(b.get("glossary") or []) + [x for x in S8_GLOSSARY if x[0] not in have]
+                b["trial"] = dict(label=S8_TRIAL["label"], cards_version=S8_TRIAL["cards_version"], decks_version=S8_TRIAL["decks_version"])
+        return out
+
+
+# ===== session/60_provision.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 8, package 7b (ui-frontend): a balance provision (RD-207 item 5) in the game's own record. The page (page/60_provision.js)
+# puts the provision's scenario on the start request, and its words and decks as "provision"; this file keeps the words and decks in
+# the game's info (so the ☰ menu and a saved replay carry them) and in its record. It changes no rule: the scenario itself is the
+# engine lane's (session/20_engine.py). Only a game that has a scenario keeps a provision; Basic Training never does.
+_provision_released_init, _provision_released_record = Session.__init__, Session.record
+
+
+def _provision_from(b):
+    pv = b.get("provision")
+    if not isinstance(pv, dict) or not b.get("scenario") or b.get("tutorial"): return None
+    decks = [str(d) for d in (pv.get("decks") or [])][:2]
+    return dict(id=str(pv.get("id") or ""), decks=decks, words=str(pv.get("words") or ""))
+
+
+def _provision_init(self, b):
+    _provision_released_init(self, b)
+    self.provision = _provision_from(b)
+    self.info["provision"] = self.provision
+
+
+def _provision_record(self):
+    rec = _provision_released_record(self)
+    if getattr(self, "provision", None): rec["provision"] = dict(self.provision, scenario=getattr(self, "scenario", None))
+    return rec
+
+
+Session.__init__, Session.record = _provision_init, _provision_record
+
+
+# ===== session/80_lists.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the night build, package N5 (ui-frontend, number 80): a mission's own lists (the night's contract, section 3).
+# The start request may carry "lists": {"you": {"name", "concept", "ie": [10 card names], "deck": [20 card names]}, "bot": {...}}.
+# When it does, each side is built from its list under its Concept, as the engine already builds a side from a list (Player takes
+# spec["ie"] and spec["deck"]; Basic Training does the same), and info["forces"] names each side's force for the table. The seats keep
+# the engine's own names ("You", "The bot"), so every line the engine writes keeps its second person. A list that is not 10 and 20, that
+# names a card the card file does not hold, or that is for another Concept than its side's, is refused with a plain error before any
+# card is dealt. "you" and "bot" still name the Concepts. No rule is changed; no list means the game is built exactly as before.
+# Also: a ground the engine does not know (a "terrain" not in E.TERRAIN) is refused with a plain error, where the released session
+# would quietly play a ground at random; a ground the engine knows, or none, is as before. Basic Training is untouched.
+_lists_released_init, _lists_released_run, _lists_released_record = Session.__init__, Session.run, Session.record
+LIST_SIZES = (("ie", 10, "Initial Entry"), ("deck", 20, "Main Force"))
+
+
+def _lists_shape(b):
+    """The lists as sent, checked for form only (the card names are checked against the build's card file at the first run)."""
+    raw = b.get("lists")
+    if not raw or b.get("tutorial"): return None
+    if not isinstance(raw, dict): raise ValueError("The mission's lists are not in the form the page expects.")
+    out = {}
+    for side in ("you", "bot"):
+        x = raw.get(side)
+        if x is None: continue
+        if not isinstance(x, dict): raise ValueError("The mission's list for %s is not in the form the page expects." % ("your force" if side == "you" else "the enemy"))
+        concept = str(x.get("concept") or b.get(side) or "").strip().upper()
+        if concept != str(b.get(side) or "").strip().upper(): raise ValueError("The list %s is for %s, but the mission names %s for that side." % (x.get("name") or side, concept, b.get(side)))
+        one = dict(name=str(x.get("name") or concept)[:60], concept=concept)
+        for part, n, word in LIST_SIZES:
+            names = x.get(part)
+            if not isinstance(names, list) or len(names) != n:
+                raise ValueError("The list %s must hold %d %s cards; it holds %s." % (one["name"], n, word, len(names) if isinstance(names, list) else "none"))
+            one[part] = [str(c).strip().upper() for c in names]
+        out[side] = one
+    return out or None
+
+
+def _lists_init(self, b):
+    if not b.get("tutorial") and str(b.get("terrain") or "").strip() and b.get("terrain") not in E.TERRAIN:
+        raise ValueError("The ground %s is not in this game's engine, so the game cannot start on it." % b.get("terrain"))
+    self.lists = _lists_shape(b); self._lists_set = False
+    _lists_released_init(self, b)
+
+
+def _lists_apply(self):
+    if not getattr(self, "lists", None) or self._lists_set: return
+    forces = []
+    for i, side in enumerate(("you", "bot")):
+        one = self.lists.get(side)
+        if not one: forces.append(dict(name=self.specs[i]["concept"], concept=self.specs[i]["concept"], list=False)); continue
+        missing = sorted(set(c for part, n, w in LIST_SIZES for c in one[part] if c not in self.cards))
+        if missing: raise ValueError("The list %s names cards that are not in the card file: %s." % (one["name"], ", ".join(missing)))
+        self.specs[i]["ie"], self.specs[i]["deck"] = list(one["ie"]), list(one["deck"])
+        forces.append(dict(name=one["name"], concept=one["concept"], list=True))
+    self.info["forces"] = forces; self._lists_set = True
+
+
+def _lists_run(self, emit=True):
+    _lists_apply(self)
+    return _lists_released_run(self, emit)
+
+
+def _lists_record(self):
+    rec = _lists_released_record(self)
+    if getattr(self, "lists", None): rec["lists"] = self.lists
+    return rec
+
+
+Session.__init__, Session.run, Session.record = _lists_init, _lists_run, _lists_record
+
+
+# ===== session/80_rules.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the night build, N14 (ui-frontend, number 80): the chosen strength reaches the game, and the game says which rules it plays.
+# session/00_slice.py sets the slice's rules (slice_rules.json, or the night's trial rules file) on the game before every run, after
+# session/20_engine.py has added the start request's engine_rules; the night's rules file names bot_level 0, so the page's choice of
+# Medium (1) or Easy (2) was overwritten. Here the slice's rules give way to the start request on bot_level only (the one switch the page
+# lets the player choose); every other switch is set as before, and Basic Training is untouched. Also info["rules_in_play"]: the rules the
+# started game plays for the switches the page shows (the strength, the fair bot, the table limit and Withdraw), read from the game.
+_rules80_slice_rules_for = _slice_rules_for
+RULES80_SHOWN = ("bot_level", "bot_fair", "table_cap", "withdraw", "withdraw_refund", "withdraw_fix")
+
+
+def _slice_rules_for(self):
+    rules = dict(_rules80_slice_rules_for(self))
+    chosen = (getattr(self, "engine_rules", None) or {}).get("bot_level")
+    if chosen is not None and not getattr(self, "train", None): rules["bot_level"] = int(chosen)
+    return rules
+
+
+_rules80_released_run = Session.run
+
+
+def _rules80_run(self, emit=True):
+    out = _rules80_released_run(self, emit)
+    g = getattr(self, "g", None)
+    if g is not None: self.info["rules_in_play"] = dict((k, int(g.R.get(k, 0) or 0)) for k in RULES80_SHOWN)
+    return out
+
+
+Session.run = _rules80_run
+
+
+# ===== session/80_why.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the night build, N14 (ui-frontend, number 80): the page says why (the lead's games of 28 Nov, findings 2 and 4).
+# Adds to the released session's reasons without editing them (the released why_not and move_notes are called first, as they were):
+#   - pending["dearer"]: for an attack question, each of your face-up, ready attacking cards that is offered some targets but not others
+#     for want of ISR names the targets left out, with the ISR each costs to target (its price before any supporter's CUE, as the engine
+#     works it out: Concealment and what adds to it, +1 for a long shot, less SHOOTER for a Fires card) and the ISR you have;
+#   - move_notes: when the enemy's TACTICAL WITHDRAWAL stops your advance this round (the engine's hold_off), the Move question says
+#     so, and the page's message on dragging the marker forward reads the same note.
+# Reads the game, never changes it. No rule is changed.
+_why80_released_why_not, _why80_released_move_notes = why_not, move_notes
+
+
+def _why80_target_name(kind, t):
+    if kind == "b": return "the Base " + t.name
+    if t.hidden: return "a Hidden card in the %s" % ("Frontline" if t.row == "F" else "Rear Area")
+    return t.c.name + (" (Rear Area)" if t.row == "R" else "")
+
+
+def _why80_price(g, p, u, kind, t):
+    o = g.opp(p); c = u.c
+    if kind == "b": isr = t.t()["conc"]
+    elif t.hidden: isr = g.R["hidden_isr"]
+    else: isr = g.tconc(p, o, t)
+    if c.range != "Close": isr += g.R["ranged_isr"]
+    if c.cls == "FIRES": isr = max(0, isr - max([x.k("SHOOTER") for x in p.units if not x.hidden] + [0]))
+    if kind == "u" and hasattr(g, "free_to_attack") and g.free_to_attack(o, t): isr = 0
+    return isr
+
+
+def dearer_targets(g, p, labels):
+    """One line for each attacking card that is offered some targets but not its dearer ones, for want of ISR."""
+    out = []
+    try:
+        for u in p.units:
+            c = u.c
+            if not c.cap or not c.atk or u.hidden or u.ex: continue
+            mine = [l for l in labels if ("ttack " in l and (" with %s " % c.name) in l)]
+            if not mine: continue   # a card with no attack offered at all: the released why_not speaks for it
+            left = {}
+            for kind, t in g.targets(p, u):
+                nm = _why80_target_name(kind, t)
+                if any(("ttack %s with %s " % (nm, c.name)) in l for l in mine): continue
+                price = _why80_price(g, p, u, kind, t)
+                if price > p.isr: left.setdefault(price, []).append(nm)
+            if not left: continue
+            parts = []
+            for price in sorted(left):
+                names = list(dict.fromkeys(left[price])); n = dict((x, left[price].count(x)) for x in names)
+                said = [("%d %s" % (n[x], x)) if n[x] > 1 else x for x in names]
+                parts.append("%s (%d ISR%s)" % (", ".join(said[:-1]) + " and " + said[-1] if len(said) > 1 else said[0], price, " each" if len(left[price]) > 1 else ""))
+            out.append("%s needs more ISR to target %s; you have %d ISR." % (c.name, "; ".join(parts), p.isr))
+    except Exception: pass
+    return out
+
+
+def move_notes(g, p):
+    out = list(_why80_released_move_notes(g, p))
+    try:
+        o = g.opp(p)
+        if getattr(o, "hold_off", 0) == g.round and g.dist() > 0:
+            out.insert(0, "The enemy's TACTICAL WITHDRAWAL stops your advance this round.")
+    except Exception: pass
+    return out
+
+
+_why80_released_run = Session.run
+
+
+def _why80_run(self, emit=True):
+    out = _why80_released_run(self, emit)
+    pd, g = self.pending, getattr(self, "g", None)
+    if pd is not None and g is not None and pd.get("kind") == "action" and not self.spectate:
+        try: pd["dearer"] = dearer_targets(g, g.P[0], pd.get("options") or [])
+        except Exception: pass
+    return out
+
+
+Session.run = _why80_run
+
+
+# ===== session/81_slip.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the easy bot (ui-frontend, number 81; marks section 35, P1): the bot's mistake rate reaches the game beside its strength.
+# The engine's rule bot_slip (0 to 100: in that many choices of 100 a bot takes any option at random) comes in the start request's
+# engine_rules, as bot_level does (page/81_slip.js puts it there). As session/80_rules.py does for bot_level, the slice's rules give
+# way to the start request on bot_slip only; Basic Training is untouched. info["rules_in_play"] also carries the started game's bot_slip,
+# read from the game, so a proof can read it back.
+_slip81_slice_rules_for = _slice_rules_for
+
+
+def _slice_rules_for(self):
+    rules = dict(_slip81_slice_rules_for(self))
+    chosen = (getattr(self, "engine_rules", None) or {}).get("bot_slip")
+    if chosen is not None and not getattr(self, "train", None): rules["bot_slip"] = max(0, min(100, int(chosen)))
+    return rules
+
+
+_slip81_run = Session.run
+
+
+def _slip81_run_and_say(self, emit=True):
+    out = _slip81_run(self, emit)
+    g = getattr(self, "g", None)
+    if g is not None:
+        shown = self.info.get("rules_in_play")
+        if isinstance(shown, dict): shown["bot_slip"] = int(g.R.get("bot_slip", 0) or 0)
+    return out
+
+
+Session.run = _slip81_run_and_say
+
+
+# ===== session/82_release.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the release of 30 Nov (ui-frontend, number 82; marks section 40, R1 and R2). stage.py appends this file only with
+# --release VERSION, after every other session file. It changes no rule and no card: it names the build in a game's record.
+#   - VERSION is the session's own number again (0.17.4), without the trial page's tag that session/50_trial.py added.
+#   - A game record (the feedback form's game code) and a saved replay's list entry carry "page" (Battlefield vVERSION) and
+#     "cards_name": "playtest cards and decks v0.12" for every game but Basic Training, "cards and decks v0.17.2" for it.
+# The card and deck files keep their names (the brief: they are not renamed). Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+R82_RELEASE = SLICE.get("release") or None
+
+if R82_RELEASE:
+    VERSION = VERSION.split("+")[0]
+    R82_PAGE = "Battlefield v" + R82_RELEASE
+    R82_PLAYTEST = str((SLICE.get("trial") or {}).get("label") or "")
+    R82_PLAYTEST = R82_PLAYTEST[:1].lower() + R82_PLAYTEST[1:]
+
+    def _r82_cards_name(self):
+        t = self.info.get("trial") or {}
+        return R82_PLAYTEST if t.get("on") else "cards and decks v0.17.2"
+
+    _r82_init = Session.__init__
+    def _r82_session_init(self, b):
+        _r82_init(self, b)
+        self.info["page"] = R82_PAGE
+        self.info["cards_name"] = _r82_cards_name(self)
+    Session.__init__ = _r82_session_init
+
+    _r82_record = Session.record
+    def _r82_record_named(self):
+        rec = _r82_record(self)
+        rec["page"] = R82_PAGE
+        rec["cards_name"] = _r82_cards_name(self)
+        return rec
+    Session.record = _r82_record_named
+
+    _r82_packed = Session.replay_packed
+    def _r82_packed_named(self):
+        out = _r82_packed(self)
+        if isinstance(out.get("meta"), dict): out["meta"]["page"] = R82_PAGE; out["meta"]["cards_name"] = _r82_cards_name(self)
+        return out
+    Session.replay_packed = _r82_packed_named

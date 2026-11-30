@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Shadows & Steel: Playtest</title>
+<title>Shadows & Steel: Battlefield</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BlackOpsOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -581,12 +581,22 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 .ph #phase{display:block;min-height:0}.ph #phase .pm,.ph #phase small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph #phase .pm{line-height:1.25}.ph #phase small{line-height:1.25}
 #phase .sep{font-style:normal}#phase .rs{display:none}.ph.bigtext #phase .rs{display:inline}.ph.bigtext #phase .rl{display:none}.ph #phase small .sep:first-child{display:none}
 </style>
+<link rel="stylesheet" href="page/10_table.css">
+<link rel="stylesheet" href="page/20_moments.css">
+<link rel="stylesheet" href="page/30_ops.css">
+<link rel="stylesheet" href="page/40_brief.css">
+<link rel="stylesheet" href="page/50_library_short.css">
+<link rel="stylesheet" href="page/50_r2_play.css">
+<link rel="stylesheet" href="page/70_reader_step.css">
+<link rel="stylesheet" href="page/80_ops.css">
+<link rel="stylesheet" href="page/81_end.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div class="fx" id="vig"></div><div class="fx" id="flash"></div>
-<div id="top"><div id="phase" class="t"></div><div class="stat" id="foe"></div></div>
+<div id="top"><div id="phase" class="t"></div><button type="button" id="stepT" aria-haspopup="dialog" aria-expanded="false" aria-controls="stepsP" hidden></button><div class="stat" id="foe"></div></div>
 <div id="tools"><button class="ghost" id="bWin" aria-label="How each side can win" title="How each side can win">&#9873;</button><button class="ghost" id="bMenu" aria-label="Menu">&#9776;</button>
+  <div id="stepsP" role="dialog" aria-label="The steps of the round" hidden></div>
   <div id="menu" hidden>
     <p class="mh">This game</p>
     <button class="ghost" id="bNote">✎ Add note</button>
@@ -625,14 +635,32 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="heights.js"></script>
 <script src="terrain.js"></script>
 <script src="art.js"></script>
+<script>(function () { var A = window.ART || {}, S = {"CAP-130": "EFF-111", "CAP-131": "CAP-102", "CAP-132": "CAP-103", "CAP-133": "CAP-104", "CAP-134": "CAP-210", "CAP-135": "CAP-114", "EFF-117": "EFF-301"}; /* Sprint 8 trial: stand-in pictures (page/50_art_standins.json) */
+  Object.keys(S).forEach(function (k) { if (!A[k] && A[S[k]]) A[k] = A[S[k]]; }); window.S8_ART_STANDINS = S; })();</script>
 <script src="brand.js"></script>
 <script src="cardface.js"></script>
 <script src="sound.js"></script>
 <script src="input.js"></script>
 <script src="notices.js"></script>
+<script>window.SS_RELEASE = "0.22.0"; try { delete window.SS_TEST_NAME; } catch (e) { } if (window.SS_TEST_NAME) window.SS_TEST_NAME = undefined; try { document.title = "Shadows & Steel: Battlefield"; } catch (e) { }</script>
 <script src="site.js"></script>
 <script src="battle.js"></script>
 <script src="opening/opening.js"></script>
+<script src="page/00_hooks.js"></script>
+<script src="page/10_enemy.js"></script>
+<script src="page/20_moments.js"></script>
+<script src="page/30_ops.js"></script>
+<script src="page/40_brief.js"></script>
+<script src="page/40_nav.js"></script>
+<script src="page/50_library_short.js"></script>
+<script src="page/50_mission.js"></script>
+<script src="page/50_r2_play.js"></script>
+<script src="page/70_cut_sentence.js"></script>
+<script src="page/70_reader_step.js"></script>
+<script src="page/80_ground.js"></script>
+<script src="page/80_ops.js"></script>
+<script src="page/81_end.js"></script>
+<script src="page/81_slip.js"></script>
 <script type="module">
 const msg = t => { const m = document.getElementById("lmsg"); if (m) m.textContent = t; };
 try {
