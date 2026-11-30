@@ -148,7 +148,7 @@
       "Damage is ATK minus Survivability. {CAP-101} alone deals 4 minus {CAP-106}'s 2: just 2. {CAP-106} has Durability 4, so it would survive.",
       "{CAP-103} is FIRES, a different Class from {CAP-101}. Its FIRE SUPPORT 2 adds 2 ATK: 6 minus 2 is 4. That destroys {CAP-106}."
      ],
-     "do": "Tap {CAP-101}, then Attack…, then the ringed {CAP-106}. Make sure {CAP-103} is ticked, then FIRE."
+     "do": "Tap {CAP-101} on the table, then ATTACK…, then the ringed {CAP-106}. {CAP-103} already backs it: tap FIRE."
     },
     {
      "kind": "action",
@@ -186,7 +186,7 @@
       "Your {CAP-102} alone deals 2 minus the enemy {CAP-102}'s Survivability 1: just 1, against Durability 3. With {CAP-103}'s FIRE SUPPORT 2, it deals 3.",
       "This attack costs 2 ISR: the target's Concealment. Your first cost 1."
      ],
-     "do": "Tap your {CAP-102}, then Attack…, then the ringed enemy {CAP-102}. Make sure {CAP-103} is ticked, then FIRE."
+     "do": "Tap your {CAP-102} on the table, not in your hand, then ATTACK…, the ringed enemy {CAP-102}, then FIRE."
     }
    ],
    "bot_moves": [],
@@ -203,7 +203,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {
@@ -518,7 +518,7 @@
       "{CAP-201} is a Generation II M2 card. Its Upgrades From line asks for a Generation I M2 LAND card, and {CAP-101} is one.",
       "{CAP-201} costs 5 and {CAP-101} cost 4, so you pay 1 Supply, and 1 Lift. {CAP-201} takes {CAP-101}'s place, and the 2 damage is gone."
      ],
-     "do": "Tap {CAP-201} in your hand, then Upgrade…, then {CAP-101}."
+     "do": "Tap {CAP-201} in your hand, then UPGRADE…, then {CAP-101} on the table."
     },
     {
      "kind": "deploy",
@@ -530,7 +530,7 @@
      "pages": [
       "{CAP-207} is a Generation II Sustainment card. It goes onto {CAP-113}, Generation I, for 3 minus 2: 1 Supply, and 1 Lift."
      ],
-     "do": "Tap {CAP-207} in your hand, then Upgrade…, then {CAP-113}."
+     "do": "Tap {CAP-207} in your hand, then UPGRADE…, then {CAP-113} on the table."
     },
     {
      "kind": "deploy",
@@ -565,7 +565,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {
@@ -842,7 +842,7 @@
       "{CAP-101}'s ATK 4 minus the enemy {CAP-102}'s Survivability 1 is 3: its Durability. One attack destroys it.",
       "The enemy may answer your attack with one Reaction. Defenders keep fire ready for just this moment. Attack, and watch."
      ],
-     "do": "Tap {CAP-101}, then Attack…, then the ringed enemy {CAP-102}. Then FIRE."
+     "do": "Tap {CAP-101} on the table, then ATTACK…, then the ringed enemy {CAP-102}. Then FIRE."
     },
     {
      "kind": "reaction",
@@ -855,7 +855,7 @@
       "The enemy answered with {EFF-112}: 3 damage to {CAP-101}. Then its {CAP-103} attacked your {CAP-102}: ATK 4 minus 1 is 3, your {CAP-102}'s Durability. Now you answer.",
       "{CAP-106}'s REACTION, COVER 1, gives the target +1 Survivability: 4 minus 2 is 2, and your {CAP-102} survives. Using it exhausts {CAP-106}."
      ],
-     "do": "Choose {CAP-106} below to cover your {CAP-102}."
+     "do": "Tap the button that reads {CAP-106}: give the target +1 Survivability."
     },
     {
      "kind": "action",
@@ -895,7 +895,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {
@@ -1145,7 +1145,7 @@
       "Strike the Staging Base, OUTPOST LANTERN, first: Survivability 1, Durability 6, with 3 damage on it already. While it stands, the Hub's Survivability is 4.",
       "{CAP-101} with {CAP-103}'s FIRE SUPPORT 2: ATK 6 minus 1 is 5. Its 3 damage plus 5 passes its Durability 6: devastated."
      ],
-     "do": "Tap {CAP-101}, then Attack…, then the ringed OUTPOST LANTERN. Make sure {CAP-103} is ticked, then FIRE."
+     "do": "Tap {CAP-101} on the table, then ATTACK…, then the ringed OUTPOST LANTERN. {CAP-103} already backs it: tap FIRE."
     },
     {
      "kind": "action",
@@ -1559,7 +1559,7 @@
      "pages": [
       "Operations start with the Mission Track. {EFF-201} reaches H-Hour and resolves. No one may react to a card at H-Hour."
      ],
-     "do": "Tap Air-assault {CAP-101}."
+     "do": "Tap {CAP-101} in your hand, then AIR ASSAULT."
     },
     {
      "kind": "air_assault",
@@ -1581,7 +1581,7 @@
      "pages": [
       "{EFF-201} deploys up to 2 cards. Now {CAP-102}."
      ],
-     "do": "Tap Air-assault {CAP-102}."
+     "do": "Tap {CAP-102} in your hand, then AIR ASSAULT."
     },
     {
      "kind": "air_assault",
@@ -1609,7 +1609,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {
@@ -2027,7 +2027,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {
@@ -2421,7 +2421,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {
@@ -2852,7 +2852,7 @@
       "Two enemy cards are face down. One may be a decoy: an Effect deployed face down, no unit at all. Attacking a Hidden card costs 2 more ISR.",
       "{CAP-108}'s ZONE RECONNAISSANCE reveals 1 enemy Hidden card and gains 2 ISR. Look before you spend ISR on a strike."
      ],
-     "do": "Tap {CAP-108}, then Use ability."
+     "do": "Tap {CAP-108} on the table, then USE ABILITY."
     },
     {
      "kind": "target",
@@ -2861,9 +2861,9 @@
      "title": "Choose one to reveal",
      "label": "2 of 2",
      "pages": [
-      "From here the two look the same. Reveal the second one."
+      "From here the two look the same. Reveal the right-hand one."
      ],
-     "do": "Choose the Hidden card 2 of 2: the second face-down enemy card."
+     "do": "Tap the right-hand face-down enemy card."
     },
     {
      "kind": "action",
@@ -2874,7 +2874,7 @@
      "label": "^Attack a Hidden card in the Frontline with REDLEG",
      "pages": [
       "The card you revealed was a decoy, {EFF-211}, and it is gone. The card still face down is the real one.",
-      "{CAP-103}'s attack costs 3 ISR: 2 for a Hidden target, 1 for a Tactical attack. Once the card is revealed you pay its Concealment too, 2 more: your ISR goes from 6 to 1."
+      "The preview shows 3 ISR COST: 2 for a Hidden target, 1 for a Tactical attack. Once the card is revealed you also pay its Concealment, 2 more: your ISR goes from 6 to 1."
      ],
      "do": "Tap {CAP-103}, then Attack…, then the ringed face-down card. Then FIRE."
     }
@@ -2905,7 +2905,7 @@
    "free": {
     "title": "Your call",
     "pages": [],
-    "do": "The drill is done. Play on if you like, or go back to the AIT list."
+    "do": "The drill is done. Play it again, or go back to the AIT list."
    },
    "end": {
     "done": {

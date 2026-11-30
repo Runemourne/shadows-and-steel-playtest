@@ -19,7 +19,7 @@
     nextDrill: "Next drill", again: "Play it again", listBtn: "AIT list", finish: "Finish AIT", over: "The drill is over"
   };
   var KEY = "ss.s83ait.done", SEEN = "ss.s83ait.opened", MEM = { done: [], seen: false };
-  var BOOK = null, PENDING = null, CUR = null, MET = false, ENDED = false, AFTER = null, ASK = 0;
+  var BOOK = null, PENDING = null, CUR = null, MET = false, ENDED = false, AFTER = null, ASK = 0, STARTING = false;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   function G() { return window.SS && window.SS.G; }
@@ -38,13 +38,14 @@
   function setSeen() { MEM.seen = true; try { localStorage.setItem(SEEN, "1"); } catch (e) { } }
 
   // ---- the screens: drawn in the operation screens' overlay (#s7ops), with its look and its Escape ----
-  function show(h, label, focus) { window.S7OPS.show('<div class="s7scroll"><div class="s7in s83">' + h + "</div></div>", label, focus); }
+  // foot: buttons pinned under the scrolling text (the operation screens' own .s7foot), so they show without a scroll (H3)
+  function show(h, label, focus, foot) { window.S7OPS.show('<div class="s7scroll"><div class="s7in s83">' + h + "</div></div>" + (foot ? '<div class="s7foot s83">' + foot + "</div>" : ""), label, focus); }
   function hide() { var el = $("s7ops"); if (el) { el.hidden = true; el.innerHTML = ""; } }
   function head(back) { return '<button class="ghost s7back" data-s83="' + back + '">' + esc(back === "list" ? W.list : W.back) + "</button>" +
     '<h2 class="s7t" id="s7h">' + esc(W.name) + '</h2><p class="s7tag">' + esc(W.full) + "</p>"; }
   function paras(a) { return (a || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""); }
   function showOpening() { setSeen();
-    show(head("train") + '<div class="s83open">' + paras(BOOK.opening) + '</div><div class="s83foot"><button class="big" data-s83="list">' + esc(W.next) + "</button></div>", W.name + ", " + W.full, "[data-s83=list]"); }
+    show(head("train") + '<div class="s83open">' + paras(BOOK.opening) + "</div>", W.name + ", " + W.full, "[data-s83=list]", '<button class="big" data-s83="list">' + esc(W.next) + "</button>"); }
   function showList() { var ds = drills();
     var h = head("train") + '<ol class="s7ms s83ms" aria-labelledby="s7h">' + ds.map(function (d, i) { var dn = isDone(d.id);
       return '<li><button class="s7m' + (dn ? " done" : i === firstOpen() ? " ready" : "") + '" data-s83="drill" data-d="' + esc(d.id) + '"><span class="s7n" aria-hidden="true">' + (i + 1) + '</span><span class="s7mb"><b>' + esc(d.title) + "</b><span>" + esc(d.idea) + "</span>" +
@@ -66,10 +67,17 @@
     var easy = document.querySelector('#s7ops [data-s80lv="easy"]'); if (easy) easy.click(); }
 
   // ---- the Training screen: AIT under Basic Training ----
+  // H3 (part three): OPEN AIT sits in the screen's pinned row, beside Read the Field Manual, so it shows without a scroll; the AIT's
+  // heading and line stay under Basic Training's
   function entry() { var sec = document.querySelector("#suBody section.step.train"); if (!sec) return;
-    var old = $("s83In"); if (!here()) { if (old) old.remove(); return; } if (old) return;
-    sec.insertAdjacentHTML("afterend", '<section class="step s83in" id="s83In" aria-labelledby="s83InH"><h2 id="s83InH"><i aria-hidden="true">★</i>' + esc(W.name) + ' <small>' + esc(W.full) + "</small></h2>" +
-      '<p class="lead2">' + esc((BOOK.opening || [])[0] || "") + '</p><p><button class="ghost" data-s83="open">' + esc(W.open) + ' <i aria-hidden="true">→</i></button></p></section>'); }
+    var old = $("s83In"); if (!here()) { if (old) old.remove(); var ob = $("s83Open"); if (ob) ob.remove(); return; }
+    if (!old) sec.insertAdjacentHTML("afterend", '<section class="step s83in" id="s83In" aria-labelledby="s83InH"><h2 id="s83InH"><i aria-hidden="true">★</i>' + esc(W.name) + ' <small>' + esc(W.full) + "</small></h2>" +
+      '<p class="lead2">' + esc((BOOK.opening || [])[0] || "") + "</p></section>");
+    var fm = $("tFM"); if (fm && !$("s83Open")) fm.insertAdjacentHTML("afterend", ' <button class="ghost" id="s83Open" data-s83="open" aria-describedby="s83InH">' + esc(W.open) + ' <i aria-hidden="true">→</i></button>');
+    leftDrill(); }
+  // H4: a drill left any way but its end screen's buttons (Abandon game in the ☰ menu) comes back to the AIT list
+  function leftDrill() { var cv = $("cover"); if (!CUR || STARTING || AFTER || PENDING || !cv || cv.style.display === "none") return;
+    CUR = null; MET = false; ENDED = false; setTimeout(function () { if ($("s83In")) showList(); }, 0); }
 
   // ---- the Main Menu (the page check's finding B2): until Basic Training has been won in this browser (ss.trained, battle.js), the
   //      gold button is TRAINING, as the welcome note says and as the page did before the operation's entry took the gold place
@@ -88,7 +96,7 @@
     var go = $("pgo"); if (!go || go.disabled) return;
     PENDING = id; go.click(); }
   function startHook(d) { var r = d.request || {}; MET = false; ENDED = false; ASK++;
-    if (PENDING && r.tutorial) { delete r.tutorial; r.ait = PENDING; r.ait_book = BOOK; CUR = PENDING; } else CUR = null;
+    if (PENDING && r.tutorial) { delete r.tutorial; r.ait = PENDING; r.ait_book = BOOK; CUR = PENDING; STARTING = true; } else CUR = null;
     PENDING = null; }
   function inDrill() { var g = G(); return !!(CUR && g && g.info && g.info.mode === "AIT" && !g.replay); }
 
@@ -118,7 +126,29 @@
   // ---- leaving the drill: the page's own Exit to the Main Menu, then the next screen ----
   function leave(then) { var S = window.SS && window.SS.set, pr = $("prompt"); if (!pr) return; if (S) S.screen = "menu"; AFTER = then; hide();
     var b = document.createElement("button"); b.id = "pNew"; b.hidden = true; pr.appendChild(b); b.click(); if (b.parentNode) b.remove(); }
-  function menuHook() { CUR = null; MET = false; ENDED = false; if (!AFTER) return; var f = AFTER; AFTER = null; setTimeout(f, 0); }
+  function menuHook() { var was = CUR && !STARTING; CUR = null; MET = false; ENDED = false;
+    if (!AFTER) { if (was) setTimeout(function () { toTraining(); showList(); }, 0); return; }   // H4: a drill abandoned lands on the AIT list
+    var f = AFTER; AFTER = null; setTimeout(f, 0); }
+
+  // ---- H1 (part three): in a drill at phone size, the step's instruction whole on the screen without a press. The coach panel there is
+  //      a window a few lines high (Basic Training's sizing, left as it is), so the instruction also shows in a box of its own over the
+  //      status rows under the round line, while the step waits for its first press; it goes when the player selects a card, opens a
+  //      reader, the preview or a menu, or the coach's pages are being read (they stay one press away: "Read the note again"). ----
+  var DLG = ["zoom", "preview", "menu", "stepsP", "piles", "log", "settings", "fm", "lib", "wint", "debrief"];
+  function shown(id) { var e = $(id); if (!e || e.hidden) return false; var cs = getComputedStyle(e); return cs.display !== "none" && cs.visibility !== "hidden" && e.getBoundingClientRect().height > 0; }
+  function strip() { var g = G(), el = $("s83do"), root = document.documentElement, drill = inDrill() && !ENDED;
+    root.classList.toggle("s83drill", !!drill);
+    var cv = $("cover"); if (cv && cv.style.display === "none") STARTING = false;
+    var p = g && g.pend, co = p && p.coach, ph = root.classList.contains("ph"), on = !!(drill && ph && co && !co.free && co.do && !g.playing && !g.queue.length && !g.busy && !g.moment && !g.over &&
+      (g.cpage[p.n] || 0) >= (co.pages || []).length && g.sel == null && !g.selT && !DLG.some(shown) && !(($("s7ops") || {}).hidden === false));
+    if (!on) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement("div"); el.id = "s83do"; el.className = "s83do"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    var t = String(co.do); if (el.textContent !== t) el.textContent = t;
+    var ph1 = $("phase"), top = ph1 ? Math.round(ph1.getBoundingClientRect().bottom) + 2 : 44, right = 8;
+    var more = Array.prototype.filter.call(document.querySelectorAll("#top button"), function (b) { return /^MORE$/i.test(b.textContent.trim()) && b.offsetParent; })[0];
+    if (more) { var mr = more.getBoundingClientRect(); right = Math.max(8, Math.round(innerWidth - mr.left) + 6); }
+    el.style.top = top + "px"; el.style.right = right + "px"; el.hidden = false; }
+  setInterval(strip, 150);
 
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-s83]"); if (!b || !BOOK) return;
     e.stopPropagation(); var a = b.dataset.s83;
