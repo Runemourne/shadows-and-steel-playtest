@@ -1,0 +1,148 @@
+{
+  "id": "thunder_gate",
+  "version": "0.1",
+  "scenario_keys": "Each mission's scenario uses the keys of Sprint_7_Engine_Contract_v0.1, section 3. The player is seat 0; Zone 1 is the player's own end, Zone 5 the enemy's.",
+  "name": "OPERATION THUNDER GATE",
+  "tagline": "One armored run through the pass, and the cost of holding it.",
+  "intro": "You command SPEARHEAD. The enemy holds MOUNTAIN PASS, the only road through the hills to the capital. Take the pass in one armored run, then hold it.",
+  "missions": [
+    {
+      "id": "m1",
+      "number": 1,
+      "title": "THE RUN",
+      "place": "MOUNTAIN PASS, from the near entrance to the far exit",
+      "you": "SPEARHEAD",
+      "bot": "SPECTRUM",
+      "terrain": "MOUNTAIN PASS",
+      "first": "random",
+      "scenario": {"sides": [{"isr": 8, "rear": ["RED BALL"]}, {}]},
+      "levels": {"easy": {"bot_level": 2, "bot_slip": 63}, "medium": {"bot_level": 1, "bot_slip": 27}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"isr": 8, "rear": ["RED BALL"]}, {"homefront": 16}]}, "note": "On Hard the enemy starts with 16 Homefront, not 20."}},
+      "handicap": "",
+      "order": {
+        "situation": "Enemy SPECTRUM forces, irregulars backed by jammers and rockets, defend MOUNTAIN PASS with jamming, deception and dummy positions. They trade ground for time and drain our ISR and our Bases' Supply. Their jammers exhaust our Frontline cards, and their rockets strike every Exhausted one. They raid our Bases, the Staging Base first. Higher has given our attack priority of intelligence collection: we start with 8 ISR. Our Force Marker is in Zone 1.",
+        "mission": "SPEARHEAD attacks on a narrow front from round 1 to clear MOUNTAIN PASS by the end of round 8, driving enemy forces off their home edge (Supremacy), in order to open the road to the capital.",
+        "execution": "A penetration. Their front is thin and the walls of the pass guard our flanks, so the armor breaches and drives straight on to the far exit without stopping to widen the gap. Close: reach Contact by round 3. Breach: win the Frontline contest each Assessment with a full Frontline. Exploit: advance every round the enemy falls back. Main effort is the Frontline. Strike enemy Bases only when the Frontline is secure. Clear any GHOST ARMY from their Frontline first: while one is there, our attacks on that Frontline must target it if able, and any damage destroys it. Once PAPER TIGER is in play, its FALSE TARGETS makes each attack on their face-up cards cost 1 more ISR: spend ISR with care.",
+        "sustainment": "The Staging Base adds 5 Supply a round, the Hub 1; each working Base gives 2 Lift. A RED BALL convoy starts in our Rear Area and brings 2 more Supply to the Bases each Sustainment. Keep Supply on both Bases. The enemy drains it and raids the Staging Base first; if both Bases are devastated, the enemy meets its Devastation win condition.",
+        "command": "The commander moves with the Frontline; the Hub is the main command post, the Staging Base the alternate. Signal: expect jamming on every net; report the far exit clear when the enemy is driven off its home edge."
+      },
+      "intent": "Take the pass fast, before the enemy's jamming and raids wear us down, so we can hold it for the relief force that follows. Key tasks: reach Contact early; win the Frontline contest every Assessment; keep Supply on both Bases. End state: the enemy driven off its home edge, the pass ours, and at least one of our Bases still working.",
+      "learn": {
+        "text": "A penetration is a form of maneuver in which a force attacks on a narrow front; destroying the continuity of a defense enables the enemy's isolation and defeat in detail.",
+        "source": "FM 3-90, Tactics (May 2023), para 2-36"
+      },
+      "endings": {
+        "decisive": "The pass is ours and the enemy is broken. The road to the capital is open.",
+        "pyrrhic": "The pass is ours, but the enemy met a win condition of its own. The road to the capital is open, and the force that opened it has almost nothing behind it.",
+        "points": "Neither side broke. After eight rounds our Homefront stands higher, and the enemy gives up the pass: taken on the count, not by force.",
+        "stalemate": "Both forces broke in the same hour, and neither holds the pass. The attack must be made again.",
+        "protraction": "Eight rounds, and neither side can finish it. The pass stays contested; the attack must be made again.",
+        "defeat_decisive": "The attack stalled in the pass and was broken there, with nothing gained. Withdraw, refit and attack again.",
+        "defeat_pyrrhic": "The enemy holds the pass, but it paid as heavily as we did. Refit and attack again.",
+        "defeat_points": "Neither side broke, and after eight rounds the enemy's Homefront stands higher. The pass stays closed.",
+        "draw": "The fighting stops with no result. The pass stays in enemy hands; the attack must be made again."
+      },
+      "next": "Mission 2, THE CREST: the force that took the pass must now hold it.",
+      "picture": {"task": "attack", "zone": 6, "label": "ATTACK", "alt": "Map of MOUNTAIN PASS: SPEARHEAD starts in Zone 1 at the near entrance and attacks up the pass through all five Zones, to drive SPECTRUM in Zone 5 off its home edge at the far exit."}
+    },
+    {
+      "id": "m2",
+      "number": 2,
+      "title": "THE CREST",
+      "place": "MOUNTAIN PASS, the crest",
+      "you": "SPEARHEAD",
+      "bot": "BULWARK",
+      "terrain": "MOUNTAIN PASS",
+      "first": "bot",
+      "scenario": {
+        "first": 1,
+        "last": 6,
+        "sides": [
+          {
+            "bases": [
+              {
+                "supply": 10
+              },
+              {
+                "supply": 0,
+                "devastated": true
+              }
+            ],
+            "marker": 3
+          },
+          {
+            "marker": 5,
+            "homefront": 7
+          }
+        ]
+      },
+      "levels": {"easy": {"bot_level": 2, "bot_slip": 40, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 5, "devastated": false}], "marker": 3}, {"marker": 5, "homefront": 7}]}, "note": "On Easy your Staging Base starts whole with 5 Supply, not devastated."}, "medium": {"bot_level": 1, "bot_slip": 20, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 0, "devastated": true}], "marker": 3}, {"marker": 5, "homefront": 9}]}, "note": "On Medium the enemy starts with 9 Homefront, not 7."}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 0, "devastated": true}], "marker": 3}, {"marker": 5, "homefront": 8, "isr": 8}]}, "note": "On Hard the enemy starts with 8 Homefront, not 7, and 8 ISR, not 4."}},
+      "handicap": "",
+      "order": {
+        "situation": "We hold the crest of MOUNTAIN PASS, cut off. A heavier enemy BULWARK force masses at the far exit to retake it. Losing the pass left its Homefront at 7: it cannot afford a long fight. Relief follows round 6. BULWARK moves first.",
+        "mission": "SPEARHEAD retains the crest of MOUNTAIN PASS (Zone 3) from round 1 until the battle ends after round 6, to keep the pass open for the relief force.",
+        "execution": "A defense of key terrain, won by time. (1) Hold the crest: keep the Force Marker in Zone 3; if pushed off it, return the next round; do not go past it. While only we hold the center, the enemy loses 1 Homefront each Assessment. (2) Strike every round: REDLEG and every FIRES card engage, and each enemy card destroyed costs the enemy Homefront. (3) Keep the Frontline full, and offer no card the enemy can destroy cheaply: each card we lose costs us Homefront. (4) Spend the Supply on cards; a full Hub wins nothing. Main effort: the Frontline. Priority of fires: enemy cards that can strike the Hub, then its weakest card.",
+        "sustainment": "The Hub holds 10 Supply. Enemy fires devastated our Staging Base: it holds at most 5 Supply, adds 1 a round and gives 1 Lift; the Hub adds 1. Alone, the Hub's Survivability is 2. If devastated, the enemy meets its Devastation win condition.",
+        "command": "The commander stays on the crest with the Frontline; the Hub is the main command post. Signal: the Hub carries the force's links to higher; expect the enemy to hunt them."
+      },
+      "intent": "Outlast a counterattack the enemy cannot afford to prolong, so the relief force can move through the pass to the capital. Key tasks: hold the crest; strike every round; keep the Hub working. End state: after round 6 we still hold the crest, the Hub still works, and the enemy's Homefront stands below ours.",
+      "learn": {
+        "text": "The culminating point is where a force can no longer continue its form of operations, offense or defense, often for lack of support. Operational reach, how far and how long a force can fight, rests in part on sustainment.",
+        "source": "ADP 3-0, Operations (March 2025), paras 4-20 and 4-21"
+      },
+      "endings": {
+        "decisive": "The enemy's counterattack broke against the crest without devastating the Hub. The relief force passes through a pass we still hold.",
+        "pyrrhic": "We won, but the enemy met a win condition of its own. The pass was kept; the force that kept it is spent.",
+        "points": "Neither side broke. At the end of round 6 our Homefront stands higher: the enemy could not afford the fight, and the relief force finds us still in the pass.",
+        "stalemate": "Both sides broke in the same hour. The relief force arrives to a pass that belongs to no one.",
+        "protraction": "At the end of round 6 both sides are spent and level. The relief force arrives to a crest still contested.",
+        "defeat_decisive": "The force is broken and the pass is closed behind us. The run bought nothing that could be kept.",
+        "defeat_pyrrhic": "The enemy's counterattack retook the crest, but it paid as heavily as we did. The pass is closed, and the enemy has little left to hold it.",
+        "defeat_points": "Neither side broke, but at the end of round 6 the enemy's Homefront stands higher. Its counterattack outlasted us; the relief force turns back.",
+        "draw": "The fighting stops with no result. The relief force arrives to a crest that neither side can claim."
+      },
+      "next": "The operation is over.",
+      "picture": {"task": "defend", "zone": 3, "label": "HOLD THE CREST", "alt": "Map of MOUNTAIN PASS: SPEARHEAD holds the crest in Zone 3 while BULWARK, massed in Zone 5 at the far exit, counterattacks to retake it."}
+    }
+  ],
+  "copy": {
+    "menu_title": "OPERATION",
+    "menu_line": "THUNDER GATE: two missions on MOUNTAIN PASS.",
+    "play_title": "PLAY",
+    "campaign": "CAMPAIGN",
+    "campaign_line": "Operation THUNDER GATE: missions fought in order, each won to open the next.",
+    "skirmish": "SKIRMISH",
+    "skirmish_line": "One battle against the bot: you choose both forces and the ground.",
+    "play_back": "‹ Play",
+    "list_heading": "OPERATION THUNDER GATE",
+    "locked": "Opens when {prev} is won.",
+    "locked_after": "{next} opens when {prev} is won.",
+    "brief_button": "START THE MISSION",
+    "debrief_heading": "AFTER-ACTION REVIEW",
+    "again": "FIGHT IT AGAIN",
+    "onward": "NEXT MISSION",
+    "result_names": {
+      "decisive": "Decisive victory",
+      "pyrrhic": "Pyrrhic victory",
+      "points": "Victory on Homefront",
+      "stalemate": "Stalemate",
+      "protraction": "Protraction",
+      "defeat_decisive": "Decisive defeat",
+      "defeat_pyrrhic": "Defeat, Pyrrhic for the enemy",
+      "defeat_points": "Defeat on Homefront",
+      "draw": "Draw"
+    },
+    "labels": {
+      "situation": "SITUATION",
+      "mission": "MISSION",
+      "execution": "EXECUTION",
+      "sustainment": "SUSTAINMENT",
+      "command": "COMMAND AND SIGNAL",
+      "intent": "COMMANDER'S INTENT",
+      "you": "YOU",
+      "bot": "ENEMY",
+      "close": "CLOSE",
+      "learn": "DOCTRINE IN PRACTICE",
+      "zone": "ZONE"
+    }
+  }
+}

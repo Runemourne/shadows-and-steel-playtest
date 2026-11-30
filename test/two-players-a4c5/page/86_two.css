@@ -1,0 +1,55 @@
+/* Sprint 12, a game between two people (ui-frontend, number 86): the host and join screens, the invite and its QR code, and the
+   link's state over the table. Composition only; colours and type from tokens.css (Digital Studio Style Guide v0.2), as the
+   operation screens do (30_ops.css). Text scales with the page's own text size (--tsz). Targets are 44 by 44 at least. */
+#s86{position:fixed;inset:0;z-index:13;display:flex;flex-direction:column;background:var(--ss-color-background,#0C1215);color:var(--ss-color-text-primary,#E8EDE8);
+  font-family:var(--ss-type-body-family);font-size:calc(18px * var(--tsz,1));line-height:1.4;touch-action:pan-y}
+#s86[hidden]{display:none}
+#s86 .s86scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#s86 .s86in{max-width:760px;margin:0 auto;padding:8px 16px 20px}
+#s86 p{margin:0 0 8px;overflow-wrap:anywhere}
+#s86 button,#s86Friend button,#s86bar button{min-height:44px;min-width:44px;font-family:var(--ss-type-control-family);font-weight:700;font-size:calc(19px * var(--tsz,1));line-height:1.15;letter-spacing:.03em;white-space:normal;overflow-wrap:anywhere}
+#s86 .s86h{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+#s86 .s86back{flex:0 0 auto;padding:6px 12px}
+#s86 .s86t{font-family:var(--ss-type-section-family);font-weight:700;font-size:calc(26px * var(--tsz,1));line-height:1.1;margin:0;letter-spacing:.02em}
+#s86 .s86l{display:block;font-family:var(--ss-type-control-family);font-weight:700;font-size:calc(17px * var(--tsz,1));letter-spacing:.06em;color:var(--ss-color-text-secondary,#B5C1C2);margin:10px 0 4px;text-transform:uppercase}
+#s86 .s86line{color:var(--ss-color-text-secondary,#B5C1C2)}
+#s86 input,#s86 textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:calc(18px * var(--tsz,1));padding:8px 10px;color:var(--ss-color-text-primary,#E8EDE8);
+  background:rgba(232,237,232,.06);border:1px solid var(--ss-color-control-boundary,#75858D);border-radius:0}
+#s86 input:focus-visible,#s86 textarea:focus-visible,#s86 button:focus-visible{outline:3px solid var(--ss-color-focus,#7FD0FF);outline-offset:2px}
+#s86 .s86pick{display:flex;flex-wrap:wrap;gap:8px}
+#s86 .s86pick button{padding:6px 12px}
+#s86 .s86pick button[aria-pressed=true]{border:2px solid var(--ss-color-action,#D8B66A);background:rgba(216,182,106,.16)}
+#s86 .s86two,#s86Friend .s86two{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+#s86 .s86go{margin:14px 0 6px}
+#s86 .s86msg{font-weight:600;min-height:1.4em}
+#s86 .s86msg.bad{color:var(--ss-color-caution,#E8C77B)}
+#s86 .s86set{font-size:calc(19px * var(--tsz,1))}
+#s86 .s86inv{display:flex;gap:14px;align-items:flex-start}
+#s86 .s86qr{flex:0 0 auto;display:block;image-rendering:pixelated;background:#fff}
+#s86 .s86invr{flex:1 1 auto;min-width:0}
+#s86 .s86link{font-family:var(--ss-type-counter-family,monospace);font-size:calc(15px * var(--tsz,1));line-height:1.3;color:var(--ss-color-text-secondary,#B5C1C2);word-break:break-all;
+  max-height:5.4em;overflow:hidden;user-select:all;-webkit-user-select:all;margin:0 0 6px}
+#s86 video{width:100%;max-height:50vh;background:#000}
+#s86 .s86dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:6px 0 10px}
+#s86 .s86dl dt{font-family:var(--ss-type-control-family);font-weight:700;letter-spacing:.04em;color:var(--ss-color-text-secondary,#B5C1C2)}
+#s86 .s86dl dd{margin:0}
+/* phones held sideways or small: the QR code beside the buttons, the header on one line (430 by 405: the invite shows whole without a scroll) */
+@media (max-height:480px){#s86 .s86t{font-size:calc(22px * var(--tsz,1))}#s86 .s86in{padding-top:4px}#s86 .s86link{max-height:4em}}
+@media (max-width:380px){#s86 .s86inv{flex-direction:column}}
+/* the way in, on the Play screen */
+#s86Friend h2{margin-bottom:4px}
+/* the link's state over the table: its health apart from whose decision it is (style guide, "Session and multiplayer states") */
+#s86bar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:11;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;max-width:calc(100vw - 120px);
+  padding:2px 10px;background:rgba(12,18,21,.86);border:1px solid var(--ss-color-control-boundary,#75858D);border-top:0;color:var(--ss-color-text-primary,#E8EDE8);
+  font-family:var(--ss-type-control-family);font-weight:700;font-size:calc(14px * var(--tsz,1));letter-spacing:.06em;pointer-events:auto}
+#s86bar[hidden]{display:none}
+#s86bar .s86hl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--ss-color-disabled-text,#A4AEAE)}
+#s86bar.active .s86hl i{background:var(--ss-color-success,#7FC97F)}
+#s86bar.closed .s86hl{color:var(--ss-color-caution,#E8C77B)}#s86bar.closed .s86hl i{background:var(--ss-color-caution,#E8C77B);border-radius:0}
+#s86bar .s86who{color:var(--ss-color-action,#D8B66A)}
+#s86bar .s86note{font-weight:600;letter-spacing:0;color:var(--ss-color-caution,#E8C77B)}
+#s86bar button{min-height:44px;padding:2px 10px;font-size:calc(14px * var(--tsz,1))}
+.s86wait b{color:var(--ss-color-action,#D8B66A);letter-spacing:.06em}
+/* no saved replay of a game between two people in this version */
+body.s86on #dSave,body.s86on #bSaveRep{display:none !important}
+@media (prefers-reduced-motion:reduce){#s86 *{transition:none !important}}
