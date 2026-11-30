@@ -1,0 +1,8 @@
+/* Sprint 10, second part (number 81, marks section 37): the round label opens how the game ends; the panel under the top bar. */
+#phase.s81on{pointer-events:auto;cursor:pointer}
+#phase.s81on:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#s81end{position:fixed;left:8px;z-index:7;width:min(calc(100vw - 16px),calc(420px * var(--ts)));background:rgba(17,22,18,.96);border:1px solid var(--line);padding:6px 10px;color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:calc(14px * var(--ts));line-height:1.3;max-height:70vh;overflow-y:auto;pointer-events:auto}
+#s81end[hidden]{display:none}
+#s81end p{margin:0 0 2px}
+#s81end ul{margin:2px 0 4px;padding-left:18px}
+#s81end .s81x{color:var(--dim);margin-top:4px}
