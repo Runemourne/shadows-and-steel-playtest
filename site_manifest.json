@@ -1,5 +1,5 @@
 {
-"build": "Battlefield v0.22.0 (playtest website, 2026-11-30) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
+"build": "Battlefield v0.23.0 (playtest website, 2026-11-30) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
 "files": {
 ".nojekyll": [
 0,
@@ -674,12 +674,16 @@
 "5c08fed729b064f290d5ba6767c04f4e06e3bc9f15c1136d6558a46c1f678b24"
 ],
 "battle.js": [
-376478,
-"bb3e1402a6a696854bca6c0a2d9a818ef473cd29389e15d83360755469357916"
+377171,
+"7b7545a9f298dbf5015c21c49a46f7fa555aa90c60ab420ee614b046703a8863"
 ],
 "brand.js": [
 25649,
 "f41cce32429a3051163d23fc86879705722090c2720f0caa2bb2e2359cbd20b4"
+],
+"campaign/ait.json": [
+84557,
+"0a307f9621e4db174d42da41637354a1d10457eb2b1d32831b92882bd034f19e"
 ],
 "campaign/desert_road.json": [
 31513,
@@ -766,12 +770,12 @@
 "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4"
 ],
 "gamefiles/browser_play.py.txt": [
-83109,
-"0adc97e64b100c491429f5fd79eefc5bc785a0c5f8d80359ac41eea262dac942"
+96163,
+"1f824caaec3be2461b9f2741a467379bfaf0a6dbc08e996972cd6dfd3e6189b0"
 ],
 "gamefiles/manifest.json": [
-4445,
-"6def8e1c44b619275c441944dd568cbed160a41b535c07a96dab8782582c218a"
+4595,
+"d93f8413fd0f37c471dbe2f1c14ea7674813cea98b37ca187ac64a8d536f2526"
 ],
 "gamefiles/merged_engine.py.txt": [
 252854,
@@ -782,8 +786,8 @@
 "9ead3fd8b37e76cf2cc592dedc4ad87885b1af8f13963e4de7548b687f7b14db"
 ],
 "index.html": [
-95838,
-"3b78f295b563185d94294e05b6decaa5f083274c851e14043cb61e54664a8960"
+95968,
+"1e2183244327b1c15f0892e74a3daa3694ff730a1332eab311e5b4a93b76665f"
 ],
 "input.js": [
 3209,
@@ -802,8 +806,8 @@
 "3f462d71753cd4e1d5c4b10f0a528fd45c199f691da3dd7d6686137911865de9"
 ],
 "notices.js": [
-6027,
-"0add632aca2c89f1f94513738fca1d745ca629b0b233132bb3306198aad7bbe6"
+6318,
+"72a8d413643304db8196998d07a38766f82632531d361dc2f8167479ce7c9af3"
 ],
 "opening/opening.js": [
 18108,
@@ -891,7 +895,7 @@
 ],
 "page/50_r2_play.js": [
 7224,
-"70e6332503e5bf0a8594eb0ecf7c29d6077f15174c755a28f3256a4eb0db8b48"
+"f17007077daaf5ddb28bef1c1471a87ac7e023e38a19413ad4767dcd39f41fe3"
 ],
 "page/70_cut_sentence.js": [
 2113,
@@ -929,6 +933,18 @@
 5158,
 "c8b037b0d6a59d713cedca81160c3e719e76f819ea4da96db5fdf56264a69ff1"
 ],
+"page/83_ait.css": [
+3140,
+"dc349ae46d1e95fb3770d90bce1e7bf3355289df4d6ddc58c35ca51cbc55fd3d"
+],
+"page/83_ait.js": [
+22264,
+"1e0a6b2ab5bdd5589585416db9f3fd621b763523d05b0e45759494a2a7e2061c"
+],
+"page/84_feedback.js": [
+6152,
+"df1763db590bb5dcd861a5be425d44733389cc6c16accb6768a112a0f2009c1f"
+],
 "pyodide/pyodide-lock.json": [
 119077,
 "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
@@ -955,7 +971,7 @@
 ],
 "site.js": [
 5562,
-"a7f32f8a6e6166d55a530f7ceb75efbb9e456f61c1dd334264cb106b44f359f9"
+"b24fb2011601ce783beb791a754b0406a2cab341bd1fce007a30ed88545c1365"
 ],
 "sound.js": [
 11743,

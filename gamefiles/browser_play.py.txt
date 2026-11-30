@@ -704,7 +704,7 @@ def handle(path, body="{}"):
 #     instant_end is dropped, so the Play screen's "The game ends: the instant a condition is met" cannot override them;
 #     a switch the engine does not know yet is passed through as it is (the engine reads only the switches it knows);
 #   - info["slice"]: the build record (label, name, rules line, rules, engine sha256 and commit); info["as_printed"].
-SLICE = json.loads('{"as_printed": true, "cards": "SS_Merged_Cards_v0.17.2.csv", "decks": "SS_Merged_Decks_v0.17.2.csv", "engine": {"branch_head": "2307034d", "commit": "3823d614", "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py", "sha256": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43"}, "label": "Battlefield v0.22.0 \\u00b7 playtest cards and decks v0.12", "lanes": {"page_css": ["10_table.css", "20_moments.css", "30_ops.css", "40_brief.css", "50_library_short.css", "50_r2_play.css", "70_reader_step.css", "80_ops.css", "81_end.css"], "page_js": ["00_hooks.js", "10_enemy.js", "20_moments.js", "30_ops.js", "40_brief.js", "40_nav.js", "50_library_short.js", "50_mission.js", "50_r2_play.js", "70_cut_sentence.js", "70_reader_step.js", "80_ground.js", "80_ops.js", "81_end.js", "81_slip.js"], "patches": ["patches_00_hooks.py", "patches_10_table.py", "patches_20_moments.py", "patches_40_nav.py", "patches_50_art.py", "patches_50_r2_play.py", "patches_70_round_two.py", "patches_80_ops.py", "patches_82_release.py"], "session": ["00_slice.py", "10_steps.py", "20_engine.py", "50_mission.py", "50_trial.py", "60_provision.py", "80_lists.py", "80_rules.py", "80_why.py", "81_slip.py", "82_release.py"]}, "name": "Battlefield v0.22.0", "release": "0.22.0", "rules": {"as_printed": 1, "bot_fair": 1, "bot_level": 0, "break_riposte": 1, "collapse_track": 1, "command_together": 1, "draw_fire": 2, "hits_frontline": 1, "inject_hhour": 1, "jam_card_name": 1, "log_words": 1, "more_conditions_win": 1, "ops_start_after_track": 1, "person_targets": 1, "plan_copies": 1, "push_off_edge": 1, "retransmit_hhour": 3, "riposte_close": 1, "sitrep_support": 1, "start_bonus": 1, "tw_react": 1}, "rules_line": "the playtest rules", "rules_not_in_engine_defaults": ["as_printed", "bot_fair", "bot_level", "break_riposte", "collapse_track", "command_together", "draw_fire", "hits_frontline", "inject_hhour", "jam_card_name", "log_words", "more_conditions_win", "ops_start_after_track", "person_targets", "plan_copies", "push_off_edge", "retransmit_hhour", "riposte_close", "sitrep_support", "start_bonus", "tw_react"], "trial": {"cards": "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv", "cards_count": 98, "cards_version": "0.12", "concepts": ["BULWARK", "KILL CHAIN", "SPEARHEAD", "SPECTRUM"], "decks": "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv", "decks_version": "0.12", "key": "playtest", "label": "Playtest cards and decks v0.12"}}')
+SLICE = json.loads('{"as_printed": true, "cards": "SS_Merged_Cards_v0.17.2.csv", "decks": "SS_Merged_Decks_v0.17.2.csv", "engine": {"branch_head": "bd28189c", "commit": "3823d614", "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py", "sha256": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43"}, "label": "Battlefield v0.23.0 \\u00b7 playtest cards and decks v0.12", "lanes": {"page_css": ["10_table.css", "20_moments.css", "30_ops.css", "40_brief.css", "50_library_short.css", "50_r2_play.css", "70_reader_step.css", "80_ops.css", "81_end.css", "83_ait.css"], "page_js": ["00_hooks.js", "10_enemy.js", "20_moments.js", "30_ops.js", "40_brief.js", "40_nav.js", "50_library_short.js", "50_mission.js", "50_r2_play.js", "70_cut_sentence.js", "70_reader_step.js", "80_ground.js", "80_ops.js", "81_end.js", "81_slip.js", "83_ait.js", "84_feedback.js"], "patches": ["patches_00_hooks.py", "patches_10_table.py", "patches_20_moments.py", "patches_40_nav.py", "patches_50_art.py", "patches_50_r2_play.py", "patches_70_round_two.py", "patches_80_ops.py", "patches_82_release.py", "patches_83_ait.py", "patches_84_feedback.py"], "session": ["00_slice.py", "10_steps.py", "20_engine.py", "50_mission.py", "50_trial.py", "60_provision.py", "80_lists.py", "80_rules.py", "80_why.py", "81_slip.py", "82_release.py", "83_ait.py"]}, "name": "Battlefield v0.23.0", "release": "0.23.0", "rules": {"as_printed": 1, "bot_fair": 1, "bot_level": 0, "break_riposte": 1, "collapse_track": 1, "command_together": 1, "draw_fire": 2, "hits_frontline": 1, "inject_hhour": 1, "jam_card_name": 1, "log_words": 1, "more_conditions_win": 1, "ops_start_after_track": 1, "person_targets": 1, "plan_copies": 1, "push_off_edge": 1, "retransmit_hhour": 3, "riposte_close": 1, "sitrep_support": 1, "start_bonus": 1, "tw_react": 1}, "rules_line": "the playtest rules", "rules_not_in_engine_defaults": ["as_printed", "bot_fair", "bot_level", "break_riposte", "collapse_track", "command_together", "draw_fire", "hits_frontline", "inject_hhour", "jam_card_name", "log_words", "more_conditions_win", "ops_start_after_track", "person_targets", "plan_copies", "push_off_edge", "retransmit_hhour", "riposte_close", "sitrep_support", "start_bonus", "tw_react"], "trial": {"cards": "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv", "cards_count": 98, "cards_version": "0.12", "concepts": ["BULWARK", "KILL CHAIN", "SPEARHEAD", "SPECTRUM"], "decks": "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv", "decks_version": "0.12", "key": "playtest", "label": "Playtest cards and decks v0.12"}, "with_ait": true}')
 SLICE_RULES = dict(SLICE.get("rules") or {})
 
 _slice_released_init, _slice_released_run = Session.__init__, Session.run
@@ -1247,3 +1247,207 @@ if R82_RELEASE:
         if isinstance(out.get("meta"), dict): out["meta"]["page"] = R82_PAGE; out["meta"]["cards_name"] = _r82_cards_name(self)
         return out
     Session.replay_packed = _r82_packed_named
+
+
+# ===== session/83_ait.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 11, the AIT Tutorial (tools-simulation, number 83): start one AIT drill by its id. stage.py appends this file after every other
+# session file, so it wraps the session as the others leave it. It changes no rule and no engine code, and Basic Training is untouched
+# (a start request without "ait" goes through exactly as before).
+#
+# The start request:  {"ait": "<drill id>", "ait_book": <campaign/ait.json as the page fetched it>}
+#   ("ait_book" may be left out where ait.json sits beside this file, beside the engine, or in ../campaign/: the proof's way.)
+# What it does:
+#   - plays the drill on the playtest build (the trial cards and decks this page was staged with; refused in plain words if none),
+#     with the AIT's own rules (ait.json "rules": the campaign's rules, the table limit of 10 and Withdraw), the drill's ground, seed,
+#     first player and "scenario" (the engine's own scenario keys, checked by the engine);
+#   - the drill's script is the Coach's, in Basic Training's form (you, bot, steps, bot_moves, deal, briefing, moments, free, end), run by
+#     AitCoach below: the Coach as it is, plus "before", steps answered for the player before the lesson starts (the page never sees
+#     them; the briefing comes with the first step the player answers). The bot's scripted moves may be of any kind the engine asks,
+#     a Reaction included (Coach.bot_pick as it is);
+#   - info["mode"] is "AIT", info["tutorial"] as for Basic Training (name, version, steps, end, moments), info["ait"] the drill's id,
+#     title, idea, standard and how many steps it has;
+#   - state()["coach"]["ait"]: {"id", "standard_met": true once the drill's standard is true on the table, "before_done"};
+#   - in a drill, choose() refuses an option the step does not allow (nothing is answered, the question stays), as the page's nudge does;
+#   - record()["ait"]: the drill's id and the book's version; and (Sprint 11, marks section 9, K2) the book's name and the drill's title,
+#     so a drill's feedback and game record name the AIT and the drill.
+# A drill's standard in machine form ("check") is a list of tests, all of which must hold (ait_standard_met):
+#   {"side": "you"|"bot", "card": NAME, "on_table": n}       that many cards of that name on that side's table (face up or down)
+#   {"side", "card", "on_table_at_least": n}
+#   {"side", "card", "in_row": "F"|"R"}                      at least one card of that name in that row
+#   {"side", "card", "damage": n}                            the first such card on the table carries that much damage
+#   {"side", "card", "hidden": true|false}                   the first such card is (or is not) face down
+#   {"side", "card", "in_pile": "discard"|"ash"|"hand", "count": n}
+#   {"side", "track_has": NAME} / {"side", "track_lacks": NAME}
+#   {"side", "base": "Hub"|"Staging"..., "devastated": true|false} / {"side", "table_count": n}
+#   {"winner": "you"|"bot", "how_starts": TEXT}              the game is over, won by that side, its "how" starting with TEXT
+#   {"side", "homefront_at_most": n} / {"side", "homefront": n} / {"side", "log_has": PATTERN} (a line of the game's log matches)
+# Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+AIT_FILE = "ait.json"
+_ait_released_init, _ait_released_run, _ait_released_replay, _ait_released_state = Session.__init__, Session.run, Session.replay, Session.state
+
+
+def ait_book_from_disk():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in (here, os.path.dirname(os.path.abspath(E.__file__)), os.path.join(here, "..", "campaign"), os.path.join(here, "campaign")):
+        f = os.path.join(d, AIT_FILE)
+        if os.path.isfile(f):
+            with open(f, encoding="utf-8-sig") as fh: return json.load(fh)
+    return None
+
+
+def ait_drill(book, drill_id):
+    for d in (book or {}).get("drills") or []:
+        if d.get("id") == drill_id: return d
+    raise ValueError("The AIT has no drill %r." % (drill_id,))
+
+
+_AitBaseCoach = Coach   # the Coach as released (Coach is AitCoach only while a drill's run builds its coach)
+
+
+class AitCoach(_AitBaseCoach):
+    """The Coach as it is, with "before": steps answered for the player before the lesson starts. Each names its kind, round and one
+    option, as a step does; the page is never asked them. Once they are done, the script's steps run as in Basic Training."""
+    def __init__(self, script, cards):
+        _AitBaseCoach.__init__(self, script, cards)
+        self.before = list(script.get("before") or []); self.k = 0
+
+    def person(self, g, kind, labels, meta):
+        if self.k < len(self.before):
+            st = self.before[self.k]
+            if st.get("kind") != kind or (st.get("round") and st["round"] != g.round):
+                self.drift.append("before-step %d expects %s in round %s; the game asks %s in round %d" % (self.k + 1, st.get("kind"), st.get("round", "any"), kind, g.round))
+                return dict(allow=None, auto=None, coach=dict(n=0, of=len(self.steps), drift=True, title="Your call", pages=[], do="Choose any option. (The lesson script and the game have drifted apart: please tell the project team.)"))
+            al = self.match(g, st, labels, meta); self.k += 1
+            if not al:
+                self.drift.append("before-step %d (%s, round %d): no option matches %s" % (self.k, kind, g.round, dict((x, st[x]) for x in ("card", "dst", "label") if x in st)))
+                return dict(allow=None, auto=None, coach=dict(n=0, of=len(self.steps), drift=True, title="Your call", pages=[], do="Choose any option. (The lesson script and the game have drifted apart: please tell the project team.)"))
+            return dict(allow=al, auto=al[0], coach=dict(n=0, of=len(self.steps), before=True))
+        return _AitBaseCoach.person(self, g, kind, labels, meta)
+
+
+def _ait_side(g, side): return g.P[0] if side == "you" else g.P[1]
+
+
+def ait_test(g, t):
+    """One test of a drill's standard on the game as it stands (see the list at the top of this file)."""
+    if "winner" in t:
+        w = getattr(g, "winner", None)
+        return w == (0 if t["winner"] == "you" else 1) and str(getattr(g, "how", "") or "").startswith(t.get("how_starts", ""))
+    p = _ait_side(g, t.get("side", "you"))
+    if "track_has" in t: return any(x["c"].name == t["track_has"] for x in p.track)
+    if "track_lacks" in t: return not any(x["c"].name == t["track_lacks"] for x in p.track)
+    if "base" in t:
+        b = [x for x in p.bases if x.name.startswith(t["base"]) or x.kind == t["base"]]
+        return bool(b) and bool(b[0].dev) == bool(t.get("devastated"))
+    if "table_count" in t: return len(p.units) == t["table_count"]
+    if "homefront" in t: return p.hf == t["homefront"]
+    if "homefront_at_most" in t: return p.hf <= t["homefront_at_most"]
+    if "log_has" in t: return any(re.search(t["log_has"], str(x)) for x in (g.log or []))
+    units = [u for u in p.units if u.c.name == t.get("card")]
+    if "on_table" in t: return len(units) == t["on_table"]
+    if "on_table_at_least" in t: return len(units) >= t["on_table_at_least"]
+    if "in_row" in t: return any(u.row == t["in_row"] for u in units)
+    if "damage" in t: return bool(units) and units[0].dmg == t["damage"]
+    if "hidden" in t: return bool(units) and bool(units[0].hidden) == bool(t["hidden"])
+    if "in_pile" in t:
+        pile = dict(discard=p.discard, ash=p.ash, hand=p.hand).get(t["in_pile"], [])
+        return sum(1 for c in pile if c.name == t.get("card")) == t.get("count", 1)
+    raise ValueError("A drill's standard has a test the AIT does not know: %r" % (t,))
+
+
+def ait_standard_met(g, drill):
+    tests = ((drill.get("standard") or {}).get("check")) or []
+    return bool(tests) and all(ait_test(g, t) for t in tests)
+
+
+class _AitCoachInPlay(object):
+    """For one call of the released run or replay: the module's Coach is AitCoach, so the released code builds the drill's coach."""
+    def __enter__(self):
+        G = globals(); self.coach = G["Coach"]; G["Coach"] = AitCoach
+
+    def __exit__(self, *problem): globals()["Coach"] = self.coach
+
+
+def _ait_init(self, b):
+    if not b.get("ait"):
+        self._ait = None; return _ait_released_init(self, b)
+    book = b.get("ait_book") or ait_book_from_disk()
+    if not isinstance(book, dict): raise ValueError("The AIT is not on this page (ait.json is missing).")
+    drill = ait_drill(book, str(b.get("ait")))
+    trial = globals().get("S8_TRIAL")
+    if not trial: raise ValueError("The AIT plays the playtest cards, and this page carries none.")
+    gm = drill.get("game") or {}
+    rules = dict((str(k), int(v)) for k, v in (book.get("rules") or {}).items())
+    rules.update(dict((str(k), int(v)) for k, v in (gm.get("rules") or {}).items()))
+    start = dict(build=trial["key"], you=drill["you"]["concept"], bot=drill["bot"]["concept"], seed=gm.get("seed", 1), terrain=gm.get("terrain", "OPEN PLAIN"),
+                 first=gm.get("first", "you"), scenario=drill.get("scenario") or None, engine_rules=rules)
+    self._ait = dict(book=book, drill=drill)
+    _ait_released_init(self, start)
+
+
+def _ait_take_the_script(self):
+    """Before the first run: the drill becomes the session's lesson script, and each side's decks are the script's, as for Basic Training."""
+    a = getattr(self, "_ait", None)
+    if not a or getattr(self, "train", None): return
+    d = a["drill"]; self.train = d; cc = AitCoach(d, self.cards)
+    missing = sorted(set(x for side in ("you", "bot") for part in ("draw", "main") for x in d[side].get(part, []) if x not in cc.byid))
+    if missing: raise ValueError("The drill %s names cards that are not in the card file: %s" % (d.get("id"), ", ".join(missing)))
+    for i, side in enumerate(("you", "bot")): self.specs[i]["ie"] = cc.deck(d[side].get("draw", [])); self.specs[i]["deck"] = cc.deck(d[side].get("main", []))
+    book = a["book"]
+    self.info.update(mode="AIT", tutorial=dict(name=book.get("name", "AIT"), version=book.get("version", ""), steps=len(d.get("steps", [])),
+                                               end=json.loads(cc.fill(json.dumps(d.get("end", {})))), moments=cc.moments()),
+                     ait=dict(id=d.get("id"), title=cc.fill(d.get("title")), idea=cc.fill(d.get("idea")), standard=cc.fill((d.get("standard") or {}).get("text")),
+                              steps=len(d.get("steps", [])), before=len(d.get("before", [])), about=cc.fill(d.get("about")), rules=dict(self.rules)))
+
+
+def _ait_run(self, emit=True):
+    if not getattr(self, "_ait", None): return _ait_released_run(self, emit)
+    _ait_take_the_script(self)
+    with _AitCoachInPlay():
+        out = _ait_released_run(self, emit)
+    if self.info.get("ait") is not None: self.info["ait"]["rules"] = dict((k, int(v)) for k, v in (self.g.R.items() if self.g is not None else []) if isinstance(v, int))
+    return out
+
+
+def _ait_replay(self):
+    if not getattr(self, "_ait", None): return _ait_released_replay(self)
+    with _AitCoachInPlay():
+        return _ait_released_replay(self)
+
+
+def _ait_state(self, since=0):
+    out = _ait_released_state(self, since)
+    a = getattr(self, "_ait", None)
+    if a and self.g is not None and out.get("coach") is not None:
+        co = self.coach
+        out["coach"]["ait"] = dict(id=a["drill"].get("id"), standard_met=ait_standard_met(self.g, a["drill"]), before_done=bool(co is not None and getattr(co, "k", 0) >= len(getattr(co, "before", []))))
+    return out
+
+
+_ait_released_choose, _ait_released_record = Session.choose, Session.record
+
+
+def _ait_record(self):
+    """A drill's game record names the drill, so its game code can be replayed as that drill."""
+    rec = _ait_released_record(self)
+    a = getattr(self, "_ait", None)
+    if a: rec["ait"] = dict(id=a["drill"].get("id"), book_version=a["book"].get("version", ""),
+                            name=a["book"].get("name", "AIT"), title=(self.info.get("ait") or {}).get("title") or a["drill"].get("title", ""))   # K2: the drill by its title
+    return rec
+
+
+def _ait_choose(self, i, n=None):
+    """In a drill, an option the step does not allow is refused here as well as on the page: nothing is answered, the question stays."""
+    p = self.pending
+    if getattr(self, "_ait", None) and p is not None:
+        allow = (p.get("coach") or {}).get("allow")
+        try: k = int(i)
+        except (TypeError, ValueError): return
+        if isinstance(allow, list) and k not in allow:
+            self.ait_refused = getattr(self, "ait_refused", 0) + 1; return
+    return _ait_released_choose(self, i, n)
+
+
+Session.__init__, Session.run, Session.replay, Session.state, Session.choose, Session.record = _ait_init, _ait_run, _ait_replay, _ait_state, _ait_choose, _ait_record

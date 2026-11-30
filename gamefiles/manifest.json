@@ -22,20 +22,20 @@
    "decks": "SS_Merged_Decks_v0.17.2.csv"
   }
  ],
- "built": "30 Nov 2026, 4:18 AM EST",
+ "built": "30 Nov 2026, 10:06 AM EST",
  "engine": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py @ 3823d614",
  "sha256": {
   "SS_Merged_Cards_v0.17.2.csv": "481f4add46c541c91be0738c9f40eb0fc649733c5c97b51aba353abd8c184946",
   "SS_Merged_Decks_v0.17.2.csv": "14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b",
   "basic_training.json": "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4",
-  "browser_play.py": "0adc97e64b100c491429f5fd79eefc5bc785a0c5f8d80359ac41eea262dac942",
+  "browser_play.py": "1f824caaec3be2461b9f2741a467379bfaf0a6dbc08e996972cd6dfd3e6189b0",
   "merged_engine.py": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43",
   "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv": "ec7617d3a8633cbe8864700eeaae4cfcc9bda3df42d156a525aada537884849f",
   "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv": "3daa3c71dff780df988dfbc3c872c2877036233e7896062e8c9fa961574354c7"
  },
  "slice_page": {
-  "label": "Battlefield v0.22.0 \u00b7 playtest cards and decks v0.12",
-  "name": "Battlefield v0.22.0",
+  "label": "Battlefield v0.23.0 \u00b7 playtest cards and decks v0.12",
+  "name": "Battlefield v0.23.0",
   "rules_line": "the playtest rules",
   "rules": {
    "as_printed": 1,
@@ -88,7 +88,7 @@
    "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py",
    "sha256": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43",
    "commit": "3823d614",
-   "branch_head": "2307034d"
+   "branch_head": "bd28189c"
   },
   "cards": "SS_Merged_Cards_v0.17.2.csv",
   "decks": "SS_Merged_Decks_v0.17.2.csv",
@@ -102,7 +102,9 @@
     "patches_50_r2_play.py",
     "patches_70_round_two.py",
     "patches_80_ops.py",
-    "patches_82_release.py"
+    "patches_82_release.py",
+    "patches_83_ait.py",
+    "patches_84_feedback.py"
    ],
    "session": [
     "00_slice.py",
@@ -115,7 +117,8 @@
     "80_rules.py",
     "80_why.py",
     "81_slip.py",
-    "82_release.py"
+    "82_release.py",
+    "83_ait.py"
    ],
    "page_js": [
     "00_hooks.js",
@@ -132,7 +135,9 @@
     "80_ground.js",
     "80_ops.js",
     "81_end.js",
-    "81_slip.js"
+    "81_slip.js",
+    "83_ait.js",
+    "84_feedback.js"
    ],
    "page_css": [
     "10_table.css",
@@ -143,7 +148,8 @@
     "50_r2_play.css",
     "70_reader_step.css",
     "80_ops.css",
-    "81_end.css"
+    "81_end.css",
+    "83_ait.css"
    ]
   },
   "trial": {
@@ -161,6 +167,7 @@
    "cards_count": 98,
    "label": "Playtest cards and decks v0.12"
   },
-  "release": "0.22.0"
+  "release": "0.23.0",
+  "with_ait": true
  }
 }

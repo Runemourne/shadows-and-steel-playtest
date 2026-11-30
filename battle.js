@@ -597,6 +597,7 @@ function prompt() {
   var el = $("prompt"), v = G.view, pend = G.pend, h = "";
   if (G.err) h = "<p><b>The game stopped on an error. Please pass this text to Claude.</b></p><pre style='white-space:pre-wrap;font-size:calc(12px * var(--ts))'>" + esc(G.err) + "</pre>";
   else if (G.moment) h = momentBox();
+  else if (!G.playing && !G.queue.length && !G.replay && window.S83Ait && S83Ait.ended()) h = S83Ait.endBox();   // patches_83_ait.py: a drill's end
   else if (G.over && !G.playing && !G.queue.length && G.info && G.info.tutorial && !G.replay) h = coachEnd();
   else if (G.over && !G.playing && !G.queue.length) h = (G.over.result ? s7Result(G.over, false) : '<p class="t" style="font-size:calc(16px * var(--ts));color:var(--amber)">' + (/^Nobody/.test(G.over.winner) ? "A draw" : esc(G.over.winner) + (G.over.winner === "You" ? " win" : " wins")) + " in round " + G.over.round + '</p><p class="h">' + esc(overHow(G.over)) + '.</p>') + '<div class="btns"><button id="pDebrief">Debrief</button>' + (SITE && !G.replay ? '<button id="pSend">✉ Provide Feedback</button>' : "") + (G.replay ? '<button class="ghost" id="rExit">' + (G.replay.standalone ? "Stop" : "Exit replay") + "</button>" : '<button class="ghost" id="pNew">Exit to the Main Menu</button>') + "</div>";
   else if (G.replay) h = "<p>" + esc(G.caption || "…") + "</p>" + (G.why && G.whyAt === G.shownN && G.info && G.info.spectate ? '<p class="why">' + esc(whyLine(G.why)) + "</p>" : "") + replayBar();
@@ -920,7 +921,7 @@ function inspActions(act, u, o) {
     if (!mine) return "";
     var tf = tableFull(), fc = (G.faces || {})[u.name] || u; if (act.card && tf && isCap(fc) && pend.kind === "deploy") return dis("Deploy", "Table full (" + tf + "): withdraw a card or upgrade.");
     if (!act.card && mine && G.view.withdraw && pend.kind === "deploy") { var wy = wdWhy(act.uid); if (wy) return dis("Withdraw", wy); }
-    var co = pend.coach, why = co && !coachReady(pend) ? "Read the coach's note first (Next), then do what it asks." : co && co.allow ? "Basic Training asks for another move now: " + (co.do || "see the coach.") : act.card ? ((pend.hand_notes || {})[u.name] || "This card has no move at this step (" + (G.view.phase || "") + ").") : (reasonFor(u.name) || "This card has no move at this step (" + (G.view.phase || "") + ").");
+    var co = pend.coach, why = co && !coachReady(pend) ? "Read the coach's note first (Next), then do what it asks." : co && co.allow ? (G.info && G.info.mode === "AIT" ? "AIT" : "Basic Training") + " asks for another move now: " + (co.do || "see the coach.") : act.card ? ((pend.hand_notes || {})[u.name] || "This card has no move at this step (" + (G.view.phase || "") + ").") : (reasonFor(u.name) || "This card has no move at this step (" + (G.view.phase || "") + ").");
     return dis(moveName(), why);
   }
   var groups = {}, bluff = function (i) { return /as a decoy/.test(pend.options[i]); }, onlyBluff = opts.every(bluff);
@@ -1459,8 +1460,8 @@ function coachBox(p) {
   var c = p.coach; if (!c) return "";
   var pg = coachPages(p), k = Math.min(G.cpage[p.n] || 0, pg.length), reading = k < pg.length, h = '<div class="coach' + (c.drift ? " drift" : "") + '">';
   var pk = reading && pg[k] && typeof pg[k] === "object" && pg[k].h ? pg[k] : null;   // v0.19: a briefing page carries its own heading
-  h += '<p class="ck">' + esc(pk ? (pk.lesson || "Briefing") + " · " + (pk.k || "") : c.free ? "Basic Training" : (c.lesson ? c.lesson + " · " : "") + "step " + c.n + " of " + c.of) + '</p><p class="ct">' + esc(pk ? pk.h : c.title || "") + "</p>";
-  if (reading) h += '<p class="cx">' + esc(pgT(pg[k])) + '</p><div class="btns">' + (k ? '<button class="ghost" id="cBack">Back</button>' : "") + '<button class="cgo" id="cNext">Next' + (function () { var own = pg.filter(function (x) { return !(x && x.lesson); }), j = own.indexOf(pg[k]); return pk || own.length < 2 ? "" : " (" + (j + 1) + " of " + own.length + ")"; })() + "</button></div>";
+  h += '<p class="ck">' + esc(pk ? (pk.lesson || "Briefing") + " · " + (pk.k || "") : c.free ? (G.info && G.info.mode === "AIT" ? "AIT" : "Basic Training") : (c.lesson ? c.lesson + " · " : "") + "step " + c.n + " of " + c.of) + '</p><p class="ct">' + esc(pk ? pk.h : c.title || "") + "</p>";
+  if (reading) h += '<p class="cx">' + esc(pgT(pg[k])) + '</p><div class="btns">' + (k ? '<button class="ghost" id="cBack">Back</button>' : "") + '<button class="cgo" id="cNext">Next' + (function () { var own = pg.filter(function (x) { return !(x && x.lesson); }), j = own.indexOf(pg[k]); return pk || own.length < 2 || (j < 0 && G.info && G.info.mode === "AIT") ? "" : " (" + (j + 1) + " of " + own.length + ")"; })() + "</button></div>";
   else { if (k && pg.length) h += '<p class="cr"><button class="ghost lk" id="cBack">Read the note again</button></p>';
     h += '<p class="cd">' + esc(c.do || "") + "</p>" + (G.nudge && G.nudge.n === p.n ? '<p class="cn">' + esc(c.nudge || "Not that one yet. " + (c.do || "")) + "</p>" : ""); }
   return h + "</div>";
@@ -1611,7 +1612,7 @@ function finish() {
   if (G.pend && G.autoQ && !G.over) { if (G.pend.kind === G.autoQ.kind) { setTimeout(autoStep, 60); return render(); } G.autoQ = null; }
   if (G.pend && G.multi && G.multi.kind !== G.pend.kind) G.multi = null;
   if (G.replay && !G.over && !G.queue.length) G.over = G.replay.body.over || null;
-  if (G.over && !G.overShown) { G.overShown = true; window.SSHooks && SSHooks.fire("over", { over: G.over, info: G.info }); if (!G.replay) { storeGame(); $("bQuit").textContent = "Exit game"; } var won = G.over.winner === "You", gen = G.pgen; banner(G.info && G.info.spectate || G.replay ? G.over.winner : won ? "Victory" : G.over.winner === "The bot" ? "Defeat" : "Draw", overHow(G.over)); (won ? SFX.win : SFX.lose)(); if (SND) { setMood("debrief", true); if (!(G.info && G.info.spectate)) vox(won ? "win" : "lose", { delay: .5 }); } if (G.info && G.info.tutorial) { if (won) try { localStorage.setItem("ss.trained", "1"); } catch (e) { } } else setTimeout(function () { if (gen === G.pgen && G.over) showDebrief(); }, 1900); }
+  if (G.over && !G.overShown) { G.overShown = true; window.SSHooks && SSHooks.fire("over", { over: G.over, info: G.info }); if (!G.replay) { storeGame(); $("bQuit").textContent = "Exit game"; } var won = G.over.winner === "You", gen = G.pgen; banner(G.info && G.info.spectate || G.replay ? G.over.winner : won ? "Victory" : G.over.winner === "The bot" ? "Defeat" : "Draw", overHow(G.over)); (won ? SFX.win : SFX.lose)(); if (SND) { setMood("debrief", true); if (!(G.info && G.info.spectate)) vox(won ? "win" : "lose", { delay: .5 }); } if (G.info && G.info.tutorial) { if (won && G.info.mode !== "AIT") try { localStorage.setItem("ss.trained", "1"); } catch (e) { } } else setTimeout(function () { if (gen === G.pgen && G.over) showDebrief(); }, 1900); }
   else if (G.pend) tone(.1, 880, 880, .06);
   render();
 }
@@ -1903,14 +1904,14 @@ function showSend() { var el = $("send"); if (!el) return; var was = G.paused; G
   el.innerHTML = '<div class="sb"><button class="ghost" id="sendX">Close</button><h3 class="t" style="margin:2px 0">Provide Feedback</h3><div id="sendBox"></div></div>'; el.style.display = "block"; el.scrollTop = 0;
   $("sendX").onclick = function () { el.style.display = "none"; if (!was && G.playing) pause(false); var rf = G.retFocus; G.retFocus = null; try { if (rf && rf.focus && document.contains(rf)) rf.focus({ preventScroll: true }); } catch (x) { } }; sendForm($("sendBox")); try { $("sendX").focus({ preventScroll: true }); } catch (x) { } }
 function lastStoredGame() {   // the newest game kept in this browser, for Provide Feedback from the Main Menu
-  return dbReady().then(function (d) { if (!d) return null; return d.collection("games").orderBy("savedAt", "desc").limit(1).get().then(function (s) { return s.docs.length ? s.docs[0].data() : null; }); }).catch(function () { return null; }); }
+  return dbReady().then(function (d) { if (!d) return null; return d.collection("games").orderBy("savedAt", "desc").limit(1).get().then(function (s) { return s.docs.length ? Object.assign({ _sid: s.docs[0].id }, s.docs[0].data()) : null; }); }).catch(function () { return null; }); }
 function gameNow() {   // what Provide Feedback carries about the game: the one on the table, or the newest one kept in this browser
   if (G.info && !G.replay) return api("/play/record", {}).then(function (r) { var o = G.over;
-    return { record: r, notes: G.notes.slice(), tutorial: !!(G.info.tutorial), spectate: !!G.info.spectate, you: G.info.you, bot: G.info.bot, terrain: G.info.terrain, finished: !!o, winner: o ? o.winner : "", how: o ? o.how : "", round: (G.view && G.view.round) || 0, id: gameId || "" }; }, function () { return null; });
+    return { record: r, notes: G.notes.slice(), tutorial: !!(G.info.tutorial), spectate: !!G.info.spectate, you: G.info.you, bot: G.info.bot, terrain: G.info.terrain, finished: !!o, winner: o ? o.winner : "", how: o ? o.how : "", round: (G.view && G.view.round) || 0, id: gameId || "", ait: G.info.ait && G.info.ait.title ? String(G.info.ait.title) : "" }; }, function () { return null; });
   return lastStoredGame().then(function (g) { if (!g) return null; var r = null; try { r = JSON.parse(g.record || "null"); } catch (e) { }
-    return { record: r, notes: g.notes || [], tutorial: !!(r && r.tutorial), spectate: !!g.spectate, you: g.you, bot: g.bot, terrain: g.terrain, finished: g.finished, winner: g.winner, how: g.how, round: g.round, id: "", saved: g.savedAt }; }); }
+    return { record: r, notes: g.notes || [], tutorial: !!(r && r.tutorial), spectate: !!g.spectate, you: g.you, bot: g.bot, terrain: g.terrain, finished: g.finished, winner: g.winner, how: g.how, round: g.round, id: "", saved: g.savedAt, ait: r && r.ait && r.ait.title ? String(r.ait.title) : "", sid: g._sid || "", noteCount: (g.notes || []).length }; }); }
 function gameLine(g) { if (!g) return "No game played on this device yet.";
-  var mi = g.mission || (g.record && g.record.mission); var what = g.tutorial ? "Basic Training" : g.spectate ? "Watched the bot play itself" : mi && mi.id ? "Campaign mission " + (mi.title || mi.id) + " (" + mi.id + ")" : "Play the bot"; var res = g.finished ? (/^Nobody/.test(g.winner) ? "a draw" : (g.winner === "You" ? "you won" : g.winner + " won")) + (g.how ? " (" + g.how + ")" : "") + " in round " + g.round : "not finished, round " + (g.round || 1);
+  var mi = g.mission || (g.record && g.record.mission); var what = g.tutorial ? (g.ait ? "AIT, " + g.ait : "Basic Training") : g.spectate ? "Watched the bot play itself" : mi && mi.id ? "Campaign mission " + (mi.title || mi.id) + " (" + mi.id + ")" : "Play the bot"; var res = g.finished ? (/^Nobody/.test(g.winner) ? "a draw" : (g.winner === "You" ? "you won" : g.winner + " won")) + (g.how ? " (" + g.how + ")" : "") + " in round " + g.round : "not finished, round " + (g.round || 1);
   var gr = g.rules || (g.record && g.record.rules), tr = (gr && (+gr.table_cap || +gr.withdraw) ? " " + trialLine(gr) + "." : "") + (gr && +gr.concepts ? " " + BEN_NOTE : ""); return what + ": " + (g.you || "") + " against " + (g.bot || "") + " on " + (g.terrain || "") + ", " + res + "." + tr; }
 function deviceLine() {   // v0.20.2: the kind of device, the browser family and the input, in plain words (no version numbers or other identifying detail)
   var ua = navigator.userAgent || "", mm = function (q) { try { return matchMedia(q).matches; } catch (e) { return false; } }, coarse = mm("(pointer: coarse)"), fine = mm("(any-pointer: fine)"), sd = Math.min(screen.width || innerWidth, screen.height || innerHeight);
@@ -1934,8 +1935,8 @@ function sendForm(root) {
     '<details><summary>A copy of what is sent</summary><p class="qh">If sending fails, copy this text and send it to the person who gave you this link.</p><textarea readonly data-copy="1"></textarea></details></div>';
   var q = function (sel) { return root.querySelector(sel); }, G2 = null;
   var keep = function () { try { localStorage.setItem("ss.answers", JSON.stringify(A)); localStorage.setItem("ss.tester", q('[data-f="name"]').value.trim()); } catch (e) { } };
-  var payload = function () {
-    var g = G2, nm = q('[data-f="name"]').value.trim(), more = q('[data-f="more"]').value.trim(), notes = notesOf(g && g.notes);
+  var payload = function (gx) {
+    var g = gx || G2, nm = q('[data-f="name"]').value.trim(), more = gx ? "" : q('[data-f="more"]').value.trim(), notes = notesOf(g && g.notes);
     var body = "Game: " + (g ? gameLine(g) : "none") + "\nScreen: " + innerWidth + " x " + innerHeight + (matchMedia("(pointer: coarse)").matches ? " (touch)" : "") + "\nDevice: " + deviceLine() + "\n\nNotes during the game:\n" + (notes || "None.") + "\n\nOther notes:\n" + (more || "None.");
     var code = g && g.record ? JSON.stringify(Object.assign({}, g.record, { notes: g.notes || [] })) : "";
     var F = S.form, tut = !!(g && g.tutorial), ok = function (v, list) { return (list || []).indexOf(v) >= 0 ? v : ""; }, pairs = [[F.name, nm], [F.build, S.build], [F.overall, A.overall], [F.mode, g && S.modeChoices ? S.modeChoices[tut ? 0 : 1] : ""], [F.fair, tut ? "" : ok(A.fair, S.fairChoices)], [F.pacing, tut ? "" : A.pacing]];   // the form has two pages; balance is not asked after a tutorial; a choice the form no longer has is not sent (it would void the whole answer)
@@ -1944,7 +1945,7 @@ function sendForm(root) {
     return { pairs: pairs.filter(function (x) { return x[1] !== "" && x[1] != null; }), text: "Name: " + nm + "\nBuild: " + S.build + "\nOverall: " + (A.overall || "-") + "\nFair: " + (A.fair || "-") + "\nPacing: " + (A.pacing || "-") + "\nUnbalanced: " + (A.unb.join("; ") || "-") + "\n\n" + body + "\n\nGame code:\n" + code };
   };
   var refresh = function () { var c = q('[data-copy="1"]'); if (c) c.value = payload().text; };
-  gameNow().then(function (g) { G2 = g; q('[data-g="1"]').textContent = "What you played: " + gameLine(g); q('[data-bal="1"]').hidden = !g || !!g.tutorial;   /* v0.20.2: the balance questions are not shown after a tutorial (they are not sent either) */ q('[data-n="1"]').textContent = notesOf(g && g.notes) || "None yet."; refresh(); });
+  gameNow().then(function (g) { G2 = g; if (window.S84Send) S84Send.offer(root, g); q('[data-g="1"]').textContent = "What you played: " + gameLine(g); q('[data-bal="1"]').hidden = !g || !!g.tutorial;   /* v0.20.2: the balance questions are not shown after a tutorial (they are not sent either) */ q('[data-n="1"]').textContent = notesOf(g && g.notes) || "None yet."; refresh(); });
   root.addEventListener("input", function () { keep(); refresh(); });
   root.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || !root.contains(b)) return;
     var grp = b.parentNode && b.parentNode.dataset && b.parentNode.dataset.k;
@@ -1960,7 +1961,7 @@ function sendForm(root) {
       var form = new URLSearchParams(); P.pairs.forEach(function (x) { form.append(x[0], x[1]); });
       fetch(S.form.action, { method: "POST", mode: "no-cors", body: form }).then(function () {
         b.textContent = "Send again"; b.disabled = false; st.className = "st ok"; st.textContent = "Sent. Thank you! Your feedback is on its way to the team.";
-        try { localStorage.setItem("ss.lastSent", new Date().toISOString()); localStorage.removeItem("ss.answers"); } catch (e) { }   /* the name is remembered; the answers start fresh for the next game */ feed("Feedback sent to the team.");
+        try { localStorage.setItem("ss.lastSent", new Date().toISOString()); localStorage.removeItem("ss.answers"); } catch (e) { }   /* the name is remembered; the answers start fresh for the next game */ if (window.S84Send) S84Send.after(root, G2, payload, S.form.action); feed("Feedback sent to the team.");
       }, function () { b.textContent = "Try again"; b.disabled = false; st.className = "st bad"; st.textContent = "Could not send: check the internet connection, then try again. Or open “A copy of what is sent” below, copy it and send it to the person who gave you this link."; root.querySelector("details").open = true; });
     } });
 }
@@ -2030,7 +2031,7 @@ function setupBody(d) {
 /* v0.21 (WP8, spec 5.2; Menu, About and Briefing content pack v0.1, section 3): the Main Menu is one big action and four short ones.
    START BASIC TRAINING is the primary until training is done, then PLAY (with the last setup under it) and TRAINING joins the list.
    Each label's description is its accessible description; only the primary's is printed. */
-function buildTag(d) { return "Battlefield v0.22.0 · playtest cards and decks v0.12" + (d && d.version ? " · game " + d.version : "") + ""; }
+function buildTag(d) { return "Battlefield v0.23.0 · playtest cards and decks v0.12" + (d && d.version ? " · game " + d.version : "") + ""; }
 /* v0.21 (checkers A): the lead edits notices.js by hand, so its data is checked once: lists that are not lists become empty, entries
    without a text id, title and body are dropped, and anything unusable hides the bell; the Main Menu never depends on it */
 (function () { try { var N = window.SS_NOTICES; if (!N || typeof N !== "object" || Array.isArray(N)) { window.SS_NOTICES = null; return; }
