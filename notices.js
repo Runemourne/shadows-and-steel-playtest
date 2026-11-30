@@ -10,7 +10,7 @@ window.SS_NOTICES = {
   },
   "whatsNew": [
     {
-      "id": "2026-11-30-v0-23-1-ait",
+      "id": "2026-11-30-v0-23-2-ait",
       "date": "2026-11-30",
       "title": "AIT, after Basic Training",
       "body": "**TRAINING** now holds **AIT**, Advanced Individual Training: eight short drills after Basic Training, each teaching one idea the campaign asks of you."

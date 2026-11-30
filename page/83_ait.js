@@ -110,7 +110,11 @@
   // F4 (v0.23.1): for a browser that has won Basic Training, TRAINING's line on the Main Menu names the AIT (battle.js says "Basic
   // Training, and more lessons as they come.")
   function menuLine() { var l = $("md_train"); if (!l || !here() || !trainedHere() || l.textContent === W.menuLine) return; l.textContent = W.menuLine; }
-  function gold() { var nav = document.querySelector("#suBody nav.mm:not(.lib)"); if (!nav || !here()) return; menuLine();
+  // Sprint 13 (page/87_menu.js): the big button is the last way to play started; gold gives way, and TRAINING's line is 87's while
+  // TRAINING is the big button
+  function gold() { var nav = document.querySelector("#suBody nav.mm:not(.lib)"); if (!nav || !here()) return;
+    if (window.S87Menu) { if (!nav.querySelector(':scope > .mprim[data-go="train"]')) menuLine(); return; }
+    menuLine();
     var trained = false; try { trained = !!localStorage.getItem("ss.trained"); } catch (e) { trained = true; }   // storage refused: as now
     var op = $("s7Op"), tr = nav.querySelector(".mlist [data-go=train]"), list = nav.querySelector(".mlist"); if (trained || !op || !tr || !list || !op.classList.contains("mprim")) return;
     var opL = $("md_s7op"), trL = $("md_train");

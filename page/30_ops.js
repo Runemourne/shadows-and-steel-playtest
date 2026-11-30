@@ -122,7 +122,7 @@
   function leaveDebrief(then) { var S = window.SS && window.SS.set, b = $("dNew"); if (!b) return; if (S) S.screen = "menu"; AFTER_MENU = then; b.click(); }
 
   function onClick(e) { var b = e.target.closest("button[data-s7]"); if (!b) return; var a = b.dataset.s7, m = byId(b.dataset.m);
-    if (a === "menu" || a === "close") { close(); FROM_PLAY = false; try { var t = a === "menu" ? (b.dataset.f === "play" ? playButton() : $("s7Op")) : $("bMenu"); if (t) t.focus({ preventScroll: true }); } catch (x) { } return; }
+    if (a === "menu" || a === "close") { close(); FROM_PLAY = false; try { var t = a === "menu" ? (b.dataset.f === "play" ? playButton() : $("s7Op") || document.querySelector("#suBody nav.mm > .mprim")) : $("bMenu"); if (t) t.focus({ preventScroll: true }); } catch (x) { } return; }
     if (a === "play") return showPlay();
     if (a === "campaign") return openCampaign();
     if (a === "skirmish") return openSkirmish();
@@ -146,9 +146,9 @@
 
   // ---- the hooks ----
   function menuHook(d) { if (!OP || !d.el) return; var nav = d.el.querySelector("nav.mm"); if (!nav || $("s7Op")) return;
-    var old = nav.querySelector(".mprim"), line = old && old.nextElementSibling;
+    var old = window.S87Menu ? null : nav.querySelector(".mprim"), line = old && old.nextElementSibling;   // patches_87_menu.py: the big button stays
     if (old) { old.className = "ghost mi"; var ar = old.querySelector("i"); if (ar) ar.textContent = "→"; var list = nav.querySelector(".mlist"); if (line && line.classList.contains("mline")) { line.className = "sr"; } if (list) { list.insertBefore(old, list.firstChild); if (line) old.after(line); } }
-    nav.insertAdjacentHTML("afterbegin", '<button class="big mprim" id="s7Op" aria-describedby="md_s7op"><span>' + esc(copy("menu_title")) + '</span><i aria-hidden="true">↗</i></button><p class="mline" id="md_s7op">' + esc(copy("menu_line")) + "</p>");
+    if (!window.S87Menu) nav.insertAdjacentHTML("afterbegin", '<button class="big mprim" id="s7Op" aria-describedby="md_s7op"><span>' + esc(copy("menu_title")) + '</span><i aria-hidden="true">↗</i></button><p class="mline" id="md_s7op">' + esc(copy("menu_line")) + "</p>");
     try { dispatchEvent(new Event("resize")); } catch (x) { }   // the page fits the key-art band to the menu's new height
     if (AFTER_MENU) { var f = AFTER_MENU; AFTER_MENU = null; setTimeout(f, 0); } }
   function startHook(d) { var r = d.request || {};
@@ -201,5 +201,5 @@
   .catch(function () { return getJ("operation.json").then(function (j) { return [prep(j, "operation.json")]; }); })
   .then(function (a) { OPS = a; return a[0]; }).then(function (j) { OP = j;
     var el = document.querySelector("#suBody nav.mm"); if (el) menuHook({ el: $("suBody") }); }, function () { OP = null; });
-  window.S7OPS = { ops: function () { return OPS; }, use: function (o) { if (OPS.indexOf(o) >= 0) OP = o; }, show: show, showOperation: showOperation, fromPlay: function () { return FROM_PLAY; }, esc: esc, progressOf: function (o) { var k = OP; OP = o; try { return progress(); } finally { OP = k; } }, wonKey: won, withEnemy: withEnemy, resultKey: resultKey, resultName: resultName, progress: progress, op: function () { return OP; }, current: function () { return CUR; }, key: KEY, backUp: backUp, copy: copy, byId: byId };
+  window.S7OPS = { home: function () { FROM_PLAY = false; }, ops: function () { return OPS; }, use: function (o) { if (OPS.indexOf(o) >= 0) OP = o; }, show: show, showOperation: showOperation, fromPlay: function () { return FROM_PLAY; }, esc: esc, progressOf: function (o) { var k = OP; OP = o; try { return progress(); } finally { OP = k; } }, wonKey: won, withEnemy: withEnemy, resultKey: resultKey, resultName: resultName, progress: progress, op: function () { return OP; }, current: function () { return CUR; }, key: KEY, backUp: backUp, copy: copy, byId: byId };
 })();
