@@ -1,5 +1,11 @@
 """[Candidate v0.16-SC: SPECTRUM control keys added by apply_sc_keys.py; RD-143]
 Shadows & Steel: Merged Baseline rules engine (Beta 3.5 structure + the Gemini v5.1 changes + the pieces kept from the Core Set).
+30 Nov 2026 (Sprint 12, the decoy rule C, drafts entry B; OFF by default, so the game is unchanged): strike_face_up_only 1 = an
+Operator's strike at H-Hour may be aimed only at a face-up enemy card, unless the Operator's own card says STRIKE HIDDEN (a new card
+word, TRIAL_TEXT; on no released card): then every face-down enemy card is offered too, and a decoy struck is discarded, the strike spent.
+30 Nov 2026 (Sprint 12, two people at one game; OFF by default, so the game is unchanged): every_player_a_person 1 = every player is a
+person: each person-only choice (behind is_human) is asked of the player it belongs to, a Reaction included, and no bot plays. The
+seats are a list (seats_of_people), so the rule does not fix the game at two players. INJECT's track options say "your" to the player asked.
 29 Nov 2026 (Sprint 10, the night build, package N1; nothing changes while these are unused, so the game is unchanged): the scenario key
 sides[i].track puts Plans and Conditions on a side's Mission Track before round 1 (printed Timer unless one is given). A new ground,
 DESERT CITY, in TERRAIN (box "Campaign", so no rotation of grounds picks it). Two card keys: E_NOHALT and E_DUSTWALL, and the Req form
@@ -256,7 +262,8 @@ TRIAL_TEXT = {   # the trial cards' keys (kept apart from ABILITY_TEXT, so the W
     "A_BASEFIX": ("Action", "BASE REPAIR {n}", "RECOVER {n} damage on 1 of your Bases."),
     "AIRLIFT": ("Sustainment", "AIRLIFT {n}", "Put {n} Supply onto your Bases. If one of your Bases is damaged or devastated, put 3 instead."),
     "FIELDING": ("Ability", "FIELDING {n}", "Your upgrades cost {n} less Supply (at least 1)."),
-    "A_NEWEQ": ("Action", "NEW EQUIPMENT {n}", "Look at the top {n} cards of your Main Force. You may put 1 that can upgrade a revealed card of yours in play into your hand. Put the rest on the bottom.")}
+    "A_NEWEQ": ("Action", "NEW EQUIPMENT {n}", "Look at the top {n} cards of your Main Force. You may put 1 that can upgrade a revealed card of yours in play into your hand. Put the rest on the bottom."),
+    "STRIKE_HIDDEN": ("Infiltrate", "STRIKE HIDDEN", "Its mission may strike a Hidden enemy card. A revealed decoy is discarded and the strike is spent.")}   # rule strike_face_up_only
 
 
 def vkey(f): return [int(x) for x in re.findall(r"\d+", f)]
@@ -540,7 +547,12 @@ class Game:
     def dist(s): return abs(s.pos[0] - s.pos[1])
     def contact(s): return s.dist() == 0
     def own_half(s, p): return s.pos[p.i] <= (s.Z + 1) / 2.0 if p.i == 0 else s.pos[p.i] >= (s.Z + 1) / 2.0
-    def is_human(s, p): return s.human is not None and p.i == s.human_pid
+    def is_human(s, p): return s.human is not None and p.i in s.seats_of_people()
+    def seats_of_people(s):
+        """Sprint 12, rule every_player_a_person (0 as released): the seats a person answers for. At 0, the one seat human_pid and
+        a bot for every other player. At 1, every player is a person: each person-only choice is asked of the player it belongs to."""
+        if s.R.get("every_player_a_person", 0): return [player.i for player in s.P]
+        return [s.human_pid]
     def decide(s, p, kind, prompt, opts):
         """opts: list of (value, label, payload). Returns the payload chosen."""
         if not opts: return None
@@ -594,8 +606,11 @@ class Game:
     def hidden_label(s, q, x):
         row = [y for y in q.units if y.hidden and y.row == x.row]
         return "the Hidden card%s in the enemy %s" % ((" %d of %d" % (row.index(x) + 1, len(row))) if len(row) > 1 else "", "Frontline" if x.row == "F" else "Rear Area")
-    def track_label(s, q, t, d):
-        whose = "your" if s.is_human(q) else "the enemy's"
+    def is_the_one_asked(s, owner, asked):   # "your" card: as released, the person's; with every_player_a_person, the asked player's
+        if asked is not None and s.R.get("every_player_a_person", 0): return owner is asked
+        return s.is_human(owner)
+    def track_label(s, q, t, d, asked=None):
+        whose = "your" if s.is_the_one_asked(q, asked) else "the enemy's"
         if t["t"] + d == 0: return "Advance %s %s to H-Hour: it resolves now" % (whose, t["c"].name)   # rule inject_hhour 1
         return "%s %s %s (H-Hour in %d round%s, then %d)" % ("Delay" if d > 0 else "Advance", whose, t["c"].name, t["t"], "" if t["t"] == 1 else "s", t["t"] + d)
     def pay(s, p, n):
@@ -1326,6 +1341,25 @@ class Game:
         label = lambda unit: s.hidden_label(enemy, unit) if unit.hidden else s.target_label(unit)
         options = [(1, label(unit), unit) for unit in pool]
         return s.decide(player, "target", "%s: which enemy card does its mission strike?" % operator.name, options)
+    # ------------------------------------------------------------ Sprint 12, rule strike_face_up_only (the lead's ruling C, drafts entry B; 0 as released)
+    def may_strike_hidden(s, operator): return bool(operator.keys.get("STRIKE_HIDDEN", 0))   # "Its mission may strike a Hidden enemy card."
+    def in_strike_domain(s, unit): return unit.c.cap and bool(s.R.get("op_anydomain", 1) or "LAND" in unit.c.tags)
+    def may_be_struck(s, operator, unit):
+        """A face-up enemy Capability may be struck; a face-down enemy card, real or decoy, only by an Operator whose card says STRIKE HIDDEN."""
+        if unit.hidden: return s.may_strike_hidden(operator)
+        return s.in_strike_domain(unit)
+    def strike_as_ruled(s, player, operator, damage):
+        """INFILTRATE: DIRECT ACTION at H-Hour, by rule C: a person and the bot are offered the same list (mission_target). A Hidden card
+        struck is revealed first (Rulebook 3.6.5, 14): a revealed decoy is discarded and the strike is spent."""
+        enemy = s.opp(player)
+        targets = [unit for unit in enemy.units if s.may_be_struck(operator, unit)]
+        if not targets: s.say(operator.name, "has no face-up enemy card to strike: the strike is spent."); return
+        target = s.mission_target(player, operator, targets)
+        if not target.hidden: s.say(operator.name, "strikes", target.c.name, "for %d damage." % damage); s.hit_unit(enemy, target, damage); return
+        s.say(operator.name, "strikes a Hidden card.")
+        if not s.reveal(enemy, target, forced=True): s.say("It was a decoy: the strike is spent."); return
+        if not s.in_strike_domain(target): s.say(target.c.name, "is not a card this strike may hit: the strike is spent."); return
+        s.say(target.c.name, "takes the strike: %d damage." % damage); s.hit_unit(enemy, target, damage)
     def effect_value(s, p, c, seen_by=None):   # seen_by: the other side, rating a card p has just played (rule bot_fair)
         o = s.opp(p); k = next(iter(c.keys)); E = lambda n=1, **kw: s.best_enemy(p, n, **kw); ready_e = [u for u in o.units if not u.ex and not u.hidden and u.c.cap]
         myex = [u for u in p.units if u.ex and not u.hidden]; v = {
@@ -1793,7 +1827,7 @@ class Game:
         elif k == "A_INJECT":
             p.isr -= 1; s.gain_isr(o, -2); et = [t for t in o.track if t["t"] < 3]; mt = [t for t in p.track if t["kind"] == "op" and t["t"] > 1]
             if s.is_human(p):   # printed: "ADVANCE or DELAY 1 track card by 1": every legal card and direction, on either side
-                ch = [(0, s.track_label(q, t, d), (t, d)) for q in (o, p) for t in q.track for d in (-1, 1) if d > 0 or t["t"] > 1 or s.R.get("inject_hhour", 0)]
+                ch = [(0, s.track_label(q, t, d, asked=p), (t, d)) for q in (o, p) for t in q.track for d in (-1, 1) if d > 0 or t["t"] > 1 or s.R.get("inject_hhour", 0)]
                 if ch:
                     t, d = s.decide(p, "target", "INJECT: move which Mission Track card 1 round, and which way?", ch); t["t"] += d
                     s.say(s.who(o if t in o.track else p) + "'s", t["c"].name, "is %s 1 round." % ("delayed" if d > 0 else "advanced"))
@@ -2174,7 +2208,8 @@ class Game:
             if s.table_room(player) > 0: player.units.append(u)
             else: player.hand.append(c); s.say("The table is full (%d of %d):" % (len(player.units), s.R["table_cap"]), c.name, "returns to hand instead.")   # trial table_cap (rules audit B2)
             op = entry.get("op", "INF_PSYOP"); o = s.opp(player); s.ev(player, "H:" + op)
-            if op == "INF_HIT":
+            if op == "INF_HIT" and s.R.get("strike_face_up_only", 0): s.strike_as_ruled(player, c, entry["n"])
+            elif op == "INF_HIT":
                 tg = [x for x in o.units if x.c.cap and (s.R.get("op_anydomain", 1) or "LAND" in x.c.tags)]
                 if tg: x = s.mission_target(player, c, tg); s.say(c.name, "strikes", x.c.name if not x.hidden else "a Hidden card", "for %d damage." % entry["n"]); s.hit_unit(o, x, entry["n"])
             elif op == "INF_INTEL": s.gain_isr(player, entry["n"]); s.draw(player, 1); s.say(c.name, "reports in: +%d ISR and a card." % entry["n"])

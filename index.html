@@ -591,6 +591,14 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <link rel="stylesheet" href="page/80_ops.css">
 <link rel="stylesheet" href="page/81_end.css">
 <link rel="stylesheet" href="page/83_ait.css">
+<link rel="stylesheet" href="page/86_two.css">
+<link rel="stylesheet" href="page/88_kit.css">
+<link rel="stylesheet" href="page/88_settings.css">
+<link rel="stylesheet" href="page/89_brief.css">
+<link rel="stylesheet" href="page/90_debrief.css">
+<link rel="stylesheet" href="page/90_library.css">
+<link rel="stylesheet" href="page/91_wayin.css">
+<link rel="stylesheet" href="page/92_shelves.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -643,7 +651,7 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="sound.js"></script>
 <script src="input.js"></script>
 <script src="notices.js"></script>
-<script>window.SS_RELEASE = "0.23.2"; try { delete window.SS_TEST_NAME; } catch (e) { } if (window.SS_TEST_NAME) window.SS_TEST_NAME = undefined; try { document.title = "Shadows & Steel: Battlefield"; } catch (e) { }</script>
+<script>window.SS_RELEASE = "0.25.0"; try { delete window.SS_TEST_NAME; } catch (e) { } if (window.SS_TEST_NAME) window.SS_TEST_NAME = undefined; try { document.title = "Shadows & Steel: Battlefield"; } catch (e) { }</script>
 <script src="site.js"></script>
 <script src="battle.js"></script>
 <script src="opening/opening.js"></script>
@@ -664,7 +672,18 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="page/81_slip.js"></script>
 <script src="page/83_ait.js"></script>
 <script src="page/84_feedback.js"></script>
+<script src="page/86_link.js"></script>
+<script src="page/86_meet.js"></script>
+<script src="page/86_two.js"></script>
 <script src="page/87_menu.js"></script>
+<script src="page/88_kit.js"></script>
+<script src="page/88_settings.js"></script>
+<script src="page/89_brief.js"></script>
+<script src="page/89_loading.js"></script>
+<script src="page/90_debrief.js"></script>
+<script src="page/90_library.js"></script>
+<script src="page/91_wayin.js"></script>
+<script src="page/92_shelves.js"></script>
 <script type="module">
 const msg = t => { const m = document.getElementById("lmsg"); if (m) m.textContent = t; };
 try {
@@ -677,7 +696,8 @@ try {
   for (const f of man.files) { const r = await fetch(base + "gamefiles/" + encodeURIComponent(f) + ".txt"); if (!r.ok) throw new Error("Could not load " + f); py.FS.writeFile("/game/" + f, new Uint8Array(await r.arrayBuffer())); }
   py.runPython("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, '/game'); import browser_play");
   const handle = py.globals.get("browser_play").handle;
-  window.SS.engine((p, b) => handle(p, b));
+  window.SS86_PY = { build: () => String(py.runPython("import browser_play as _b86; _b86.two_people_build()")) };   // patches_86_two.py
+  window.SS.engine((p, b) => (window.S86Two ? window.S86Two.route(p, b, handle) : handle(p, b)));
 } catch (e) {
   msg("The game engine could not load in this browser."); document.getElementById("lbar").style.display = "none";
   document.getElementById("lerr").textContent = String(e && (e.stack || e.message) || e);

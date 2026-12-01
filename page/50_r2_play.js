@@ -74,7 +74,7 @@
 
   // ---------- the feedback form's build line ----------
   var base = window.SS_SITE && typeof window.SS_SITE.build === "string" ? window.SS_SITE.build : null;
-  if (base != null) { base = base.replace(/^TEST PAGE [^·]*· /, ""); base = /Battlefield v[0-9.]+/.test(base) ? base.replace(/Battlefield v[0-9.]+( \([^)]*\))?/, "Battlefield v0.23.2") : "Battlefield v0.23.2 · " + base; window.SS_SITE.build = base; }
+  if (base != null) { base = base.replace(/^TEST PAGE [^·]*· /, ""); base = /Battlefield v[0-9.]+/.test(base) ? base.replace(/Battlefield v[0-9.]+( \([^)]*\))?/, "Battlefield v0.25.0") : "Battlefield v0.25.0 · " + base; window.SS_SITE.build = base; }
   function setBuild(info) {
     if (base == null) return; var t = info && info.trial, w;
     if (t && t.on) w = "playtest cards and decks v0.12";

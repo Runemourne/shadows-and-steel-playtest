@@ -7,7 +7,7 @@
 "use strict";
 var FORM = "1FAIpQLScLoaIfdtlwpAwo2e8hO7lLPttbrRoM4LbSxtEXnTW0DMSyqg";
 window.SS_SITE = {
-  build: "Battlefield v0.23.2 (playtest website, 2026-11-30) · Basic Training v0.3.8 · cards v0.17.2, decks v0.17.2",
+  build: "Battlefield v0.25.0 (playtest website, 2026-12-01) · Basic Training v0.3.8 · cards v0.17.2, decks v0.17.2",
   form: {
     action: "https://docs.google.com/forms/d/e/" + FORM + "/formResponse",
     view: "https://docs.google.com/forms/d/e/" + FORM + "/viewform",

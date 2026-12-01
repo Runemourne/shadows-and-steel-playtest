@@ -7,6 +7,7 @@
 // the one exception is the back button, which reads the page's own Main Menu button.
 (function () {
   "use strict";
+  window.S89_WORDS = {"brief": {"dr1": {"intent": "Take and hold the airfield, Zone 3, and break THE SOUTHERN CORPS by the end of round 4, to open the road north.", "tasks": ["Take Zone 3 in round 1; hold it.", "Keep the convoys, RED BALL, coming.", "Fight only where the corps stands."]}, "dr2": {"intent": "Hold the bridges, Zone 3, to the end of round 6 and strike what comes out of the towns, to keep the road open.", "tasks": ["Keep the Force Marker in Zone 3.", "Strike what comes out of the towns.", "Keep both Bases standing."]}, "dr3": {"intent": "Break THE GUARD ARMOR and take the crossing by the end of round 6, to open the last road to the capital.", "tasks": ["Find: reveal their Hidden cards.", "Mass fires on the counterattack.", "Take Zone 3, then push the Guard back."]}, "dr4": {"intent": "Hold the center, Zone 3, to the end of round 5, so the defenders can no longer claim the city as their own.", "tasks": ["Never fall back from Zone 3.", "Keep the Hub working.", "Keep the convoy, RED BALL, alive."]}, "labels": {"bot": "ENEMY", "commanders_intent": "MISSION", "key_tasks": "KEY TASKS", "start": "START THE MISSION", "you": "YOU"}, "m1": {"intent": "Clear MOUNTAIN PASS by the end of round 8, driving the enemy off its home edge, to open the road to the capital.", "tasks": ["Reach Contact by round 3.", "Win every Frontline contest.", "Keep Supply on both Bases."]}, "m2": {"intent": "Hold the crest, Zone 3, until the battle ends after round 6, to keep the pass open for the relief force.", "tasks": ["Keep the Force Marker in Zone 3.", "Strike every round.", "Keep the Hub working."]}, "tabs": {"brief": "BRIEF", "doctrine": "DOCTRINE", "order": "ORDER"}}, "loading": {"labels": {"task": "TASK"}, "missions": {"dr1": {"line": "Overnight the corps' border watch posts were destroyed.", "task": "Take Zone 3 in round 1; hold it."}, "dr2": {"line": "A sandstorm, DUST WALL, grounds every helicopter for the first two rounds.", "task": "Keep the Force Marker in Zone 3."}, "dr3": {"line": "The Guard's high command expects our main attack from the north.", "task": "Find: reveal their Hidden cards."}, "dr4": {"line": "Two days ago a first armored run tested the defense. Today we go in to stay.", "task": "Never fall back from Zone 3."}, "m1": {"line": "The enemy trades ground for time and drains our ISR and our Bases' Supply.", "task": "Reach Contact by round 3."}, "m2": {"line": "The enemy cannot afford a long fight. Relief follows round 6.", "task": "Keep the Force Marker in Zone 3."}}, "skirmish": {"line": "{you} against {bot}, {ground}"}, "status": "Setting up the battle"}};   // patches_89_brief.py: docs/plans/sprint13/words/menus_words.json
   var OP = null, CUR = null, PENDING = null, AFTER_MENU = null, FROM_PLAY = false, MEM = {}, KEY = "ss.s7ops.progress";
     var LABELS = { situation: "", mission: "", execution: "", sustainment: "", command: "", intent: "", you: "", bot: "", close: "", learn: "" };   // every label is copy.labels in the data
   var PARAS = ["situation", "mission", "execution", "sustainment", "command"];
@@ -87,6 +88,7 @@
   }
   function openCampaign() { FROM_PLAY = true; if (many()) return window.S80Ops.list(); showOperation(); }
   function showOrder(m) {
+    if (window.S89Brief && !window.S89_OFF) try { if (window.S89Brief.show(m)) return; } catch (e89) { try { console.warn("89_brief: the briefing", e89); } catch (x) { } }   // patches_89_brief.py
     var h = '<div class="s7scroll"><div class="s7in"><button class="ghost s7back" data-s7="op">' + esc("‹ " + (copy("list_heading") || OP.name)) + "</button>" + orderBody(m) + "</div></div>" +
       '<div class="s7foot"><button class="big s7start" data-s7="start" data-m="' + esc(m.id) + '">' + esc(copy("brief_button")) + "</button></div>";
     show(h, headLine(m).replace(/&amp;/g, "&"), ".s7start");
@@ -97,10 +99,10 @@
   function startMission(m) {
     var S = window.SS && window.SS.set, cover = $("cover"); if (!S || !cover) return;
     var keep = { you: S.you, bot: S.bot, terrain: S.terrain, first: S.first, mode: S.mode, trial: S.trial, screen: S.screen || "menu", wdest: S.wdest, wref: S.wref, wfix: S.wfix };
-    PENDING = { m: m, keep: keep };
+    PENDING = { m: m, keep: keep }; window.S89Pending = m;   // patches_89_brief.py: the loading screen names the mission (FIGHT IT AGAIN starts with no briefing open)
     S.mode = "bot"; S.trial = m.table_limit_and_withdraw === false ? "0" : "1"; S.wdest = "3"; S.wref = "2"; S.wfix = "0"; S.you = m.you; S.bot = m.bot; S.terrain = m.terrain || ""; S.first = m.first === "bot" ? "bot" : m.first === "you" ? "you" : "";
     var t = document.createElement("button"); t.dataset.go = "play"; t.dataset.s7pass = "1"; t.hidden = true; ($("suBody") || cover).appendChild(t); t.click();   // the cover's own handler draws the Play screen
-    var go = $("pgo"); if (!go || go.disabled) { PENDING = null; Object.assign(S, keep); return; }
+    var go = $("pgo"); if (!go || go.disabled) { PENDING = null; window.S89Pending = null; Object.assign(S, keep); return; }
     var sb = document.querySelector("#s7ops .s7start"); if (sb) sb.disabled = true;
     go.click();
     var n = 0, iv = setInterval(function () { var er = $("serr"); n++;
@@ -201,5 +203,5 @@
   .catch(function () { return getJ("operation.json").then(function (j) { return [prep(j, "operation.json")]; }); })
   .then(function (a) { OPS = a; return a[0]; }).then(function (j) { OP = j;
     var el = document.querySelector("#suBody nav.mm"); if (el) menuHook({ el: $("suBody") }); }, function () { OP = null; });
-  window.S7OPS = { home: function () { FROM_PLAY = false; }, ops: function () { return OPS; }, use: function (o) { if (OPS.indexOf(o) >= 0) OP = o; }, show: show, showOperation: showOperation, fromPlay: function () { return FROM_PLAY; }, esc: esc, progressOf: function (o) { var k = OP; OP = o; try { return progress(); } finally { OP = k; } }, wonKey: won, withEnemy: withEnemy, resultKey: resultKey, resultName: resultName, progress: progress, op: function () { return OP; }, current: function () { return CUR; }, key: KEY, backUp: backUp, copy: copy, byId: byId };
+  window.S7OPS = { orderBody: orderBody, lab: lab, home: function () { FROM_PLAY = false; }, ops: function () { return OPS; }, use: function (o) { if (OPS.indexOf(o) >= 0) OP = o; }, show: show, showOperation: showOperation, fromPlay: function () { return FROM_PLAY; }, esc: esc, progressOf: function (o) { var k = OP; OP = o; try { return progress(); } finally { OP = k; } }, wonKey: won, withEnemy: withEnemy, resultKey: resultKey, resultName: resultName, progress: progress, op: function () { return OP; }, current: function () { return CUR; }, key: KEY, backUp: backUp, copy: copy, byId: byId };
 })();

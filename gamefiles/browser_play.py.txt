@@ -704,7 +704,7 @@ def handle(path, body="{}"):
 #     instant_end is dropped, so the Play screen's "The game ends: the instant a condition is met" cannot override them;
 #     a switch the engine does not know yet is passed through as it is (the engine reads only the switches it knows);
 #   - info["slice"]: the build record (label, name, rules line, rules, engine sha256 and commit); info["as_printed"].
-SLICE = json.loads('{"as_printed": true, "cards": "SS_Merged_Cards_v0.17.2.csv", "decks": "SS_Merged_Decks_v0.17.2.csv", "engine": {"branch_head": "a43c036b", "commit": "3823d614", "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py", "sha256": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43"}, "label": "Battlefield v0.23.2 \\u00b7 playtest cards and decks v0.12", "lanes": {"page_css": ["10_table.css", "20_moments.css", "30_ops.css", "40_brief.css", "50_library_short.css", "50_r2_play.css", "70_reader_step.css", "80_ops.css", "81_end.css", "83_ait.css"], "page_js": ["00_hooks.js", "10_enemy.js", "20_moments.js", "30_ops.js", "40_brief.js", "40_nav.js", "50_library_short.js", "50_mission.js", "50_r2_play.js", "70_cut_sentence.js", "70_reader_step.js", "80_ground.js", "80_ops.js", "81_end.js", "81_slip.js", "83_ait.js", "84_feedback.js", "87_menu.js"], "patches": ["patches_00_hooks.py", "patches_10_table.py", "patches_20_moments.py", "patches_40_nav.py", "patches_50_art.py", "patches_50_r2_play.py", "patches_70_round_two.py", "patches_80_ops.py", "patches_82_release.py", "patches_83_ait.py", "patches_84_feedback.py", "patches_87_menu.py"], "session": ["00_slice.py", "10_steps.py", "20_engine.py", "50_mission.py", "50_trial.py", "60_provision.py", "80_lists.py", "80_rules.py", "80_why.py", "81_slip.py", "82_release.py", "83_ait.py"]}, "name": "Battlefield v0.23.2", "release": "0.23.2", "rules": {"as_printed": 1, "bot_fair": 1, "bot_level": 0, "break_riposte": 1, "collapse_track": 1, "command_together": 1, "draw_fire": 2, "hits_frontline": 1, "inject_hhour": 1, "jam_card_name": 1, "log_words": 1, "more_conditions_win": 1, "ops_start_after_track": 1, "person_targets": 1, "plan_copies": 1, "push_off_edge": 1, "retransmit_hhour": 3, "riposte_close": 1, "sitrep_support": 1, "start_bonus": 1, "tw_react": 1}, "rules_line": "the playtest rules", "rules_not_in_engine_defaults": ["as_printed", "bot_fair", "bot_level", "break_riposte", "collapse_track", "command_together", "draw_fire", "hits_frontline", "inject_hhour", "jam_card_name", "log_words", "more_conditions_win", "ops_start_after_track", "person_targets", "plan_copies", "push_off_edge", "retransmit_hhour", "riposte_close", "sitrep_support", "start_bonus", "tw_react"], "trial": {"cards": "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv", "cards_count": 98, "cards_version": "0.12", "concepts": ["BULWARK", "KILL CHAIN", "SPEARHEAD", "SPECTRUM"], "decks": "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv", "decks_version": "0.12", "key": "playtest", "label": "Playtest cards and decks v0.12"}, "with_ait": true}')
+SLICE = json.loads('{"as_printed": true, "cards": "SS_Merged_Cards_v0.17.2.csv", "decks": "SS_Merged_Decks_v0.17.2.csv", "engine": {"branch_head": "becbabaa", "commit": "7328a998", "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py", "sha256": "90dc90bcb9c319457ef33de86f5b3488b5a35067c95cb268b973385982724cda"}, "label": "Battlefield v0.25.0 \\u00b7 playtest cards and decks v0.12", "lanes": {"page_css": ["10_table.css", "20_moments.css", "30_ops.css", "40_brief.css", "50_library_short.css", "50_r2_play.css", "70_reader_step.css", "80_ops.css", "81_end.css", "83_ait.css", "86_two.css", "88_kit.css", "88_settings.css", "89_brief.css", "90_debrief.css", "90_library.css", "91_wayin.css", "92_shelves.css"], "page_js": ["00_hooks.js", "10_enemy.js", "20_moments.js", "30_ops.js", "40_brief.js", "40_nav.js", "50_library_short.js", "50_mission.js", "50_r2_play.js", "70_cut_sentence.js", "70_reader_step.js", "80_ground.js", "80_ops.js", "81_end.js", "81_slip.js", "83_ait.js", "84_feedback.js", "86_link.js", "86_meet.js", "86_two.js", "87_menu.js", "88_kit.js", "88_settings.js", "89_brief.js", "89_loading.js", "90_debrief.js", "90_library.js", "91_wayin.js", "92_shelves.js"], "patches": ["patches_00_hooks.py", "patches_10_table.py", "patches_20_moments.py", "patches_40_nav.py", "patches_50_art.py", "patches_50_r2_play.py", "patches_70_round_two.py", "patches_80_ops.py", "patches_82_release.py", "patches_83_ait.py", "patches_84_feedback.py", "patches_86_two.py", "patches_87_menu.py", "patches_88_settings.py", "patches_89_brief.py", "patches_90_end.py", "patches_91_wayin.py", "patches_92_shelves.py"], "session": ["00_slice.py", "10_steps.py", "20_engine.py", "50_mission.py", "50_trial.py", "60_provision.py", "80_lists.py", "80_rules.py", "80_why.py", "81_slip.py", "82_release.py", "83_ait.py", "85_two_people.py"]}, "name": "Battlefield v0.25.0", "release": "0.25.0", "rules": {"as_printed": 1, "bot_fair": 1, "bot_level": 0, "break_riposte": 1, "collapse_track": 1, "command_together": 1, "draw_fire": 2, "hits_frontline": 1, "inject_hhour": 1, "jam_card_name": 1, "log_words": 1, "more_conditions_win": 1, "ops_start_after_track": 1, "person_targets": 1, "plan_copies": 1, "push_off_edge": 1, "retransmit_hhour": 3, "riposte_close": 1, "sitrep_support": 1, "start_bonus": 1, "tw_react": 1}, "rules_line": "the playtest rules", "rules_not_in_engine_defaults": ["as_printed", "bot_fair", "bot_level", "break_riposte", "collapse_track", "command_together", "draw_fire", "hits_frontline", "inject_hhour", "jam_card_name", "log_words", "more_conditions_win", "ops_start_after_track", "person_targets", "plan_copies", "push_off_edge", "retransmit_hhour", "riposte_close", "sitrep_support", "start_bonus", "tw_react"], "trial": {"cards": "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv", "cards_count": 98, "cards_version": "0.12", "concepts": ["BULWARK", "KILL CHAIN", "SPEARHEAD", "SPECTRUM"], "decks": "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv", "decks_version": "0.12", "key": "playtest", "label": "Playtest cards and decks v0.12"}, "with_ait": true, "with_two": true}')
 SLICE_RULES = dict(SLICE.get("rules") or {})
 
 _slice_released_init, _slice_released_run = Session.__init__, Session.run
@@ -1461,3 +1461,314 @@ def _ait_choose(self, i, n=None):
 
 
 Session.__init__, Session.run, Session.replay, Session.state, Session.choose, Session.record = _ait_init, _ait_run, _ait_replay, _ait_state, _ait_choose, _ait_record
+
+
+# ===== session/85_two_people.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 12, two people at one game (tools-simulation, number 85; marks section 2, T1 to T9): the master and its seats.
+# stage.py appends this file after every other session file. It changes nothing a game against the bot does: it only adds the
+# master (TwoPeople), the messages between two pages (TwoPeopleLink) and the requests that start with /two/ (handle, at the end).
+#
+# The host's page holds the master: one game, played by the engine with rule every_player_a_person 1, so each person-only choice
+# is asked of the seat it belongs to, a Reaction included. Each seat is answered only with what that seat may see: its own board
+# (Game.view of its own seat), its own question, and the log. The other seat is told who is choosing, and nothing else.
+# A game is its set-up and its answers: the master plays it again from the start after each answer (as the released Session does).
+# Seats are a list, so nothing here fixes the game at two players; the engine's view still names one other side ("bot").
+#
+# What a game between two people plays (the Studio Lead's calls C3 to C5, Sprint 12 marks section 1): a Skirmish on the playtest
+# cards and decks this page was staged with, the slice's rules with the table limit of 10 and Withdraw, no difficulty, no handicap,
+# no Hint and no Undo. The host chooses both decks, the ground and who goes first; the guest is sent the set-up when it joins.
+# The seed is hidden information (a seat that held it could play the game again and see the other's hand), so the guest is sent it
+# only once the game is over. The host's page holds the whole game: fit for friends, not for strangers (C1).
+#
+# The messages between the two pages are written down in docs/plans/Sprint_12_Master_and_Seats_v0.1.md (T5); TwoPeopleLink below
+# is that page in code. Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+TWO_PEOPLE_MODE = "Game against a person"   # the feedback form's own choice (04. Workbench/battlefield/republish/site_form.json)
+TWO_PEOPLE_WAITING = "WAITING FOR OPPONENT"   # the style guide, "Session and multiplayer states"
+TWO_PEOPLE_TABLE_AND_WITHDRAW = dict(table_cap=10, withdraw=3, withdraw_refund=2, withdraw_fix=0)   # the campaign's (RD-300)
+TWO_PEOPLE_RULE = dict(every_player_a_person=1)
+TWO_PEOPLE_NOT_SET = ("bot_level", "bot_slip", "instant_end")   # a game between people has no bot strength and no early end switch
+TWO_PEOPLE_SEATS = 2
+TWO_PEOPLE_FRAMES_KEPT = 500
+TWO_PEOPLE_BOT_LEVEL = 1   # Sprint 13, M1, T3 (b): a seat whose person left is played by the bot at Medium (the engine's rule bot_level 1)
+
+
+def two_people_build():
+    """The build both pages must share (C4): the session's version, the engine's sha256 and the playtest cards' label."""
+    sl = globals().get("SLICE") or {}
+    engine = ((sl.get("engine") or {}).get("sha256") or "unstaged")[:12]
+    cards = (sl.get("trial") or {}).get("label") or "no playtest cards"
+    return "%s · engine %s · %s" % (VERSION, engine, cards)
+
+
+def two_people_rules():
+    """The slice's rules (the campaign's rules file the page was staged with), the table limit and Withdraw, and every player a person."""
+    rules = dict(globals().get("SLICE_RULES") or {})
+    rules.update(TWO_PEOPLE_TABLE_AND_WITHDRAW)
+    rules.update(TWO_PEOPLE_RULE)
+    for name in TWO_PEOPLE_NOT_SET: rules.pop(name, None)
+    return dict((str(name), int(value)) for name, value in rules.items())
+
+
+def two_people_build_key():
+    trial = globals().get("S8_TRIAL")
+    if not trial: raise ValueError("A game between two people plays the playtest cards, and this page carries none.")
+    return trial["key"]
+
+
+class TwoPeople(object):
+    """The master: one game between people, held by the host's page, serving each seat what that seat may see.
+
+    setup: {"decks": [Concept of seat 0, Concept of seat 1], "names": [name of seat 0, name of seat 1],
+            "terrain": a ground (optional: one of the decks' boxes, from the seed), "first": the seat that goes first (optional: from the seed),
+            "seed": a whole number (optional: a new one)}
+    Seat 0 is the host, seat 1 the guest. answers and asked: a game so far (a record's), to rebuild the master after a reload."""
+
+    def __init__(self, setup, answers=None, asked=None):
+        self.build, self.cards, decks = build_data(two_people_build_key())
+        self.seats = self.checked_seats(setup, decks)
+        self.seed = int(setup.get("seed") or random.randrange(1, 10 ** 6)); dice = random.Random(self.seed)
+        boxes = sorted(set(deck_box(decks, seat["concept"]) for seat in self.seats))
+        grounds = [name for name, ground in E.TERRAIN.items() if ground["box"] in set(E.box_key(box) for box in boxes)]
+        self.terrain = setup.get("terrain") if setup.get("terrain") in E.TERRAIN else dice.choice(grounds)
+        first = setup.get("first")
+        self.first = int(first) if str(first) in [str(i) for i in range(len(self.seats))] else dice.randrange(len(self.seats))
+        self.rules = two_people_rules()
+        self.specs = [dict(decks[seat["concept"]], name=seat["name"], concept=seat["concept"]) for seat in self.seats]
+        self.answers = list(answers or []); self.asked = list(asked or [])
+        # Sprint 13, M1, T3 (b): {seat (as text): the number of answers given when the bot took that seat}; from that answer on, the
+        # engine's own bot chooses for the seat, at Medium. The engine is not changed: only this game's is_human() is told which seats
+        # a person still answers for, and its bot_level rule is set (it changes only a bot's choices, never a person's).
+        self.bots = dict((str(k), int(v)) for k, v in dict(setup.get("bots") or {}).items())
+        self.frames = []; self.nframe = 0; self.g = None; self.question = None; self.over = None; self.error = None
+        self.boards = []; self.ratings = []
+        self.play_to_the_next_question()
+
+    @staticmethod
+    def checked_seats(setup, decks):
+        concepts, names = list(setup.get("decks") or []), list(setup.get("names") or [])
+        if len(concepts) != TWO_PEOPLE_SEATS or len(names) != TWO_PEOPLE_SEATS:
+            raise ValueError("Name %d decks and %d players." % (TWO_PEOPLE_SEATS, TWO_PEOPLE_SEATS))
+        for concept in concepts:
+            if concept not in E.CONCEPTS or concept not in decks: raise ValueError("Choose each deck from the list (%s is not one)." % concept)
+        clean = [re.sub(r"\s+", " ", str(name or "")).strip() for name in names]
+        for name in clean:
+            if not re.match(r"^[A-Za-z0-9 .'_-]{1,24}$", name): raise ValueError("A player's name is 1 to 24 letters, digits or spaces.")
+            if name.lower() == "you": raise ValueError("A player's name cannot be You: the log speaks of each player by name.")
+        if len(set(name.lower() for name in clean)) != len(clean): raise ValueError("The players need different names.")
+        return [dict(name=name, concept=concept) for name, concept in zip(clean, concepts)]
+
+    def setup(self):
+        """The set-up both seats are shown before the game starts (C3), without the seed."""
+        return dict(seats=[dict(seat) for seat in self.seats], terrain=self.terrain, rule=E.TERRAIN[self.terrain]["text"],
+                    first=self.seats[self.first]["name"], build=two_people_build(), cards=self.build["label"], rules=dict(self.rules))
+
+    # ------------------------------------------------------------------------------------------------ playing the game again
+    def play_to_the_next_question(self):
+        """Play from the start with the answers so far; stop at the next question, or at the end of the game."""
+        master = self; given = self.answers; used = [0]; seen = self.nframe
+        self.question = None; self.over = None; self.error = None
+        E.Unit.N[0] = 0   # the same card gets the same id every time the game is played again
+        g = self.g = E.Game(self.specs[0], self.specs[1], self.cards, terrain=self.terrain, seed=self.seed, first=self.first,
+                            rules=self.rules, log=True)
+        show_piles(g)
+        events = [0]
+
+        def ask(game, player, kind, prompt, labels):
+            if used[0] < len(given):
+                answer = given[used[0]]; used[0] += 1
+                return answer if answer < len(labels) else len(labels) - 1
+            master.question = master.question_from(game, player, kind, prompt, labels)
+            raise Pause()
+
+        def happened(text, fx):   # one frame for each new thing, with the board as each seat sees it
+            events[0] += 1
+            if events[0] <= seen: return
+            master.nframe = events[0]
+            master.frames.append(dict(n=events[0], text=text, fx=fx, views=[g.view(seat) for seat in range(len(master.seats))]))
+            del master.frames[:-TWO_PEOPLE_FRAMES_KEPT]
+
+        g.on_event = happened; g.human = ask; g.human_pid = 0
+        if self.bots:   # T3 (b): a seat handed to the bot after its person left; the same at every replay, so the game stays one game
+            bots = self.bots
+            g.R["bot_level"] = TWO_PEOPLE_BOT_LEVEL
+            def is_human(game, p):   # bound to the game, so the bot's look-ahead copies (copy.deepcopy, human None) ask no one
+                return game.human is not None and (str(p.i) not in bots or used[0] < bots[str(p.i)])
+            import types as _types
+            g.is_human = _types.MethodType(is_human, g)
+        try:
+            winner = g.play()
+            self.over = dict(winner=self.seats[winner]["name"] if winner in range(len(self.seats)) else "Nobody (a draw)", winner_seat=winner,
+                             how=g.how, round=g.round, homefront=[player.hf for player in g.P], result=getattr(g, "result", None))
+        except Pause: pass
+        except Exception as problem:
+            self.error = "%s: %s\n%s" % (type(problem).__name__, problem, traceback.format_exc()[-1500:])
+        self.boards = [g.view(seat) for seat in range(len(self.seats))]
+
+    def question_from(self, g, player, kind, prompt, labels):
+        """The question as the asked seat is shown it: no rating of its options (no Hint, C5)."""
+        self.ratings = list(getattr(g, "opt_vals", []) or [])   # kept for a proof's stand-in player only; never sent to a seat
+        question = dict(seat=player.i, kind=kind, prompt=prompt, options=list(labels), meta=list(getattr(g, "meta", []) or []),
+                        n=float(len(self.answers) + 1))
+        if kind == "action": question["notes"] = why_not(g, player, labels)
+        if kind == "maneuver": question["notes"] = move_notes(g, player)
+        if kind in ("action", "deploy"): question["hand_notes"] = why_hand(g, player, kind, labels)
+        return question
+
+    # ------------------------------------------------------------------------------------------------ the calls a seat makes
+    def the_seat(self, seat):
+        try: seat = int(seat)
+        except (TypeError, ValueError): raise ValueError("No such seat.")
+        if seat not in range(len(self.seats)): raise ValueError("No such seat.")
+        return seat
+
+    def waiting_for(self, seat):
+        """What a seat is told while another seat chooses: who is choosing, and nothing of what they are asked."""
+        q = self.question
+        if q is None or q["seat"] == seat: return None
+        name = self.seats[q["seat"]]["name"]
+        return dict(words=TWO_PEOPLE_WAITING, acting_seat=q["seat"], acting=name, line="%s is choosing." % name)
+
+    def info_for(self, seat):
+        others = [i for i in range(len(self.seats)) if i != seat]
+        info = dict(mode=TWO_PEOPLE_MODE, two_people=True, seat=seat, seats=[dict(s) for s in self.seats], you=self.seats[seat]["concept"],
+                    bot=self.seats[others[0]]["concept"], names=[self.seats[seat]["name"], self.seats[others[0]]["name"]],
+                    terrain=self.terrain, first=self.seats[self.first]["name"], build=two_people_build(), build_label=self.build["label"],
+                    cards=self.build["cards"], decks=self.build["decks"], hf0=int(self.rules.get("hf", E.RULES["hf"])),
+                    last=int(self.rules.get("last", E.RULES["last"])), rules_in_play=dict(self.rules), hint=False, undo=False)
+        if self.may_know_the_seed(seat): info["seed"] = self.seed
+        return info
+
+    def may_know_the_seed(self, seat): return seat == 0 or self.over is not None or self.error is not None
+
+    def state(self, seat, since=0):
+        """The released Session.state() as one seat may see it: its own board, its own question, who else is choosing."""
+        seat = self.the_seat(seat); since = int(since or 0)
+        frames = [dict(n=f["n"], text=f["text"], fx=f["fx"], view=f["views"][seat]) for f in self.frames if f["n"] > since][:300]
+        mine = self.question if self.question is not None and self.question["seat"] == seat else None
+        return dict(info=self.info_for(seat), view=dict(stage="game", board=self.boards[seat]) if self.boards else None, pending=mine,
+                    waiting=self.waiting_for(seat), over=self.over, error=self.error, built=None, can_undo=False, frames=frames,
+                    last=self.nframe, busy=False)
+
+    def choose(self, seat, i, n=None):
+        """An answer, taken only from the seat that was asked, to the question it was asked. Returns {"ok": true} or the refusal."""
+        seat = self.the_seat(seat); q = self.question
+        if self.over is not None: return dict(ok=False, refused="The game is over.")
+        if q is None: return dict(ok=False, refused="No question is waiting.")
+        if q["seat"] != seat: return dict(ok=False, refused="It is not your choice: %s is choosing." % self.seats[q["seat"]]["name"])
+        if n is not None and abs(float(n) - q["n"]) > 1e-6: return dict(ok=False, refused="That question has already been answered.")
+        try: answer = int(i)
+        except (TypeError, ValueError): return dict(ok=False, refused="Choose one of the options.")
+        if not 0 <= answer < len(q["options"]): return dict(ok=False, refused="Choose one of the options.")
+        self.answers.append(answer); self.asked.append(seat)
+        self.play_to_the_next_question()
+        return dict(ok=True)
+
+    def undo(self, seat): return dict(ok=False, refused="There is no Undo in a game between two people.")
+
+    def hand_to_bot(self, seat):
+        """Sprint 13, M1, T3 (b): the person at this seat has left; the bot plays the seat from here on, at Medium. The host's seat
+        (0) is never handed over: its page holds the game."""
+        seat = self.the_seat(seat)
+        if seat == 0: return dict(ok=False, refused="The host's seat is not handed to the bot.")
+        if self.over is not None: return dict(ok=False, refused="The game is over.")
+        if str(seat) not in self.bots: self.bots[str(seat)] = len(self.answers)
+        self.play_to_the_next_question()
+        return dict(ok=True, bots=dict(self.bots))
+
+    def record(self, seat):
+        """The game record (the feedback form's game code): the host's at any time; another seat's once the game is over."""
+        seat = self.the_seat(seat)
+        if not self.may_know_the_seed(seat): return dict(ok=False, refused="The game record is given when the game is over.")
+        return dict(version=VERSION, mode=TWO_PEOPLE_MODE, two_people=True, build=self.build["key"], build_label=self.build["label"],
+                    page_build=two_people_build(), cards=self.build["cards"], decks=self.build["decks"], seats=[dict(s) for s in self.seats],
+                    terrain=self.terrain, seed=self.seed, first=self.first, rules=dict(self.rules), answers=list(self.answers),
+                    asked=list(self.asked), over=self.over, bots=dict(self.bots))
+
+    @classmethod
+    def from_record(cls, record):
+        """The host reloads: the master built again from a record (the set-up and the answers) lands on the same question."""
+        setup = dict(decks=[s["concept"] for s in record["seats"]], names=[s["name"] for s in record["seats"]],
+                     terrain=record["terrain"], first=record["first"], seed=record["seed"], bots=record.get("bots") or {})
+        return cls(setup, answers=record.get("answers"), asked=record.get("asked"))
+
+
+class TwoPeopleLink(object):
+    """The host's side of the messages between the two pages (T5). receive() takes one message from the link of a seat (or a new
+    link, seat None) as JSON text and returns the reply as a dict; moved() is what the host sends every other seat after an answer.
+    A message with the wrong number, from the wrong seat or with the wrong key is refused with a plain reason and changes nothing."""
+
+    def __init__(self, master):
+        self.master = master; self.expected = {}; self.keys = {}; self.taken = set([0])   # seat 0 is the host's own page
+
+    def refused(self, message, reason):
+        return dict(t="refused", n=message.get("n") if isinstance(message, dict) else None, reason=reason)
+
+    def receive(self, link_seat, text):
+        try: message = json.loads(text)
+        except Exception: return self.refused({}, "That message could not be read.")
+        if not isinstance(message, dict): return self.refused({}, "That message could not be read.")
+        kind = message.get("t")
+        if kind in ("join", "rejoin"): return self.joined(link_seat, message)
+        if link_seat is None: return self.refused(message, "Join the game first.")
+        if message.get("seat") != link_seat: return self.refused(message, "This message names seat %s, but it came from seat %s's link." % (message.get("seat"), link_seat))
+        if message.get("n") != self.expected.get(link_seat): return self.refused(message, "Message %s was expected and %s came; nothing was changed." % (self.expected.get(link_seat), message.get("n")))
+        if kind != "call": return self.refused(message, "Unknown message.")
+        self.expected[link_seat] += 1
+        return dict(t="reply", n=message["n"], call=message.get("call"), body=self.call(link_seat, message))
+
+    def joined(self, link_seat, message):
+        if message.get("build") != two_people_build():
+            return self.refused(message, "This game was made on another build of the page (the host's is %s; yours is %s). Open the invite on the same page as the host." % (two_people_build(), message.get("build")))
+        if message.get("n") != 1: return self.refused(message, "A join is message 1.")
+        if message.get("t") == "rejoin":
+            seat = message.get("seat")
+            if seat not in self.keys or message.get("key") != self.keys[seat]: return self.refused(message, "That seat's key does not match: ask the host for a new invite.")
+        else:
+            free = [seat for seat in range(len(self.master.seats)) if seat not in self.taken]
+            if not free: return self.refused(message, "This game already has its players.")
+            seat = free[0]; self.taken.add(seat); self.keys[seat] = "%08x" % random.getrandbits(32)
+        self.expected[seat] = 2
+        state = self.master.state(seat, since=self.master.nframe)   # the board and the question as they stand; no replay of past events
+        return dict(t="welcome", n=1, seat=seat, key=self.keys[seat], setup=self.master.setup(), state=state)
+
+    def call(self, seat, message):
+        what = message.get("call")
+        if what == "state": return self.master.state(seat, message.get("since") or 0)
+        if what == "choose": return self.master.choose(seat, message.get("i"), message.get("q"))
+        if what == "undo": return self.master.undo(seat)
+        if what == "record": return self.master.record(seat)
+        return dict(ok=False, refused="Unknown call: %s." % what)
+
+    def moved(self):
+        """Sent to every seat but the host's after an answer: the game moved on; the seat asks for its state."""
+        return dict(t="moved", last=self.master.nframe, waiting=self.master.question is not None, over=self.master.over is not None)
+
+
+TWO_PEOPLE = {"master": None, "link": None}
+_two_people_released_handle = handle
+
+
+def two_people_handle(path, b):
+    """The host page's own requests: /two/start, /two/rebuild, /two/state, /two/choose, /two/undo, /two/record and /two/message."""
+    if path == "/two/start": TWO_PEOPLE["master"] = TwoPeople(b)
+    elif path == "/two/rebuild": TWO_PEOPLE["master"] = TwoPeople.from_record(b.get("record") or {})
+    if path in ("/two/start", "/two/rebuild"):
+        TWO_PEOPLE["link"] = TwoPeopleLink(TWO_PEOPLE["master"]); return dict(ok=True, setup=TWO_PEOPLE["master"].setup())
+    master, link = TWO_PEOPLE["master"], TWO_PEOPLE["link"]
+    if master is None: return dict(error="No game between two people is open.")
+    if path == "/two/state": return master.state(b.get("seat", 0), b.get("since") or 0)
+    if path == "/two/choose": return master.choose(b.get("seat", 0), b.get("i"), b.get("n"))
+    if path == "/two/undo": return master.undo(b.get("seat", 0))
+    if path == "/two/record": return master.record(b.get("seat", 0))
+    if path == "/two/bot": return master.hand_to_bot(b.get("seat", 1))
+    if path == "/two/message": return dict(reply=link.receive(b.get("from_seat"), b.get("text") or ""), moved=link.moved())
+    return dict(error="Unknown request.")
+
+
+def handle(path, body="{}"):
+    if not str(path).replace("/api/merged", "").startswith("/two/"): return _two_people_released_handle(path, body)
+    try: out = two_people_handle(str(path).replace("/api/merged", ""), json.loads(body or "{}") or {})
+    except Exception as problem: out = {"error": "%s: %s" % (type(problem).__name__, problem)}
+    return json.dumps(out)
