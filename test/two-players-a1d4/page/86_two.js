@@ -128,10 +128,14 @@
   // a reply link opened as a new page in this browser hands itself to the page that waits (N5: never leave the host stuck)
   function listenReply() { if (T.bc || !window.BroadcastChannel) return; T.bc = new BroadcastChannel("ss86");
     T.bc.onmessage = function (e) { var d = e.data || {}; if (d.t === "reply" && T.role === "host" && T.swap && !T.link) { T.bc.postMessage({ t: "took" }); var ta = $("s86reply"); if (ta) ta.value = d.reply; useReply(d.reply); } }; }
-  function replyPage(code) {   // this page was opened from a reply link
-    var done = false; show(head(W.join) + '<p class="s86msg" id="s86msg" role="status">…</p>', W.join);
-    if (window.BroadcastChannel) { var bc = new BroadcastChannel("ss86"); bc.onmessage = function (e) { if ((e.data || {}).t === "took") { done = true; say("s86msg", W.tookReply); } }; bc.postMessage({ t: "reply", reply: location.href }); }
-    setTimeout(function () { if (done) return; say("s86msg", W.noTaker); var el = $("s86msg"); if (el) el.insertAdjacentHTML("afterend", '<p class="s86link" id="s86link">' + esc(location.href) + '</p><div class="s86two"><button class="big" data-s86="copy" data-of="s86link">' + esc(W.copy) + "</button></div>"); }, 1800);
+  // this page was opened from a reply link: it hands the reply over at once (handOver, from boot, before the opening or the notice),
+  // and says what happened once the Main Menu is drawn
+  var TOOK = { done: false, at: 0 };
+  function handOver() { TOOK.at = Date.now(); if (!window.BroadcastChannel) return; var bc = new BroadcastChannel("ss86");
+    bc.onmessage = function (e) { if ((e.data || {}).t === "took") { TOOK.done = true; say("s86msg", W.tookReply); } }; bc.postMessage({ t: "reply", reply: location.href }); }
+  function replyPage() {
+    show(head(W.join) + '<p class="s86msg" id="s86msg" role="status">' + (TOOK.done ? esc(W.tookReply) : "…") + "</p>", W.join);
+    setTimeout(function () { if (TOOK.done) return; say("s86msg", W.noTaker); var el = $("s86msg"); if (el) el.insertAdjacentHTML("afterend", '<p class="s86link" id="s86link">' + esc(location.href) + '</p><div class="s86two"><button class="big" data-s86="copy" data-of="s86link">' + esc(W.copy) + "</button></div>"); }, 1800);
   }
 
   // ---- the guest ------------------------------------------------------------------------------------------------------------------
@@ -193,14 +197,16 @@
       '<div class="s86go"><button class="big" data-s86="ready"' + (mine ? " disabled" : "") + ">" + esc(W.ready) + "</button></div>", W.setup, '[data-s86="ready"]');
     bar();
   }
-  function pressReady() { var host = T.role === "host"; T.ready[host ? 0 : 1] = true; sendRaw({ t: "ready" }); if (host) maybeStart(); lobby(); }
+  function pressReady() { var host = T.role === "host"; T.ready[host ? 0 : 1] = true; sendRaw({ t: "ready" }); if (host) maybeStart(); if (!T.started) lobby(); }   // once started, the table (the set-up drawn again here covered the host's table: E1)
   function maybeStart() {
     if (!(T.ready[0] && T.ready[1]) || T.started) return; T.started = true;
     var out = py("/two/start", { decks: [T.me.deck, T.them.deck], names: [T.me.name, T.them.name], terrain: T.ground || undefined });
     if (!out.ok) { T.started = false; return say("s86msg", out.error || "?", true); }
     T.guestSeat = null; sendRaw({ t: "go" }); toTable();
   }
-  function toTable() { T.table = true; hide(); document.body.classList.add("s86on"); var S = window.SS; if (S && S.G) { S.G.overShown = false; } if (S && S.resume) S.resume(); bar(); }
+  function toTable() { T.table = true; hide();
+    // the PLAY screen (page/30_ops.js) it was started from closes, as a Skirmish's start closes it (it lay over the host's table)
+    var po = $("s7ops"); if (po && !po.hidden) { po.hidden = true; po.innerHTML = ""; } document.body.classList.add("s86on"); var S = window.SS; if (S && S.G) { S.G.overShown = false; } if (S && S.resume) S.resume(); bar(); }
 
   // ---- the host hears the guest ---------------------------------------------------------------------------------------------------
   function hostHears(text) {
@@ -254,7 +260,10 @@
     if (!st || !st.info) return st; var o = Object.assign({}, st), i = Object.assign({}, st.info), g = G();
     var b = ((g && g.builds) || []).filter(function (x) { return x.label === i.build_label; })[0] || ((g && g.builds) || [])[0];
     i.page_build = i.build; i.build = b ? b.key : i.build; o.info = i;
-    if (st.over) { var hf = st.over.homefront || [], other = seat === 0 ? 1 : 0; o.over = Object.assign({}, st.over, { you_hf: hf[seat], bot_hf: hf[other] }); }
+    if (st.over) { var hf = st.over.homefront || [], other = seat === 0 ? 1 : 0; o.over = Object.assign({}, st.over, { you_hf: hf[seat], bot_hf: hf[other] });
+      // the engine's result lists the seats in their order (the host first); the page reads its first column as "you" (E2): seen from this seat
+      var r = st.over.result; if (r && seat !== 0) { var flip = function (a) { return Array.isArray(a) ? [a[seat], a[other]] : a; };
+        o.over.result = Object.assign({}, r, { names: flip(r.names), met: flip(r.met), homefront: flip(r.homefront), winner: r.winner == null ? r.winner : r.winner === seat ? 0 : 1 }); } }
     T.waiting = st.waiting || null; T.turn = st.over ? "" : st.pending ? "mine" : st.waiting ? "theirs" : ""; return o;
   }
   function route(p, b, handle) {
@@ -368,11 +377,17 @@
   function selectText(id) { var el = $(id); if (!el) return; try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { } }
 
   // ---- start: watch for the Play screen; open an invite or a reply the page was opened with ------------------------------------
+  // A friend's first visit (E4): the Welcome is not left under JOIN A GAME. It is taken off this screen without being marked as seen,
+  // so the friend meets it on their first visit to the Main Menu, where it belongs (it tells a new player where to start).
+  function setAside() { ["wNote", "welcome"].forEach(function (id) { var e = $(id); if (e && e.parentNode) e.parentNode.removeChild(e); }); }
   function boot() {
     new MutationObserver(addEntry).observe(document.body, { childList: true, subtree: true });
-    var href = location.href, waitMenu = function (fn) { var k = 0, t = setInterval(function () { var g = G(); if ((g && g.setupData && $("suBody")) || ++k > 600) { clearInterval(t); fn(); } }, 250); };
-    if (/#ss86=/.test(href)) waitMenu(function () { joinForm(SS86Link.readInvite(href)); });
-    else if (/#ss86r=/.test(href)) waitMenu(function () { replyPage(); });
+    // an invite or a reply opens once the Main Menu is drawn and the playtest notice, if the page shows one, has been acknowledged (E4):
+    // the notice comes first and on top; JOIN A GAME after "I UNDERSTAND"
+    var href = location.href, waitMenu = function (fn) { var k = 0, t = setInterval(function () { var g = G(); k++;
+      if ((g && g.setupData && $("suBody") && !$("notice") && k > 2) || k > 2400) { clearInterval(t); fn(); } }, 250); };
+    if (/#ss86=/.test(href)) waitMenu(function () { setAside(); joinForm(SS86Link.readInvite(href)); });
+    else if (/#ss86r=/.test(href)) { handOver(); waitMenu(function () { replyPage(); }); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
