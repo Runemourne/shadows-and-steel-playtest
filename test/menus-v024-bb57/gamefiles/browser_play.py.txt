@@ -1,0 +1,1463 @@
+"""Shadows & Steel: the Merged Baseline game for a web page, with no server.
+
+The Workbench (merged_api.py) runs a game in its own thread and waits for the player. A web page cannot do that, so this
+plays the same game a different way: every time you choose, the game is played again from the start with your choices so
+far, and stops at the next question. The dice come from the seed, so the game is the same every time. The bot's look-ahead
+results are remembered, which keeps the replay fast. The answers have the same shape as merged_api.py, so web/table.js works
+unchanged. Runs on Python 3.8 or later and inside Pyodide.
+
+0.7 (13 Nov 2026): two card builds side by side. Each build is a card file and a deck file (newest by version number):
+the Baseline (SS_Merged_) and the Theory of Victory test build (SS_ToV_). The chosen build is in the game's info and record.
+The box, and so the Bases and the terrain, follow the deck file's Box column. New reasons for blocked moves and cards.
+0.7.1: box product names (Crimson Reign, Stormwatch; RD-131) map to the engine's terrain sets through E.box_key.
+0.10 (14 Nov 2026): the board you see also lists your own discard pile and Ash Heap (newest first) and the cards still in
+your Initial Entry and Main Force (in no order), so the table can show them as on the tabletop. The engine is unchanged.
+0.11 (14 Nov 2026, RD-137): discard piles and Ash Heaps are open to both players, so the board also lists the enemy's
+discard pile and Ash Heap. The enemy's decks stay secret (only their counts are shown).
+0.12 (14 Nov 2026, evening): card faces carry the Upgrades From line (Patch 13 grammar: "[Class or Any] [Gen] ([Tag] or [Tag])"),
+so the card can print what it upgrades from.
+0.13 (14 Nov 2026, Battlefield v0.15): a card you cannot deploy or upgrade says why with the real price: the card in play it
+would upgrade and the difference you pay, or what it needs in play; flagships only ever speak of upgrading. The Operators
+"Either row" test switch is gone (RD-141 (1)): op_anyrow stays 0.
+0.14 (15 Nov 2026, Battlefield v0.16, Stage C player aids): the glossary (keywords and game terms, with the engine's numbers) for
+"what does this word mean" on an enlarged card and in the card library; the bot's rating of your options (pending "rate") for
+the Hint button; reasons for ACTION lines you cannot use; the starting Homefront in the game info for the win tracker.
+0.15 (15 Nov 2026, Battlefield v0.17, Stage D tutorial): Basic Training. A start with tutorial="basic" plays the guided game in
+basic_training.json (next to this file): both forces are built from card IDs in a fixed draw order, the bot follows the
+script's moves and otherwise holds back, and each of your prompts carries a "coach" (the lesson, what to do, and which
+options are allowed). Card names in the lessons come from the card file, so renames need no script change. The engine is
+unchanged; normal games are unchanged.
+0.16 (15 Nov 2026, Basic Training v0.3, RD-153 (1)): the teach follows the TOM method (Theme, Objective, Mechanics). A lesson
+page may be a plain sentence or {"t": text, "h": heading, "spot": what to point at}; the script's "briefing" pages come before
+step 1. "deal" hands you each card as its lesson starts: your hand still holds what the engine dealt, but cards not yet dealt
+carry held=True and the table does not show them (the game, and so the opening's scene 3, are unchanged). "moments" explain an
+event as it happens: each is filled with card names and sent in the game info for the table to show. The glossary splits
+Tactical and Theater from the new Long shot entry, and adds ISR, Supply and Lift (DarKnight84's note, 15 Nov).
+0.16.1 (16 Nov 2026): the ISR entry gives the numbers (start, gain each Sustainment, cap); the Supply entry says which Base pays.
+0.16.2 (16 Nov 2026, Battlefield v0.19.4): the Mission Track entry says every Effect goes there and an Order lands at H-Hour (the
+project lead's note); it uses Mission, not the old Operations and Conditions.
+0.17 (16 Nov 2026, Battlefield v0.20, Patch 15): the Supply entry gives the 60/40 payment (the Hub pays its share of each cost,
+the Staging Base the rest; the number comes from the engine's pay_hub); the Lift entry counts THROUGHPUT; new keywords
+THROUGHPUT (FARP) and MAINTENANCE (WRENCH). GRAY ZONE's and STALL's person-only choices need nothing here: they arrive as
+ordinary prompts with plain answers. The engine is unchanged.
+0.17.1 (19 Nov 2026, Basic Training v0.3.5): the glossary retires "Long shot" (draft entry A: an attack at Tactical or Theater range
+costs 1 more ISR, now said in the Tactical, Theater and ISR entries); adds "Supported" (entry C, worded for the released engine, where
+supporters back attacks only); Close reads "This attack needs Contact" (the Studio Lead's call: Close means in Contact); the SWARM and
+SUSTAIN patterns match only cards that carry those keywords (not MOTE SWARM's HUNTER SWARM, MYRMIDON's SWARM PODS or a SUSTAINMENT heading);
+the drift message says "the project team". No rule changes.
+0.17.4 (20 Nov 2026, engine v0.17.4 and cards v0.17.2, draft entry AN.4): the waiting Effect subtype is called Plan (was Operation).
+The Mission Track entry names the kinds as the cards print them: an Order, a Plan, a Condition (it said "a Mission"). No rule changes."""
+import json, random, traceback, os, re
+import merged_engine as E
+
+VERSION = "0.17.4"   # engine v0.17.4 (cards and decks v0.17.2): the waiting Effect subtype is called Plan (was Operation; a name only, draft entry AN.4). v0.17.3: the trial table limit and withdraw (draft entry AW; off unless a game sets table_cap, withdraw, withdraw_refund). v0.17.2: the person's repair list; a game record with a version before 0.17.2 replays with the rule repair_list 0
+
+# 0.9 (14 Nov 2026): saved replays: Session.replay() and /play/replay (the whole game as frames, packed small).
+# 0.8 (14 Nov 2026, RD-133): one set of cards again. The Theory of Victory decks became cards and decks v0.11 and the
+# old sets were archived, so the table plays the newest SS_Merged_ cards and decks only. The build machinery stays, with one entry.
+BUILD_DEFS = [("merged", "Cards and decks {v}", "SS_Merged_Cards_", "SS_Merged_Decks_")]
+
+
+def _ver(f): return (re.search(r"(v[\d.]+)\.csv$", f or "") or [None, ""])[1]
+
+
+def builds():
+    out = []
+    for key, lab, cp, dp in BUILD_DEFS:
+        cf, df = E.latest(cp), E.latest(dp)
+        if not cf or not df: continue
+        v = _ver(cf) if _ver(cf) == _ver(df) else "%s, decks %s" % (_ver(cf), _ver(df))
+        if _ver(cf) != _ver(df): lab = "Cards {v}"
+        out.append(dict(key=key, label=lab.format(v=v), cards=cf, decks=df))
+    return out
+
+
+_CACHE = {}
+def build_data(key):
+    """Cards and decks of one build, loaded once."""
+    bs = dict((b["key"], b) for b in builds())
+    b = bs.get(key) or (builds() or [None])[0]
+    if b is None: raise ValueError("No card files found.")
+    if b["key"] not in _CACHE:
+        cards, cf = E.load_cards(os.path.join(E.HERE, b["cards"]))
+        decks = E.load_decks(cards, os.path.join(E.HERE, b["decks"]))
+        _CACHE[b["key"]] = (b, cards, decks)
+    return _CACHE[b["key"]]
+
+
+def deck_box(decks, name): return (decks.get(name) or {}).get("box") or E.CONCEPTS[name]["box"]
+
+
+def move_notes(g, p):
+    """Why the Force Marker cannot advance, naming the card that stops it (or nothing)."""
+    out = []
+    try:
+        o = g.opp(p)
+        for t in o.track:
+            ks = t["c"].keys if t.get("kind") == "cond" else []
+            if "E_FASCAM" in ks: out.append("You cannot advance: the enemy's %s is on its Mission Track." % t["c"].name)
+            if "E_NAVWAR" in ks: out.append("The enemy's %s: advancing or pursuing costs you 2 ISR (you have %d)." % (t["c"].name, p.isr))
+        if g.fixed(p) and g.pos[p.i] != (1 if p.i == 0 else g.Z):
+            fx = [u.c.name for u in o.units if u.k("FIX") and u.row == "F"]
+            out.append("You cannot fall back: the enemy's %s fixes you." % " and ".join(fx))
+    except Exception: pass
+    return out
+
+
+def show_piles(g):
+    """Add the piles to every board you are shown: both discard piles and Ash Heaps newest first (open to both players, RD-137),
+    and your own decks sorted (their order stays secret; the enemy's decks are not listed)."""
+    real = g.view
+    def view(pid, *a, **k):
+        v = real(pid, *a, **k)
+        try:
+            p = g.P[pid]
+            v["you"]["piles"] = dict(discard=[c.name for c in reversed(p.discard)], ash=[c.name for c in reversed(p.ash)], ie=sorted(c.name for c in p.ie), mf=sorted(c.name for c in p.mf))
+            o = g.P[1 - pid]; v["bot"]["piles"] = dict(discard=[c.name for c in reversed(o.discard)], ash=[c.name for c in reversed(o.ash)])
+        except Exception: pass
+        return v
+    g.view = view
+
+
+class Pause(BaseException):
+    """Raised inside the engine when the game needs the player's next choice."""
+
+
+def why_not(g, p, labels):
+    """For the Operations prompt: one plain line for each of your attacking cards that has no attack to offer right now, saying why."""
+    out = []
+    try:
+        for u in p.units:
+            c = u.c
+            if not c.cap or not c.atk: continue
+            if any(("with %s " % c.name) in l or ("with %s alone" % c.name) in l or ("Reveal %s " % c.name) in l for l in labels if "ttack" in l): continue
+            if u.hidden:
+                if p.sup() < c.cost: out.append("Your Hidden %s costs %d Supply to reveal; you have %d." % (c.name, c.cost, p.sup()))
+                continue
+            if u.ex: out.append("%s is exhausted: it has already acted, reacted or been suppressed this round." % c.name); continue
+            if not g.targets(p, u):
+                if c.range == "Close" and not g.contact(): out.append("%s attacks at Close range: the Force Markers must be in Contact." % c.name)
+                else: out.append("%s has no enemy card or Base it can reach." % c.name)
+                continue
+            out.append("%s: every target it can reach needs more ISR than you have (%d)." % (c.name, p.isr))
+        out += ability_reasons(g, p, labels)
+    except Exception: pass
+    return list(dict.fromkeys(out))[:10]   # two copies of a card give one line
+
+
+def ability_reasons(g, p, labels):
+    """For each of your cards with an ACTION or INFILTRATE line that the Operations prompt does not offer: why not. The engine itself is asked
+    on a copy of the game: with the card ready and plenty of ISR and Supply, would the line be offered? (Changes nothing in the game.)"""
+    import copy
+    out = []
+    for u in p.units:
+        c = u.c
+        if not c.cap or not any(k.startswith(("A_", "INF_")) for k in c.keys): continue
+        if any(("Use %s" % c.name) in l or ("%s " % c.name) in l and ("nfiltrat" in l or "Mission Track" in l) for l in labels): continue
+        what = "INFILTRATE" if any(k.startswith("INF_") for k in c.keys) and not any(k.startswith("A_") for k in c.keys) else "ACTION"
+        if u.hidden and p.sup() < c.cost: out.append("Your Hidden %s costs %d Supply to reveal and act; you have %d." % (c.name, c.cost, p.sup())); continue
+        if u.ex: out.append("%s is exhausted: its %s line needs it ready." % (c.name, what)); continue
+        if what == "INFILTRATE" and u.row != "F": out.append("%s can INFILTRATE only from your Frontline." % c.name); continue
+        try:
+            h = copy.deepcopy(g); h.human = None; h.log = None; h.on_event = None; h.on_decide = None
+            q = h.P[p.i]; v = [x for x in q.units if x.uid == u.uid][0]; v.ex = False; q.isr = 10
+            for b in q.bases: b.sup = 99
+            offered = any(c.name in str(o[1]) for o in h.ability_options(q))
+        except Exception: offered = None
+        if offered: out.append("%s: its %s line costs more ISR or Supply than you have (%d ISR, %d Supply)." % (c.name, what, p.isr, p.sup()))
+        elif offered is False: out.append("%s: its %s line has nothing it can affect right now." % (c.name, what))
+    return out
+
+
+def why_hand(g, p, kind, labels):
+    """For cards in your hand that cannot be played at this prompt: card name -> one plain reason."""
+    out = {}
+    try:
+        text = " | ".join(labels)
+        for c in p.hand:
+            if c.name in out or (" %s" % c.name) in text: continue
+            if kind == "deploy":
+                if not c.cap: out[c.name] = "Effects are played during Operations, not during Command."; continue
+                out[c.name] = deploy_reason(g, p, c); continue
+            if c.cap: out[c.name] = "Capabilities deploy during Command, not during Operations."; continue
+            if c.sub == "Reaction": out[c.name] = "%s is a Reaction: you are offered it when its trigger happens%s." % (c.name, " (an enemy attack on your Frontline)" if "E_FPF" in c.keys else ""); continue
+            if p.sup() < c.cost: out[c.name] = "%s costs %d Supply; you have %d." % (c.name, c.cost, p.sup()); continue
+            if p.isr < c.isr: out[c.name] = "%s costs %d ISR; you have %d." % (c.name, c.isr, p.isr); continue
+            r = c.req or []
+            if r[:1] == ["PULSE"] and not g.req_ok(p, c):
+                acc = [x for x in r[1:-1]]; have = [b for b in p.bases if set(acc) & set(b.t()["access"])]
+                why = "you have no Base with that access" if not have else "; ".join("%s %s" % (b.name, "is devastated" if b.dev else "has already fired its Pulse this round" if b.ex else "is ready") for b in have)
+                out[c.name] = "%s is a PULSE: it needs a Ready Base with %s access, and firing it exhausts that Base. Right now: %s." % (c.name, " or ".join("[%s]" % a for a in acc), why); continue
+            if r[:1] == ["CONTACT"] and not g.req_ok(p, c): out[c.name] = "%s needs the forces to be in Contact." % c.name; continue
+            if r[:1] == ["CULMINATE"] and not g.req_ok(p, c):
+                n = sum(1 for u in g.opp(p).front() if u.ex)
+                out[c.name] = "%s needs the forces in Contact and 2 or more enemy Frontline cards exhausted. Right now: %s, %d exhausted." % (c.name, "in Contact" if g.contact() else "not in Contact", n); continue
+            if r and not g.req_ok(p, c): out[c.name] = "%s needs %s of your %s cards in play." % (c.name, "two" if r[0] == "UNITS2" else "one", " or ".join(r[1:])); continue
+            out[c.name] = "%s has no legal use right now." % c.name
+    except Exception: pass
+    return out
+
+
+def upgrade_need(c):
+    """What a card can upgrade from, in words: 'an Information II card with EW or CYBER'."""
+    prev = {2: "I", 3: "II"}.get(c.gi, "")
+    cls = "any" if c.up_cls == "*" else E.CLASS_NAME.get(c.up_cls or c.cls, c.up_cls or c.cls)
+    tags = sorted(c.up_tags)
+    what = ("a Generation %s card" % prev) if cls == "any" else ("%s %s %s card" % ("an" if cls[:1] in "AEIOU" else "a", cls, prev))
+    return what + ((" with %s" % " or ".join(tags)) if tags else "")
+
+
+def glossary(R=None):
+    """Keywords and game terms, each with a plain meaning, for the page: [term, pattern (a JavaScript regular expression), meaning].
+    Keywords match in capitals only; game terms match in any case. Numbers come from the rules in force."""
+    R = R or E.RULES
+    K = [("SEIZE", "SEIZE", "In your Frontline: when you move, your Force Marker may advance 1 extra Zone (not if the enemy has OBSTACLE)."),
+         ("ROUT", "ROUT", "If you win the Frontline contest, the enemy retreats 1 more Zone (none if it has OBSTACLE)."),
+         ("PURSUE", "PURSUE|PURSUIT", "When the enemy Force Marker falls back or is pushed back, yours may follow 1 Zone (not past OBSTACLE)."),
+         ("OBSTACLE", "OBSTACLE", "In your Frontline: the enemy cannot SEIZE or PURSUE, and enemy ROUT has no effect."),
+         ("FIX", "FIX", "In your Frontline: while the Force Markers are 1 Zone apart or in Contact, the enemy marker cannot fall back."),
+         ("HOLD", "HOLD \\d", "In your Frontline: counts as that number for Frontline Strength."),
+         ("DEEP FIRES", "DEEP FIRES", "Out of Contact, this attack may target the Rear Area and Bases."),
+         ("FLANK", "FLANK", "In Contact, this attack may target the Rear Area and Bases."),
+         ("PRECISION", "PRECISION", "The attack ignores that much of the target's Survivability."),
+         ("SUPPRESS", "SUPPRESS", "The target is exhausted before it can react."),
+         ("FIRE SUPPORT", "FIRE SUPPORT", "As a supporter: the attack gets that much more ATK."),
+         ("CROSS-CUE", "CROSS-CUE", "As a supporter: the action costs that much less ISR."),
+         ("JAM", "JAM", "As a supporter: the enemy must pay that much ISR to react."),
+         ("SUSTAIN", "\\bSUSTAIN\\b", "As a supporter: after the action, put that much Supply on your Bases."),
+         ("COMMAND", "COMMAND \\d", "Your Span of Control (how many supporters an attack may have) goes up by that much, to at most 3."),
+         ("COVER", "COVER", "Reaction: exhaust this card to give the targeted card or Base that much more Survivability against the attack."),
+         ("ESCORT", "ESCORT", "Air defense for the Frontline: COVER a Frontline card, or cancel an AIR attack on it."),
+         ("GUARD", "GUARD", "Air defense for the Rear Area and Bases: COVER one, or cancel an AIR or ROCKET attack on it."),
+         ("CANCEL", "CANCEL|INTERCEPT", "The attack or Effect does nothing. An attack that cannot be canceled ignores a card's cancel; a Reaction card from hand still works."),
+         ("SWARM", "· SWARM(?! [A-Z])", "+1 ATK for each other ROBOT or DRONE card you control."),
+         ("FLAGSHIP", "FLAGSHIP", "Only one of this card in play per player."),
+         ("INFILTRATE", "INFILTRATE", "From your Frontline, pay the mission cost: the card goes onto your Mission Track for its Timer. At H-Hour its mission happens and it returns to your Rear Area exhausted."),
+         ("ON STATION", "ON STATION", "Air time: in Sustainment an exhausted AIR card must be paid for to ready, or it returns to base (discarded, no Homefront loss)."),
+         ("PULSE", "PULSE", "A Joint Pulse needs a ready Base with the named access, and firing it exhausts that Base. Hub: SPACE, MARITIME, CYBER. Staging Base: LAND, AIR."),
+         ("REQUIRES", "REQUIRES", "You may play this card only with a card of the named Class in play."),
+         ("EXPEND", "EXPEND", "After it resolves, this card goes to your Ash Heap, not your discard pile, so it never comes back."),
+         ("DEGRADE", "DEGRADE", "The enemy loses that much ISR (or that much Supply from its Bases, if it says Base Supply)."),
+         ("RECOVER", "RECOVER", "Remove that much damage."),
+         ("THROUGHPUT", "THROUGHPUT", "You get that much more Lift each Command phase, so more cards reach the fight."),
+         ("MAINTENANCE", "MAINTENANCE", "Recovering damage and upgrading each cost you that much less Supply (a repair still costs at least 1)."),
+         ("DELAY / ADVANCE", "DELAY|ADVANCE", "Move a Mission Track card 1 round further from H-Hour (DELAY) or closer to it (ADVANCE).")]
+    T = [("Exhaust", "\\bEXHAUST|[Ee]xhausted", "An exhausted card is turned sideways: it cannot attack, act or react until it is readied. Many lines cost [EXHAUST]."),
+         ("Ready", "\\bREADY\\b|\\bReady\\b", "An exhausted card stands up again. In Sustainment you pay its Ready cost (usually 1 Supply) to ready it."),
+         ("Contact", "\\bContact\\b", "Both Force Markers are in the same Zone. Close attacks and the Frontline contest need Contact."),
+         ("Force Marker", "Force Marker", "Your piece on the Terrain. It stands in one Zone and moves at Maneuver: 1 Zone toward the enemy, 1 toward home, or it stays. You control your Zone and every Zone behind it."),
+         ("Close", "\\bClose\\b", "This attack needs Contact (both Force Markers in the same Zone)."),
+         ("Tactical", "\\bTactical\\b", "A Tactical attack has a range of 0 to %d Zones: it reaches when the Force Markers are %d Zones apart or less. An attack at Tactical or Theater range costs %d more ISR." % (R.get("tac_reach", 3), R.get("tac_reach", 3), R.get("ranged_isr", 1))),
+         ("Theater", "\\bTheater\\b", "A Theater attack reaches any distance. An attack at Tactical or Theater range costs %d more ISR." % R.get("ranged_isr", 1)),
+         ("ISR", "\\bISR\\b", "Intelligence, surveillance and reconnaissance: what your force knows about the enemy. An attack spends ISR to find its target: the target's Concealment, and %d more for an attack at Tactical or Theater range. You start with %d, gain %d each Sustainment (%d more when the enemy has at least 2 more face-up Capabilities than you), and hold at most %d. Some cards and events give more; a devastated Base gives its owner 3." % (R.get("ranged_isr", 1), R.get("isr0", 4), R.get("isr_income", 2), 1, R.get("isr_cap", 10))),
+         ("Supply", "\\bSupply\\b", "Pays to deploy, ready and repair cards. It sits on your Bases, and each Base restocks its own Supply each Sustainment, up to what it can hold. When you pay, the Hub pays %d%% of the cost, rounded down (so a cost of 3 takes %d from the Hub and %d from the Staging Base), and the Staging Base pays the rest; if a Base runs short, the other Base covers it. The table shows each Base's share as it pays." % (R.get("pay_hub", 40), 3 * R.get("pay_hub", 40) // 100, 3 - 3 * R.get("pay_hub", 40) // 100) if R.get("pay_hub") else "Pays to deploy, ready and repair cards. It sits on your Bases, and each Base restocks its own Supply each Sustainment, up to what it can hold. When you pay, the Supply comes from the Base holding the most."),
+         ("Lift", "\\bLift\\b", "How many cards you can deploy or upgrade this round: 2 for each Base, 1 for a devastated Base, plus any THROUGHPUT."),
+         ("Hidden", "\\bHidden\\b|face down", "A face-down card. Attacking it costs %d extra ISR; a Hidden Effect is a decoy and is discarded when revealed." % R.get("hidden_isr", 2)),
+         ("Mission Track", "Mission Track|track card", "Where every Effect card goes, and where an Operator waits after INFILTRATE. An Order lands at H-Hour, so it happens right away; a Plan or a Condition waits and moves 1 space toward H-Hour each Operations phase."),
+         ("H-Hour", "H-Hour", "When a Mission Track card reaches H-Hour it resolves; nobody may react to it."),
+         ("Frontline", "\\bFrontline\\b", "Your front row, at most %d cards. It shields your Rear Area and Bases and decides the Frontline contest." % R.get("front_limit", 4)),
+         ("Rear Area", "Rear Area", "Your back row. The enemy can hit it only when your Frontline is empty, or with DEEP FIRES, FLANK or a spotlight."),
+         ("Supported", "\\b[Ss]upported\\b", "An attack that another of your cards is helping. A ready card with a SUPPORT line can be exhausted to back one attack, which then gets that line's bonus (for example, +2 ATK, or 2 less ISR). Each supporter must differ in Class from the attacker and from the other supporters, and your Span of Control limits how many. In this version only attacks can be supported."),
+         ("Span of Control", "Span of Control", "How many supporters one attack may have: 1, plus your COMMAND numbers, at most %d." % R.get("span_max", 3)),
+         ("Survivability", "Survivability|\\bSurv\\b", "Taken off each attack's ATK before damage."),
+         ("Concealment", "Concealment", "The ISR the enemy pays to target this card."),
+         ("Homefront", "Homefront", "Your nation's will to fight, starting at %d. At 0 your side collapses; after round %d the higher Homefront wins." % (R.get("hf", 20), R.get("last", 8))),
+         ("Base", "\\bBases?\\b|Staging Base|\\bHub\\b", "Supply sits on your Bases. Hub: holds 15, adds 1 a round. Staging Base: holds 10, adds 5 a round, costs 2 ISR to target. A devastated Base costs you 3 Homefront.")]
+    return [list(x) + ["keyword"] for x in K] + [list(x) + ["term"] for x in T]
+
+
+def deploy_reason(g, p, c):
+    """Why a Capability in your hand cannot be deployed or upgraded at this Command prompt: one plain line, with the real price."""
+    sup = p.sup(); flag = bool(c.keys.get("UPGRADE_ONLY"))
+    if c.keys.get("FLAGSHIP") and any(u.c.name == c.name for u in p.units): return "%s is a flagship: only one in play per player, and yours is already on the table." % c.name
+    lift = "" if p.lift > 0 or c.keys.get("AIRDROP") else "No Lift left this round: each deployment or upgrade takes 1 Lift (2 a round for each Base, 1 if it is devastated)."
+    try: disc = max([u.k("DELIVER") for u in p.units if not u.hidden] + [0]) + (2 if g.cond(p, "E_PREPO") else 0)
+    except Exception: disc = 0
+    dtxt = (", minus %d discount" % disc) if disc else ""
+    up = ""
+    if c.gi > 1:
+        hosts = g.up_hosts(p, c)
+        if hosts:
+            u = min(hosts, key=lambda u: c.cost - u.c.cost); d = max(0, c.cost - u.c.cost - disc)
+            up = "Upgrading your %s to %s costs %d Supply (%d minus %d%s)%s." % (u.c.name, c.name, d, c.cost, u.c.cost, dtxt, "; you have %d" % sup if sup < d else "")
+        else:
+            hid = g.up_hosts(p, c, hidden=True)
+            up = ("Upgrading to %s needs %s in play, face up: reveal your Hidden %s first." % (c.name, upgrade_need(c), hid[0].c.name)) if hid else ("Upgrading to %s needs %s in play." % (c.name, upgrade_need(c)))
+    if flag: return " ".join(x for x in (lift, up, "%s is a flagship: it enters play only as an upgrade." % c.name) if x)
+    cost = max(0, c.cost - disc)
+    dep = ("Deploying %s costs %d Supply%s; you have %d." % (c.name, cost, (" (%d%s)" % (c.cost, dtxt)) if disc else "", sup)) if sup < cost else ""
+    return " ".join(x for x in (lift, dep, up) if x) or "You cannot deploy %s now." % c.name
+
+
+TRAINING_FILE = "basic_training.json"
+_TRAIN = {}
+
+
+def training():
+    """The Basic Training script (basic_training.json, next to this file or the engine). None if it is missing."""
+    if "s" not in _TRAIN:
+        _TRAIN["s"] = None
+        for d in (os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.abspath(E.__file__))):
+            f = os.path.join(d, TRAINING_FILE)
+            if os.path.isfile(f):
+                with open(f, encoding="utf-8-sig") as fh: _TRAIN["s"] = json.load(fh)
+                break
+    return _TRAIN["s"]
+
+
+class Coach:
+    """Runs Basic Training inside one play of the game: which lesson step a prompt belongs to, which of your options it allows,
+    and what the bot does. Everything follows from the answers so far, so every replay of the game gives the same lessons."""
+    def __init__(self, script, cards):
+        self.S = script; self.byid = {c.id: c for c in cards.values()}
+        self.steps = script.get("steps", []); self.bot = script.get("bot_moves", [])
+        self.i = 0; self.b = 0; self.drift = []; self.botdrift = []
+        self.deal = {int(k): list(v) for k, v in (script.get("deal") or {}).items()}   # 0.16: cards handed to you as their lessons start
+        you = script.get("you", {}); self.total = {}
+        for cid in you.get("draw", []) + you.get("main", []): self.total[cid] = self.total.get(cid, 0) + 1
+
+    def name(self, cid): c = self.byid.get(cid); return c.name if c else cid
+
+    def fill(self, t):
+        """{CAP-102} in a lesson becomes the card's name from the card file."""
+        return re.sub(r"\{([A-Z]+-\d+)\}", lambda m: self.name(m.group(1)), str(t or ""))
+
+    def deck(self, ids): return [self.name(x) for x in ids]
+
+    def page(self, x, **extra):
+        """0.16: a lesson page for the table, always {"t": text} plus any "h" (heading) and "spot" (what to point at)."""
+        d = dict(x) if isinstance(x, dict) else dict(t=x)
+        d["t"] = self.fill(d.get("t"))
+        if d.get("h"): d["h"] = self.fill(d["h"])
+        if not d.get("spot"): d.pop("spot", None)
+        d.update(extra); return d
+
+    def briefing(self):
+        """0.16: the briefing pages (Theme, Objective, Mechanics), shown before the first step."""
+        b = self.S.get("briefing") or {}; ps = b.get("pages", []); les = self.fill(b.get("lesson") or "Briefing")
+        return [self.page(x, lesson=les, k="%d of %d" % (i + 1, len(ps))) for i, x in enumerate(ps)]
+
+    def moments(self):
+        """0.16: the explanations shown as an event happens. "match" becomes a pattern for the event text, with card names filled in."""
+        out = []
+        for m in self.S.get("moments", []):
+            pat = re.sub(r"\{([A-Z]+-\d+)\}", lambda q: re.escape(self.name(q.group(1))).replace("\\ ", " "), m.get("match", ""))
+            out.append(dict(round=m.get("round"), match=pat, title=self.fill(m.get("title")), lesson=self.fill(m.get("lesson") or ""), pages=[self.page(x) for x in m.get("pages", [])]))
+        return out
+
+    def held(self, g, p):
+        """0.16: which cards in your hand Basic Training has not dealt yet (True for each one, in hand order). A card counts as
+        dealt once its round in "deal" has come; cards already played count against the cards dealt."""
+        if not self.deal: return [False] * len(p.hand)
+        dealt = {}
+        for r, ids in self.deal.items():
+            if r <= g.round:
+                for cid in ids: dealt[cid] = dealt.get(cid, 0) + 1
+        hand = [c.id for c in p.hand]; left = {}
+        for cid, n in self.total.items():
+            left[cid] = n - sum(1 for c in p.ie if c.id == cid) - sum(1 for c in p.mf if c.id == cid) - hand.count(cid)
+        shown = {}; out = []
+        for cid in hand:
+            ok = shown.get(cid, 0) < max(0, dealt.get(cid, 0) - left.get(cid, 0)); out.append(not ok)
+            if ok: shown[cid] = shown.get(cid, 0) + 1
+        return out
+
+    @staticmethod
+    def ids(g, m):
+        """The card IDs an option is about: (source, destination)."""
+        um = {}
+        for q in g.P:
+            for u in q.units: um[u.uid] = u.c.id
+            for b in q.bases: um["b:" + b.name] = "BASE"
+        src = um.get(m.get("src")) or m.get("card"); dst = um.get(m.get("dst"), m.get("dst"))
+        return src, dst
+
+    def match(self, g, spec, labels, meta):
+        out = []
+        for i, l in enumerate(labels):
+            m = meta[i] if i < len(meta) else {}; src, dst = self.ids(g, m or {})
+            if spec.get("card") and src != spec["card"]: continue
+            if spec.get("dst") and dst != spec["dst"]: continue
+            if spec.get("label") and not re.search(spec["label"], l): continue
+            out.append(i)
+        return out
+
+    def person(self, g, kind, labels, meta):
+        """The lesson for this prompt of yours: dict(allow, auto, coach). Moves on to the next step."""
+        if self.i >= len(self.steps):
+            f = self.S.get("free", {}); return dict(allow=None, auto=None, coach=dict(n=len(self.steps), of=len(self.steps), free=True, title=self.fill(f.get("title")), pages=[self.page(x) for x in f.get("pages", [])], do=self.fill(f.get("do"))))
+        st = self.steps[self.i]
+        if st.get("kind") != kind or (st.get("round") and st["round"] != g.round):
+            self.drift.append("step %d expects %s in round %s; the game asks %s in round %d" % (self.i + 1, st.get("kind"), st.get("round", "any"), kind, g.round))
+            return dict(allow=None, auto=None, coach=dict(n=self.i, of=len(self.steps), drift=True, title="Your call", pages=[], do="Choose any option. (The lesson script and the game have drifted apart: please tell the project team.)"))
+        al = self.match(g, st, labels, meta)
+        if not al:
+            self.drift.append("step %d (%s, round %d): no option matches %s" % (self.i + 1, kind, g.round, {k: st[k] for k in ("card", "dst", "label") if k in st}))
+            al = None
+        first = self.i == 0; self.i += 1
+        pages = (self.briefing() if first else []) + [self.page(x) for x in st.get("pages", [])]
+        c = dict(n=self.i, of=len(self.steps), lesson=self.fill(st.get("lesson")), title=self.fill(st.get("title")), pages=pages, do=self.fill(st.get("do")), nudge=self.fill(st.get("nudge") or ""))
+        return dict(allow=al, auto=(al[0] if (st.get("auto") and al) else None), coach=c)
+
+    def bot_pick(self, g, p, kind, opts):
+        """The bot's move: the next scripted move if this prompt is it, else it holds back (Pass, Done, Hold, No), else as usual."""
+        if self.b < len(self.bot):
+            st = self.bot[self.b]
+            if st.get("kind") == kind and st.get("round", g.round) == g.round:
+                labels = [o[1] for o in opts]; meta = [g.opt_meta(o[2]) for o in opts]; al = self.match(g, st, labels, meta)
+                self.b += 1
+                if al: return opts[al[0]]
+                self.botdrift.append("bot move %d (%s, round %d) matched nothing" % (self.b, kind, g.round))
+        for o in opts:
+            if o[2] is None or (o[2] == 0 and not isinstance(o[2], bool)) or o[1].startswith(("Hold position", "Keep it Hidden", "Leave it", "No", "Stay")): return o
+        return None
+
+
+def stack(g, coach):
+    """Basic Training: each force's cards in the script's order (the first listed is drawn first)."""
+    for p, side in zip(g.P, ("you", "bot")):
+        sp = coach.S[side]
+        p.ie = [g.cards[n] for n in reversed(coach.deck(sp.get("draw", [])))]; p.mf = [g.cards[n] for n in reversed(coach.deck(sp.get("main", [])))]
+
+
+def coach_view(g, coach):
+    """0.16: Basic Training: cards in your hand that the lesson has not dealt yet carry held=True; the table leaves them out."""
+    real = g.view
+    def view(pid, *a, **k):
+        v = real(pid, *a, **k)
+        try:
+            if pid == 0 and v.get("you", {}).get("hand"):
+                for c, h in zip(v["you"]["hand"], coach.held(g, g.P[0])):
+                    if h: c["held"] = True
+        except Exception: pass
+        return v
+    g.view = view
+
+
+def coach_game(g, coach):
+    """Basic Training: the bot follows the script (see Coach.bot_pick). The engine itself is unchanged."""
+    real = g.decide
+    def decide(p, kind, prompt, opts):
+        if not opts or g.is_human(p): return real(p, kind, prompt, opts)
+        o = coach.bot_pick(g, p, kind, opts)
+        if o is None: return real(p, kind, prompt, opts)
+        g.info += 1
+        if g.on_decide and len(opts) > 1: g.on_decide(p, kind, prompt, opts, o)
+        return o[2]
+    g.decide = decide
+
+
+class Session:
+    def __init__(self, b):
+        if b.get("tutorial"): b = self.tutorial_setup(b)
+        bd, self.cards, decks = build_data(b.get("build") or "merged")
+        self.build = bd; self.card_file = bd["cards"]
+        you, bot = b.get("you"), b.get("bot")
+        if you not in E.CONCEPTS or bot not in E.CONCEPTS or you not in decks or bot not in decks: raise ValueError("Choose two Concepts from the list.")
+        self.seed = int(b.get("seed") or random.randrange(1, 10 ** 6)); rng = random.Random(self.seed)
+        bx = sorted({deck_box(decks, you), deck_box(decks, bot)})   # the deck file's Box column decides the box
+        key = getattr(E, "box_key", lambda x: x)   # product names (Crimson Reign, Stormwatch) -> the engine's terrain sets
+        terr = [t for t, v in E.TERRAIN.items() if v["box"] in {key(x) for x in bx}]
+        self.terrain = b.get("terrain") if b.get("terrain") in E.TERRAIN else rng.choice(terr)
+        self.first = {"you": 0, "bot": 1}.get(b.get("first"), rng.randrange(2))
+        self.rules = {k: int(b[k]) for k in ("hf", "hand", "concepts", "forced_discard", "instant_end", "repair_list", "table_cap", "withdraw", "withdraw_refund", "withdraw_fix") if str(b.get(k) or "").strip()}
+        if b.get("tutorial"): self.rules.update({k: int(v) for k, v in (b.get("rules") or {}).items()})
+        self.spectate = str(b.get("spectate") or "") in ("1", "true", "True")   # watch the bot play both sides
+        self.names = ([you, bot] if you != bot else [you + " (south)", bot + " (north)"]) if self.spectate else ["You", "The bot"]
+        self.info = dict(you=you, bot=bot, terrain=self.terrain, seed=self.seed, cards=self.card_file, decks=bd["decks"], build=bd["key"], build_label=bd["label"], mode="Sample decks", boxes=" and ".join(bx), first=self.names[self.first], spectate=self.spectate, names=self.names, hf0=int(self.rules.get("hf", E.RULES["hf"])), last=int(self.rules.get("last", E.RULES["last"])))
+        self.specs = [dict(decks.get(you, {}), name=self.names[0], concept=you), dict(decks.get(bot, {}), name=self.names[1], concept=bot)]
+        self.train = training() if b.get("tutorial") else None; self.coach = None
+        if self.train:
+            cc = Coach(self.train, self.cards); missing = [x for side in ("you", "bot") for part in ("draw", "main") for x in self.train[side].get(part, []) if x not in cc.byid]
+            if missing: raise ValueError("Basic Training names cards that are not in the card file: " + ", ".join(sorted(set(missing))))
+            for i, side in enumerate(("you", "bot")): self.specs[i]["ie"] = cc.deck(self.train[side].get("draw", [])); self.specs[i]["deck"] = cc.deck(self.train[side].get("main", []))
+            self.info.update(tutorial=dict(name=self.train.get("name", "Basic Training"), version=self.train.get("version", ""), steps=len(self.train.get("steps", [])), end=json.loads(cc.fill(json.dumps(self.train.get("end", {})))), moments=cc.moments()), mode="Basic Training")
+        self.answers = []; self.la = []; self.frames = []; self.nframe = 0; self.npend = 0
+        self.g = None; self.pending = None; self.over = None; self.error = None; self.snapshot = None; self.qinfo = []
+        self.run()
+
+    @staticmethod
+    def tutorial_setup(b):
+        t = training()
+        if not t: raise ValueError("Basic Training is not on this page (basic_training.json is missing).")
+        g = t.get("game", {})
+        return dict(build=b.get("build") or "merged", you=t["you"]["concept"], bot=t["bot"]["concept"], seed=g.get("seed", 1), terrain=g.get("terrain", "OPEN PLAIN"), first=g.get("first", "you"), tutorial=1,
+                    rules=g.get("rules", {}))
+
+    def run(self, emit=True):
+        """Play from the start with the recorded answers; stop at the next question or at the end of the game."""
+        sess = self; replay = self.answers; st = dict(used=0, la=0)
+        self.qinfo = []; self.pending = None; self.over = None
+        E.Unit.N[0] = 0  # the same card gets the same id every time the game is played again
+        g = self.g = E.Game(self.specs[0], self.specs[1], self.cards, terrain=self.terrain, seed=self.seed, first=self.first, rules=self.rules, log=True)
+        show_piles(g)
+        co = self.coach = Coach(self.train, self.cards) if self.train else None
+        if co: stack(g, co); coach_game(g, co); coach_view(g, co)
+
+        def chooser(obj, p, kind, prompt, labels):
+            les = co.person(g, kind, labels, list(getattr(obj, "meta", []) or [])) if co else None
+            if les and les["auto"] is not None: return les["auto"]   # a step the lesson answers for you
+            sess.qinfo.append(getattr(obj, "info", 0))
+            if st["used"] < len(replay):
+                a = replay[st["used"]]; st["used"] += 1
+                return a if a < len(labels) else len(labels) - 1
+            sess.snapshot = dict(stage="game", board=g.view(0)); sess.npend += 1
+            sess.pending = dict(kind=kind, prompt=prompt, options=list(labels), meta=list(getattr(obj, "meta", []) or []), n=float(sess.npend))
+            if les: sess.pending["coach"] = dict(les["coach"], allow=les["allow"])
+            rv = list(getattr(obj, "opt_vals", []) or [])
+            if len(rv) == len(labels): sess.pending["rate"] = [round(float(v), 2) for v in rv]   # the bot's rating of each option (Hint)
+            if kind == "action": sess.pending["notes"] = why_not(g, p, labels)
+            if kind == "maneuver": sess.pending["notes"] = move_notes(g, p)
+            if kind in ("action", "deploy"): sess.pending["hand_notes"] = why_hand(g, p, kind, labels)
+            raise Pause()
+
+        def event(text, fx):  # one frame for each new thing that happens
+            if not emit or st["used"] < len(replay) or getattr(g, "_la", False): return
+            sess.nframe += 1; fr = dict(n=sess.nframe, text=text, fx=fx, view=g.view(0))
+            if st.get("why"): fr["why"] = st.pop("why")   # the bot decision that led to this event
+            sess.frames.append(fr); del sess.frames[:-(6000 if sess.spectate else 500)]
+
+        real = g.look_ahead
+        def look_ahead(p, m, base=0.0):  # the bot's look-ahead is the slow part: remember each result, with the card counter it left behind
+            i = st["la"]; st["la"] += 1
+            if i < len(sess.la): E.Unit.N[0] = sess.la[i][2]; return sess.la[i][1]
+            v = real(p, m, base); del sess.la[i:]; sess.la.append((st["used"], v, E.Unit.N[0])); return v
+
+        def decided(p, kind, prompt, opts, ch):  # what the bot chose and how it rated each option (needs on_decide in the engine; older engines just never call it)
+            if st["used"] < len(replay) or len(opts) < 2: return
+            rated = sorted(((round(float(o[0]), 2), str(o[1])) for o in opts), key=lambda x: -x[0])
+            st["why"] = dict(who=p.name, kind=kind, pick=str(ch[1]), score=round(float(ch[0]), 2), options=[dict(score=v, label=l) for v, l in rated[:8]], count=len(opts))
+        g.on_event = event; g.on_decide = decided
+        if not self.spectate: g.human = chooser; g.human_pid = 0; g.look_ahead = look_ahead
+        try:
+            w = g.play()
+            self.over = dict(winner=self.names[w] if w in (0, 1) else "Nobody (a draw)", how=g.how, round=g.round, you_hf=g.P[0].hf, bot_hf=g.P[1].hf)
+            self.snapshot = dict(stage="game", board=g.view(0))
+        except Pause: pass
+        except Exception as e:
+            self.error = "%s: %s\n%s" % (type(e).__name__, e, traceback.format_exc()[-1500:])
+
+    def can_undo(self):
+        """You may take back your last choice only if nothing new has been revealed since you made it."""
+        if self.pending is None or not self.answers or len(self.qinfo) < 2 or self.train: return False   # Basic Training: no undo (the lesson moves on)
+        return self.qinfo[-1] == self.qinfo[-2]
+
+    def choose(self, i, n=None):
+        p = self.pending
+        if p is None or not (0 <= int(i) < len(p["options"])) or (n is not None and abs(float(n) - p["n"]) > 1e-6): return
+        self.answers.append(int(i)); self.run()
+
+    def undo(self):
+        if not self.can_undo(): return
+        self.answers.pop(); keep = len(self.answers)
+        self.la = [x for x in self.la if x[0] <= keep]
+        self.run(emit=False)
+
+    def state(self, since=0):
+        fr = [f for f in self.frames if f["n"] > since][:300]
+        out = dict(info=self.info, view=self.snapshot, pending=self.pending, over=self.over, error=self.error, built=None, can_undo=self.can_undo(), frames=fr, last=self.nframe, busy=False)
+        if self.coach: out["coach"] = dict(step=self.coach.i, of=len(self.coach.steps), drift=list(self.coach.drift), botdrift=list(self.coach.botdrift))
+        return out
+
+    def replay(self):
+        """Every event of this game from the start, as the table shows them, for a saved replay: frames with the board as the
+        player saw it (hidden enemy cards stay hidden). Undone choices are not in it. Stops where the game stands now."""
+        if self.spectate and self.frames and self.frames[0]["n"] == 1 and len(self.frames) == self.nframe:
+            frames = [dict(f) for f in self.frames]
+        else:
+            frames = []; answers = list(self.answers); st = dict(used=0, la=0)
+            E.Unit.N[0] = 0
+            g = E.Game(self.specs[0], self.specs[1], self.cards, terrain=self.terrain, seed=self.seed, first=self.first, rules=self.rules, log=True)
+            show_piles(g); sess = self
+            co = Coach(self.train, self.cards) if self.train else None
+            if co: stack(g, co); coach_game(g, co); coach_view(g, co)
+            def chooser(obj, p, kind, prompt, labels):
+                les = co.person(g, kind, labels, list(getattr(obj, "meta", []) or [])) if co else None
+                if les and les["auto"] is not None: return les["auto"]
+                if st["used"] >= len(answers): raise Pause()
+                a = answers[st["used"]]; st["used"] += 1
+                return a if a < len(labels) else len(labels) - 1
+            def event(text, fx):
+                if getattr(g, "_la", False): return
+                fr = dict(n=len(frames) + 1, text=text, fx=fx, view=g.view(0))
+                if st.get("why"): fr["why"] = st.pop("why")
+                frames.append(fr)
+            real = g.look_ahead
+            def look_ahead(p, m, base=0.0):
+                i = st["la"]; st["la"] += 1
+                if i < len(sess.la): E.Unit.N[0] = sess.la[i][2]; return sess.la[i][1]
+                return real(p, m, base)
+            def decided(p, kind, prompt, opts, ch):
+                if len(opts) < 2: return
+                rated = sorted(((round(float(o[0]), 2), str(o[1])) for o in opts), key=lambda x: -x[0])
+                st["why"] = dict(who=p.name, kind=kind, pick=str(ch[1]), score=round(float(ch[0]), 2), options=[dict(score=v, label=l) for v, l in rated[:8]], count=len(opts))
+            g.on_event = event; g.on_decide = decided
+            if not self.spectate: g.human = chooser; g.human_pid = 0; g.look_ahead = look_ahead
+            try: g.play()
+            except Pause: pass
+        return dict(version=VERSION, info=self.info, over=self.over, frames=frames, cards=self.card_file, decks=self.build["decks"])
+
+    def replay_packed(self):
+        """A saved replay: what it is (for its name and the list) and the game itself, gzip-compressed and base64-encoded.
+        The card faces travel with it, so it plays the same after the cards change."""
+        import gzip, base64
+        rp = self.replay(); fr = rp["frames"]
+        body = dict(info=rp["info"], over=rp["over"], frames=fr, faces=card_faces(self.cards), meta=card_meta(self.cards), bases=base_meta())
+        z = base64.b64encode(gzip.compress(json.dumps(body, separators=(",", ":")).encode("utf-8"), 6)).decode("ascii")
+        ov = rp["over"] or {}
+        meta = dict(you=self.info["you"], bot=self.info["bot"], names=self.names, spectate=self.spectate, terrain=self.terrain, seed=self.seed, cards=self.card_file, decks=self.build["decks"],
+                    winner=ov.get("winner", ""), how=ov.get("how", ""), finished=bool(rp["over"]), rounds=max([f["view"].get("round", 0) for f in fr] or [0]), events=len(fr), engine=VERSION)
+        return dict(kind="ss-replay", version=1, meta=meta, z=z)
+
+    def record(self):
+        """Everything needed to play this exact game again: for saved game records later."""
+        return dict(version=VERSION, build=self.build["key"], build_label=self.build["label"], cards=self.card_file, decks=self.build["decks"], spectate=self.spectate, you=self.info["you"], bot=self.info["bot"], terrain=self.terrain, seed=self.seed, first=self.first, rules=self.rules, answers=list(self.answers), over=self.over, tutorial=bool(self.train))
+
+
+PLAY = {"game": None}
+
+
+def setup():
+    g = PLAY["game"]; bl = []
+    for b in builds():
+        _, cards, decks = build_data(b["key"])
+        bl.append(dict(b, concepts=[dict(name=k, box=deck_box(decks, k), text=v["text"]) for k, v in E.CONCEPTS.items() if k in decks], meta=card_meta(cards), faces=card_faces(cards), glossary=glossary(), decklists={k: dict(ie=sorted(set(v["ie"])), deck=sorted(set(v["deck"]))) for k, v in decks.items()}))
+    d0 = bl[0]
+    return dict(game=g.state() if g else None, builds=bl, training=training_summary(), concepts=d0["concepts"], terrain=[dict(name=k, box=v["box"], text=v["text"]) for k, v in E.TERRAIN.items()], rules=E.RULES,
+                cards=d0["cards"], decks=d0["decks"], meta=d0["meta"], bases=base_meta(), faces=d0["faces"], version=VERSION)
+
+
+def training_summary():
+    """Basic Training for the start screen and the Field Manual: its name and every lesson page, with card names from the card file."""
+    t = training()
+    if not t: return None
+    try:
+        co = Coach(t, build_data("merged")[1]); out = []
+        txt = lambda x: co.fill(x.get("t") if isinstance(x, dict) else x)
+        for x in co.briefing(): out.append(dict(lesson=x["lesson"], title=x.get("h", ""), pages=[x["t"]]))   # 0.16: the briefing first
+        for st in t.get("steps", []):
+            if st.get("pages"): out.append(dict(lesson=co.fill(st.get("lesson")), title=co.fill(st.get("title")), pages=[txt(x) for x in st["pages"]]))
+        for m in t.get("moments", []): out.append(dict(lesson=co.fill(m.get("lesson") or "Assessment"), title=co.fill(m.get("title")), pages=[txt(x) for x in m.get("pages", [])]))
+        order = [co.fill((t.get("briefing") or {}).get("lesson") or "Briefing"), "Command", "Operations", "Sustainment", "Assessment"]
+        out.sort(key=lambda x: order.index(x["lesson"]) if x["lesson"] in order else len(order))   # 0.16: the Field Manual reads by phase
+        end = t.get("end", {}).get("win", {})
+        return dict(name=t.get("name", "Basic Training"), version=t.get("version", ""), steps=len(t.get("steps", [])), minutes=t.get("minutes", "10 to 15"), lessons=out,
+                    win=dict(title=co.fill(end.get("title")), pages=[co.fill(x) for x in end.get("pages", [])]))
+    except Exception: return None
+
+
+def card_meta(cards=None):
+    """Printed values the game view does not carry (for drawing the card face): Investment Cost."""
+    try: return {n: dict(inv=c.inv, req=list(c.req or []), isr=c.isr) for n, c in (cards or E.load_cards()[0]).items()}
+    except Exception: return {}
+
+
+def card_faces(cards=None):
+    """Every card's printed face, by name, so the page can show a card that is not in your hand (an Effect the bot plays, a card resolving at H-Hour)."""
+    out = {}
+    try:
+        for n, c in (cards or E.load_cards()[0]).items():
+            out[n] = dict(name=c.name, kind=c.kind(), cls=c.cls, gen=c.gen, cost=c.cost_text(), id=c.id, cap=c.cap, lines=c.lines(), costn=c.cost, timer=c.timer, sub=c.sub,
+                          conc=c.conc, surv=c.surv, dur=c.dur, atkn=c.atk, range=c.range, hf=c.hf, ready=c.ready, tags=" ".join(sorted(c.tags)),
+                          upfrom=getattr(c, "upfrom", "") or "")
+    except Exception: pass
+    return out
+
+
+def base_meta():
+    """What each kind of Base gives access to (for PULSE cards)."""
+    try: return {k: list(v.get("access", [])) for k, v in E.BASE_TYPES.items()}
+    except Exception: return {}
+
+
+def handle(path, body="{}"):
+    """One request from the page, answered as JSON text. Paths match the Workbench's /api/merged/play routes."""
+    try:
+        b = json.loads(body or "{}") or {}; g = PLAY["game"]; path = path.replace("/api/merged", "")
+        if path == "/play": out = setup()
+        elif path == "/play/start": PLAY["game"] = Session(b); out = {"ok": True}
+        elif path == "/play/state": out = {"game": g.state(int(b.get("since") or 0)) if g else None}
+        elif path == "/play/choose":
+            if g: g.choose(b.get("i"), b.get("n"))
+            out = {"ok": True}
+        elif path == "/play/undo":
+            if g: g.undo()
+            out = {"ok": True}
+        elif path == "/play/quit": PLAY["game"] = None; out = {"ok": True}
+        elif path == "/play/record": out = g.record() if g else {}
+        elif path == "/play/replay": out = g.replay_packed() if g else {}
+        else: out = {"error": "Unknown request."}
+    except Exception as e:
+        out = {"error": "%s: %s\n%s" % (type(e).__name__, e, traceback.format_exc()[-1500:])}
+    return json.dumps(out)
+
+
+# ===== session/00_slice.py =====
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 7, the vertical slice test page: the frame's session code (owner: the frame; changes are asked of the Studio Lead).
+# stage.py appends this first, then every other file in session/ in sorted order, to the released browser_play.py in the
+# STAGED COPY only. It changes no rule of its own: it sets the rules the slice starts every game with (slice_rules.json), the
+# way the step display page set as_printed:
+#   - before each run, every switch in slice_rules.json "rules" is set on the session's rules (Basic Training: as_printed only), and
+#     instant_end is dropped, so the Play screen's "The game ends: the instant a condition is met" cannot override them;
+#     a switch the engine does not know yet is passed through as it is (the engine reads only the switches it knows);
+#   - info["slice"]: the build record (label, name, rules line, rules, engine sha256 and commit); info["as_printed"].
+SLICE = json.loads('{"as_printed": true, "cards": "SS_Merged_Cards_v0.17.2.csv", "decks": "SS_Merged_Decks_v0.17.2.csv", "engine": {"branch_head": "31cf2063", "commit": "3823d614", "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py", "sha256": "afc2f3348a60042e88f6f159d1db543cafbf198f7e3ce4c36ca90cbc686d2c43"}, "label": "Battlefield v0.24.0 \\u00b7 playtest cards and decks v0.12", "lanes": {"page_css": ["10_table.css", "20_moments.css", "30_ops.css", "40_brief.css", "50_library_short.css", "50_r2_play.css", "70_reader_step.css", "80_ops.css", "81_end.css", "83_ait.css", "88_kit.css", "88_settings.css", "89_brief.css", "90_debrief.css", "90_library.css"], "page_js": ["00_hooks.js", "10_enemy.js", "20_moments.js", "30_ops.js", "40_brief.js", "40_nav.js", "50_library_short.js", "50_mission.js", "50_r2_play.js", "70_cut_sentence.js", "70_reader_step.js", "80_ground.js", "80_ops.js", "81_end.js", "81_slip.js", "83_ait.js", "84_feedback.js", "87_menu.js", "88_kit.js", "88_settings.js", "89_brief.js", "89_loading.js", "90_debrief.js", "90_library.js"], "patches": ["patches_00_hooks.py", "patches_10_table.py", "patches_20_moments.py", "patches_40_nav.py", "patches_50_art.py", "patches_50_r2_play.py", "patches_70_round_two.py", "patches_80_ops.py", "patches_82_release.py", "patches_83_ait.py", "patches_84_feedback.py", "patches_87_menu.py", "patches_88_settings.py", "patches_89_brief.py", "patches_90_end.py"], "session": ["00_slice.py", "10_steps.py", "20_engine.py", "50_mission.py", "50_trial.py", "60_provision.py", "80_lists.py", "80_rules.py", "80_why.py", "81_slip.py", "82_release.py", "83_ait.py"]}, "name": "Battlefield v0.24.0", "release": "0.24.0", "rules": {"as_printed": 1, "bot_fair": 1, "bot_level": 0, "break_riposte": 1, "collapse_track": 1, "command_together": 1, "draw_fire": 2, "hits_frontline": 1, "inject_hhour": 1, "jam_card_name": 1, "log_words": 1, "more_conditions_win": 1, "ops_start_after_track": 1, "person_targets": 1, "plan_copies": 1, "push_off_edge": 1, "retransmit_hhour": 3, "riposte_close": 1, "sitrep_support": 1, "start_bonus": 1, "tw_react": 1}, "rules_line": "the playtest rules", "rules_not_in_engine_defaults": ["as_printed", "bot_fair", "bot_level", "break_riposte", "collapse_track", "command_together", "draw_fire", "hits_frontline", "inject_hhour", "jam_card_name", "log_words", "more_conditions_win", "ops_start_after_track", "person_targets", "plan_copies", "push_off_edge", "retransmit_hhour", "riposte_close", "sitrep_support", "start_bonus", "tw_react"], "trial": {"cards": "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv", "cards_count": 98, "cards_version": "0.12", "concepts": ["BULWARK", "KILL CHAIN", "SPEARHEAD", "SPECTRUM"], "decks": "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv", "decks_version": "0.12", "key": "playtest", "label": "Playtest cards and decks v0.12"}, "with_ait": true}')
+SLICE_RULES = dict(SLICE.get("rules") or {})
+
+_slice_released_init, _slice_released_run = Session.__init__, Session.run
+
+
+def _slice_init(self, b):
+    _slice_released_init(self, b)
+    self.info["slice"] = dict(SLICE)
+    self.info["as_printed"] = bool(SLICE_RULES.get("as_printed"))
+
+
+def _slice_rules_for(self):   # Basic Training is a scripted lesson: it plays the printed rules only, as on the step display
+    if getattr(self, "train", None):   # page; a ruling that adds a question or a card to the hand would put its script out of step
+        return dict((k, v) for k, v in SLICE_RULES.items() if k == "as_printed")
+    return SLICE_RULES
+
+
+def _slice_run(self, emit=True):
+    rules = _slice_rules_for(self)
+    if rules:
+        self.rules.update(rules); self.rules.pop("instant_end", None)
+    return _slice_released_run(self, emit)
+
+
+Session.__init__, Session.run = _slice_init, _slice_run
+
+
+# ===== session/10_steps.py =====
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# The table lane's session code (carried over from Sprint 6 package 3b, the step display test page; owner: the table lane).
+# The vertical slice page's stage.py appends it, after session/00_slice.py, to the released browser_play.py in the STAGED COPY
+# only. It changes no rule and no frame: the engine (merged_engine.py at this branch's head) already sends each printed step
+# and each step account through on_event, so they arrive as frames with fx.kind "step" or "step_account". This adds:
+#   - info["round_steps"]: the engine's own list ROUND_STEPS, so the page can show all fifteen steps without typing a name;
+#   - pending["step"]: the step the game is in when it asks the person (the engine's open step, without its private
+#     "before" table), so the tracker is right after Undo, which replays the game without frames;
+#   - over["step"]: the step the game ended in (F2: a game can end inside Assessment, and the later steps never begin);
+#   - info["win_conditions"]: the engine's win conditions, [code, name] (Sprint 7, for the end's table of what was weighed);
+#   - info["step_page"]: the slice's build record (SLICE, from session/00_slice.py). The printed rules (as_printed on, instant_end
+#     dropped, info["as_printed"]) are now set by session/00_slice.py from slice_rules.json, before each run, as this file did.
+STEP_PAGE = json.dumps(SLICE, sort_keys=True)
+
+
+def _open_step(g):
+    st = getattr(g, "open_step", None) or getattr(g, "_last_step", None)
+    return None if not st else dict((k, v) for k, v in st.items() if k != "before")
+
+
+_released_init, _released_run = Session.__init__, Session.run
+
+
+def _steps_init(self, b):
+    _released_init(self, b)
+    self.info["round_steps"] = [dict(s) for s in getattr(E, "ROUND_STEPS", ())]
+    self.info["step_page"] = json.loads(STEP_PAGE)
+    codes = getattr(E.Game, "MET_CODE", {})   # Sprint 7: the win conditions' names, for the end's table of what was weighed (the engine's words)
+    self.info["win_conditions"] = [[codes[w[0]], w[0]] for w in getattr(E.Game, "WIN_CONDITIONS", ()) if w[0] in codes]
+
+
+def _steps_run(self, emit=True):
+    g0 = None
+    try:
+        _released_run(self, emit)
+    finally:
+        g0 = self.g
+    st = _open_step(g0) if g0 is not None else None
+    if self.pending is not None and st: self.pending["step"] = st
+    if self.over is not None and st: self.over["step"] = st
+
+
+def _remember_step(fn):   # keep the last step told, so the end of the game can name it after step_ends has closed it
+    def wrapped(s, number, player=None):
+        fn(s, number, player)
+        if getattr(s, "open_step", None): s._last_step = s.open_step
+    return wrapped
+
+
+Session.__init__, Session.run = _steps_init, _steps_run
+if hasattr(E.Game, "step_begins"): E.Game.step_begins = _remember_step(E.Game.step_begins)
+
+
+_released_on_step, _released_account = E.Game.step_begins, E.Game.tell_account
+
+
+def _told_step(s, number, player=None):
+    _released_on_step(s, number, player)
+    if s.on_event and not getattr(s, "_la", False):
+        s.__dict__.setdefault("_ss_told", []).append(dict(kind="step", round=s.round, number=number, player=None if player is None else player.i))
+
+
+def _told_account(s, step, text):
+    _released_account(s, step, text)
+    if s.on_event and not getattr(s, "_la", False):
+        s.__dict__.setdefault("_ss_told", []).append(dict(kind="step_account", round=s.round, number=step.get("number"), text=text))
+
+
+E.Game.step_begins, E.Game.tell_account = _told_step, _told_account
+_released_handle = handle
+
+
+def handle(path, body="{}"):
+    if path.replace("/api/merged", "") == "/play/steps":   # the proofs' count: every step event and account of the game so far, in order, from the engine
+        s = PLAY.get("game"); g = s.g if s else None
+        return json.dumps(dict(told=list(getattr(g, "_ss_told", []) if g is not None else []), over=s.over if s else None))
+    return _released_handle(path, body)
+
+
+# ===== session/20_engine.py =====
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 7, package 2 (rules-data): the engine's part of the vertical slice page's session. The frame lane's stage script
+# appends this file to the STAGED COPY of the page's session code (browser_play.py) only. It changes no rule by itself:
+#   - the start request may carry "scenario": a mission's starting situation as data (docs/plans/Sprint_7_Engine_Contract_v0.1.md,
+#     section 3), given to the engine's Game; its "first" (seat 0 is "you") sets the first Active Player;
+#   - the start request may carry "engine_rules": rule switch names to whole numbers (the contract, section 4), added to the game's
+#     rules, so the page can play the slice's switches;
+#   - over["result"]: the engine's Game.result (the result as data and in plain words; None unless rule as_printed is on).
+_engine_released_init, _engine_released_run, _engine_released_replay = Session.__init__, Session.run, Session.replay
+
+
+def _engine_rules_from(b):
+    rules = b.get("engine_rules") or {}
+    if not isinstance(rules, dict): raise ValueError("engine_rules must name rule switches and whole numbers.")
+    return dict((str(name), int(value)) for name, value in rules.items())
+
+
+def _engine_init(self, b):
+    self.scenario = E.checked_scenario(b.get("scenario")) if hasattr(E, "checked_scenario") else None
+    self.engine_rules = _engine_rules_from(b)
+    if self.scenario and "first" in self.scenario: b = dict(b, first=("you", "bot")[self.scenario["first"]])
+    _engine_released_init(self, b)
+    self.info["scenario"] = self.scenario or None
+
+
+class _GameWithScenario(object):
+    """For one call of the released run or replay: E.Game, given this session's scenario."""
+    def __init__(self, session): self.session = session; self.released_game = E.Game
+
+    def __enter__(self):
+        released, scenario = self.released_game, self.session.scenario
+        class GameFromScenario(released):
+            def __init__(game, *args, **keys): keys["scenario"] = scenario; released.__init__(game, *args, **keys)
+        if scenario: E.Game = GameFromScenario
+
+    def __exit__(self, *problem): E.Game = self.released_game
+
+
+def _engine_run(self, emit=True):
+    self.rules.update(getattr(self, "engine_rules", {}))
+    with _GameWithScenario(self):
+        _engine_released_run(self, emit)
+    if self.over is not None and self.g is not None: self.over["result"] = getattr(self.g, "result", None)
+
+
+def _engine_replay(self):
+    with _GameWithScenario(self):
+        return _engine_released_replay(self)
+
+
+Session.__init__, Session.run, Session.replay = _engine_init, _engine_run, _engine_replay
+
+
+# Sprint 7 fix round: a card in hand that is not offered because it has no legal target says so in the hand's "why not" notes.
+_engine_released_why_hand = why_hand
+
+
+def why_hand(g, p, kind, labels):
+    notes = _engine_released_why_hand(g, p, kind, labels)
+    for card in p.hand:
+        if kind != "deploy" and not card.cap and hasattr(g, "no_legal_target") and g.no_legal_target(p, card):
+            notes[card.name] = "%s has no legal target: no enemy card it may hit can be targeted now." % card.name
+    return notes
+
+
+# ===== session/50_mission.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 9 (ui-frontend): a campaign game says which mission it was. The page (page/50_mission.js) puts the mission's id and title on
+# the start request as "mission" when a mission is started (page/30_ops.js sets the rest of that request). This file keeps them in the
+# game's info and in its record, with the scenario the game was started from, so the feedback form's game code replays as that mission
+# (the backlog item of 26 Nov: his mission 2 game read as a Skirmish and would not replay). It changes no rule. A Skirmish, a watched
+# game and Basic Training carry no "mission" key, as before.
+_mission_released_init, _mission_released_record = Session.__init__, Session.record
+
+
+def _mission_from(b):
+    mi = b.get("mission")
+    if not isinstance(mi, dict) or not b.get("scenario") or b.get("tutorial"): return None
+    return dict(id=str(mi.get("id") or "")[:40], title=str(mi.get("title") or "")[:80])
+
+
+def _mission_init(self, b):
+    _mission_released_init(self, b)
+    self.mission = _mission_from(b)
+    self.info["mission"] = self.mission
+
+
+def _mission_record(self):
+    rec = _mission_released_record(self)
+    if getattr(self, "mission", None): rec["mission"] = dict(self.mission, scenario=getattr(self, "scenario", None))
+    return rec
+
+
+Session.__init__, Session.record = _mission_init, _mission_record
+
+
+# ===== session/50_trial.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 8, package 7 (ui-frontend): the test page plays a trial's cards and decks. stage.py appends this file only when it is
+# given --cards and --decks (the files numbered 50 are the trial's), after 00_slice.py, so SLICE["trial"] names the two files.
+# The Sprint 4 trial page's way, reused: one more build, first in the list, so the Play screen, the campaign, watched games and the
+# Card Library use it; Basic Training keeps the released build "merged" (cards and decks v0.17.2). No rule is changed here: the
+# rule switches come from the rules file, through 00_slice.py, as before. Adds to the trial build's glossary the one keyword its
+# cards print that the page's glossary lacks (RIPOSTE, an Ability). Reads the game, never writes it. Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+S8_TRIAL = SLICE.get("trial") or None
+
+if S8_TRIAL:
+    VERSION = VERSION + "+s8-trial-page-0.1"
+    S8_KEY = S8_TRIAL["key"]
+    S8_GLOSSARY = [  # [term, pattern, meaning, kind]: the meaning is the printed line's own rule, in the glossary's words
+        ["RIPOSTE", "\\bRIPOSTE \\d", "An Ability: it works even while this card is Exhausted. After an enemy unit makes a Close attack on your Frontline, that unit takes that much damage. Only your highest RIPOSTE counts.", "keyword"]]
+
+    _s8_builds = builds
+    def builds():
+        """The trial build first (a game the page starts without naming a build plays the first one), then the released one."""
+        out = []
+        if os.path.isfile(os.path.join(E.HERE, S8_TRIAL["cards"])) and os.path.isfile(os.path.join(E.HERE, S8_TRIAL["decks"])):
+            out.append(dict(key=S8_KEY, label=S8_TRIAL["label"], cards=S8_TRIAL["cards"], decks=S8_TRIAL["decks"]))
+        return out + [b for b in _s8_builds() if b["key"] != S8_KEY]
+
+    _s8_init = Session.__init__
+    def _s8_session_init(self, b):
+        """Every game but Basic Training plays the trial build; Basic Training plays the released build (its script names released cards)."""
+        if b.get("tutorial"): b = dict(b, build="merged")
+        elif not b.get("build"): b = dict(b, build=S8_KEY)
+        _s8_init(self, b)
+        self.info["trial"] = dict(on=self.build["key"] == S8_KEY, label=S8_TRIAL["label"], cards_version=S8_TRIAL["cards_version"], decks_version=S8_TRIAL["decks_version"])
+    Session.__init__ = _s8_session_init
+
+    _s8_setup = setup
+    def setup():
+        out = _s8_setup()
+        for b in out.get("builds") or []:
+            if b.get("key") == S8_KEY:
+                have = set(x[0] for x in b.get("glossary") or [])
+                b["glossary"] = list(b.get("glossary") or []) + [x for x in S8_GLOSSARY if x[0] not in have]
+                b["trial"] = dict(label=S8_TRIAL["label"], cards_version=S8_TRIAL["cards_version"], decks_version=S8_TRIAL["decks_version"])
+        return out
+
+
+# ===== session/60_provision.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 8, package 7b (ui-frontend): a balance provision (RD-207 item 5) in the game's own record. The page (page/60_provision.js)
+# puts the provision's scenario on the start request, and its words and decks as "provision"; this file keeps the words and decks in
+# the game's info (so the ☰ menu and a saved replay carry them) and in its record. It changes no rule: the scenario itself is the
+# engine lane's (session/20_engine.py). Only a game that has a scenario keeps a provision; Basic Training never does.
+_provision_released_init, _provision_released_record = Session.__init__, Session.record
+
+
+def _provision_from(b):
+    pv = b.get("provision")
+    if not isinstance(pv, dict) or not b.get("scenario") or b.get("tutorial"): return None
+    decks = [str(d) for d in (pv.get("decks") or [])][:2]
+    return dict(id=str(pv.get("id") or ""), decks=decks, words=str(pv.get("words") or ""))
+
+
+def _provision_init(self, b):
+    _provision_released_init(self, b)
+    self.provision = _provision_from(b)
+    self.info["provision"] = self.provision
+
+
+def _provision_record(self):
+    rec = _provision_released_record(self)
+    if getattr(self, "provision", None): rec["provision"] = dict(self.provision, scenario=getattr(self, "scenario", None))
+    return rec
+
+
+Session.__init__, Session.record = _provision_init, _provision_record
+
+
+# ===== session/80_lists.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the night build, package N5 (ui-frontend, number 80): a mission's own lists (the night's contract, section 3).
+# The start request may carry "lists": {"you": {"name", "concept", "ie": [10 card names], "deck": [20 card names]}, "bot": {...}}.
+# When it does, each side is built from its list under its Concept, as the engine already builds a side from a list (Player takes
+# spec["ie"] and spec["deck"]; Basic Training does the same), and info["forces"] names each side's force for the table. The seats keep
+# the engine's own names ("You", "The bot"), so every line the engine writes keeps its second person. A list that is not 10 and 20, that
+# names a card the card file does not hold, or that is for another Concept than its side's, is refused with a plain error before any
+# card is dealt. "you" and "bot" still name the Concepts. No rule is changed; no list means the game is built exactly as before.
+# Also: a ground the engine does not know (a "terrain" not in E.TERRAIN) is refused with a plain error, where the released session
+# would quietly play a ground at random; a ground the engine knows, or none, is as before. Basic Training is untouched.
+_lists_released_init, _lists_released_run, _lists_released_record = Session.__init__, Session.run, Session.record
+LIST_SIZES = (("ie", 10, "Initial Entry"), ("deck", 20, "Main Force"))
+
+
+def _lists_shape(b):
+    """The lists as sent, checked for form only (the card names are checked against the build's card file at the first run)."""
+    raw = b.get("lists")
+    if not raw or b.get("tutorial"): return None
+    if not isinstance(raw, dict): raise ValueError("The mission's lists are not in the form the page expects.")
+    out = {}
+    for side in ("you", "bot"):
+        x = raw.get(side)
+        if x is None: continue
+        if not isinstance(x, dict): raise ValueError("The mission's list for %s is not in the form the page expects." % ("your force" if side == "you" else "the enemy"))
+        concept = str(x.get("concept") or b.get(side) or "").strip().upper()
+        if concept != str(b.get(side) or "").strip().upper(): raise ValueError("The list %s is for %s, but the mission names %s for that side." % (x.get("name") or side, concept, b.get(side)))
+        one = dict(name=str(x.get("name") or concept)[:60], concept=concept)
+        for part, n, word in LIST_SIZES:
+            names = x.get(part)
+            if not isinstance(names, list) or len(names) != n:
+                raise ValueError("The list %s must hold %d %s cards; it holds %s." % (one["name"], n, word, len(names) if isinstance(names, list) else "none"))
+            one[part] = [str(c).strip().upper() for c in names]
+        out[side] = one
+    return out or None
+
+
+def _lists_init(self, b):
+    if not b.get("tutorial") and str(b.get("terrain") or "").strip() and b.get("terrain") not in E.TERRAIN:
+        raise ValueError("The ground %s is not in this game's engine, so the game cannot start on it." % b.get("terrain"))
+    self.lists = _lists_shape(b); self._lists_set = False
+    _lists_released_init(self, b)
+
+
+def _lists_apply(self):
+    if not getattr(self, "lists", None) or self._lists_set: return
+    forces = []
+    for i, side in enumerate(("you", "bot")):
+        one = self.lists.get(side)
+        if not one: forces.append(dict(name=self.specs[i]["concept"], concept=self.specs[i]["concept"], list=False)); continue
+        missing = sorted(set(c for part, n, w in LIST_SIZES for c in one[part] if c not in self.cards))
+        if missing: raise ValueError("The list %s names cards that are not in the card file: %s." % (one["name"], ", ".join(missing)))
+        self.specs[i]["ie"], self.specs[i]["deck"] = list(one["ie"]), list(one["deck"])
+        forces.append(dict(name=one["name"], concept=one["concept"], list=True))
+    self.info["forces"] = forces; self._lists_set = True
+
+
+def _lists_run(self, emit=True):
+    _lists_apply(self)
+    return _lists_released_run(self, emit)
+
+
+def _lists_record(self):
+    rec = _lists_released_record(self)
+    if getattr(self, "lists", None): rec["lists"] = self.lists
+    return rec
+
+
+Session.__init__, Session.run, Session.record = _lists_init, _lists_run, _lists_record
+
+
+# ===== session/80_rules.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the night build, N14 (ui-frontend, number 80): the chosen strength reaches the game, and the game says which rules it plays.
+# session/00_slice.py sets the slice's rules (slice_rules.json, or the night's trial rules file) on the game before every run, after
+# session/20_engine.py has added the start request's engine_rules; the night's rules file names bot_level 0, so the page's choice of
+# Medium (1) or Easy (2) was overwritten. Here the slice's rules give way to the start request on bot_level only (the one switch the page
+# lets the player choose); every other switch is set as before, and Basic Training is untouched. Also info["rules_in_play"]: the rules the
+# started game plays for the switches the page shows (the strength, the fair bot, the table limit and Withdraw), read from the game.
+_rules80_slice_rules_for = _slice_rules_for
+RULES80_SHOWN = ("bot_level", "bot_fair", "table_cap", "withdraw", "withdraw_refund", "withdraw_fix")
+
+
+def _slice_rules_for(self):
+    rules = dict(_rules80_slice_rules_for(self))
+    chosen = (getattr(self, "engine_rules", None) or {}).get("bot_level")
+    if chosen is not None and not getattr(self, "train", None): rules["bot_level"] = int(chosen)
+    return rules
+
+
+_rules80_released_run = Session.run
+
+
+def _rules80_run(self, emit=True):
+    out = _rules80_released_run(self, emit)
+    g = getattr(self, "g", None)
+    if g is not None: self.info["rules_in_play"] = dict((k, int(g.R.get(k, 0) or 0)) for k in RULES80_SHOWN)
+    return out
+
+
+Session.run = _rules80_run
+
+
+# ===== session/80_why.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the night build, N14 (ui-frontend, number 80): the page says why (the lead's games of 28 Nov, findings 2 and 4).
+# Adds to the released session's reasons without editing them (the released why_not and move_notes are called first, as they were):
+#   - pending["dearer"]: for an attack question, each of your face-up, ready attacking cards that is offered some targets but not others
+#     for want of ISR names the targets left out, with the ISR each costs to target (its price before any supporter's CUE, as the engine
+#     works it out: Concealment and what adds to it, +1 for a long shot, less SHOOTER for a Fires card) and the ISR you have;
+#   - move_notes: when the enemy's TACTICAL WITHDRAWAL stops your advance this round (the engine's hold_off), the Move question says
+#     so, and the page's message on dragging the marker forward reads the same note.
+# Reads the game, never changes it. No rule is changed.
+_why80_released_why_not, _why80_released_move_notes = why_not, move_notes
+
+
+def _why80_target_name(kind, t):
+    if kind == "b": return "the Base " + t.name
+    if t.hidden: return "a Hidden card in the %s" % ("Frontline" if t.row == "F" else "Rear Area")
+    return t.c.name + (" (Rear Area)" if t.row == "R" else "")
+
+
+def _why80_price(g, p, u, kind, t):
+    o = g.opp(p); c = u.c
+    if kind == "b": isr = t.t()["conc"]
+    elif t.hidden: isr = g.R["hidden_isr"]
+    else: isr = g.tconc(p, o, t)
+    if c.range != "Close": isr += g.R["ranged_isr"]
+    if c.cls == "FIRES": isr = max(0, isr - max([x.k("SHOOTER") for x in p.units if not x.hidden] + [0]))
+    if kind == "u" and hasattr(g, "free_to_attack") and g.free_to_attack(o, t): isr = 0
+    return isr
+
+
+def dearer_targets(g, p, labels):
+    """One line for each attacking card that is offered some targets but not its dearer ones, for want of ISR."""
+    out = []
+    try:
+        for u in p.units:
+            c = u.c
+            if not c.cap or not c.atk or u.hidden or u.ex: continue
+            mine = [l for l in labels if ("ttack " in l and (" with %s " % c.name) in l)]
+            if not mine: continue   # a card with no attack offered at all: the released why_not speaks for it
+            left = {}
+            for kind, t in g.targets(p, u):
+                nm = _why80_target_name(kind, t)
+                if any(("ttack %s with %s " % (nm, c.name)) in l for l in mine): continue
+                price = _why80_price(g, p, u, kind, t)
+                if price > p.isr: left.setdefault(price, []).append(nm)
+            if not left: continue
+            parts = []
+            for price in sorted(left):
+                names = list(dict.fromkeys(left[price])); n = dict((x, left[price].count(x)) for x in names)
+                said = [("%d %s" % (n[x], x)) if n[x] > 1 else x for x in names]
+                parts.append("%s (%d ISR%s)" % (", ".join(said[:-1]) + " and " + said[-1] if len(said) > 1 else said[0], price, " each" if len(left[price]) > 1 else ""))
+            out.append("%s needs more ISR to target %s; you have %d ISR." % (c.name, "; ".join(parts), p.isr))
+    except Exception: pass
+    return out
+
+
+def move_notes(g, p):
+    out = list(_why80_released_move_notes(g, p))
+    try:
+        o = g.opp(p)
+        if getattr(o, "hold_off", 0) == g.round and g.dist() > 0:
+            out.insert(0, "The enemy's TACTICAL WITHDRAWAL stops your advance this round.")
+    except Exception: pass
+    return out
+
+
+_why80_released_run = Session.run
+
+
+def _why80_run(self, emit=True):
+    out = _why80_released_run(self, emit)
+    pd, g = self.pending, getattr(self, "g", None)
+    if pd is not None and g is not None and pd.get("kind") == "action" and not self.spectate:
+        try: pd["dearer"] = dearer_targets(g, g.P[0], pd.get("options") or [])
+        except Exception: pass
+    return out
+
+
+Session.run = _why80_run
+
+
+# ===== session/81_slip.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the easy bot (ui-frontend, number 81; marks section 35, P1): the bot's mistake rate reaches the game beside its strength.
+# The engine's rule bot_slip (0 to 100: in that many choices of 100 a bot takes any option at random) comes in the start request's
+# engine_rules, as bot_level does (page/81_slip.js puts it there). As session/80_rules.py does for bot_level, the slice's rules give
+# way to the start request on bot_slip only; Basic Training is untouched. info["rules_in_play"] also carries the started game's bot_slip,
+# read from the game, so a proof can read it back.
+_slip81_slice_rules_for = _slice_rules_for
+
+
+def _slice_rules_for(self):
+    rules = dict(_slip81_slice_rules_for(self))
+    chosen = (getattr(self, "engine_rules", None) or {}).get("bot_slip")
+    if chosen is not None and not getattr(self, "train", None): rules["bot_slip"] = max(0, min(100, int(chosen)))
+    return rules
+
+
+_slip81_run = Session.run
+
+
+def _slip81_run_and_say(self, emit=True):
+    out = _slip81_run(self, emit)
+    g = getattr(self, "g", None)
+    if g is not None:
+        shown = self.info.get("rules_in_play")
+        if isinstance(shown, dict): shown["bot_slip"] = int(g.R.get("bot_slip", 0) or 0)
+    return out
+
+
+Session.run = _slip81_run_and_say
+
+
+# ===== session/82_release.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 10, the release of 30 Nov (ui-frontend, number 82; marks section 40, R1 and R2). stage.py appends this file only with
+# --release VERSION, after every other session file. It changes no rule and no card: it names the build in a game's record.
+#   - VERSION is the session's own number again (0.17.4), without the trial page's tag that session/50_trial.py added.
+#   - A game record (the feedback form's game code) and a saved replay's list entry carry "page" (Battlefield vVERSION) and
+#     "cards_name": "playtest cards and decks v0.12" for every game but Basic Training, "cards and decks v0.17.2" for it.
+# The card and deck files keep their names (the brief: they are not renamed). Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+R82_RELEASE = SLICE.get("release") or None
+
+if R82_RELEASE:
+    VERSION = VERSION.split("+")[0]
+    R82_PAGE = "Battlefield v" + R82_RELEASE
+    R82_PLAYTEST = str((SLICE.get("trial") or {}).get("label") or "")
+    R82_PLAYTEST = R82_PLAYTEST[:1].lower() + R82_PLAYTEST[1:]
+
+    def _r82_cards_name(self):
+        t = self.info.get("trial") or {}
+        return R82_PLAYTEST if t.get("on") else "cards and decks v0.17.2"
+
+    _r82_init = Session.__init__
+    def _r82_session_init(self, b):
+        _r82_init(self, b)
+        self.info["page"] = R82_PAGE
+        self.info["cards_name"] = _r82_cards_name(self)
+    Session.__init__ = _r82_session_init
+
+    _r82_record = Session.record
+    def _r82_record_named(self):
+        rec = _r82_record(self)
+        rec["page"] = R82_PAGE
+        rec["cards_name"] = _r82_cards_name(self)
+        return rec
+    Session.record = _r82_record_named
+
+    _r82_packed = Session.replay_packed
+    def _r82_packed_named(self):
+        out = _r82_packed(self)
+        if isinstance(out.get("meta"), dict): out["meta"]["page"] = R82_PAGE; out["meta"]["cards_name"] = _r82_cards_name(self)
+        return out
+    Session.replay_packed = _r82_packed_named
+
+
+# ===== session/83_ait.py =====
+# ---------------------------------------------------------------------------------------------------------------------------
+# Sprint 11, the AIT Tutorial (tools-simulation, number 83): start one AIT drill by its id. stage.py appends this file after every other
+# session file, so it wraps the session as the others leave it. It changes no rule and no engine code, and Basic Training is untouched
+# (a start request without "ait" goes through exactly as before).
+#
+# The start request:  {"ait": "<drill id>", "ait_book": <campaign/ait.json as the page fetched it>}
+#   ("ait_book" may be left out where ait.json sits beside this file, beside the engine, or in ../campaign/: the proof's way.)
+# What it does:
+#   - plays the drill on the playtest build (the trial cards and decks this page was staged with; refused in plain words if none),
+#     with the AIT's own rules (ait.json "rules": the campaign's rules, the table limit of 10 and Withdraw), the drill's ground, seed,
+#     first player and "scenario" (the engine's own scenario keys, checked by the engine);
+#   - the drill's script is the Coach's, in Basic Training's form (you, bot, steps, bot_moves, deal, briefing, moments, free, end), run by
+#     AitCoach below: the Coach as it is, plus "before", steps answered for the player before the lesson starts (the page never sees
+#     them; the briefing comes with the first step the player answers). The bot's scripted moves may be of any kind the engine asks,
+#     a Reaction included (Coach.bot_pick as it is);
+#   - info["mode"] is "AIT", info["tutorial"] as for Basic Training (name, version, steps, end, moments), info["ait"] the drill's id,
+#     title, idea, standard and how many steps it has;
+#   - state()["coach"]["ait"]: {"id", "standard_met": true once the drill's standard is true on the table, "before_done"};
+#   - in a drill, choose() refuses an option the step does not allow (nothing is answered, the question stays), as the page's nudge does;
+#   - record()["ait"]: the drill's id and the book's version; and (Sprint 11, marks section 9, K2) the book's name and the drill's title,
+#     so a drill's feedback and game record name the AIT and the drill.
+# A drill's standard in machine form ("check") is a list of tests, all of which must hold (ait_standard_met):
+#   {"side": "you"|"bot", "card": NAME, "on_table": n}       that many cards of that name on that side's table (face up or down)
+#   {"side", "card", "on_table_at_least": n}
+#   {"side", "card", "in_row": "F"|"R"}                      at least one card of that name in that row
+#   {"side", "card", "damage": n}                            the first such card on the table carries that much damage
+#   {"side", "card", "hidden": true|false}                   the first such card is (or is not) face down
+#   {"side", "card", "in_pile": "discard"|"ash"|"hand", "count": n}
+#   {"side", "track_has": NAME} / {"side", "track_lacks": NAME}
+#   {"side", "base": "Hub"|"Staging"..., "devastated": true|false} / {"side", "table_count": n}
+#   {"winner": "you"|"bot", "how_starts": TEXT}              the game is over, won by that side, its "how" starting with TEXT
+#   {"side", "homefront_at_most": n} / {"side", "homefront": n} / {"side", "log_has": PATTERN} (a line of the game's log matches)
+# Python 3.8 or later, and Pyodide.
+# ---------------------------------------------------------------------------------------------------------------------------
+AIT_FILE = "ait.json"
+_ait_released_init, _ait_released_run, _ait_released_replay, _ait_released_state = Session.__init__, Session.run, Session.replay, Session.state
+
+
+def ait_book_from_disk():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in (here, os.path.dirname(os.path.abspath(E.__file__)), os.path.join(here, "..", "campaign"), os.path.join(here, "campaign")):
+        f = os.path.join(d, AIT_FILE)
+        if os.path.isfile(f):
+            with open(f, encoding="utf-8-sig") as fh: return json.load(fh)
+    return None
+
+
+def ait_drill(book, drill_id):
+    for d in (book or {}).get("drills") or []:
+        if d.get("id") == drill_id: return d
+    raise ValueError("The AIT has no drill %r." % (drill_id,))
+
+
+_AitBaseCoach = Coach   # the Coach as released (Coach is AitCoach only while a drill's run builds its coach)
+
+
+class AitCoach(_AitBaseCoach):
+    """The Coach as it is, with "before": steps answered for the player before the lesson starts. Each names its kind, round and one
+    option, as a step does; the page is never asked them. Once they are done, the script's steps run as in Basic Training."""
+    def __init__(self, script, cards):
+        _AitBaseCoach.__init__(self, script, cards)
+        self.before = list(script.get("before") or []); self.k = 0
+
+    def person(self, g, kind, labels, meta):
+        if self.k < len(self.before):
+            st = self.before[self.k]
+            if st.get("kind") != kind or (st.get("round") and st["round"] != g.round):
+                self.drift.append("before-step %d expects %s in round %s; the game asks %s in round %d" % (self.k + 1, st.get("kind"), st.get("round", "any"), kind, g.round))
+                return dict(allow=None, auto=None, coach=dict(n=0, of=len(self.steps), drift=True, title="Your call", pages=[], do="Choose any option. (The lesson script and the game have drifted apart: please tell the project team.)"))
+            al = self.match(g, st, labels, meta); self.k += 1
+            if not al:
+                self.drift.append("before-step %d (%s, round %d): no option matches %s" % (self.k, kind, g.round, dict((x, st[x]) for x in ("card", "dst", "label") if x in st)))
+                return dict(allow=None, auto=None, coach=dict(n=0, of=len(self.steps), drift=True, title="Your call", pages=[], do="Choose any option. (The lesson script and the game have drifted apart: please tell the project team.)"))
+            return dict(allow=al, auto=al[0], coach=dict(n=0, of=len(self.steps), before=True))
+        return _AitBaseCoach.person(self, g, kind, labels, meta)
+
+
+def _ait_side(g, side): return g.P[0] if side == "you" else g.P[1]
+
+
+def ait_test(g, t):
+    """One test of a drill's standard on the game as it stands (see the list at the top of this file)."""
+    if "winner" in t:
+        w = getattr(g, "winner", None)
+        return w == (0 if t["winner"] == "you" else 1) and str(getattr(g, "how", "") or "").startswith(t.get("how_starts", ""))
+    p = _ait_side(g, t.get("side", "you"))
+    if "track_has" in t: return any(x["c"].name == t["track_has"] for x in p.track)
+    if "track_lacks" in t: return not any(x["c"].name == t["track_lacks"] for x in p.track)
+    if "base" in t:
+        b = [x for x in p.bases if x.name.startswith(t["base"]) or x.kind == t["base"]]
+        return bool(b) and bool(b[0].dev) == bool(t.get("devastated"))
+    if "table_count" in t: return len(p.units) == t["table_count"]
+    if "homefront" in t: return p.hf == t["homefront"]
+    if "homefront_at_most" in t: return p.hf <= t["homefront_at_most"]
+    if "log_has" in t: return any(re.search(t["log_has"], str(x)) for x in (g.log or []))
+    units = [u for u in p.units if u.c.name == t.get("card")]
+    if "on_table" in t: return len(units) == t["on_table"]
+    if "on_table_at_least" in t: return len(units) >= t["on_table_at_least"]
+    if "in_row" in t: return any(u.row == t["in_row"] for u in units)
+    if "damage" in t: return bool(units) and units[0].dmg == t["damage"]
+    if "hidden" in t: return bool(units) and bool(units[0].hidden) == bool(t["hidden"])
+    if "in_pile" in t:
+        pile = dict(discard=p.discard, ash=p.ash, hand=p.hand).get(t["in_pile"], [])
+        return sum(1 for c in pile if c.name == t.get("card")) == t.get("count", 1)
+    raise ValueError("A drill's standard has a test the AIT does not know: %r" % (t,))
+
+
+def ait_standard_met(g, drill):
+    tests = ((drill.get("standard") or {}).get("check")) or []
+    return bool(tests) and all(ait_test(g, t) for t in tests)
+
+
+class _AitCoachInPlay(object):
+    """For one call of the released run or replay: the module's Coach is AitCoach, so the released code builds the drill's coach."""
+    def __enter__(self):
+        G = globals(); self.coach = G["Coach"]; G["Coach"] = AitCoach
+
+    def __exit__(self, *problem): globals()["Coach"] = self.coach
+
+
+def _ait_init(self, b):
+    if not b.get("ait"):
+        self._ait = None; return _ait_released_init(self, b)
+    book = b.get("ait_book") or ait_book_from_disk()
+    if not isinstance(book, dict): raise ValueError("The AIT is not on this page (ait.json is missing).")
+    drill = ait_drill(book, str(b.get("ait")))
+    trial = globals().get("S8_TRIAL")
+    if not trial: raise ValueError("The AIT plays the playtest cards, and this page carries none.")
+    gm = drill.get("game") or {}
+    rules = dict((str(k), int(v)) for k, v in (book.get("rules") or {}).items())
+    rules.update(dict((str(k), int(v)) for k, v in (gm.get("rules") or {}).items()))
+    start = dict(build=trial["key"], you=drill["you"]["concept"], bot=drill["bot"]["concept"], seed=gm.get("seed", 1), terrain=gm.get("terrain", "OPEN PLAIN"),
+                 first=gm.get("first", "you"), scenario=drill.get("scenario") or None, engine_rules=rules)
+    self._ait = dict(book=book, drill=drill)
+    _ait_released_init(self, start)
+
+
+def _ait_take_the_script(self):
+    """Before the first run: the drill becomes the session's lesson script, and each side's decks are the script's, as for Basic Training."""
+    a = getattr(self, "_ait", None)
+    if not a or getattr(self, "train", None): return
+    d = a["drill"]; self.train = d; cc = AitCoach(d, self.cards)
+    missing = sorted(set(x for side in ("you", "bot") for part in ("draw", "main") for x in d[side].get(part, []) if x not in cc.byid))
+    if missing: raise ValueError("The drill %s names cards that are not in the card file: %s" % (d.get("id"), ", ".join(missing)))
+    for i, side in enumerate(("you", "bot")): self.specs[i]["ie"] = cc.deck(d[side].get("draw", [])); self.specs[i]["deck"] = cc.deck(d[side].get("main", []))
+    book = a["book"]
+    self.info.update(mode="AIT", tutorial=dict(name=book.get("name", "AIT"), version=book.get("version", ""), steps=len(d.get("steps", [])),
+                                               end=json.loads(cc.fill(json.dumps(d.get("end", {})))), moments=cc.moments()),
+                     ait=dict(id=d.get("id"), title=cc.fill(d.get("title")), idea=cc.fill(d.get("idea")), standard=cc.fill((d.get("standard") or {}).get("text")),
+                              steps=len(d.get("steps", [])), before=len(d.get("before", [])), about=cc.fill(d.get("about")), rules=dict(self.rules)))
+
+
+def _ait_run(self, emit=True):
+    if not getattr(self, "_ait", None): return _ait_released_run(self, emit)
+    _ait_take_the_script(self)
+    with _AitCoachInPlay():
+        out = _ait_released_run(self, emit)
+    if self.info.get("ait") is not None: self.info["ait"]["rules"] = dict((k, int(v)) for k, v in (self.g.R.items() if self.g is not None else []) if isinstance(v, int))
+    return out
+
+
+def _ait_replay(self):
+    if not getattr(self, "_ait", None): return _ait_released_replay(self)
+    with _AitCoachInPlay():
+        return _ait_released_replay(self)
+
+
+def _ait_state(self, since=0):
+    out = _ait_released_state(self, since)
+    a = getattr(self, "_ait", None)
+    if a and self.g is not None and out.get("coach") is not None:
+        co = self.coach
+        out["coach"]["ait"] = dict(id=a["drill"].get("id"), standard_met=ait_standard_met(self.g, a["drill"]), before_done=bool(co is not None and getattr(co, "k", 0) >= len(getattr(co, "before", []))))
+    return out
+
+
+_ait_released_choose, _ait_released_record = Session.choose, Session.record
+
+
+def _ait_record(self):
+    """A drill's game record names the drill, so its game code can be replayed as that drill."""
+    rec = _ait_released_record(self)
+    a = getattr(self, "_ait", None)
+    if a:
+        rec["ait"] = dict(id=a["drill"].get("id"), book_version=a["book"].get("version", ""),
+                          name=a["book"].get("name", "AIT"), title=(self.info.get("ait") or {}).get("title") or a["drill"].get("title", ""))   # K2: the drill by its title
+        # v0.23.1 (marks section 11, F3): a drill that reached its end with its standard met (the page's own test: the standard true and
+        # the free question after the script, or the game over) is "complete", with its end's own title ("Drill complete")
+        try:
+            pc = ((self.pending or {}).get("coach") or {}) if isinstance(self.pending, dict) else {}
+            if self.g is not None and ait_standard_met(self.g, a["drill"]) and (pc.get("free") or self.over):
+                end = self.info.get("tutorial", {}).get("end") or {}
+                rec["ait"].update(complete=True, end_title=(end.get("win") or end.get("done") or {}).get("title", ""))
+        except Exception:
+            pass
+    return rec
+
+
+def _ait_choose(self, i, n=None):
+    """In a drill, an option the step does not allow is refused here as well as on the page: nothing is answered, the question stays."""
+    p = self.pending
+    if getattr(self, "_ait", None) and p is not None:
+        allow = (p.get("coach") or {}).get("allow")
+        try: k = int(i)
+        except (TypeError, ValueError): return
+        if isinstance(allow, list) and k not in allow:
+            self.ait_refused = getattr(self, "ait_refused", 0) + 1; return
+    return _ait_released_choose(self, i, n)
+
+
+Session.__init__, Session.run, Session.replay, Session.state, Session.choose, Session.record = _ait_init, _ait_run, _ait_replay, _ait_state, _ait_choose, _ait_record
