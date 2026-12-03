@@ -1,0 +1,69 @@
+/* Sprint 12, a game between two people (ui-frontend, number 86): the host and join screens, the invite and its QR code, the way in,
+   and the link's light on the table. Composition only; colours and type from tokens.css (Digital Studio Style Guide v0.2); the
+   pieces (Back plate, title, buttons, panel, row, switch, scene) are the menus' kit (page/88_kit.css, Sprint 13, M1 T5).
+   Text scales with the page's own text size (--tsz). Targets are 44 by 44 at least. */
+#s86{position:fixed;inset:0;z-index:13;display:flex;flex-direction:column;background:var(--ss-color-background,#0C1215);color:var(--ss-color-text-primary,#E8EDE8);
+  font-family:var(--ss-type-body-family);font-size:calc(18px * var(--tsz,1));line-height:1.4;touch-action:pan-y}
+#s86[hidden]{display:none}
+#s86 .s86scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#s86 .s86in{max-width:760px;margin:0 auto;padding:8px 16px 20px;min-height:100%;box-sizing:border-box}
+#s86 p{margin:0 0 8px;overflow-wrap:anywhere}
+#s86 button{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere}
+#s86 .s86h{display:flex;align-items:center;gap:12px;margin:0}
+#s86 .s86back{flex:0 0 auto}
+#s86 .s86t{font-size:calc(26px * var(--tsz,1));line-height:1.1;margin:0}
+#s86 .s86rule{height:12px;max-width:420px;margin:6px 0 8px}
+#s86 .s86l{display:block;font-family:var(--ss-type-control-family);font-weight:700;font-size:calc(17px * var(--tsz,1));letter-spacing:.06em;color:var(--ss-color-text-secondary,#B5C1C2);margin:10px 0 4px;text-transform:uppercase}
+#s86 .s86line{color:var(--ss-color-text-secondary,#B5C1C2)}
+#s86 input,#s86 textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:calc(18px * var(--tsz,1));padding:8px 10px;color:var(--ss-color-text-primary,#E8EDE8);
+  background:rgba(232,237,232,.06);border:1px solid var(--ss-color-control-boundary,#75858D);border-radius:0}
+#s86 input:focus-visible,#s86 textarea:focus-visible{outline:3px solid var(--ss-color-focus,#7FD0FF);outline-offset:2px}
+#s86 .s86pick{display:flex;flex-wrap:wrap;gap:8px}
+#s86 .s86pick button{padding:0 14px}
+#s86 .s86pick button[aria-pressed=true]>span::before{content:"✓ "}   /* the chosen one: a mark as well as the amber plate */
+#s86 .s86two{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+#s86 .s86col{display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:420px;margin:14px 0 6px}
+#s86 .s86go{margin:14px 0 6px}
+#s86 .s86msg{font-weight:600;min-height:1.4em}
+#s86 .s86msg.bad{color:var(--ss-color-caution,#E8C77B)}
+#s86 .s86set{font-size:calc(19px * var(--tsz,1))}
+#s86 .s86inv{display:flex;gap:14px;align-items:flex-start}
+#s86 .s86qr{flex:0 0 auto;display:block;image-rendering:pixelated;background:#fff}
+#s86 .s86invr{flex:1 1 auto;min-width:0}
+#s86 .s86link{font-family:var(--ss-type-counter-family,monospace);font-size:calc(15px * var(--tsz,1));line-height:1.3;color:var(--ss-color-text-secondary,#B5C1C2);word-break:break-all;
+  max-height:5.4em;overflow:hidden;user-select:all;-webkit-user-select:all;margin:0 0 6px}
+#s86 video{width:100%;max-height:50vh;background:#000}
+#s86 .s86dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:6px 0 10px}
+#s86 .s86dl dt{font-family:var(--ss-type-control-family);font-weight:700;letter-spacing:.04em;color:var(--ss-color-text-secondary,#B5C1C2)}
+#s86 .s86dl dd{margin:0}
+/* the screen over the table when the other player has gone (T3): dimmed table behind, the panel in the middle */
+#s86.s86end{background:rgba(4,6,6,.8) !important}
+#s86.s86end .s86in{min-height:0;margin:8vh auto 0;max-width:560px;border:1px solid var(--ss-color-control-boundary,#75858D)}
+#s86.s86end .s86t{font-size:calc(24px * var(--tsz,1))}
+/* phones held sideways or small: the QR code beside the buttons, the header on one line (430 by 405: the invite shows whole without a scroll) */
+@media (max-height:480px){#s86 .s86t{font-size:calc(22px * var(--tsz,1))}#s86 .s86in{padding-top:4px}#s86 .s86link{max-height:4em}#s86 .s86rule{margin:2px 0 4px}#s86.s86end .s86in{margin-top:2vh}}
+@media (max-width:380px){#s86 .s86inv{flex-direction:column}}
+/* the way in (T4): OPPONENT, the first row of the Skirmish set-up; while a friend is chosen, the bot's own choices are put away */
+#s86Opp{margin:0 0 10px}
+#s86Opp .s86ways{flex-basis:100%;margin:8px 0 4px}
+#s86Opp .hint{margin:8px 0 0}
+#s86Opp .s86two{display:flex;flex-wrap:wrap;gap:10px}
+#suBody.s86friend>:not(#s86Opp){display:none !important}
+/* the link's light (T2): in the table's tools row, beside the ⚑ and ☰ buttons; colour and shape together:
+   a green circle (linked), an amber triangle (unsteady or being regained), a red square (lost) */
+#s86light{display:inline-grid;place-items:center;min-width:44px;min-height:40px;padding:0 10px}
+#s86light[hidden]{display:none}
+#s86light i,#s86lp .s86lh i{display:inline-block;width:14px;height:14px;background:var(--ss-color-success,#A5C79A);border-radius:50%}
+#s86light.quiet i,#s86lp .s86lh.quiet i{background:var(--ss-color-caution,#E8C77B);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#s86light.closed i,#s86lp .s86lh.closed i{background:var(--ss-color-error,#F0A1A1);border-radius:0}
+#s86lp{position:fixed;z-index:12;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;background:var(--ss-glass-raised,rgba(17,29,31,.97));border:1px solid var(--ss-color-control-boundary,#75858D);
+  color:var(--ss-color-text-primary,#E8EDE8);font-family:var(--ss-type-body-family);font-size:calc(16px * var(--tsz,1));line-height:1.35}
+#s86lp[hidden]{display:none}
+#s86lp p{margin:0 0 6px}
+#s86lp .s86lh{display:flex;align-items:center;gap:8px;font-family:var(--ss-type-control-family);font-weight:700;letter-spacing:.06em}
+#s86lp .s86note{color:var(--ss-color-caution,#E8C77B)}
+.ph body.s86on #phase{padding-right:156px}
+.s86wait b{color:var(--ss-color-action,#D8B66A);letter-spacing:.06em}
+/* no saved replay of a game between two people in this version */
+body.s86on #dSave,body.s86on #bSaveRep{display:none !important}
+@media (prefers-reduced-motion:reduce){#s86 *{transition:none !important}}
