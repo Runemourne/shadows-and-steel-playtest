@@ -85,7 +85,7 @@
         var set = function (open) { bd.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.querySelector(".w91ntw").textContent = open ? own("notices.less") || "−" : own("notices.more") || "+"; n.classList.toggle("w91open", open); };
         set(i < 3 || !!n.querySelector(".nnew")); b.addEventListener("click", function (e) { e.stopPropagation(); set(bd.hidden); }); }); });
     var host = document.createElement("div"); host.className = "w91tabs"; pan.insertBefore(host, body);
-    K().tabs(host, { label: (el.querySelector("#nTitle") || {}).textContent || "", tabs: tabs, panel: function (id) { return map[id]; }, start: map[NOTICE_TAB] ? NOTICE_TAB : tabs[0].id, onChange: function (id) { NOTICE_TAB = id; body.scrollTop = 0; } });
+    K().tabs(host, { label: (el.querySelector("#nTitle") || {}).textContent || "", tabs: tabs, panel: function (id) { return map[id]; }, start: map.road && (el.querySelector(".rm99new") || (map.road.classList && map.road.classList.contains("rm99new"))) && !(map.news && map.news.querySelector(".nnew")) ? "road" : map[NOTICE_TAB] ? NOTICE_TAB : tabs[0].id, onChange: function (id) { NOTICE_TAB = id; body.scrollTop = 0; } });
     NOTICE_TAB = "news"; }
 
   // ================= the header of the cover's screens (rows 10, 11, 13): the kit's back plate and the screen's name =================

@@ -37,6 +37,7 @@ window.S96_WORDS = {"_about": "Sprint 15, package 4, the words pass, first part 
     if (el && el.closest) {
       if (el.closest("#cPlay")) return "skirmish";                 // Basic Training's end: "Play the bot" leads to a Skirmish
       if (el.closest('[id^="s86"], [class^="s86"]:not(body)')) return "skirmish";   // the OPPONENT choice and the host's play-on choice
+      if (el.closest('[data-s7="skirmish"]')) return "skirmish";        // the PLAY screen's Skirmish tile (package 4c, Y-1)
       var ops = el.closest("#s7ops"); if (ops) return ops.querySelector('[class^="s83"], [data-s83]') ? "train" : "mission";
     }
     var cv = $("cover"); if (cv && cv.style.display !== "none") { var sc = cv.dataset.screen || "menu"; return sc === "play" ? "skirmish" : sc === "train" ? "train" : "automa"; }

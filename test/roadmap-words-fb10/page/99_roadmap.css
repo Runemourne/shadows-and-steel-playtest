@@ -9,3 +9,8 @@
 #notices details.rm99 button.rm99go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; margin: 0 2px; padding: 0 10px; vertical-align: middle;
   font: inherit; font-weight: 700; letter-spacing: .04em; color: var(--ss-action, var(--amber)); text-decoration: underline; text-underline-offset: 3px; background: none; border: 1px solid rgba(181, 193, 194, .35); }
 #notices details.rm99 button.rm99go:focus-visible { outline: 2px solid var(--ss-focus, #fff); outline-offset: 2px; }
+/* package 4c, Y-3: WHAT'S NEW, ROADMAP and WELCOME whole on a 390-wide phone: a narrower spacing only; the text size stays, 44 px stays */
+@media (max-width: 410px) {
+  #notices.w91 .w91tabs { padding: 0 4px; }
+  #notices.w91 .w91tabs button.k88-tab { padding: 0 6px; letter-spacing: 1.2px; min-width: 44px; }
+}

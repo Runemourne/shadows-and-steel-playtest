@@ -28,7 +28,7 @@
   window.SS_ROADMAP_FOLD = function (seen) { try {
     var r = road(); if (!r) return "";
     var isNew = !(Array.isArray(seen) && seen.indexOf(r.id) >= 0);
-    var h = '<details class="rm99"' + (isNew ? " open" : "") + "><summary>" + esc(r.title) + "</summary>";
+    var h = '<details class="rm99' + (isNew ? ' rm99new" open' : '"') + "><summary>" + esc(r.title) + "</summary>";
     r.stages.forEach(function (s) {
       h += '<div class="rm99st' + (s.inGame ? " rm99in" : "") + '"><h3 class="rm99h">' + esc(s.name) + '</h3><ul class="rm99l">' +
         s.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul></div>"; });
