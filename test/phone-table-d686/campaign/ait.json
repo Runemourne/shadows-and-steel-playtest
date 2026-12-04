@@ -1,0 +1,3152 @@
+{
+ "name": "AIT",
+ "version": "0.1",
+ "about": "AIT, Advanced Individual Training: the second tutorial, after Basic Training. Short drills, each a scripted game from a set table, on the playtest cards and the campaign's rules. The scripts are proved by proof_83_ait.py.",
+ "rules": {
+  "as_printed": 1,
+  "hits_frontline": 1,
+  "person_targets": 1,
+  "ops_start_after_track": 1,
+  "push_off_edge": 1,
+  "plan_copies": 1,
+  "start_bonus": 1,
+  "command_together": 1,
+  "sitrep_support": 1,
+  "tw_react": 1,
+  "inject_hhour": 1,
+  "riposte_close": 1,
+  "break_riposte": 1,
+  "jam_card_name": 1,
+  "retransmit_hhour": 3,
+  "draw_fire": 2,
+  "collapse_track": 1,
+  "more_conditions_win": 1,
+  "bot_level": 0,
+  "bot_fair": 1,
+  "log_words": 1,
+  "table_cap": 10,
+  "withdraw": 3,
+  "withdraw_refund": 2,
+  "withdraw_fix": 0,
+  "lookahead": 0
+ },
+ "drills": [
+  {
+   "id": "support",
+   "title": "Combined arms",
+   "idea": "A card of another Class can back an attack: exhaust it, and its SUPPORT line adds to the attack.",
+   "standard": {
+    "text": "SHIELDWALL and the enemy VELITES are destroyed, each by an attack that alone could not destroy it.",
+    "check": [
+     {
+      "side": "bot",
+      "card": "SHIELDWALL",
+      "on_table": 0
+     },
+     {
+      "side": "bot",
+      "card": "VELITES",
+      "on_table": 0
+     },
+     {
+      "side": "you",
+      "card": "REDLEG",
+      "on_table": 1
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 in Contact, from a set table (the scenario): your JUGGERNAUT and VELITES in the Frontline, REDLEG and LONGKNIFE HQ in the Rear Area; SHIELDWALL and VELITES in the enemy Frontline. Your Command phase is answered for you (no deploy, rows as they are, hold position). The bot holds back throughout.",
+   "game": {
+    "seed": 1101,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 3,
+      "frontline": [
+       "JUGGERNAUT",
+       "VELITES"
+      ],
+      "rear": [
+       "REDLEG",
+       "LONGKNIFE HQ"
+      ]
+     },
+     {
+      "marker": 3,
+      "frontline": [
+       "SHIELDWALL",
+       "VELITES"
+      ]
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ],
+    "main": [
+     "CAP-101",
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122"
+    ]
+   },
+   "before": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "label": "^Done deploying"
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "label": "^Done arranging"
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "label": "^Hold position"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Attack with support",
+     "card": "CAP-101",
+     "dst": "CAP-106",
+     "label": "with support from REDLEG",
+     "pages": [
+      "Damage is ATK minus Survivability. {CAP-101} alone deals 4 minus {CAP-106}'s 2: just 2. {CAP-106} has Durability 4, so it would survive.",
+      "{CAP-103} is FIRES, a different Class from {CAP-101}. Its FIRE SUPPORT 2 adds 2 ATK: 6 minus 2 is 4. That destroys {CAP-106}."
+     ],
+     "do": "Tap {CAP-101} on the table, then ATTACK…, then the ringed {CAP-106}. {CAP-103} already backs it: tap FIRE."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Ready your supporter",
+     "card": "CAP-111",
+     "label": "^Use LONGKNIFE HQ",
+     "pages": [
+      "Supporting exhausted {CAP-103}, as attacking exhausted {CAP-101}. An exhausted card cannot support again until it is readied.",
+      "{CAP-111} is your command post. Its SITREP draws 1 card and readies 1 of your other cards that has a SUPPORT line."
+     ],
+     "do": "Tap {CAP-111}, then Use ability."
+    },
+    {
+     "kind": "target",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Choose the card to ready",
+     "label": "^REDLEG$",
+     "pages": [
+      "Ready {CAP-103}, and it can support again this round."
+     ],
+     "do": "Tap the glowing {CAP-103} to choose it."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Support again",
+     "card": "CAP-102",
+     "dst": "CAP-102",
+     "label": "with support from REDLEG",
+     "pages": [
+      "Your {CAP-102} alone deals 2 minus the enemy {CAP-102}'s Survivability 1: just 1, against Durability 3. With {CAP-103}'s FIRE SUPPORT 2, it deals 3.",
+      "This attack costs 2 ISR: the target's Concealment. Your first cost 1."
+     ],
+     "do": "Tap your {CAP-102} on the table, not in your hand, then ATTACK…, the ringed enemy {CAP-102}, then FIRE."
+    }
+   ],
+   "bot_moves": [],
+   "deal": {},
+   "briefing": {
+    "lesson": "Combined arms",
+    "pages": [
+     "You are in Contact. The enemy Frontline holds {CAP-106} and {CAP-102}. {CAP-106} is too tough for your {CAP-101} to destroy alone.",
+     "Combined arms is applying arms together for an effect greater than each used separately. Here your armor attacks, and your artillery adds its weight to the blow.",
+     "A card with a SUPPORT line can back another card's attack, if it is a different Class. Exhaust it, and its line adds to the attack."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "Two attacks that alone would have failed, each made good by artillery. The rule: exhaust a card of another Class, and its SUPPORT line adds to the attack."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You.",
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: JUGGERNAUT, VELITES. Rear Area: REDLEG, LONGKNIFE HQ.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: SHIELDWALL, VELITES. Rear Area: none.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "action",
+     "round": 1,
+     "chose": "Attack SHIELDWALL with JUGGERNAUT (ATK 6 with support from REDLEG, costs 1 ISR, should do 4 damage)",
+     "then_answered_for_you": [],
+     "log": [
+      "Your JUGGERNAUT attacks The bot's SHIELDWALL with support from REDLEG.",
+      "SHIELDWALL takes 4 damage (4 of 4).",
+      "The bot's SHIELDWALL is destroyed.",
+      "The bot loses 1 Homefront (SHIELDWALL lost) (now 19).",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, exhausted)",
+       "VELITES (F)",
+       "REDLEG (R, exhausted)",
+       "LONGKNIFE HQ (R)"
+      ],
+      "bot": [
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 2,
+     "kind": "action",
+     "round": 1,
+     "chose": "Use LONGKNIFE HQ: draw 1 card and ready 1 of your other cards that has a SUPPORT line",
+     "then_answered_for_you": [],
+     "log": [
+      "You use LONGKNIFE HQ."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, exhausted)",
+       "VELITES (F)",
+       "REDLEG (R, exhausted)",
+       "LONGKNIFE HQ (R, exhausted)"
+      ],
+      "bot": [
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 3,
+     "kind": "target",
+     "round": 1,
+     "chose": "REDLEG",
+     "then_answered_for_you": [],
+     "log": [
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, exhausted)",
+       "VELITES (F)",
+       "REDLEG (R)",
+       "LONGKNIFE HQ (R, exhausted)"
+      ],
+      "bot": [
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 4,
+     "kind": "action",
+     "round": 1,
+     "chose": "Attack VELITES with VELITES (ATK 4 with support from REDLEG, costs 2 ISR, should do 3 damage)",
+     "then_answered_for_you": [],
+     "log": [
+      "Your VELITES attacks The bot's VELITES with support from REDLEG.",
+      "VELITES takes 3 damage (3 of 3).",
+      "The bot's VELITES is destroyed.",
+      "The bot loses 1 Homefront (VELITES lost) (now 18).",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, exhausted)",
+       "VELITES (F, exhausted)",
+       "REDLEG (R, exhausted)",
+       "LONGKNIFE HQ (R, exhausted)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 1
+     },
+     "bot": {
+      "hf": 18,
+      "supply": 25,
+      "isr": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "upgrade",
+   "title": "Upgrades",
+   "idea": "A Generation II card goes onto a Generation I card of its Class for 1 Lift and the difference in cost, keeps its place and clears its damage.",
+   "standard": {
+    "text": "CATAPHRACT stands where JUGGERNAUT stood, undamaged, and ARMING STATION where RED BALL stood.",
+    "check": [
+     {
+      "side": "you",
+      "card": "CATAPHRACT",
+      "in_row": "F"
+     },
+     {
+      "side": "you",
+      "card": "CATAPHRACT",
+      "damage": 0
+     },
+     {
+      "side": "you",
+      "card": "JUGGERNAUT",
+      "on_table": 0
+     },
+     {
+      "side": "you",
+      "card": "ARMING STATION",
+      "on_table": 1
+     },
+     {
+      "side": "you",
+      "card": "RED BALL",
+      "on_table": 0
+     }
+    ]
+   },
+   "about": "Placeholder. A scenario cannot place damage, so round 1 is played for you: your Command (no deploy, rows as they are, hold position), you pass in Operations, the bot’s REDLEG attacks your JUGGERNAUT (2 damage, suppressed), you pass again and repair nothing; in round 2 you keep your hand. The lesson starts at your round 2 deploy.",
+   "game": {
+    "seed": 1102,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 2,
+      "frontline": [
+       "JUGGERNAUT",
+       "VELITES"
+      ],
+      "rear": [
+       "RED BALL"
+      ]
+     },
+     {
+      "marker": 4,
+      "frontline": [
+       "TRENCHER"
+      ],
+      "rear": [
+       "REDLEG"
+      ]
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-108",
+     "EFF-109",
+     "CAP-115"
+    ],
+    "main": [
+     "CAP-201",
+     "CAP-207",
+     "CAP-101",
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "label": "^Done deploying"
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "label": "^Done arranging"
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "label": "^Hold position"
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "label": "^Pass"
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "label": "^Pass"
+    },
+    {
+     "kind": "ready",
+     "round": 1,
+     "label": "^No more repairs"
+    },
+    {
+     "kind": "discard",
+     "round": 2,
+     "label": "^Keep the rest"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "deploy",
+     "round": 2,
+     "lesson": "Command",
+     "title": "Upgrade the tank",
+     "card": "CAP-201",
+     "label": "^Upgrade JUGGERNAUT to CATAPHRACT",
+     "pages": [
+      "{CAP-201} is a Generation II M2 card. Its Upgrades From line asks for a Generation I M2 LAND card, and {CAP-101} is one.",
+      "{CAP-201} costs 5 and {CAP-101} cost 4, so you pay 1 Supply, and 1 Lift. {CAP-201} takes {CAP-101}'s place, and the 2 damage is gone."
+     ],
+     "do": "Tap {CAP-201} in your hand, then UPGRADE…, then {CAP-101} on the table."
+    },
+    {
+     "kind": "deploy",
+     "round": 2,
+     "lesson": "Command",
+     "title": "Upgrade the convoy",
+     "card": "CAP-207",
+     "label": "^Upgrade RED BALL to ARMING STATION",
+     "pages": [
+      "{CAP-207} is a Generation II Sustainment card. It goes onto {CAP-113}, Generation I, for 3 minus 2: 1 Supply, and 1 Lift."
+     ],
+     "do": "Tap {CAP-207} in your hand, then UPGRADE…, then {CAP-113} on the table."
+    },
+    {
+     "kind": "deploy",
+     "round": 2,
+     "lesson": "Command",
+     "title": "Done deploying",
+     "label": "^Done deploying",
+     "pages": [
+      "Two upgrades cost 2 Supply and 2 Lift in all: your Supply is down from 25 to 23. Both new cards kept their places in your rows."
+     ],
+     "do": "Tap Done deploying."
+    }
+   ],
+   "bot_moves": [
+    {
+     "round": 1,
+     "kind": "action",
+     "card": "CAP-103",
+     "dst": "CAP-101"
+    }
+   ],
+   "deal": {},
+   "briefing": {
+    "lesson": "Upgrades",
+    "pages": [
+     "Last round the enemy's {CAP-103} hit your {CAP-101} for 2 damage. Now it is your Command phase, and you hold two Generation II cards.",
+     "Units modernize in steps that people, training and support can absorb. An upgrade is one such step: a formation fields newer equipment where it stands.",
+     "An upgrade puts a card of the next Generation onto a card in play that its Upgrades From line names. You pay only the difference, and 1 Lift."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "You modernized two cards where they stood, for 2 Supply. The rule: an upgrade costs 1 Lift and the difference in cost, keeps the card's place and clears its damage."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You.",
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: JUGGERNAUT, VELITES. Rear Area: RED BALL.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER. Rear Area: REDLEG.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns.",
+      "You pass.",
+      "The bot's REDLEG attacks Your JUGGERNAUT.",
+      "JUGGERNAUT is suppressed (exhausted).",
+      "JUGGERNAUT takes 2 damage (2 of 4).",
+      "You pass.",
+      "The bot passes.",
+      "Round 1. Sustainment, step 1: Replenish.",
+      "You: ISR 4 to 6, Supply 25 to 25; The bot: ISR 3 to 5, Supply 25 to 25. Bases ready.",
+      "Round 1. Sustainment, step 2: Ready, You.",
+      "Round 1. Sustainment, step 3: Recover, You.",
+      "You: no damage removed.",
+      "Round 1. Sustainment, step 2: Ready, The bot.",
+      "Round 1. Sustainment, step 3: Recover, The bot.",
+      "The bot: no damage removed.",
+      "Round 1. Assessment, step 1: Frontline contest.",
+      "Round 1. Assessment, step 2: The centre.",
+      "Round 1. Assessment, step 3: Concepts and Conditions.",
+      "Nothing happened: no Concept or Condition worked at this Assessment.",
+      "Round 1. Assessment, step 4: The cost of war.",
+      "The cost of war: each side loses 1 Homefront (You 19, The bot 19).",
+      "Round 1. Assessment, step 5: Check for the end.",
+      "No win condition met; play goes on.",
+      "--- Round 2. The bot is the Active Player. ---",
+      "Round 2. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 0.",
+      "Round 2. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 0.",
+      "Round 2. Command, step 2: Reveal, The bot.",
+      "Round 2. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 2. Command, step 2: Reveal, You.",
+      "Round 2. Command, step 3: Deploy and upgrade, You."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "deploy",
+     "round": 2,
+     "chose": "Upgrade JUGGERNAUT to CATAPHRACT (pay 1 Supply, 1 Lift)",
+     "then_answered_for_you": [],
+     "log": [
+      "You upgrade to CATAPHRACT."
+     ],
+     "table": {
+      "you": [
+       "CATAPHRACT (F)",
+       "VELITES (F)",
+       "RED BALL (R)"
+      ],
+      "bot": [
+       "TRENCHER (F)",
+       "REDLEG (R, exhausted)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 24,
+      "isr": 6
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     }
+    },
+    {
+     "step": 2,
+     "kind": "deploy",
+     "round": 2,
+     "chose": "Upgrade RED BALL to ARMING STATION (pay 1 Supply, 1 Lift)",
+     "then_answered_for_you": [],
+     "log": [
+      "You upgrade to ARMING STATION."
+     ],
+     "table": {
+      "you": [
+       "CATAPHRACT (F)",
+       "VELITES (F)",
+       "ARMING STATION (R)"
+      ],
+      "bot": [
+       "TRENCHER (F)",
+       "REDLEG (R, exhausted)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 23,
+      "isr": 6
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     }
+    },
+    {
+     "step": 3,
+     "kind": "deploy",
+     "round": 2,
+     "chose": "Done deploying",
+     "then_answered_for_you": [],
+     "log": [
+      "Round 2. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER. Rear Area: REDLEG.",
+      "Round 2. Command, step 5: Move, The bot.",
+      "Round 2. Command, step 4: Arrange, You."
+     ],
+     "table": {
+      "you": [
+       "CATAPHRACT (F)",
+       "VELITES (F)",
+       "ARMING STATION (R)"
+      ],
+      "bot": [
+       "TRENCHER (F)",
+       "REDLEG (R, exhausted)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 23,
+      "isr": 6
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "reactions",
+   "title": "Reactions",
+   "idea": "Each action may draw one Reaction from the other side: the enemy answers your attack, and you answer the enemy's.",
+   "standard": {
+    "text": "Your VELITES survives a hit that would have destroyed it, because SHIELDWALL's COVER answered the attack.",
+    "check": [
+     {
+      "side": "you",
+      "card": "VELITES",
+      "on_table": 1
+     },
+     {
+      "side": "bot",
+      "card": "FINAL PROTECTIVE FIRES",
+      "in_pile": "discard",
+      "count": 1
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 in Contact from a set table: your JUGGERNAUT, VELITES and SHIELDWALL in the Frontline; the enemy VELITES in its Frontline and REDLEG in its Rear Area, FINAL PROTECTIVE FIRES in its hand. Your Command phase is answered for you. The bot plays two scripted moves: FINAL PROTECTIVE FIRES as its Reaction to your attack, and REDLEG’s attack on your VELITES; otherwise it holds back.",
+   "game": {
+    "seed": 1103,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 3,
+      "frontline": [
+       "JUGGERNAUT",
+       "VELITES",
+       "SHIELDWALL"
+      ],
+      "rear": []
+     },
+     {
+      "marker": 3,
+      "frontline": [
+       "VELITES"
+      ],
+      "rear": [
+       "REDLEG"
+      ]
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ],
+    "main": [
+     "CAP-101",
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "EFF-112",
+     "CAP-117",
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "label": "^Done deploying"
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "label": "^Done arranging"
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "label": "^Hold position"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Attack into a Reaction",
+     "card": "CAP-101",
+     "dst": "CAP-102",
+     "pages": [
+      "{CAP-101}'s ATK 4 minus the enemy {CAP-102}'s Survivability 1 is 3: its Durability. One attack destroys it.",
+      "The enemy may answer your attack with one Reaction. Defenders keep fire ready for just this moment. Attack, and watch."
+     ],
+     "do": "Tap {CAP-101} on the table, then ATTACK…, then the ringed enemy {CAP-102}. Then FIRE."
+    },
+    {
+     "kind": "reaction",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Answer with cover",
+     "card": "CAP-106",
+     "label": "^SHIELDWALL",
+     "pages": [
+      "The enemy answered with {EFF-112}: 3 damage to {CAP-101}. Then its {CAP-103} attacked your {CAP-102}: ATK 4 minus 1 is 3, your {CAP-102}'s Durability. Now you answer.",
+      "{CAP-106}'s REACTION, COVER 1, gives the target +1 Survivability: 4 minus 2 is 2, and your {CAP-102} survives. Using it exhausts {CAP-106}."
+     ],
+     "do": "Tap the button that reads {CAP-106}: give the target +1 Survivability."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "One answer each",
+     "label": "^Pass$",
+     "pages": [
+      "Your {CAP-102} has 2 damage of 3, and lives. The enemy could not answer your cover: no one may react to a Reaction.",
+      "{CAP-103}'s SUPPRESS also exhausted your {CAP-102}: it is turned sideways until it is readied."
+     ],
+     "do": "Tap Pass."
+    }
+   ],
+   "bot_moves": [
+    {
+     "round": 1,
+     "kind": "reaction",
+     "label": "^Yes, fire FINAL PROTECTIVE FIRES"
+    },
+    {
+     "round": 1,
+     "kind": "action",
+     "card": "CAP-103",
+     "dst": "CAP-102"
+    }
+   ],
+   "deal": {},
+   "briefing": {
+    "lesson": "Reactions",
+    "pages": [
+     "Each action may draw one Reaction from the other side: a REACTION line on a card in play, or a Reaction card from the hand. Today the enemy answers you, then you answer it.",
+     "In doctrine, wargaming runs action, reaction and counteraction: every move meets an answer. A commander plans for the enemy's answer, and has one ready for its next move."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "You met the enemy's Reaction, then answered its attack with your own. The rule: each action may draw one Reaction from the other side, and no one may react to a Reaction."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You.",
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: JUGGERNAUT, VELITES, SHIELDWALL. Rear Area: none.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: VELITES. Rear Area: REDLEG.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "action",
+     "round": 1,
+     "chose": "Attack VELITES with JUGGERNAUT (ATK 4, costs 2 ISR, should do 3 damage)",
+     "then_answered_for_you": [],
+     "log": [
+      "Your JUGGERNAUT attacks The bot's VELITES.",
+      "VELITES takes 3 damage (3 of 3).",
+      "The bot's VELITES is destroyed.",
+      "The bot loses 1 Homefront (VELITES lost) (now 19).",
+      "The bot fires FINAL PROTECTIVE FIRES: JUGGERNAUT takes 3 damage.",
+      "The bot's REDLEG attacks Your VELITES.",
+      "VELITES is suppressed (exhausted)."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, 3/4 damage, exhausted)",
+       "VELITES (F, exhausted)",
+       "SHIELDWALL (F)"
+      ],
+      "bot": [
+       "REDLEG (R, exhausted)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 2
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 24,
+      "isr": 1
+     }
+    },
+    {
+     "step": 2,
+     "kind": "reaction",
+     "round": 1,
+     "chose": "SHIELDWALL: give the target +1 Survivability",
+     "then_answered_for_you": [],
+     "log": [
+      "Your SHIELDWALL covers the target: +1 Survivability.",
+      "VELITES takes 2 damage (2 of 3)."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, 3/4 damage, exhausted)",
+       "VELITES (F, 2/3 damage, exhausted)",
+       "SHIELDWALL (F, exhausted)"
+      ],
+      "bot": [
+       "REDLEG (R, exhausted)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 2
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 24,
+      "isr": 1
+     }
+    },
+    {
+     "step": 3,
+     "kind": "action",
+     "round": 1,
+     "chose": "Pass",
+     "then_answered_for_you": [],
+     "log": [
+      "You pass.",
+      "The bot passes.",
+      "Round 1. Sustainment, step 1: Replenish.",
+      "You: ISR 2 to 4, Supply 25 to 25; The bot: ISR 1 to 4, Supply 24 to 25. Bases ready.",
+      "Round 1. Sustainment, step 2: Ready, You."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, 3/4 damage)",
+       "VELITES (F, 2/3 damage, exhausted)",
+       "SHIELDWALL (F, exhausted)"
+      ],
+      "bot": [
+       "REDLEG (R, exhausted)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "devastation",
+   "title": "Devastation",
+   "idea": "Devastate both enemy Bases, the Staging Base first, and you win by Devastation at Assessment.",
+   "standard": {
+    "text": "You win by Devastation: both enemy Bases destroyed.",
+    "check": [
+     {
+      "winner": "you",
+      "how_starts": "Devastation"
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 in Contact from a set table: your JUGGERNAUT in the Frontline, STEEL RAIN and REDLEG in the Rear Area; the enemy has no cards on the table, 4 damage on its Hub SITE MERIDIAN (of 8) and 3 on its Staging Base OUTPOST LANTERN (of 6), set by the scenario. Your Command phase is answered for you. The bot holds back.",
+   "game": {
+    "seed": 1104,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 3,
+      "frontline": [
+       "JUGGERNAUT"
+      ],
+      "rear": [
+       "STEEL RAIN",
+       "REDLEG"
+      ]
+     },
+     {
+      "marker": 3,
+      "frontline": [],
+      "rear": [],
+      "bases": [
+       {
+        "damage": 4
+       },
+       {
+        "damage": 3
+       }
+      ]
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ],
+    "main": [
+     "CAP-101",
+     "CAP-102",
+     "CAP-108",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-117",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-102"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "label": "^Done deploying"
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "label": "^Done arranging"
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "label": "^Hold position"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "The Staging Base first",
+     "card": "CAP-101",
+     "dst": "BASE",
+     "label": "OUTPOST LANTERN with JUGGERNAUT with support from REDLEG",
+     "pages": [
+      "Strike the Staging Base, OUTPOST LANTERN, first: Survivability 1, Durability 6, with 3 damage on it already. While it stands, the Hub's Survivability is 4.",
+      "{CAP-101} with {CAP-103}'s FIRE SUPPORT 2: ATK 6 minus 1 is 5. Its 3 damage plus 5 passes its Durability 6: devastated."
+     ],
+     "do": "Tap {CAP-101} on the table, then ATTACK…, then the ringed OUTPOST LANTERN. {CAP-103} already backs it: tap FIRE."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Strike the Hub",
+     "card": "CAP-104",
+     "dst": "BASE",
+     "label": "MERIDIAN with STEEL RAIN",
+     "pages": [
+      "OUTPOST LANTERN is devastated: the enemy lost 3 Homefront and got an emergency surge of 3 ISR. Its Hub, SITE MERIDIAN, stands alone: Survivability 2, not 4.",
+      "{CAP-104} fires from your Rear Area. Its rockets get +2 ATK against a Base: ATK 6 minus 2 is 4. SITE MERIDIAN has 4 damage of 8: this finishes it."
+     ],
+     "do": "Tap {CAP-104}, then Attack…, then the ringed SITE MERIDIAN. Then FIRE."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Let Assessment decide",
+     "label": "^Pass$",
+     "pages": [
+      "Both enemy Bases are devastated. The win is checked at Assessment, at the end of the round, so play the round out."
+     ],
+     "do": "Tap Pass."
+    },
+    {
+     "kind": "ready_select",
+     "round": 1,
+     "lesson": "Sustainment",
+     "title": "Nothing to ready",
+     "label": "^Done readying",
+     "pages": [
+      "{CAP-101} readied free. There is no need to spend Supply on the others: this round's Assessment ends the battle."
+     ],
+     "do": "Tap Done readying."
+    }
+   ],
+   "bot_moves": [],
+   "deal": {},
+   "briefing": {
+    "lesson": "Devastation",
+    "pages": [
+     "The enemy has no cards on the table, and both its Bases are already damaged. Devastate both Bases and you win by Devastation.",
+     "Rear areas are vulnerable and essential, so deep operations strike them. A force that loses its bases loses the means to sustain the fight.",
+     "With no cards in the enemy Frontline, nothing screens its Bases. Damage to a Base is ATK minus its Survivability; at its Durability, it is devastated."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The battle is over. Play the drill again, or go back to the AIT list."
+   },
+   "end": {
+    "win": {
+     "title": "Victory: drill complete",
+     "pages": [
+      "Both enemy Bases devastated: you win by Devastation. The rule: at Assessment, if every enemy Base is devastated, you win. Each devastated Base also cost the enemy 3 Homefront."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You.",
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: JUGGERNAUT. Rear Area: STEEL RAIN, REDLEG.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: none. Rear Area: none.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "action",
+     "round": 1,
+     "chose": "Attack the Base OUTPOST LANTERN with JUGGERNAUT with support from REDLEG (ATK 6, costs 2 ISR, should do 5 damage)",
+     "then_answered_for_you": [],
+     "log": [
+      "Your JUGGERNAUT attacks The bot's the Base OUTPOST LANTERN with support from REDLEG.",
+      "The bot's OUTPOST LANTERN takes 5 damage (6 of 6).",
+      "The bot's OUTPOST LANTERN is devastated and falls back to degraded operations.",
+      "The bot gets an emergency surge: +3 ISR.",
+      "The bot loses 3 Homefront (OUTPOST LANTERN devastated) (now 17).",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, exhausted)",
+       "STEEL RAIN (R)",
+       "REDLEG (R, exhausted)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 2
+     },
+     "bot": {
+      "hf": 17,
+      "supply": 20,
+      "isr": 7
+     }
+    },
+    {
+     "step": 2,
+     "kind": "action",
+     "round": 1,
+     "chose": "Attack the Base SITE MERIDIAN with STEEL RAIN (ATK 6, costs 1 ISR, should do 4 damage)",
+     "then_answered_for_you": [],
+     "log": [
+      "Your STEEL RAIN attacks The bot's the Base SITE MERIDIAN.",
+      "The bot's SITE MERIDIAN takes 4 damage (8 of 8).",
+      "The bot's SITE MERIDIAN is devastated and falls back to degraded operations.",
+      "The bot gets an emergency surge: +3 ISR.",
+      "The bot loses 3 Homefront (SITE MERIDIAN devastated) (now 14).",
+      "Devastation: the game will be decided at Assessment.",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F, exhausted)",
+       "STEEL RAIN (R, exhausted)",
+       "REDLEG (R, exhausted)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 1
+     },
+     "bot": {
+      "hf": 14,
+      "supply": 10,
+      "isr": 10
+     }
+    },
+    {
+     "step": 3,
+     "kind": "action",
+     "round": 1,
+     "chose": "Pass",
+     "then_answered_for_you": [],
+     "log": [
+      "You pass.",
+      "Round 1. Sustainment, step 1: Replenish.",
+      "You: ISR 1 to 3, Supply 25 to 25; The bot: ISR 10 to 10, Supply 10 to 10. Bases ready.",
+      "Round 1. Sustainment, step 2: Ready, You."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "STEEL RAIN (R, exhausted)",
+       "REDLEG (R, exhausted)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 14,
+      "supply": 10,
+      "isr": 10
+     }
+    },
+    {
+     "step": 4,
+     "kind": "ready_select",
+     "round": 1,
+     "chose": "Done readying",
+     "then_answered_for_you": [],
+     "log": [
+      "Round 1. Sustainment, step 3: Recover, You.",
+      "You: no damage removed.",
+      "Round 1. Sustainment, step 2: Ready, The bot.",
+      "Round 1. Sustainment, step 3: Recover, The bot.",
+      "The bot: no damage removed.",
+      "Round 1. Assessment, step 1: Frontline contest.",
+      "Frontline contest: You 1, The bot 0.",
+      "You win the contest. The bot retreats 2 Zones.",
+      "The bot loses 1 Homefront (lost the Frontline contest) (now 13).",
+      "Round 1. Assessment, step 2: The centre.",
+      "The bot loses 1 Homefront: only Your Force Marker has reached the center.",
+      "The bot reaches Homefront 12 or less: mobilization, +2 ISR and +2 Supply.",
+      "Round 1. Assessment, step 3: Concepts and Conditions.",
+      "Nothing happened: no Concept or Condition worked at this Assessment.",
+      "Round 1. Assessment, step 4: The cost of war.",
+      "The cost of war: each side loses 1 Homefront (You 19, The bot 11).",
+      "Round 1. Assessment, step 5: Check for the end.",
+      "You met Devastation; The bot met no win condition. You win. Devastation: a decisive victory; both Bases devastated.",
+      "Game over: You win. Devastation: a decisive victory; both Bases devastated (You met Devastation; The bot met no win condition)"
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "STEEL RAIN (R, exhausted)",
+       "REDLEG (R, exhausted)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 11,
+      "supply": 10,
+      "isr": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "A Plan on your Mission Track",
+   "idea": "A Plan waits on your Mission Track for its Timer and resolves at H-Hour; a PULSE, exhausting a Base, is part of AIR ASSAULT's cost.",
+   "standard": {
+    "text": "AIR ASSAULT has resolved: JUGGERNAUT and VELITES deployed from your hand at H-Hour for no Lift and no Supply.",
+    "check": [
+     {
+      "side": "you",
+      "card": "JUGGERNAUT",
+      "on_table": 1
+     },
+     {
+      "side": "you",
+      "card": "VELITES",
+      "on_table": 1
+     },
+     {
+      "side": "you",
+      "track_lacks": "AIR ASSAULT"
+     },
+     {
+      "side": "you",
+      "card": "AIR ASSAULT",
+      "in_pile": "discard",
+      "count": 1
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 from a set table, the Force Markers 2 Zones apart: your PELTAST in the Frontline, the enemy TRENCHER in its Frontline; AIR ASSAULT, JUGGERNAUT and VELITES in your hand. Your round 1 Command is answered for you, and in round 2 you keep your hand, your rows and your position without being asked. The bot holds back.",
+   "game": {
+    "seed": 1105,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 2,
+      "frontline": [
+       "PELTAST"
+      ],
+      "rear": []
+     },
+     {
+      "marker": 4,
+      "frontline": [
+       "TRENCHER"
+      ],
+      "rear": []
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-101",
+     "CAP-102",
+     "CAP-108",
+     "CAP-113"
+    ],
+    "main": [
+     "EFF-201",
+     "CAP-108",
+     "CAP-115",
+     "CAP-113",
+     "EFF-109",
+     "CAP-102",
+     "CAP-101"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-117",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-102"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "label": "^Done deploying"
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "label": "^Done arranging"
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "label": "^Hold position"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Launch the Plan",
+     "card": "EFF-201",
+     "label": "^Start AIR ASSAULT",
+     "pages": [
+      "{EFF-201} is a Plan. It costs 2 Supply and 1 ISR, then waits on your Mission Track for its Timer: 1 round. It resolves at H-Hour.",
+      "Its PULSE is part of the cost: exhaust a Ready Base with AIR access. Your Staging Base, FIREBASE ANVIL, has it."
+     ],
+     "do": "Tap {EFF-201}, then Play to Mission Track."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Let it wait",
+     "label": "^Pass$",
+     "pages": [
+      "A card placed on the track in Operations waits until next round. {EFF-201} resolves when round 2's Operations begin.",
+      "Next the coach plays a few moves for you, so the step count jumps: you keep your hand, your rows and your position. None of them is this drill's lesson."
+     ],
+     "do": "Tap Pass."
+    },
+    {
+     "kind": "discard",
+     "round": 2,
+     "auto": 1,
+     "label": "^Keep the rest",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "deploy",
+     "round": 2,
+     "lesson": "Command",
+     "title": "Hold them back",
+     "label": "^Done deploying",
+     "pages": [
+      "Deploying {CAP-101} and {CAP-102} now would cost Supply and Lift. At H-Hour, {EFF-201} deploys up to 2 cards from your hand for 0 Lift and 0 Supply.",
+      "Then the coach keeps your rows and your position for you, and Operations begin."
+     ],
+     "do": "Keep both in your hand: tap Done deploying."
+    },
+    {
+     "kind": "arrange",
+     "round": 2,
+     "auto": 1,
+     "label": "^Done arranging",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "maneuver",
+     "round": 2,
+     "auto": 1,
+     "label": "^Hold position",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "air_assault",
+     "round": 2,
+     "lesson": "Operations",
+     "title": "H-Hour",
+     "label": "^Air-assault JUGGERNAUT",
+     "pages": [
+      "Operations start with the Mission Track. {EFF-201} reaches H-Hour and resolves. No one may react to a card at H-Hour."
+     ],
+     "do": "Tap {CAP-101} in your hand, then AIR ASSAULT."
+    },
+    {
+     "kind": "air_assault",
+     "round": 2,
+     "lesson": "Operations",
+     "title": "Choose its row",
+     "label": "^Frontline$",
+     "pages": [
+      "Send {CAP-101} to the Frontline, where the fighting is."
+     ],
+     "do": "Tap Frontline."
+    },
+    {
+     "kind": "air_assault",
+     "round": 2,
+     "lesson": "Operations",
+     "title": "The second card",
+     "label": "^Air-assault VELITES",
+     "pages": [
+      "{EFF-201} deploys up to 2 cards. Now {CAP-102}."
+     ],
+     "do": "Tap {CAP-102} in your hand, then AIR ASSAULT."
+    },
+    {
+     "kind": "air_assault",
+     "round": 2,
+     "lesson": "Operations",
+     "title": "Into the line",
+     "label": "^Frontline$",
+     "pages": [
+      "{CAP-102} to the Frontline too. Then {EFF-201} moves your Force Marker 1 Zone forward."
+     ],
+     "do": "Tap Frontline."
+    }
+   ],
+   "bot_moves": [],
+   "deal": {},
+   "briefing": {
+    "lesson": "A Plan on your Mission Track",
+    "pages": [
+     "The enemy is 2 Zones away. In your hand: {EFF-201}, {CAP-101} and {CAP-102}. Today your armor and infantry arrive by air, on a timeline you set.",
+     "Synchronization arranges actions in time, space and purpose. A Plan is an action set to a timeline: launched now, landing when you planned it.",
+     "A Plan is an Effect that waits on your Mission Track for its Timer, then resolves at H-Hour."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "You launched a Plan, let it wait its Timer, and landed two cards at H-Hour for no Lift and no Supply. The rule: a Plan waits on your track and resolves at H-Hour; its Pulse is part of its cost."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You.",
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: PELTAST. Rear Area: none.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER. Rear Area: none.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "action",
+     "round": 1,
+     "chose": "Start AIR ASSAULT (2 Supply + 1 ISR, waits 1 round): PULSE: Exhaust Ready [AIR] Base.",
+     "then_answered_for_you": [],
+     "log": [
+      "You fire a Joint Pulse from FIREBASE ANVIL.",
+      "You play AIR ASSAULT.",
+      "You put AIR ASSAULT on the Mission Track (1 round).",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "PELTAST (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 23,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 2,
+     "kind": "action",
+     "round": 1,
+     "chose": "Pass",
+     "then_answered_for_you": [
+      3
+     ],
+     "log": [
+      "You pass.",
+      "Round 1. Sustainment, step 1: Replenish.",
+      "You: ISR 3 to 5, Supply 23 to 25; The bot: ISR 4 to 6, Supply 25 to 25. Bases ready.",
+      "Round 1. Sustainment, step 2: Ready, You.",
+      "Round 1. Sustainment, step 3: Recover, You.",
+      "You: no damage removed.",
+      "Round 1. Sustainment, step 2: Ready, The bot.",
+      "Round 1. Sustainment, step 3: Recover, The bot.",
+      "The bot: no damage removed.",
+      "Round 1. Assessment, step 1: Frontline contest.",
+      "Round 1. Assessment, step 2: The centre.",
+      "Round 1. Assessment, step 3: Concepts and Conditions.",
+      "Nothing happened: no Concept or Condition worked at this Assessment.",
+      "Round 1. Assessment, step 4: The cost of war.",
+      "The cost of war: each side loses 1 Homefront (You 19, The bot 19).",
+      "Round 1. Assessment, step 5: Check for the end.",
+      "No win condition met; play goes on.",
+      "--- Round 2. The bot is the Active Player. ---",
+      "Round 2. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 0.",
+      "Round 2. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 1.",
+      "Round 2. Command, step 2: Reveal, The bot.",
+      "Round 2. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 2. Command, step 2: Reveal, You.",
+      "Round 2. Command, step 3: Deploy and upgrade, You."
+     ],
+     "table": {
+      "you": [
+       "PELTAST (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 4,
+     "kind": "deploy",
+     "round": 2,
+     "chose": "Done deploying",
+     "then_answered_for_you": [
+      5,
+      6
+     ],
+     "log": [
+      "Round 2. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER. Rear Area: none.",
+      "Round 2. Command, step 5: Move, The bot.",
+      "Round 2. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: PELTAST. Rear Area: none.",
+      "Round 2. Command, step 5: Move, You.",
+      "Round 2. Operations, step 1: Mission Track first.",
+      "H-Hour: Your AIR ASSAULT resolves."
+     ],
+     "table": {
+      "you": [
+       "PELTAST (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 7,
+     "kind": "air_assault",
+     "round": 2,
+     "chose": "Air-assault JUGGERNAUT",
+     "then_answered_for_you": [],
+     "log": [],
+     "table": {
+      "you": [
+       "PELTAST (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 8,
+     "kind": "air_assault",
+     "round": 2,
+     "chose": "Frontline",
+     "then_answered_for_you": [],
+     "log": [],
+     "table": {
+      "you": [
+       "PELTAST (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 9,
+     "kind": "air_assault",
+     "round": 2,
+     "chose": "Air-assault VELITES",
+     "then_answered_for_you": [],
+     "log": [],
+     "table": {
+      "you": [
+       "PELTAST (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 10,
+     "kind": "air_assault",
+     "round": 2,
+     "chose": "Frontline",
+     "then_answered_for_you": [],
+     "log": [
+      "You air-assault JUGGERNAUT into play.",
+      "You air-assault VELITES into play.",
+      "Round 2. Operations, step 2: Then take turns.",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "PELTAST (F)",
+       "JUGGERNAUT (F)",
+       "VELITES (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_limit",
+   "title": "A full table",
+   "idea": "Each side may hold 10 cards on the table; to deploy another, withdraw one in Command first.",
+   "standard": {
+    "text": "JUGGERNAUT is on the table in place of the withdrawn GREY KITE, and the table still holds 10 cards.",
+    "check": [
+     {
+      "side": "you",
+      "card": "JUGGERNAUT",
+      "on_table": 1
+     },
+     {
+      "side": "you",
+      "card": "GREY KITE",
+      "on_table": 0
+     },
+     {
+      "side": "you",
+      "table_count": 10
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 from a set table with 10 of your cards on it (4 in the Frontline, 6 in the Rear Area), the Force Markers 2 Zones apart. The lesson starts at your first deploy; the bot holds back. A card the scenario placed was never paid for, so withdrawing GREY KITE gives no Supply back (the engine: “1 Lift; no Homefront loss”); the coach must not promise a refund here.",
+   "game": {
+    "seed": 1106,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 2,
+      "frontline": [
+       "VELITES",
+       "VELITES",
+       "PELTAST",
+       "ROUGH RIDER"
+      ],
+      "rear": [
+       "REDLEG",
+       "RED BALL",
+       "LONGKNIFE HQ",
+       "GREY KITE",
+       "ROUGH RIDER",
+       "RED BALL"
+      ]
+     },
+     {
+      "marker": 4,
+      "frontline": [
+       "TRENCHER"
+      ],
+      "rear": []
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-101",
+     "CAP-102",
+     "CAP-108",
+     "EFF-109",
+     "CAP-115"
+    ],
+    "main": [
+     "CAP-108",
+     "CAP-115",
+     "CAP-113",
+     "EFF-109",
+     "CAP-102",
+     "CAP-101"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-117",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-102"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [],
+   "steps": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "lesson": "Command",
+     "title": "The table is full",
+     "card": "CAP-107",
+     "label": "^Withdraw GREY KITE",
+     "pages": [
+      "You have 10 cards on the table: the limit. Face-down cards count; Bases and the Mission Track do not. No card in your hand can be deployed now.",
+      "In Command you may withdraw a Ready card for 1 Lift. A face-up card goes to your discard pile, with half the Supply you paid back. {CAP-107} was never paid for, so nothing comes back."
+     ],
+     "do": "Tap {CAP-107}, then Withdraw to discard pile."
+    },
+    {
+     "kind": "deploy",
+     "round": 1,
+     "lesson": "Command",
+     "title": "Room for one more",
+     "card": "CAP-101",
+     "label": "^Deploy JUGGERNAUT \\(",
+     "pages": [
+      "With 9 cards on the table there is room for one. {CAP-101} costs 4 Supply and 1 Lift.",
+      "A card you withdraw cannot come back onto the table this round."
+     ],
+     "do": "Tap {CAP-101} in your hand, then Deploy."
+    },
+    {
+     "kind": "deploy",
+     "round": 1,
+     "lesson": "Command",
+     "title": "Done deploying",
+     "label": "^Done deploying",
+     "pages": [
+      "10 cards on the table again: {CAP-101} in, {CAP-107} out. Your Supply is down from 25 to 21."
+     ],
+     "do": "Tap Done deploying."
+    }
+   ],
+   "bot_moves": [],
+   "deal": {},
+   "briefing": {
+    "lesson": "A full table",
+    "pages": [
+     "Your force has 10 cards on the table. In the campaign, that is the most each side may hold. You want {CAP-101} in, so a card must come out.",
+     "Economy of force is allocating minimum essential combat power to secondary efforts, so the most goes to the main effort. A full table makes you choose what earns its place, and what goes back."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "You made room by sending a card back. The rule: each side may hold 10 cards on the table; in Command, withdraw a Ready card for 1 Lift to make room."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "deploy",
+     "round": 1,
+     "chose": "Withdraw GREY KITE to the discard pile (1 Lift)",
+     "then_answered_for_you": [],
+     "log": [
+      "You withdraw GREY KITE to the discard pile (1 Lift; no Homefront loss)."
+     ],
+     "table": {
+      "you": [
+       "VELITES (F)",
+       "VELITES (F)",
+       "PELTAST (F)",
+       "ROUGH RIDER (F)",
+       "REDLEG (R)",
+       "RED BALL (R)",
+       "LONGKNIFE HQ (R)",
+       "ROUGH RIDER (R)",
+       "RED BALL (R)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 2,
+     "kind": "deploy",
+     "round": 1,
+     "chose": "Deploy JUGGERNAUT (4 Supply, 1 Lift): Conceal 0 · Surviv 2 · Durab 4 · ATK 4 Close · Ready 1",
+     "then_answered_for_you": [],
+     "log": [
+      "You deploy JUGGERNAUT."
+     ],
+     "table": {
+      "you": [
+       "VELITES (F)",
+       "VELITES (F)",
+       "PELTAST (F)",
+       "ROUGH RIDER (F)",
+       "REDLEG (R)",
+       "RED BALL (R)",
+       "LONGKNIFE HQ (R)",
+       "ROUGH RIDER (R)",
+       "RED BALL (R)",
+       "JUGGERNAUT (R)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 21,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 3,
+     "kind": "deploy",
+     "round": 1,
+     "chose": "Done deploying",
+     "then_answered_for_you": [],
+     "log": [
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You."
+     ],
+     "table": {
+      "you": [
+       "VELITES (F)",
+       "VELITES (F)",
+       "PELTAST (F)",
+       "ROUGH RIDER (F)",
+       "REDLEG (R)",
+       "RED BALL (R)",
+       "LONGKNIFE HQ (R)",
+       "ROUGH RIDER (R)",
+       "RED BALL (R)",
+       "JUGGERNAUT (R)"
+      ],
+      "bot": [
+       "TRENCHER (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 21,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "their_track",
+   "title": "The enemy's waiting card",
+   "idea": "Read the card waiting on the enemy's Mission Track, and cancel it with an Operator at H-Hour.",
+   "standard": {
+    "text": "DEFENSE IN DEPTH is gone from the enemy's Mission Track, cancelled by REAVERS at H-Hour, and SEIZE takes you 2 Zones.",
+    "check": [
+     {
+      "side": "bot",
+      "track_lacks": "DEFENSE IN DEPTH"
+     },
+     {
+      "side": "you",
+      "card": "REAVERS",
+      "in_row": "R"
+     },
+     {
+      "side": "you",
+      "log_has": "^You advance 2 Zones"
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 from a set table, the Force Markers 2 Zones apart: your REAVERS, ROUGH RIDER and VELITES in the Frontline; the enemy TRENCHER and VELITES in its Frontline and DEFENSE IN DEPTH on its Mission Track (the scenario’s track key, Timer 3 so it is still there in round 3). Your round 1 Command is answered for you, and the moves between the lesson’s steps in rounds 2 and 3 (keep your hand, no deploy, rows as they are, pass, no readying) are answered for you. The bot holds back. No Operator strike at a face-down card.",
+   "game": {
+    "seed": 1107,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 2,
+      "frontline": [
+       "REAVERS",
+       "ROUGH RIDER",
+       "VELITES"
+      ],
+      "rear": []
+     },
+     {
+      "marker": 4,
+      "frontline": [
+       "TRENCHER",
+       "VELITES"
+      ],
+      "rear": [],
+      "track": [
+       {
+        "card": "DEFENSE IN DEPTH",
+        "timer": 3
+       }
+      ]
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-101",
+     "CAP-102",
+     "CAP-113",
+     "EFF-109",
+     "CAP-115"
+    ],
+    "main": [
+     "CAP-108",
+     "CAP-115",
+     "CAP-113",
+     "EFF-109",
+     "CAP-102",
+     "CAP-101"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-117",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-102"
+    ],
+    "main": [
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "label": "^Done deploying"
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "label": "^Done arranging"
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "label": "^Hold position"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Read the enemy's track",
+     "card": "CAP-212",
+     "label": "^Send REAVERS to infiltrate",
+     "pages": [
+      "{EFF-103} waits on the enemy's track. While it does, its Frontline cards and Bases get +1 Survivability, and its force has OBSTACLE: your {CAP-108}'s SEIZE does nothing.",
+      "For 1 ISR, {CAP-212} leaves your Frontline for your Mission Track, for 1 round. At H-Hour it strikes, and cancels 1 enemy Mission Track card."
+     ],
+     "do": "Tap {CAP-212}, then Infiltrate. (Or drag it onto the Mission Track.)"
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Let it wait",
+     "label": "^Pass$",
+     "pages": [
+      "{CAP-212} went onto the track in Operations, so it waits until next round.",
+      "Next the coach plays a few moves for you, so the step count jumps: you keep your hand, deploy nothing and keep your rows. None of them is this drill's lesson."
+     ],
+     "do": "Tap Pass."
+    },
+    {
+     "kind": "discard",
+     "round": 2,
+     "auto": 1,
+     "label": "^Keep the rest",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "deploy",
+     "round": 2,
+     "auto": 1,
+     "label": "^Done deploying",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "arrange",
+     "round": 2,
+     "auto": 1,
+     "label": "^Done arranging",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "maneuver",
+     "round": 2,
+     "lesson": "Command",
+     "title": "Blocked",
+     "label": "^Hold position",
+     "pages": [
+      "Look at your moves: no SEIZE. {EFF-103} still waits on the enemy's track, and its OBSTACLE stops your {CAP-108}."
+     ],
+     "do": "Tap Hold position."
+    },
+    {
+     "kind": "target",
+     "round": 2,
+     "lesson": "Operations",
+     "title": "H-Hour: the raid",
+     "label": "^TRENCHER",
+     "pages": [
+      "Operations start with the Mission Track. {CAP-212} reaches H-Hour: choose its target. It deals 3 damage, and cancels {EFF-103}.",
+      "DAMAGE 3 ignores Survivability, so the +1 does not help {CAP-117}. Then the coach plays the rest of round 2 and round 3's first moves for you, up to your Maneuver."
+     ],
+     "do": "Tap the glowing {CAP-117} to choose it."
+    },
+    {
+     "kind": "action",
+     "round": 2,
+     "auto": 1,
+     "label": "^Pass$",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "ready_select",
+     "round": 2,
+     "auto": 1,
+     "label": "^Done readying",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "discard",
+     "round": 3,
+     "auto": 1,
+     "label": "^Keep the rest",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "deploy",
+     "round": 3,
+     "auto": 1,
+     "label": "^Done deploying",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "arrange",
+     "round": 3,
+     "auto": 1,
+     "label": "^Done arranging",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "maneuver",
+     "round": 3,
+     "lesson": "Command",
+     "title": "SEIZE works again",
+     "label": "SEIZE",
+     "pages": [
+      "{EFF-103} is gone, so {CAP-108}'s SEIZE works again: advance 1 extra Zone, 2 in all. That brings you into Contact."
+     ],
+     "do": "Tap Advance 2 Zones (SEIZE)."
+    }
+   ],
+   "bot_moves": [],
+   "deal": {},
+   "briefing": {
+    "lesson": "The enemy's waiting card",
+    "pages": [
+     "Both sides have a Mission Track. The enemy's holds {EFF-103}, a Condition: its lines work while it waits there. Read the enemy's track before you plan.",
+     "Deep operations act out of contact to shape the close fight to come. Your raiders strike now, so your main body can advance later.",
+     "{CAP-212} is an Operator. At H-Hour it deals 3 damage to an enemy Capability anywhere, and cancels 1 enemy Mission Track card."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "You read the enemy's waiting card, cancelled it with a raid, and advanced 2 Zones. The rule: a Condition works only while it waits on the track; CANCEL takes it off."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You.",
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 1. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: REAVERS, ROUGH RIDER, VELITES. Rear Area: none.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER, VELITES. Rear Area: none.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "action",
+     "round": 1,
+     "chose": "Send REAVERS to infiltrate (1 ISR): on the Mission Track for 1 round(s), then deal 3 damage to an enemy LAND card anywhere and cancel 1 enemy Mission Track card",
+     "then_answered_for_you": [],
+     "log": [
+      "You use REAVERS.",
+      "REAVERS slips onto the Mission Track.",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "ROUGH RIDER (F)",
+       "VELITES (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)",
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 3
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     }
+    },
+    {
+     "step": 2,
+     "kind": "action",
+     "round": 1,
+     "chose": "Pass",
+     "then_answered_for_you": [
+      3,
+      4,
+      5
+     ],
+     "log": [
+      "You pass.",
+      "Round 1. Sustainment, step 1: Replenish.",
+      "You: ISR 3 to 5, Supply 25 to 25; The bot: ISR 4 to 6, Supply 25 to 25. Bases ready.",
+      "Round 1. Sustainment, step 2: Ready, You.",
+      "Round 1. Sustainment, step 3: Recover, You.",
+      "You: no damage removed.",
+      "Round 1. Sustainment, step 2: Ready, The bot.",
+      "Round 1. Sustainment, step 3: Recover, The bot.",
+      "The bot: no damage removed.",
+      "Round 1. Assessment, step 1: Frontline contest.",
+      "Round 1. Assessment, step 2: The centre.",
+      "Round 1. Assessment, step 3: Concepts and Conditions.",
+      "Nothing happened: no Concept or Condition worked at this Assessment.",
+      "Round 1. Assessment, step 4: The cost of war.",
+      "The cost of war: each side loses 1 Homefront (You 19, The bot 19).",
+      "Round 1. Assessment, step 5: Check for the end.",
+      "No win condition met; play goes on.",
+      "--- Round 2. The bot is the Active Player. ---",
+      "Round 2. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 0.",
+      "Round 2. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 0.",
+      "Round 2. Command, step 2: Reveal, The bot.",
+      "Round 2. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 2. Command, step 2: Reveal, You.",
+      "Round 2. Command, step 3: Deploy and upgrade, You.",
+      "Round 2. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER, VELITES. Rear Area: none.",
+      "Round 2. Command, step 5: Move, The bot.",
+      "Round 2. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: ROUGH RIDER, VELITES. Rear Area: none.",
+      "Round 2. Command, step 5: Move, You."
+     ],
+     "table": {
+      "you": [
+       "ROUGH RIDER (F)",
+       "VELITES (F)"
+      ],
+      "bot": [
+       "TRENCHER (F)",
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 6,
+     "kind": "maneuver",
+     "round": 2,
+     "chose": "Hold position",
+     "then_answered_for_you": [],
+     "log": [
+      "Round 2. Operations, step 1: Mission Track first.",
+      "H-Hour: Your REAVERS completes its mission."
+     ],
+     "table": {
+      "you": [
+       "ROUGH RIDER (F)",
+       "VELITES (F)",
+       "REAVERS (R, exhausted)"
+      ],
+      "bot": [
+       "TRENCHER (F)",
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 5
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 25,
+      "isr": 6
+     }
+    },
+    {
+     "step": 7,
+     "kind": "target",
+     "round": 2,
+     "chose": "TRENCHER (Frontline, 0 of 4 damage)",
+     "then_answered_for_you": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "log": [
+      "REAVERS strikes TRENCHER for 3 damage.",
+      "REAVERS cancels The bot's DEFENSE IN DEPTH on the Mission Track.",
+      "Round 2. Operations, step 2: Then take turns.",
+      "The bot passes.",
+      "You pass.",
+      "Round 2. Sustainment, step 1: Replenish.",
+      "You: ISR 5 to 7, Supply 25 to 25; The bot: ISR 6 to 8, Supply 25 to 25. Bases ready.",
+      "Round 2. Sustainment, step 2: Ready, You.",
+      "Round 2. Sustainment, step 3: Recover, You.",
+      "You: no damage removed.",
+      "Round 2. Sustainment, step 2: Ready, The bot.",
+      "Round 2. Sustainment, step 3: Recover, The bot.",
+      "The bot: no damage removed.",
+      "Round 2. Assessment, step 1: Frontline contest.",
+      "Round 2. Assessment, step 2: The centre.",
+      "Round 2. Assessment, step 3: Concepts and Conditions.",
+      "Nothing happened: no Concept or Condition worked at this Assessment.",
+      "Round 2. Assessment, step 4: The cost of war.",
+      "The cost of war: each side loses 1 Homefront (You 18, The bot 18).",
+      "Round 2. Assessment, step 5: Check for the end.",
+      "No win condition met; play goes on.",
+      "--- Round 3. You are the Active Player. ---",
+      "Round 3. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 0.",
+      "Round 3. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 0.",
+      "Round 3. Command, step 2: Reveal, You.",
+      "Round 3. Command, step 3: Deploy and upgrade, You.",
+      "Round 3. Command, step 2: Reveal, The bot.",
+      "Round 3. Command, step 3: Deploy and upgrade, The bot.",
+      "Round 3. Command, step 4: Arrange, You.",
+      "You: rows unchanged. Frontline: ROUGH RIDER, VELITES. Rear Area: REAVERS.",
+      "Round 3. Command, step 5: Move, You."
+     ],
+     "table": {
+      "you": [
+       "ROUGH RIDER (F)",
+       "VELITES (F)",
+       "REAVERS (R, exhausted)"
+      ],
+      "bot": [
+       "TRENCHER (F, 3/4 damage)",
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 18,
+      "supply": 25,
+      "isr": 7
+     },
+     "bot": {
+      "hf": 18,
+      "supply": 25,
+      "isr": 8
+     }
+    },
+    {
+     "step": 13,
+     "kind": "maneuver",
+     "round": 3,
+     "chose": "Advance 2 Zones (SEIZE)",
+     "then_answered_for_you": [],
+     "log": [
+      "You advance 2 Zones.",
+      "The forces are in Contact.",
+      "Round 3. Command, step 4: Arrange, The bot.",
+      "The bot: rows unchanged. Frontline: TRENCHER, VELITES. Rear Area: none.",
+      "Round 3. Command, step 5: Move, The bot.",
+      "Round 3. Operations, step 1: Mission Track first.",
+      "Round 3. Operations, step 2: Then take turns."
+     ],
+     "table": {
+      "you": [
+       "ROUGH RIDER (F)",
+       "VELITES (F)",
+       "REAVERS (R, exhausted)"
+      ],
+      "bot": [
+       "TRENCHER (F, 3/4 damage)",
+       "VELITES (F)"
+      ]
+     },
+     "you": {
+      "hf": 18,
+      "supply": 25,
+      "isr": 7
+     },
+     "bot": {
+      "hf": 18,
+      "supply": 25,
+      "isr": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "hidden",
+   "title": "Hidden cards",
+   "idea": "A face-down card costs no Supply to deploy and counts 0 for Frontline Strength until revealed; a face-down Effect is only a decoy: reveal before you strike.",
+   "standard": {
+    "text": "ROUGH RIDER's reveal exposed the decoy, and REDLEG struck the real face-down card, not the decoy.",
+    "check": [
+     {
+      "side": "bot",
+      "card": "COUNTERATTACK",
+      "in_pile": "discard",
+      "count": 1
+     },
+     {
+      "side": "bot",
+      "card": "VELITES",
+      "on_table": 0
+     },
+     {
+      "side": "you",
+      "card": "VELITES",
+      "hidden": true
+     }
+    ]
+   },
+   "about": "Placeholder. Starts in round 1 from a set table, the Force Markers 1 Zone apart: your JUGGERNAUT and ROUGH RIDER in the Frontline, REDLEG in the Rear Area; the enemy has no card on the table and 1 Supply on its Bases (the scenario), so it can deploy only face down. A scenario cannot place a face-down card, so the bot’s two scripted deploys put them there: VELITES face down and COUNTERATTACK face down as a decoy. The reveal is ROUGH RIDER’s ability; no Operator strikes a face-down card. The bot holds back otherwise. The ISR: ROUGH RIDER gains 2 (4 to 6); REDLEG’s attack on the Hidden card costs 3 up front (2 for a Hidden target, 1 beyond Close), as its button says, then 2 more once the card is revealed as VELITES (its Concealment 2): 6 to 1 in all. The log does not name that second charge; the coach should.",
+   "game": {
+    "seed": 1108,
+    "terrain": "OPEN PLAIN",
+    "first": "you"
+   },
+   "scenario": {
+    "first": 0,
+    "sides": [
+     {
+      "marker": 2,
+      "frontline": [
+       "JUGGERNAUT",
+       "ROUGH RIDER"
+      ],
+      "rear": [
+       "REDLEG"
+      ]
+     },
+     {
+      "marker": 3,
+      "frontline": [],
+      "rear": [],
+      "bases": [
+       {
+        "supply": 0
+       },
+       {
+        "supply": 1
+       }
+      ]
+     }
+    ]
+   },
+   "you": {
+    "concept": "SPEARHEAD",
+    "draw": [
+     "CAP-102",
+     "CAP-115",
+     "CAP-113",
+     "EFF-109",
+     "CAP-108"
+    ],
+    "main": [
+     "CAP-108",
+     "CAP-115",
+     "CAP-113",
+     "EFF-109",
+     "CAP-102",
+     "CAP-101"
+    ]
+   },
+   "bot": {
+    "concept": "BULWARK",
+    "draw": [
+     "CAP-102",
+     "CAP-130",
+     "CAP-122",
+     "CAP-117",
+     "CAP-117"
+    ],
+    "main": [
+     "EFF-211",
+     "CAP-102",
+     "CAP-117",
+     "CAP-130",
+     "CAP-122",
+     "CAP-102",
+     "CAP-117"
+    ]
+   },
+   "before": [],
+   "steps": [
+    {
+     "kind": "deploy",
+     "round": 1,
+     "lesson": "Command",
+     "title": "Deploy face down",
+     "card": "CAP-102",
+     "label": "face down as a Hidden card",
+     "pages": [
+      "Any card may be deployed face down for 0 Supply and 1 Lift. It counts 0 for Frontline Strength until revealed. Revealing it costs its Supply, or it comes up Exhausted."
+     ],
+     "do": "Tap {CAP-102} in your hand, then Deploy hidden."
+    },
+    {
+     "kind": "deploy",
+     "round": 1,
+     "lesson": "Command",
+     "title": "Done deploying",
+     "label": "^Done deploying",
+     "pages": [
+      "Now the enemy deploys too. Watch: it puts two cards face down."
+     ],
+     "do": "Tap Done deploying."
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "lesson": "Command",
+     "title": "A Hidden card screens",
+     "label": "^Move Hidden VELITES up",
+     "pages": [
+      "A Hidden card in the Frontline screens your Rear Area like any other card, but counts 0 for Frontline Strength."
+     ],
+     "do": "Tap your face-down {CAP-102}, then Move to Frontline."
+    },
+    {
+     "kind": "arrange",
+     "round": 1,
+     "auto": 1,
+     "label": "^Done arranging",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "maneuver",
+     "round": 1,
+     "auto": 1,
+     "label": "^Hold position",
+     "title": "",
+     "pages": [],
+     "do": ""
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Find out first",
+     "card": "CAP-108",
+     "label": "^Use ROUGH RIDER",
+     "pages": [
+      "Two enemy cards are face down. One may be a decoy: an Effect deployed face down, no unit at all. Attacking a Hidden card costs 2 more ISR.",
+      "{CAP-108}'s ZONE RECONNAISSANCE reveals 1 enemy Hidden card and gains 2 ISR. Look before you spend ISR on a strike."
+     ],
+     "do": "Tap {CAP-108} on the table, then USE ABILITY."
+    },
+    {
+     "kind": "target",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Choose one to reveal",
+     "label": "2 of 2",
+     "pages": [
+      "From here the two look the same. Reveal the right-hand one."
+     ],
+     "do": "Tap the right-hand face-down enemy card."
+    },
+    {
+     "kind": "action",
+     "round": 1,
+     "lesson": "Operations",
+     "title": "Strike the real card",
+     "card": "CAP-103",
+     "label": "^Attack a Hidden card in the Frontline with REDLEG",
+     "pages": [
+      "The card you revealed was a decoy, {EFF-211}, and it is gone. The card still face down is the real one.",
+      "The preview shows 3 ISR COST: 2 for a Hidden target, 1 for a Tactical attack. Once the card is revealed you also pay its Concealment, 2 more: your ISR goes from 6 to 1."
+     ],
+     "do": "Tap {CAP-103}, then Attack…, then the ringed face-down card. Then FIRE."
+    }
+   ],
+   "bot_moves": [
+    {
+     "round": 1,
+     "kind": "deploy",
+     "card": "CAP-102"
+    },
+    {
+     "round": 1,
+     "kind": "deploy",
+     "card": "EFF-211",
+     "label": "decoy"
+    }
+   ],
+   "deal": {},
+   "briefing": {
+    "lesson": "Hidden cards",
+    "pages": [
+     "The enemy is 1 Zone away, with nothing on its table yet. This round you both deploy face down, and one enemy card will be a decoy.",
+     "Military deception deliberately misleads the enemy's decision makers. A face-down card hides what you have; a decoy draws fire and attention away from the real thing.",
+     "A face-down card is Hidden: everyone sees where it is, but only its owner may look at it."
+    ]
+   },
+   "moments": [],
+   "free": {
+    "title": "Your call",
+    "pages": [],
+    "do": "The drill is done. Play it again, or go back to the AIT list."
+   },
+   "end": {
+    "done": {
+     "title": "Drill complete",
+     "pages": [
+      "You found the decoy before you struck, and your fire hit the real card. The rule: a face-down card counts 0 for Frontline Strength until revealed; a face-down Effect is a decoy, discarded when revealed."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "step": 0,
+     "log": [
+      "--- Round 1. You are the Active Player. ---",
+      "Round 1. Command, step 1: Discard and draw, You.",
+      "You: discarded 0; drew 5.",
+      "Round 1. Command, step 1: Discard and draw, The bot.",
+      "The bot: discarded 0; drew 6.",
+      "Round 1. Command, step 2: Reveal, You.",
+      "Round 1. Command, step 3: Deploy and upgrade, You."
+     ]
+    },
+    {
+     "step": 1,
+     "kind": "deploy",
+     "round": 1,
+     "chose": "Deploy VELITES face down as a Hidden card (0 Supply, 1 Lift)",
+     "then_answered_for_you": [],
+     "log": [
+      "You deploy a card face down."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "ROUGH RIDER (F)",
+       "REDLEG (R)",
+       "VELITES (R, face down)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 1,
+      "isr": 4
+     }
+    },
+    {
+     "step": 2,
+     "kind": "deploy",
+     "round": 1,
+     "chose": "Done deploying",
+     "then_answered_for_you": [],
+     "log": [
+      "Round 1. Command, step 2: Reveal, The bot.",
+      "Round 1. Command, step 3: Deploy and upgrade, The bot.",
+      "The bot deploys a card face down.",
+      "The bot deploys a card face down.",
+      "Round 1. Command, step 4: Arrange, You."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "ROUGH RIDER (F)",
+       "REDLEG (R)",
+       "VELITES (R, face down)"
+      ],
+      "bot": [
+       "VELITES (R, face down)",
+       "COUNTERATTACK (R, face down)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 1,
+      "isr": 4
+     }
+    },
+    {
+     "step": 3,
+     "kind": "arrange",
+     "round": 1,
+     "chose": "Move Hidden VELITES up to the Frontline",
+     "then_answered_for_you": [
+      4,
+      5
+     ],
+     "log": [
+      "You: moved up a Hidden card; moved back none. Frontline: JUGGERNAUT, ROUGH RIDER, a Hidden card. Rear Area: REDLEG.",
+      "Round 1. Command, step 5: Move, You.",
+      "Round 1. Command, step 4: Arrange, The bot.",
+      "The bot: moved up a Hidden card, a Hidden card; moved back none. Frontline: a Hidden card, a Hidden card. Rear Area: none.",
+      "Round 1. Command, step 5: Move, The bot.",
+      "Round 1. Operations, step 1: Mission Track first.",
+      "Round 1. Operations, step 2: Then take turns."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "ROUGH RIDER (F)",
+       "REDLEG (R)",
+       "VELITES (F, face down)"
+      ],
+      "bot": [
+       "VELITES (F, face down)",
+       "COUNTERATTACK (F, face down)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 1,
+      "isr": 4
+     }
+    },
+    {
+     "step": 6,
+     "kind": "action",
+     "round": 1,
+     "chose": "Use ROUGH RIDER: reveal 1 enemy Hidden card and gain 2 ISR",
+     "then_answered_for_you": [],
+     "log": [
+      "You use ROUGH RIDER."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "ROUGH RIDER (F, exhausted)",
+       "REDLEG (R)",
+       "VELITES (F, face down)"
+      ],
+      "bot": [
+       "VELITES (F, face down)",
+       "COUNTERATTACK (F, face down)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 4
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 1,
+      "isr": 4
+     }
+    },
+    {
+     "step": 7,
+     "kind": "target",
+     "round": 1,
+     "chose": "Reveal the Hidden card 2 of 2 in the enemy Frontline",
+     "then_answered_for_you": [],
+     "log": [
+      "The bot's Hidden card was a decoy (COUNTERATTACK). It is discarded.",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "ROUGH RIDER (F, exhausted)",
+       "REDLEG (R)",
+       "VELITES (F, face down)"
+      ],
+      "bot": [
+       "VELITES (F, face down)"
+      ]
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 6
+     },
+     "bot": {
+      "hf": 20,
+      "supply": 1,
+      "isr": 4
+     }
+    },
+    {
+     "step": 8,
+     "kind": "action",
+     "round": 1,
+     "chose": "Attack a Hidden card in the Frontline with REDLEG (ATK 4, costs 3 ISR)",
+     "then_answered_for_you": [],
+     "log": [
+      "Your REDLEG attacks The bot's a Hidden card.",
+      "The bot's Hidden card is revealed: VELITES.",
+      "VELITES is suppressed (exhausted).",
+      "VELITES takes 3 damage (3 of 3).",
+      "The bot's VELITES is destroyed.",
+      "The bot loses 1 Homefront (VELITES lost) (now 19).",
+      "The bot passes."
+     ],
+     "table": {
+      "you": [
+       "JUGGERNAUT (F)",
+       "ROUGH RIDER (F, exhausted)",
+       "REDLEG (R, exhausted)",
+       "VELITES (F, face down)"
+      ],
+      "bot": []
+     },
+     "you": {
+      "hf": 20,
+      "supply": 25,
+      "isr": 1
+     },
+     "bot": {
+      "hf": 19,
+      "supply": 1,
+      "isr": 4
+     }
+    }
+   ]
+  }
+ ],
+ "opening": [
+  "AIT, Advanced Individual Training, comes after Basic Training. Each drill is a short battle from a set table, and each teaches one idea the campaign asks of you.",
+  "The drills play the campaign's cards and rules. As in Basic Training, read each note, tap Next, then do what it asks. Only that move works.",
+  "Each drill is short, and you can play any drill again. AIT is offered, not required: the campaign is open to you now."
+ ],
+ "closing": [
+  "That is AIT. Every idea in it is waiting for you in the campaign. Next: OPERATION DESERT ROAD, MISSION 1: THE BERM. Play it on Easy."
+ ],
+ "whats_new": {
+  "date": "2026-11-30",
+  "title": "AIT, after Basic Training",
+  "body": "**TRAINING** now holds **AIT**, Advanced Individual Training: eight short drills after Basic Training, each teaching one idea the campaign asks of you."
+ }
+}

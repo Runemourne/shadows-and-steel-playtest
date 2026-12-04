@@ -1,0 +1,39 @@
+/* Sprint 14, package 5 (U1, ui-frontend, number 94): the units of the table on a phone held upright (html.fb, the frame of number 93).
+   The tokens themselves are drawn on the 3D table (patches_94_units.py); this file styles what lies over them: the corners on a unit that
+   may be chosen (white), on the chosen one (amber, with the word CHOSEN or a tick for a supporter) and on the acting one (two amber
+   corners), the list of units in the bottom band, the attack preview's place and the PICK boxes on the table. */
+#u94c{position:fixed;inset:0;pointer-events:none;z-index:4}
+#u94c .u94k{position:absolute;box-sizing:border-box}
+#u94c .u94k i{position:absolute;width:12px;height:12px;border:0 solid #fff;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+#u94c .u94k i.tl{left:0;top:0;border-top-width:3px;border-left-width:3px}
+#u94c .u94k i.tr{right:0;top:0;border-top-width:3px;border-right-width:3px}
+#u94c .u94k i.bl{left:0;bottom:0;border-bottom-width:3px;border-left-width:3px}
+#u94c .u94k i.br{right:0;bottom:0;border-bottom-width:3px;border-right-width:3px}
+#u94c .u94k.chosen i,#u94c .u94k.act i{border-color:#E8A33C}
+#u94c .u94k.chosen i{width:15px;height:15px;border-width:0}
+#u94c .u94k.chosen i.tl{border-top-width:4px;border-left-width:4px}#u94c .u94k.chosen i.tr{border-top-width:4px;border-right-width:4px}
+#u94c .u94k.chosen i.bl{border-bottom-width:4px;border-left-width:4px}#u94c .u94k.chosen i.br{border-bottom-width:4px;border-right-width:4px}
+#u94c .u94k.chosen{outline:1px solid rgba(232,163,60,.8);outline-offset:-3px}
+#u94c .u94k b{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,50%);padding:0 5px;background:#E8A33C;color:#14110a;font:700 11px/15px var(--f-mono,monospace);letter-spacing:.06em;white-space:nowrap}
+#u94c .u94k b.sup{background:#7FB6D8;font-size:12px}
+/* the list of units in the bottom band (the frame's list place, class fbl) */
+html.fb #prompt .u94l{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+/* X-3 (Sprint 14 X1): while a target is chosen, the list of units stands right under the heading, before the line of help, so a short
+   list is in view without a press on More (the help line follows it and scrolls) */
+html.fb #prompt .pbody:has(.u94l){display:flex;flex-direction:column}
+html.fb #prompt .pbody:has(.u94l)>*{order:3;flex:none}
+html.fb #prompt .pbody:has(.u94l)>.tgh{order:1}html.fb #prompt .pbody:has(.u94l)>.u94l{order:2}
+html.fb #prompt .u94l .u94h{display:none}
+html.fb #prompt .pbody:has(.u94l)>.u94l{margin:1px 0 2px}html.fb #prompt .pbody:has(.u94l)>.tgh{padding-bottom:2px}
+html.fb #prompt .u94l .u94h{flex:0 0 100%;margin:0;font-size:calc(14px * var(--ts,1))}
+html.fb #prompt .u94l button.u94b{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-size:calc(16px * var(--ts,1));letter-spacing:.04em;text-transform:none}
+html.fb #prompt .u94l button.u94b i{font-style:normal;color:#7FB6D8;font-size:13px}
+html.fb #prompt .u94l button.u94b.foe i{color:#D8674E}
+html.fb #prompt .u94l button.u94b small{opacity:.8;font-size:calc(14px * var(--ts,1))}
+html.fb #prompt .u94l button.u94b.on{border-color:#E8A33C;box-shadow:inset 0 0 0 2px #E8A33C}
+/* the attack preview lies over the bottom band, never over your rows, so a supporter can be tapped on the table */
+html.fb #preview{top:auto!important;bottom:0!important;max-height:var(--fbBotH,45vh)!important}
+/* the PICK boxes on the table: 44 by 44 (the one list's row 21) */
+html.fb #picks button.pick{min-width:44px!important;min-height:44px!important}
+/* the old TARGET plates give way to the corners */
+html.fb #tplates{display:none}
