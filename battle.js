@@ -11,7 +11,7 @@ var G = { view: null, latest: null, pend: null, latestPend: null, queue: [], pla
 (function () { try { var st = JSON.parse(localStorage.getItem("ss.sound") || "null"); if (st) { G.volFx = st.fx; G.volMus = st.mus; G.volVox = st.vox == null ? .85 : st.vox; G.muted = !!st.muted; } } catch (e) { } })();
 window.S88_WORDS = {"controls": {"headings": {"keyboard": "KEYBOARD", "mouse": "MOUSE", "touch": "TOUCH"}, "keyboard": [{"does": "Move between controls.", "how": "Tab, Shift+Tab"}, {"does": "Press. On a hand card: read it.", "how": "Enter or Space"}, {"does": "Cancel, close, or go back a screen.", "how": "Esc"}, {"does": "In the reader: the card before or after.", "how": "Left and Right arrows"}, {"does": "Let a card moment go.", "how": "Enter, Space or Esc"}], "mouse": [{"does": "See the whole card.", "how": "Point at a card"}, {"does": "Read it in full.", "how": "Click a card"}, {"does": "Play a card, or move the marker.", "how": "Drag, left button"}, {"does": "Cancel a drag, a preview or a target.", "how": "Right-click"}, {"does": "Read it, if there is nothing to cancel.", "how": "Right-click a card"}, {"does": "See when and how the game ends.", "how": "Click the round, R1/4"}, {"does": "Move your marker there.", "how": "Click a route Zone"}], "touch": [{"does": "Read it in full. A tap never plays it.", "how": "Tap a card"}, {"does": "Play it where it goes.", "how": "Drag a card"}, {"does": "Move it along the route.", "how": "Drag your Force Marker"}, {"does": "Choose it. An attack shows a preview.", "how": "Tap a lit target"}, {"does": "Stop choosing a target.", "how": "Tap the empty table"}, {"does": "The card goes back; nothing is played.", "how": "Let go on your hand"}, {"does": "Cancels the drag; nothing is played.", "how": "A second finger"}, {"does": "Open or tuck your hand (phone).", "how": "Tap the HAND bar"}, {"does": "Reader: the next or last card in play.", "how": "Swipe a card sideways"}, {"does": "Close it.", "how": "Pull its handle down"}, {"does": "Go on. Hold to keep it.", "how": "Tap a card moment"}, {"does": "See when and how the game ends.", "how": "Tap the round, R1/4"}, {"does": "Move your marker there.", "how": "Tap a route Zone"}]}, "settings": {"badges": {"label": "Attack badges", "line": "Shows the attack value on cards on the table when Card faces is Full print.", "tab": "gameplay"}, "captions": {"label": "Captions for radio calls", "line": "Shows each radio call as text, also when the voices are off.", "tab": "accessibility"}, "confirm": {"label": "Ask before moves you cannot take back", "line": "Asks you to confirm before you pass, play a card, use an ability, move the Force Marker or end deployment.", "tab": "gameplay"}, "fx": {"label": "Effects", "line": "How loud the battle's sound effects are.", "tab": "sound"}, "glance": {"label": "Card faces", "line": "How cards show in your hand and on the table. Tap or click any card to read all of it.", "options": {"full": "The printed card, shrunk.", "glance": "Cost, key numbers and ability tags, large."}, "tab": "display"}, "hint": "Saved on this device. Changes apply at once.", "moments": {"label": "Card moments", "line": "A card shows large when it is played, used, reacts or goes off at H-Hour. Tap to go on; hold to keep it.", "options": {"quick": "About 1.5 s each at 1\u00d7 speed.", "read": "About 1 s for every 3 words (2 to 15 s at 1\u00d7).", "tap": "It stays until you tap."}, "tab": "gameplay"}, "motion": {"label": "Reduced motion", "line": "Stills the screen effects and skips the opening film. Follows your device unless you choose.", "tab": "display"}, "music": {"label": "Music", "line": "How loud the music is.", "tab": "sound"}, "mute": {"label": "Mute everything", "line": "Silences all effects, music and radio voices.", "tab": "sound"}, "opening": {"label": "Opening film", "line": "Plays before the Main Menu each time the game opens. Skip or Esc goes straight to the menu.", "tab": "display"}, "shake": {"label": "Screen shake", "line": "The screen shakes when fire and blasts land on the table.", "tab": "display"}, "shapes": {"label": "Side markers", "line": "Adds a shape to the side colours: your cards a rectangle, the enemy's a diamond, as on a map.", "tab": "display"}, "speed": {"label": "Speed", "line": "How fast the bot's moves play out.", "tab": "gameplay"}, "steady": {"label": "Steadier touch", "line": "How far a press may wander before it is a drag. Steadier: twice as far (20 px for a finger).", "tab": "accessibility"}, "tabs": {"accessibility": "ACCESSIBILITY", "controls": "CONTROLS", "display": "DISPLAY", "gameplay": "GAMEPLAY", "sound": "SOUND"}, "text": {"label": "Text size", "line": "Sets the size of the words on every screen.", "tab": "display"}, "tips": {"label": "Tips", "line": "First-time tips, and the one-line hints in the prompt.", "tab": "gameplay"}, "tipsAgain": {"label": "First-time tips", "line": "Shows each first-time tip again, as in your first game.", "tab": "gameplay"}, "voices": {"label": "Radio voices", "line": "How loud the radio calls are. Captions can show them as text.", "tab": "sound"}}};   // patches_88_settings.py: docs/plans/sprint13/words/menus_words.json
 // Settings (v0.15): kept in localStorage under ss.settings; sound volumes stay under ss.sound
-var SETDEF = { text: 1, motion: "auto", shake: true, shapes: true, confirm: false, tips: true, captions: false, badges: true, speed: 1, opening: true, glance: true, steady: false };   // steady (WP3): "Steadier touch", a wider slop before a press becomes a drag   // glance (v0.19.1, RD-153 (2)): the glance face for cards in the hand and on the table   // opening (v0.18): the animated opening before the Main Menu
+var SETDEF = { text: 1, motion: "auto", shake: true, shapes: true, confirm: false, tips: true, captions: false, badges: true, speed: 1, opening: true, glance: true, steady: false, tokens: false };   /* Sprint 14 S2 (patches_93_frame.py): tokens, the switch "Token table" on a phone held upright; false, the standard, is the live table */   // steady (WP3): "Steadier touch", a wider slop before a press becomes a drag   // glance (v0.19.1, RD-153 (2)): the glance face for cards in the hand and on the table   // opening (v0.18): the animated opening before the Main Menu
 var PREFOK = { text: [1, 1.25, 1.5, 1.75, 2], speed: [.5, 1, 2], motion: ["auto", "on", "off"] };   // v0.21 (checkers): a stored value the Settings do not offer (a speed of 0 stopped every game) falls back to the default
 var PREF = (function () { var d = {}, k; for (k in SETDEF) d[k] = SETDEF[k]; try { var st = JSON.parse(localStorage.getItem("ss.settings") || "null"); if (st) for (k in SETDEF) if (st[k] != null && typeof st[k] === typeof SETDEF[k] && (!PREFOK[k] || PREFOK[k].indexOf(st[k]) >= 0)) d[k] = st[k]; } catch (e) { } return d; })();
 function savePrefs() { try { localStorage.setItem("ss.settings", JSON.stringify(PREF)); } catch (e) { } }
@@ -146,7 +146,7 @@ function moodOf(v) { return !v ? "menu" : G.over ? "debrief" : v.round >= v.last
 
 /* ================= card faces: drawn by cardface.js (shared with the Workbench) ================= */
 var CF = window.CardFace, CLS = CF.CLS, TPL = CF.TPL, BOO = CF.BOO, BAR = CF.BAR, rr = CF.rr, cover = CF.cover, isCap = CF.isCap, parseLine = CF.parseLine;
-function drawCard(u, S, o) { o = o || {}; if (!o.meta) o.meta = G.meta; var f = u && !u.upfrom && (G.faces || {})[u.name]; if (f && f.upfrom) u = Object.assign({}, u, { upfrom: f.upfrom }); if (o.glance && f) u = Object.assign({}, f, u, { costn: u.costn != null ? u.costn : f.costn, cost: u.cost || f.cost }); return CF.draw(u, S, o, IMG); }   // v0.19.1: a table card lacks its cost; the glance face takes it from the card's face
+function drawCard(u, S, o) { o = o || {}; if (o.token) return u94Draw(u, o);   /* Sprint 14 U1: a unit token on a phone held upright */ if (!o.meta) o.meta = G.meta; var f = u && !u.upfrom && (G.faces || {})[u.name]; if (f && f.upfrom) u = Object.assign({}, u, { upfrom: f.upfrom }); if (o.glance && f) u = Object.assign({}, f, u, { costn: u.costn != null ? u.costn : f.costn, cost: u.cost || f.cost }); return CF.draw(u, S, o, IMG); }   // v0.19.1: a table card lacks its cost; the glance face takes it from the card's face
 function drawBase(b, side) {
   var c = cv(440, 160), g = c.getContext("2d"), img = IMG[(b.kind === "Hub" ? "Base_STAGING_ISB_" : "Base_FORWARD_ISB_") + (b.dev ? "Devastated" : "Operational")];
   rr(g, 0, 0, 440, 160, 14); g.fillStyle = "#16191a"; g.fill(); g.save(); rr(g, 6, 6, 428, 148, 10); g.clip();
@@ -182,6 +182,7 @@ function rowLayout(n, zc) {
   return out;
 }
 function layout(v) {
+  if (u94On()) { var lt = u94Layout(v); if (lt) return lt; } else { ROWZ.front = 1.72; ROWZ.rear = 4.12; }   /* Sprint 14 U1 */
   var list = [];
   [["you", 1, "own"], ["bot", -1, "foe"]].forEach(function (a) {
     var p = v[a[0]], sg = a[1];
@@ -217,7 +218,8 @@ function removeObj(o, destroyed) {
   } else tween(.3, function (k) { o.mesh.material.opacity = 1 - k; o.shadow.material.opacity = .85 * (1 - k); o.glow.material.opacity = 0; o.ring.material.opacity = 0; }, kill);
 }
 function screenPos(v) { var p = v.clone().project(camera); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; }
-function dmgNum(o, txt, cls, dy) { if (G.skip) return; var p = screenPos(o.grp.position), d = document.createElement("div"); d.className = "dmg" + (cls ? " " + cls : ""); d.textContent = txt; d.style.left = p.x + "px"; d.style.top = (p.y + (dy || 0)) + "px"; document.body.appendChild(d); setTimeout(function () { d.remove(); }, cls ? 1900 : 1400); }
+function dmgNum(o, txt, cls, dy) { if (G.skip) return; var p = screenPos(o.grp.position), pr95d = o && o.type === "base" && (window.FB95 && FB95.on()) ? FB95.plateRect(o.uid) : null; if (pr95d) p = { x: (pr95d.l + pr95d.r) / 2, y: (pr95d.t + pr95d.b) / 2 };   /* Sprint 14 X1: a Base's numbers start on its plate */
+  var d = document.createElement("div"); d.className = "dmg" + (cls ? " " + cls : ""); d.textContent = txt; d.style.left = p.x + "px"; d.style.top = (p.y + (dy || 0)) + "px"; document.body.appendChild(d); setTimeout(function () { d.remove(); }, cls ? 1900 : 1400); }
 function sync(v, text) {
   if (v && v.terrain) TER.set(v.terrain);
   if (!v) return; var list = layout(v), seen = {}, destroyed = /destroyed/.test(text || "");
@@ -227,7 +229,7 @@ function sync(v, text) {
     if (!fresh && was) { var d = (e.u.dmg || 0) - (was.dmg || 0); if (d > 0) { dmgNum(o, "−" + d); o.jolt = 1; if (!G.skip) { SFX.thud(); if (e.side === "own") vox("hit", { delay: .3 }); } }
       if (e.type === "base") { var ds = (was.sup || 0) - (e.u.sup || 0); if (ds > 0) dmgNum(o, "−" + ds + " Supply", "sup", d > 0 ? 34 : 0); } }   // v0.20 (Patch 15, 60/40 payment): each Base shows its share as it pays
     if (!fresh && wasType === "contact" && e.type === "card" && !G.skip) { SFX.ping(); vox(e.side === "foe" ? "spotted" : "detected", { delay: .2 }); sensorSweep({ x: e.x, z: e.z > 0 ? e.z - 4 : e.z + 4 }, { x: e.x, z: e.z }, .45); o.flip = 1; callout(o.grp.position, "IDENTIFIED: " + e.u.name, "#7fe0c8"); }
-    setFace(o, e); o.u = e.u;
+    u94Shape(o, e); setFace(o, e); o.u = e.u;   /* Sprint 14 U1: a token's shape and texture (patches_94_units.py) */
     if (fresh) { o.grp.scale.setScalar(e.s); if (!G.skip && G.started) { var air = /AIRBORNE/.test(String((G.faces[e.u.name] || {}).tags || "")) && /deploy/.test(text || ""); o.grp.position.y = air ? 7 : 2.4; o.drop = air ? 2 : 1; if (air) callout(new THREE.Vector3(e.x, .5, e.z), "AIRDROP", "#7fe0c8"); } }
   });
   Object.keys(O).forEach(function (uid) { if (!seen[uid]) removeObj(O[uid], destroyed); });
@@ -270,7 +272,7 @@ function impact(p, pw) {
 
 /* ================= camera ================= */
 function placeTrack(tb, botPx) {   // the Mission Track sits between the bars (scaled down when the prompt is tall); the feed beside it on wide screens
-  tb = (tb == null ? ($("top").offsetHeight || 0) : tb) + (W < 600 ? feedLine() - 4 : 0); botPx = botPx == null ? (FR ? H - FR.B : 0) : botPx;
+  tb = (tb == null ? ($("top").offsetHeight || 0) : tb) + (W < 600 && !(window.FB93 && FB93.on()) ? feedLine() - 4 : 0); botPx = botPx == null ? (FR ? H - FR.B : 0) : botPx;
   var mt = $("mtrack"), avail = H - tb - Math.max(botPx, H <= 520 && W >= 600 ? 74 : $("bot").offsetHeight) - 12;   /* v0.20.2: never down over the dock */ mt.style.top = Math.round(tb + 6 + avail / 2) + "px";
   mt.style.transform = "translateY(-50%)"; var mh = mt.offsetHeight, k = mh > avail && avail > 40 ? Math.max(.4, avail / mh) : 1; mt.style.transformOrigin = "left center"; mt.style.transform = "translateY(-50%)" + (k < 1 ? " scale(" + k.toFixed(3) + ")" : "");   // the Mission Track fits between the bars
   var wide = W >= 900 && H > 520; mt.style.left = wide ? "22px" : "";   // v0.19.2: on a desktop or laptop, in from the screen edge
@@ -291,7 +293,7 @@ var TABLE_FLOOR = .25, MIN_TABLE = .4, FR = null, FIT = null, LF = null, CAM = n
 var RW = LAND ? 11.5 : 6.2;   // the width of a row of cards on the table (world units): as wide as the frame allows without shrinking the board
 function bxOf(rw) { return 3.3 + (rw - 6.2) * 2.9 / 5.3; }   // half the board's width for a row width (6.2 gives 3.3 and 11.5 gives 6.2, as before)
 function capDock() {   // v0.20.2: sets the panel's fixed height for this screen, text size and kind of game; true when it was set anew
-  var pr = $("prompt"), bot = $("bot"); if (!pr || !bot) return false;
+  var pr = $("prompt"), bot = $("bot"); if (!pr || !bot) return false; if (window.FB93 && FB93.on()) return FB93.dock();   /* Sprint 14 F1 */
   var key = W + "x" + H + "@" + PREF.text + "|" + (G.info && G.info.tutorial ? "t" : "g") + (G.pgen || 0);
   if (SQ.key === key) { keepBars(); promptCue(); return false; }
   SQ.key = G.view ? key : "";   // the bars are measured full: until the first view of a game is drawn, measure again next time
@@ -324,7 +326,7 @@ function capDock() {   // v0.20.2: sets the panel's fixed height for this screen
 var SQ = { n: 0, key: "" };
 function setSq(n) { var de = document.documentElement; SQ.n = n; de.classList.toggle("sq1", n >= 1); de.classList.toggle("sq2", n >= 2); de.classList.toggle("sq3", n >= 3); }
 function keepBars() { ["top", "me"].forEach(function (id) { var e = $(id), h = e && e.offsetHeight; if (h && h > (parseFloat(e.style.minHeight) || 0)) e.style.minHeight = h + "px"; }); if (isDesk()) deskColumn();
-  var pr = $("prompt"), ft = pr && pr.querySelector(".pfoot"), cap = pr && +pr.dataset.cap; if (pr && isPh() && !isDesk() && !(G.info && G.info.tutorial)) panelFit(pr); else if (ft && cap) {   /* RC2.3: on a phone, panelFit sizes the panel and its foot */ var tsz = PREF.text * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ui")) || 1), need = ft.scrollHeight, one = Math.round(16 * tsz + 22);
+  var pr = $("prompt"), ft = pr && pr.querySelector(".pfoot"), cap = pr && +pr.dataset.cap; if (window.FB93 && FB93.on()) { } else if (pr && isPh() && !isDesk() && !(G.info && G.info.tutorial)) panelFit(pr); else if (ft && cap) {   /* RC2.3: on a phone, panelFit sizes the panel and its foot */ var tsz = PREF.text * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ui")) || 1), need = ft.scrollHeight, one = Math.round(16 * tsz + 22);
     var spare = FR ? Math.floor((FR.B - FR.T) - MIN_TABLE * H) : 0;
     var rows2 = need > 80 * Math.min(tsz, 1.4); if ((need > cap - 24 || rows2 && need > cap - 2 * one - 16) && cap < H * .5 && spare > 4) { var nc = Math.round(Math.min(H * .5, need + (rows2 ? 2 : 1) * one + 24, cap + spare));   /* RC2: with two rows of buttons (such as the trial's WITHDRAW under Done deploying), room for two lines of the question, not one */   /* v0.21 (checkers): room for the buttons and at least one line of the question, so the question never vanishes behind its own buttons */ pr.style.height = pr.style.maxHeight = nc + "px"; pr.dataset.cap = String(nc); cap = nc; requestFit(); }   // the smallest screens: the panel grows (once, never back) until its buttons fit; the table gives way, never a choice
     ft.style.maxHeight = Math.round(Math.max(48, need > cap - one ? cap - 24 : cap - one)) + "px"; }   // v0.21: the pinned buttons may take all but one line of the body, and on the smallest screens the whole panel: no choice is ever cut off
@@ -338,13 +340,14 @@ function topEdge(feed) {   // below the top bar, below the menu buttons where th
 }
 function measureFrame() {   // the safe frame, in screen pixels
   var tb = $("top").offsetHeight || 0, T = topEdge(true), B = Math.min(H, $("bot").getBoundingClientRect().top), L = 0, R = W;
-  if (isPh()) { var hr0 = $("hand").getBoundingClientRect(), cap0 = +$("prompt").dataset.cap, gap0 = parseFloat(getComputedStyle($("bot")).rowGap) || 6; if (cap0 && hr0.height) B = Math.min(H, Math.round(hr0.top - gap0 - cap0)); }   /* v0.21: on a phone the table's foot is where the panel's top is with the hand tucked, whatever the drawer and panel are doing, so the table never moves for them */
+  if (window.FB93 && FB93.on()) { var fq = FB93.frame(); T = fq.T; B = fq.B; tb = fq.T; }   /* Sprint 14 F1: between the edge bands, fixed for the game */
+  else if (isPh()) { var hr0 = $("hand").getBoundingClientRect(), cap0 = +$("prompt").dataset.cap, gap0 = parseFloat(getComputedStyle($("bot")).rowGap) || 6; if (cap0 && hr0.height) B = Math.min(H, Math.round(hr0.top - gap0 - cap0)); }   /* v0.21: on a phone the table's foot is where the panel's top is with the hand tucked, whatever the drawer and panel are doing, so the table never moves for them */
   if (B - T < MIN_TABLE * H && !isPh()) T = Math.min(T, Math.max(topEdge(false), B - MIN_TABLE * H));   /* v0.21 (lead's phone notes): on a phone the event line keeps its own strip, so it never lies over the enemy's cards */   // the feed's line gives way when the table would get too small (large text on a phone)
   var mt = $("mtrack"), em = mt.querySelector("em"), rt = $("route"), cs = rt.querySelector(".ctst");
   if (mt.offsetWidth) L = Math.max(mt.getBoundingClientRect().right, em ? em.getBoundingClientRect().right : 0) + 4;
   if (rt.offsetWidth) R = Math.min(rt.getBoundingClientRect().left, cs ? cs.getBoundingClientRect().left : W) - 4;
   if (isDesk()) { var pq = $("prompt").getBoundingClientRect(); if (pq.width) R = Math.min(R, pq.left - 8); }
-  if (R - L < 120) { L = 0; R = W; }
+  if (R - L < 120) { L = 0; R = W; } if (window.FB93 && FB93.on()) { var fq2 = FB93.frame(); L = fq2.L; R = fq2.R; }   /* Sprint 14 F1: the side rails get a fixed width, so a card joining a Mission Track never moves the table */
   if (B < T + 1) B = T + 1;   // v0.20.2: never stretch the frame under a bar; a tiny table is better than a card under the dock
   return { T: T, B: B, L: L, R: R, tb: tb };
 }
@@ -355,7 +358,7 @@ function unitW(z) { _v.set(-.5, .42, z).project(camera); var x0 = _v.x; _v.set(.
 function distFor(el, bx, bz, fw, fh) { var lo = 8, hi = 400; for (var i = 0; i < 26; i++) { var d = (lo + hi) / 2; camPut(el, d, 0, 0); var b = boxAt(bx, bz); if (b.r - b.l <= fw && b.b - b.t <= fh) hi = d; else lo = d; } return hi; }
 function fit(soft) {   // soft: ease to the new fit (a panel grew or shrank); otherwise jump (game start, resize, rotation, Settings)
   var vw = innerWidth, vh = innerHeight, resized = vw !== W || vh !== H || !FIT, was = CAM && { el: CAM.el, d: CAM.d, ox: CAM.ox, oy: CAM.oy };   // where the camera is now (the search below moves it)
-  uiScale(); W = vw; H = vh; LAND = W > H * 1.05; document.documentElement.classList.toggle("ph", W < 600); document.documentElement.classList.toggle("desk", W >= 900 && H >= 521); /* v0.21 (WP9, WP10): phone upright: the hand is a drawer; desktop: the commitment column */ var meEl = $("me"), meIn = W < 600 ? $("top") : $("bot"); if (meEl && meEl.parentNode !== meIn) { meIn.appendChild(meEl); SQ.key = ""; }   /* v0.21 (Council M2b, spec 3.1): on a phone held upright your status row joins the top band, under the enemy's, and the hand sits at the bottom edge */ if (resized) { renderer.setSize(W, H, false); camera.aspect = W / H; } camTarget.set(0, 0, 0);
+  uiScale(); W = vw; H = vh; LAND = W > H * 1.05; document.documentElement.classList.toggle("ph", W < 600); document.documentElement.classList.toggle("fb", W < 600 && H > W && !!(window.FB93 && FB93.chosen && FB93.chosen()) && !(window.FB97 && FB97.plain && FB97.plain()));   /* Sprint 14 W1: a lesson under 400 wide keeps the live layout */ if (window.FB93) FB93.sync();   /* Sprint 14 F1: a phone held upright */ document.documentElement.classList.toggle("desk", W >= 900 && H >= 521); /* v0.21 (WP9, WP10): phone upright: the hand is a drawer; desktop: the commitment column */ var meEl = $("me"), meIn = W < 600 && !(H > W && !!(window.FB93 && FB93.chosen && FB93.chosen()) && !(window.FB97 && FB97.plain && FB97.plain())) ? $("top") : $("bot");   /* Sprint 14 W1: there your counter line stays at the top, as in the live game */ if (meEl && meEl.parentNode !== meIn) { meIn.appendChild(meEl); SQ.key = ""; }   /* v0.21 (Council M2b, spec 3.1): on a phone held upright your status row joins the top band, under the enemy's, and the hand sits at the bottom edge */ if (resized) { renderer.setSize(W, H, false); camera.aspect = W / H; } camTarget.set(0, 0, 0);
   capDock(); var f = measureFrame(); placeTrack(f.tb, H - f.B); f = measureFrame();   // the Mission Track's height follows the frame; the frame's left edge follows the Mission Track
   var pad = 4, bz = 6.5, fw = Math.max(20, f.R - f.L - 2 * pad), fh = Math.max(20, f.B - f.T);
   var solve = function (el) { var dn = distFor(el, bxOf(6.2), bz, fw, fh), rw = 11.5;
@@ -364,7 +367,7 @@ function fit(soft) {   // soft: ease to the new fit (a panel grew or shrank); ot
   /* v0.21 (lead's phone notes 3): readability first. Of the angles from nearly straight down to 42 degrees, the camera takes the most top-down one
      whose smallest card (the far rear row) is within 3% of the largest that any angle allows: both sides' cards as equal and as large as the
      space allows, and only as much tilt as buys legibility. The same rule on phones held sideways and on desktops. */
-  var pick = null; if (window.__EL) pick = solve(elev()); else { var tries = [80, 74, 68, 62, 56, 50, 46, 42].map(function (e) { return solve(e * Math.PI / 180); }), best = Math.max.apply(0, tries.map(function (t) { return t.w; })); pick = tries.filter(function (t) { return t.w >= best * .97; })[0]; }
+  var pick = null; if (window.FB93 && FB93.on()) pick = solve((window.__FBEL || 89.5) * Math.PI / 180); /* Sprint 14 F1: straight down, both sides one size */ else if (window.__EL) pick = solve(elev()); else { var tries = [80, 74, 68, 62, 56, 50, 46, 42].map(function (e) { return solve(e * Math.PI / 180); }), best = Math.max.apply(0, tries.map(function (t) { return t.w; })); pick = tries.filter(function (t) { return t.w >= best * .97; })[0]; }
   var el = pick.el, rw = pick.rw, bx = bxOf(rw), d = pick.d; camPut(el, d, 0, 0); var bb = boxAt(bx, bz), hw = (bb.r - bb.l) / 2, cx = W / 2;
   if (cx - hw < f.L + pad) cx = f.L + pad + hw; if (cx + hw > f.R - pad) cx = f.R - pad - hw;   // centred on the screen unless that puts it under a rail
   var to = { el: el, d: d, ox: (bb.l + bb.r) / 2 - cx, oy: (bb.t + bb.b) / 2 - (f.T + f.B) / 2 }, from = was && was.el === el ? was : null;
@@ -395,7 +398,263 @@ function fitCheck() {   // has the safe frame changed enough to refit?
   if (covered || anew) return fit(true);   // a bar now covers a card, or a new kind of game set the panel anew: ease to the new fit. More room mid-game is never taken, so the table stays still
   FR = f; $("route").style.top = Math.round((f.T + f.B) / 2) + "px"; if (!$("preview").classList.contains("sheet")) $("preview").style.bottom = (H - f.B + 14) + "px"; G.fitN = (G.fitN || 0) + 1; try { spotlight(); } catch (e) { }
 }
-function objRect(o) { var w = (o.type === "base" ? BW : CW) * o.ts / 2, h = (o.type === "base" ? BH : CH) * o.ts / 2, xs = [], ys = []; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var q = screenPos(new THREE.Vector3(o.tx + c[0] * w, .42, o.tz + c[1] * h)); xs.push(q.x); ys.push(q.y); }); return { l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys) }; }
+function objRect(o) { if (o && o.type === "base" && (window.FB95 && FB95.on())) { var pr95 = FB95.plateRect(o.uid); if (pr95) return pr95; }   /* Sprint 14 X1: a Base is its plate */
+ var w = (o.type === "base" ? BW : CW) * o.ts / 2, h = (o.type === "base" ? BH : CH) * o.ts / 2, xs = [], ys = []; if (o.tw) { w = o.tw / 2; h = o.th / 2; }   /* Sprint 14 U1 */ [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var q = screenPos(new THREE.Vector3(o.tx + c[0] * w, .42, o.tz + c[1] * h)); xs.push(q.x); ys.push(q.y); }); return { l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys) }; }
+window.S93_WORDS = {"event_aria": "The newest event: {text}. Tap to read the battle log.", "ground": "The ground: {terrain}", "more": "MORE", "more_aria": "All the numbers and piles, both sides", "short_pick": "PICK", "short_pick_aria": "{name}: tap to read it and pick it", "short_picked": "✓ PICKED", "short_picked_aria": "{name}, picked: tap to read it or unpick it", "tokens_label": "Token table", "tokens_line": "Units as tokens on a bigger board. Starts with your next game.", "whats_new_body": "On a phone held upright, **Settings › Display › Token table** shows units as tokens on a bigger board. It is off until you turn it on.", "whats_new_title": "New in Settings: Token table"};   // patches_93_frame.py: docs/plans/sprint14/words/frame_words.json
+/* Sprint 14 F1 (patches_93_frame.py): the hooks the next builds stand on. On a phone held upright (html.fb) the camera looks straight down,
+   so the board's screen rectangle maps plainly to the table. Every rectangle is in screen (CSS) pixels: {l, t, r, b, w, h}. */
+var FRONT_GAP = null;
+function boardBands() {
+  var fb = !!(window.FB93 && FB93.on()), L0 = fb ? FB93.bands() : null, f = FR || measureFrame(), rc = function (l, t, r, b) { return { l: Math.round(l), t: Math.round(t), r: Math.round(r), b: Math.round(b), w: Math.round(r - l), h: Math.round(b - t) }; };
+  var el = function (id) { var e = $(id); if (!e || !e.getClientRects().length) return null; var q = e.getBoundingClientRect(); return rc(q.left, q.top, q.right, q.bottom); };
+  var toScreen = function (x, z) { var p = screenPos(new THREE.Vector3(x, .42, z)); return { x: p.x, y: p.y }; };
+  var toWorld = function (px, py) { var v = new THREE.Vector3(px / W * 2 - 1, -(py / H) * 2 + 1, .5).unproject(camera), o = camera.position, d = v.sub(o).normalize(); if (Math.abs(d.y) < 1e-6) return null; var t = (.42 - o.y) / d.y; return { x: o.x + d.x * t, z: o.z + d.z * t }; };
+  var gap = FRONT_GAP, a, b;
+  if (!gap) { a = toScreen(0, -1.72 + CH / 2); b = toScreen(0, 1.72 - CH / 2); gap = rc(f.L, Math.min(a.y, b.y), f.R, Math.max(a.y, b.y)); gap.from = "camera"; }   // until the units build reports it: the ground between the two Frontlines' cards
+  var pr = $("prompt"), pb = pr && pr.querySelector(".pbody");
+  return { upright: fb, W: W, H: H,
+    board: fb ? rc(0, L0.T, W, L0.B) : rc(0, f.T, W, f.B), frame: rc(f.L, f.T, f.R, f.B),
+    edgeFoe: fb ? el("fbEdgeFoe") : null, edgeYou: fb ? el("fbEdgeYou") : null, counterFoe: el("top"), counterYou: el("me"), bottom: el("bot"),
+    list: pb ? el("prompt") : null, listBody: pb && pb.getClientRects().length ? rc(pb.getBoundingClientRect().left, pb.getBoundingClientRect().top, pb.getBoundingClientRect().right, pb.getBoundingClientRect().bottom) : null,
+    hand: el("hand"), gap: gap, pxPerUnit: unitW(0), toScreen: toScreen, toWorld: toWorld };
+}
+function setFrontGap(r) { FRONT_GAP = r ? { l: r.l, t: r.t, r: r.r, b: r.b, w: r.r - r.l, h: r.b - r.t, from: "units" } : null; }
+window.U94_WORDS = {"acting": "ACTING", "chosen": "CHOSEN", "destroyed": "DESTROYED", "exhausted": "EXHAUSTED", "exhausted_short": "EXH", "facedown": "FACE DOWN", "facedown_short": "DOWN", "list_aria": "The units you may choose", "list_head": "Or choose here:", "pinned": "PINNED", "pinned_short": "PIN", "side_foe": "enemy", "side_own": "yours", "tap_corners": "Tap a unit with white corners", "unit_aria": "{name}, {side}: attack {atk}, survivability {surv}, durability {left} of {dur}, concealment {conc}", "unknown": "UNKNOWN"};   // patches_94_units.py: docs/plans/sprint14/words/units_words.json
+/* Sprint 14 U1 (patches_94_units.py): unit tokens on a phone held upright. Everything here is read only when u94On(). */
+var U94W = Object.assign({ unknown: "UNKNOWN", exhausted: "EXHAUSTED", exhausted_short: "EXH", pinned: "PINNED", pinned_short: "PIN", facedown: "FACE DOWN", facedown_short: "DOWN", destroyed: "DESTROYED", chosen: "CHOSEN", acting: "ACTING",
+  tap_corners: "Tap a unit with white corners", list_head: "Or choose here:", list_aria: "The units you may choose" }, window.U94_WORDS || {});
+var U94 = window.U94 = { plan: null, force: null };
+setInterval(function () { try { if (u94On()) { u94Corners(); u94Fresh(); } } catch (e) { } }, 120);   /* the corners follow the question as it changes (the attack preview opening, a supporter ticked), not only when the page redraws its outlines */
+function u94On() { return !!(window.FB93 && FB93.on()); }
+/* X-5 (Sprint 14 X1): the tokens are sized in screen pixels for the camera's fit at the time of the draw. When the camera settles on another
+   fit with no redraw after it (the side rails going to 0, a refit while the other side plays), the tokens kept their old world size and a
+   full row ran past the screen's edge. Once the camera is at rest, a change of scale or a token past the edge draws the table again. */
+var U94FRESH = 0;
+function u94Fresh() {
+  if (!U94.plan || !G.view || camEase || Date.now() - U94FRESH < 400) return; var p = unitW(0); if (!(p > 1)) return;
+  var off = Math.abs(p - U94.plan.ppu) / p > .01;
+  if (!off) Object.keys(O).some(function (k) { var o = O[k]; if (!o || !o.tw || !o.alive) return false; var r = objRect(o); off = r.l < 2.5 || r.r > W - 2.5; return off; });
+  if (off) { U94FRESH = Date.now(); U94.fresh = (U94.fresh || 0) + 1; U94.redraw(); } }
+var U94RJ = "700 %px Rajdhani, " + BAR, U94MO = "600 %px 'JetBrains Mono', ui-monospace, monospace";
+function u94Font(g, text, w, size, min, fam) { var f = size; g.font = fam.replace("%", f); while (g.measureText(text).width > w && f > min) { f -= .5; g.font = fam.replace("%", f); } return f; }
+function u94Tags(u, f) { var out = [], R = { Close: "CLOSE", Tactical: "TACTICAL", Theater: "THEATER" }; if ((u.atkn || f.atkn) && (u.range || f.range)) out.push(R[u.range || f.range] || String(u.range || f.range).toUpperCase());
+  ((f && f.lines) || u.lines || []).forEach(function (l) { var q = parseLine(l); if (/^ATTACK/.test(q.timing)) { var kw = String(q.body).match(/\b(DEEP FIRES|FLANK|PRECISION \d|SUPPRESS|TANK KILLER|ANTI-AIR|vs [A-Z]+(?: or [A-Z]+)?)\b/); if (kw && out.indexOf(kw[1]) < 0) out.push(kw[1]); return; }
+    if (/^INFILTRATE/.test(q.timing)) { if (out.indexOf("INFILTRATE") < 0) out.push("INFILTRATE"); return; } if (/^(REQUIRES|PULSE)/.test(q.timing)) return;
+    var t = (q.name || q.timing || "").replace(/\s*\[[^\]]*\]/g, "").trim(); if (t && out.indexOf(t) < 0) out.push(t); });
+  return out; }
+function u94Icon(g, k, x, y, r, col) { g.save(); g.translate(x, y); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = Math.max(1, r * .24);
+  if (k === "atk") { g.beginPath(); g.arc(0, 0, r * .62, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-r, 0); g.lineTo(-r * .3, 0); g.moveTo(r * .3, 0); g.lineTo(r, 0); g.moveTo(0, -r); g.lineTo(0, -r * .3); g.moveTo(0, r * .3); g.lineTo(0, r); g.stroke(); }
+  else if (k === "surv") { g.beginPath(); g.moveTo(0, -r); g.lineTo(r * .9, -r * .6); g.lineTo(r * .8, r * .25); g.lineTo(0, r); g.lineTo(-r * .8, r * .25); g.lineTo(-r * .9, -r * .6); g.closePath(); g.stroke(); }
+  else if (k === "dur") { g.strokeRect(-r, -r * .75, r * 2, r * 1.5); g.beginPath(); g.moveTo(-r * .7, 0); g.lineTo(-r * .25, 0); g.lineTo(0, -r * .45); g.lineTo(r * .25, r * .45); g.lineTo(r * .45, 0); g.lineTo(r * .7, 0); g.stroke(); }
+  else { g.beginPath(); g.ellipse(0, 0, r, r * .58, 0, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, r * .28, 0, 7); g.fill(); }
+  g.restore(); }
+/* the name: one line from 13 px down to 10 (one long word to 9); a name of two or more words that still does not fit takes two lines, from
+   11 px down to 8.5. Never cut, never "…". Returns { lines, px }. */
+function u94Name(g, nm, avail, one) {
+  var fs = u94Font(g, nm, avail, 13, nm.indexOf(" ") < 0 ? 8 : one ? 9 : 10, U94RJ); if (g.measureText(nm).width <= avail || nm.indexOf(" ") < 0) return { lines: [nm], px: fs };
+  var ws = nm.split(" "), best = null; for (var c = 1; c < ws.length; c++) { var a = ws.slice(0, c).join(" "), b = ws.slice(c).join(" "); g.font = U94RJ.replace("%", 11); var m = Math.max(g.measureText(a).width, g.measureText(b).width); if (!best || m < best.m) best = { a: a, b: b, m: m }; }
+  var f1 = u94Font(g, best.a.length >= best.b.length ? best.a : best.b, avail, 11, 8.5, U94RJ); g.font = U94RJ.replace("%", f1); var f2 = u94Font(g, best.a.length >= best.b.length ? best.b : best.a, avail, f1, 8.5, U94RJ);
+  return { lines: [best.a, best.b], px: Math.min(f1, f2) }; }
+/* one token, drawn in CSS pixels on a canvas of its screen size times the pixel ratio (spec B.2 and B.3, the layouts report's forms) */
+function u94Draw(u, o) {
+  var T = o.token, w = T.w, h = T.h, c = cv(Math.ceil(w * T.dpr), Math.ceil(h * T.dpr)), g = c.getContext("2d"); g.scale(c.width / w, c.height / h);
+  var f = (G.faces || {})[u.name] || {}, contact = !!T.contact, foe = T.side === "foe", sc = foe ? "#D8674E" : "#7FB6D8", tp = TPL[u.cls || f.cls] || TPL.JOINT, stats = [];
+  var nm = contact ? U94W.unknown : String(u.name || "").toUpperCase(), N = u94Name(g, nm, w - 13, h < 56), nameH = N.lines.length > 1 ? Math.ceil(N.px * 2 + 4) : 16;
+  var st = []; if (T.gone) st.push(["destroyed", "destroyed"]); else if (!contact) { if (u.ex) st.push(["exhausted", "exhausted_short"]); if (u.pin) st.push(["pinned", "pinned_short"]); if (u.hidden) st.push(["facedown", "facedown_short"]); }
+  var gen = contact ? "" : String(u.gen || f.gen || ""), genT = gen.length > 1 && /^I+$/.test(gen) ? gen : "", tags = contact ? [] : u94Tags(u, f);
+  var full = h >= 84 && !contact, tagH = full ? 14 : 0, ch = h - 4, numH = 27, picH = ch - nameH - numH - tagH, shown = 0, inName = [];
+  var need = st.length || genT || (!full && tags.length);
+  if (picH < 9 && need) { numH = Math.max(22, ch - nameH - tagH - 9); picH = ch - nameH - numH - tagH; }
+  if (picH < 7) { numH = Math.max(16, Math.min(27, ch - nameH - tagH)); picH = 0; }   // no room for a strip: the chips go into the name bar, after the name
+  var plusW = 0; if (!picH && !full && tags.length) {   // +N always shows: the name gives way to it at the bar's right end
+    g.font = U94RJ.replace("%", 8.5); plusW = Math.ceil(g.measureText("+" + tags.length).width + 4) + 3;
+    N = u94Name(g, nm, w - 13 - plusW, h < 56); nameH = N.lines.length > 1 ? Math.ceil(N.px * 2 + 4) : 16; numH = Math.max(16, Math.min(27, ch - nameH - tagH)); picH = 0; }
+  var row2 = 0; if (plusW && N.lines.length === 1) { g.font = U94RJ.replace("%", N.px); if (g.measureText(N.lines[0]).width > w - 13 - plusW + .5) {   // one long word: the name keeps the whole bar, and the chips take a row of their own under it
+    var N1 = u94Name(g, nm, w - 13, h < 56); if (N1.lines.length === 1) { N = N1; row2 = 11; plusW = 0; nameH = 13 + row2; numH = Math.max(16, Math.min(27, ch - nameH - tagH)); } } }
+  var plusLine = -1, nameAvail = [w - 13 - plusW, w - 13 - plusW];
+  if (plusW && N.lines.length === 2) { g.font = U94RJ.replace("%", N.px); if (Math.max(g.measureText(N.lines[0]).width, g.measureText(N.lines[1]).width) > w - 13 - plusW + .5) {   // two lines: the longer keeps the whole bar, +N stands after the shorter
+    var N2 = u94Name(g, nm, w - 13, h < 56); if (N2.lines.length === 2) { g.font = U94RJ.replace("%", N2.px); var a2 = g.measureText(N2.lines[0]).width, b2 = g.measureText(N2.lines[1]).width, k2 = a2 <= b2 ? 0 : 1;
+      if (Math.min(a2, b2) <= w - 13 - plusW + .5) { N = N2; plusLine = k2; nameAvail[1 - k2] = w - 13; nameH = Math.ceil(N.px * 2 + 4); numH = Math.max(16, Math.min(27, ch - nameH - tagH)); } } } }
+  rr(g, .5, .5, w - 1, h - 1, 3); g.fillStyle = "#12191b"; g.fill(); g.save(); rr(g, .5, .5, w - 1, h - 1, 3); g.clip();
+  // the name bar
+  g.fillStyle = "#1E2629"; g.fillRect(0, 0, w, 2 + nameH); g.fillStyle = "#E7EDEE"; g.textBaseline = "middle"; g.textAlign = "left"; g.font = U94RJ.replace("%", N.px);
+  if (N.lines.length > 1) { g.fillText(N.lines[0], 11, 2 + nameH * .28); g.fillText(N.lines[1], 11, 2 + nameH * .74); } else g.fillText(N.lines[0], 11, 2 + (row2 ? 7 : nameH / 2 + .5));
+  if (row2) { var rx = 11; [["+" + tags.length, "plus"], genT ? [genT, "gen"] : null, st.length ? [st.map(function (s) { return U94W[s[1]]; }).join("·"), "st"] : null].filter(Boolean).forEach(function (q) {
+      g.font = U94RJ.replace("%", 8.5); var cw0 = Math.ceil(g.measureText(q[0]).width + 4); if (rx + cw0 > w - 2) return; rr(g, rx, 14.5, cw0, 10, 2);
+      if (q[1] === "plus") { g.setLineDash([2, 1.5]); g.strokeStyle = "#D8B66A"; g.lineWidth = 1; g.stroke(); g.setLineDash([]); g.fillStyle = "#D8B66A"; } else { g.fillStyle = q[1] === "gen" ? (genT.length > 2 ? "#D9C07A" : "#DADDE0") : "#E0A85A"; g.fill(); g.fillStyle = "#14110a"; }
+      g.textAlign = "left"; g.fillText(q[0], rx + 2, 20); rx += cw0 + 2; inName.push(q[1]); }); }
+  if (plusW) { g.font = U94RJ.replace("%", 8.5); var pw = plusW - 3, px0 = w - 3 - pw, pc = plusLine < 0 ? 10 : 2 + nameH * (plusLine ? .74 : .28), ph = plusLine < 0 ? 12 : 10; rr(g, px0, pc - ph / 2, pw, ph, 2); g.setLineDash([2, 1.5]); g.strokeStyle = "#D8B66A"; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#D8B66A"; g.textAlign = "left"; g.fillText("+" + tags.length, px0 + 2, pc + .5); inName.push("plus"); g.font = U94RJ.replace("%", N.px); g.fillStyle = "#E7EDEE"; }
+  if (!picH && need && N.lines.length === 1 && !row2) {   // the state's short word and the Generation tab, right of the name, as far as they fit (never over it); +N is drawn above
+    g.font = U94RJ.replace("%", N.px); var x1 = 11 + g.measureText(N.lines[0]).width + 3, xr = w - 3 - plusW;
+    [st.length ? [st.map(function (s) { return U94W[s[1]]; }).join("·"), "st"] : null, genT ? [genT, "gen"] : null].filter(Boolean).forEach(function (q) {
+      g.font = U94RJ.replace("%", 8.5); var cw0 = Math.ceil(g.measureText(q[0]).width + 4); if (xr - cw0 < x1) return; xr -= cw0; rr(g, xr, 4, cw0, 12, 2);
+      if (q[1] === "plus") { g.setLineDash([2, 1.5]); g.strokeStyle = "#D8B66A"; g.lineWidth = 1; g.stroke(); g.setLineDash([]); g.fillStyle = "#D8B66A"; } else { g.fillStyle = q[1] === "gen" ? (genT.length > 2 ? "#D9C07A" : "#DADDE0") : "#E0A85A"; g.fill(); g.fillStyle = "#14110a"; }
+      g.textAlign = "left"; g.fillText(q[0], xr + 2, 10.5); xr -= 1; inName.push(q[1]); }); }
+  // the picture (the card's own art; RD-211) or the unknown's hatch, with the Class colour behind it
+  var py = 2 + nameH, img = IMG[f.id || u.id];
+  if (picH > 0) { g.fillStyle = tp[0]; g.fillRect(0, py, w, picH);
+    if (contact) { g.fillStyle = "#2a3134"; g.fillRect(0, py, w, picH); g.strokeStyle = "rgba(231,237,238,.2)"; g.lineWidth = 1.2; for (var hx = -picH; hx < w; hx += 6) { g.beginPath(); g.moveTo(hx, py + picH); g.lineTo(hx + picH, py); g.stroke(); }
+      if (picH >= 10) { g.fillStyle = "#E7EDEE"; g.textAlign = "center"; g.font = U94RJ.replace("%", Math.min(26, Math.round(picH * .8))); g.fillText("?", w / 2, py + picH / 2 + 1); } }
+    else if (img) { g.save(); if (u.ex || T.gone) g.filter = "grayscale(1) brightness(.7)"; if (u.hidden) g.globalAlpha = .45; try { cover(g, img, 3, py, w - 3, picH); } catch (e) { } g.restore(); }
+    // what rides on the picture: a state band (words; shape too: a fold for exhausted), the Generation tab, the +N chip
+    var chipX = w - 2, chipH = Math.min(12, picH - 1), cy0 = py + (picH > 18 ? 2 : (picH - chipH) / 2);
+    var chip = function (txt, dashed, fill, ink) { g.font = U94RJ.replace("%", Math.min(10, chipH - 1)); var cw = Math.ceil(g.measureText(txt).width + 5); chipX -= cw; rr(g, chipX, cy0, cw, chipH, 2);
+      if (dashed) { g.fillStyle = "rgba(12,16,17,.85)"; g.fill(); g.setLineDash([2.5, 2]); g.strokeStyle = "#D8B66A"; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]); } else { g.fillStyle = fill; g.fill(); }
+      g.fillStyle = ink; g.textAlign = "left"; g.fillText(txt, chipX + 2.5, cy0 + chipH / 2 + .5); chipX -= 2; };
+    var plus = full ? 0 : tags.length;
+    if (chipH >= 7) { if (genT) chip(genT, false, genT.length > 2 ? "#D9C07A" : "#DADDE0", "#14110a"); if (plus) { chip("+" + plus, true, null, "#D8B66A"); inName.push("plus"); } }
+    if (st.length) { var bandH = Math.min(13, picH), by = picH > 26 ? py + picH - bandH - 1 : py + (picH - bandH) / 2, room = (picH > 26 ? w - 6 : chipX - 4), tx = picH > 26 ? 3 : 3;
+      var long = st.map(function (s) { return U94W[s[0]]; }).join(" · "), short = st.map(function (s) { return U94W[s[1]]; }).join(" · "), lab = long;
+      g.font = U94RJ.replace("%", 9); if (g.measureText(long).width > room) lab = short; var fz = u94Font(g, lab, room, Math.min(10, bandH - 2), 6.5, U94RJ);
+      g.fillStyle = "rgba(10,12,12,.86)"; g.fillRect(picH > 26 ? 0 : 0, by, picH > 26 ? w : Math.max(10, chipX + 1), bandH); g.fillStyle = T.gone ? "#FF9A7A" : u.hidden && !u.ex && !u.pin ? "#7FE0C8" : "#E0A85A"; g.textAlign = "left"; g.fillText(lab, tx, by + bandH / 2 + .5); }
+    if (u.ex && !T.gone) { g.fillStyle = "#E0A85A"; g.beginPath(); g.moveTo(w, py); g.lineTo(w, py + Math.min(9, picH)); g.lineTo(w - Math.min(9, picH), py); g.closePath(); g.fill(); } }
+  // the numbers: ATK, SURV, DUR left/full, CONC, each under the printed card's icon (spec B.2 item 4)
+  var ny = h - 2 - tagH - numH, cw = (w - 3) / 4, big = numH >= 25 ? 14 : numH >= 22 ? 12 : 11, ir = numH >= 25 ? 4 : 3, iy = ny + ir + 1.5, by2 = ny + numH - 3;
+  if (numH < 20) { ir = 2.2; iy = ny + 3; big = 10; by2 = ny + numH - 1.5; }   // a short row: smaller icons above, the figures at its foot, never over each other
+  g.fillStyle = "#0E1416"; g.fillRect(0, ny, w, numH);
+  var left = Math.max(0, (u.dur || 0) - (u.dmg || 0)), cells = [["atk", contact ? "?" : String(u.atkn || 0), u.atkn ? "#E7EDEE" : "#7d8a8d"], ["surv", contact ? "?" : String(u.surv == null ? "-" : u.surv), "#E7EDEE"], ["dur", contact ? "?" : left + "/" + (u.dur || 0), u.dmg ? "#FF6A4A" : "#E7EDEE"], ["conc", contact ? "?" : String(u.conc == null ? "?" : u.conc), "#7FE0C8"]];
+  cells.forEach(function (ce, i) { var x = 3 + cw * i + cw / 2; u94Icon(g, ce[0], x, iy, ir, ce[0] === "conc" ? "#7FE0C8" : "#9AA6A8"); g.textBaseline = "alphabetic";
+    if (ce[0] === "dur" && ce[1].indexOf("/") > 0) { var pp = ce[1].split("/"), b0 = big, s0 = Math.round(big * .64); for (;;) { g.font = U94MO.replace("%", b0); var w1 = g.measureText(pp[0]).width; g.font = U94MO.replace("%", s0); var w2 = g.measureText("/" + pp[1]).width; if (w1 + w2 <= cw + 2 || b0 <= 9) break; b0 -= .5; s0 = Math.max(6.5, s0 - .5); }
+      var x0 = x - (w1 + w2) / 2; g.textAlign = "left"; g.fillStyle = ce[2]; g.font = U94MO.replace("%", b0); g.fillText(pp[0], x0, by2); g.fillStyle = "#B5C1C2"; g.font = U94MO.replace("%", s0); g.fillText("/" + pp[1], x0 + w1, by2);
+      if (u.dmg && !contact) { g.fillStyle = "#FF6A4A"; g.fillRect(x - cw * .4, ny + numH - 2.5, cw * .8, 2); } stats.push(b0); }
+    else { g.fillStyle = ce[2]; g.textAlign = "center"; var fz2 = u94Font(g, ce[1], cw - 2, big, 8, U94MO); g.fillText(ce[1], x, by2); stats.push(fz2); } });
+  // the tag row (the full form only): the range in caution yellow, then the abilities, then a dashed +N for what did not fit
+  if (tagH) { var ty = h - 2 - tagH, tx2 = 4; g.font = U94RJ.replace("%", 9.5); g.textBaseline = "middle";
+    for (var t = 0; t < tags.length; t++) { var tw = g.measureText(tags[t]).width + 6, rest = tags.length - t - 1, needW = tw + (rest ? g.measureText("+" + rest).width + 9 : 0); if (tx2 + needW > w - 3) break;
+      rr(g, tx2, ty + 1.5, tw, tagH - 3, 2); g.fillStyle = t === 0 && /^(CLOSE|TACTICAL|THEATER)$/.test(tags[t]) ? "#E8C77B" : "#2B3437"; g.fill(); g.fillStyle = t === 0 && /^(CLOSE|TACTICAL|THEATER)$/.test(tags[t]) ? "#14110a" : "#E7EDEE"; g.textAlign = "left"; g.fillText(tags[t], tx2 + 3, ty + tagH / 2); tx2 += tw + 3; shown++; }
+    var more = tags.length - shown; if (more > 0) { var mt = "+" + more, mw = g.measureText(mt).width + 6; g.setLineDash([2.5, 2]); g.strokeStyle = "#D8B66A"; g.lineWidth = 1.2; rr(g, tx2, ty + 1.5, mw, tagH - 3, 2); g.stroke(); g.setLineDash([]); g.fillStyle = "#D8B66A"; g.fillText(mt, tx2 + 3, ty + tagH / 2); } }
+  // the Class band down the left edge, through the picture and numbers
+  g.fillStyle = tp[0]; g.fillRect(0, py, 3, h - py);
+  g.restore();
+  // the side: a blue edge and a square for yours, a red edge and a diamond for the enemy's (shape as well as colour)
+  rr(g, 1, 1, w - 2, h - 2, 3); g.lineWidth = 2; g.strokeStyle = sc; g.stroke();
+  g.fillStyle = sc; g.strokeStyle = "#0d0f0e"; g.lineWidth = 1; g.beginPath(); if (foe) { g.moveTo(5, 1); g.lineTo(9, 5); g.lineTo(5, 9); g.lineTo(1, 5); } else g.rect(1.5, 1.5, 7, 7); g.closePath(); g.fill(); g.stroke();
+  g.font = U94RJ.replace("%", N.px); var nameW = Math.max.apply(null, N.lines.map(function (l) { return g.measureText(l).width; }));
+  c.u94 = { w: w, h: h, nameLines: N.lines.length, namePx: N.px, nameFits: N.lines.every(function (l, i) { g.font = U94RJ.replace("%", N.px); return g.measureText(l).width <= nameAvail[i] + .5; }), nameH: nameH, picH: picH, numH: numH, numPx: Math.min.apply(null, stats.filter(function (x) { return x > 1; }).concat([99])), plus: full ? Math.max(0, tags.length - shown) : tags.length, plusShown: full ? true : !tags.length || inName.indexOf("plus") >= 0, tagsShown: shown, states: st.map(function (s) { return s[0]; }), gen: genT, form: T.form, dmg: contact ? 0 : (u.dmg || 0) };
+  return c;
+}
+/* the plan: the largest token that shows every unit inside the board (screen pixels; the camera looks straight down) */
+function u94Plan(v) {
+  var bb = boardBands(); if (!bb || !bb.upright || !bb.board || !bb.frame) return null; var ppu = bb.pxPerUnit; if (!(ppu > 1)) return null;
+  var EM = Math.max(6, Math.round(.025 * W));   /* X-5 (Sprint 14 X1): the side margin. The camera is not quite straight down (89.5 degrees), so a token far from the table's middle shows 1 to 2% larger than the scale read at its middle; with 3 px a full row of five reached the screen's edges (1 to 429 at 430 wide) */
+  var fr = bb.frame, bd = bb.board, AL = Math.max(bd.l, fr.l) + EM, AR = Math.min(bd.r, fr.r) - EM, AT = bd.t + 2, AB = bd.b - 2, AW = AR - AL, AH = AB - AT;
+  var rows = [{ side: "foe", key: "rear", list: v.bot.rear || [] }, { side: "foe", key: "front", list: v.bot.front || [] }, { side: "own", key: "front", list: v.you.front || [] }, { side: "own", key: "rear", list: v.you.rear || [] }];
+  var RT = 44, VG = 3, PAD = 1, best = null, gaps = [[3, 1], [2, 1], [2, 0], [1, 0]];   // the gaps between lines give way first, before a token goes under 44 px tall
+  /* Y-2 (Sprint 14 Y1): on a shorter phone (390 by 655: a board of about 255 px) an empty row kept a whole line's height, so with six of your
+     units in two lines the table needed five lines, ran over its foot by 32 px and your second line lay over your Bases' plates, while an
+     empty line stood between the route and your first. The first thing to give way is now an empty row: when the rows as they are would not
+     give every token the full form (60 px), an empty row keeps a thin strip of ER px (where a card dragged to it still lands), and the lines
+     with units share the rest. On the lead's phone (430 by 743) a table of one line a row keeps the full form, so nothing there moves. */
+  var ER = 14;
+  function planWith(thin) {
+    var b = null;
+    for (var gi = 0; gi < gaps.length && (!b || b.hA < 44); gi++) { VG = gaps[gi][0]; PAD = gaps[gi][1]; b = null;
+      for (var u = Math.max(64, Math.min(120, AW)); u >= 64; u--) {
+        var g = Math.max(4, Math.round(.07 * u)), k = Math.max(1, Math.floor((AW + g) / (u + g))), N = 0, fixed = RT + 4 * VG;
+        var lines = rows.map(function (r) { var n = thin && !r.list.length ? 0 : Math.max(1, Math.ceil(r.list.length / k)); N += n; fixed += n ? (n - 1) * VG + 2 * PAD : ER; return n; });
+        var hA = Math.floor((AH - fixed) / Math.max(1, N));
+        if (hA >= Math.round(.75 * u) || u === 64) { b = { u: u, g: g, k: k, N: N, lines: lines, hA: hA, h: Math.max(44, Math.min(hA, Math.round(1.25 * u))), fixed: fixed, vg: VG, pad: PAD, thin: thin }; break; }
+      } }
+    return b;
+  }
+  best = planWith(false);
+  if (best && best.hA < 60 && rows.some(function (r) { return !r.list.length; })) { var b2 = planWith(true); if (b2 && b2.hA > best.hA) best = b2; }
+  if (!best) return null;
+  VG = best.vg; PAD = best.pad;
+  var h = best.h, total = best.fixed + best.N * h, over = total > AH + .5, y = AT + Math.max(0, Math.floor((AH - total) / 2)), out = [], gap = null, rz = {};
+  rows.forEach(function (r, ri) {
+    if (ri === 2) { gap = { l: Math.round(AL), t: Math.round(y), r: Math.round(AR), b: Math.round(y + VG + RT + VG) }; y += VG + RT + VG; }
+    var top = y, n = best.lines[ri];
+    if (!n) { y += ER; rz[r.side + r.key] = (top + y) / 2; if (ri === 0 || ri === 2) y += VG; return; }   // Y-2: an empty row's thin strip
+    y += PAD; var per = Math.ceil(r.list.length / n);
+    for (var li = 0; li < n; li++) { var ln = r.list.slice(li * per, (li + 1) * per), tw = ln.length * best.u + Math.max(0, ln.length - 1) * best.g, x0 = AL + (AW - tw) / 2;
+      ln.forEach(function (un, i) { out.push({ un: un, side: r.side, cx: x0 + i * (best.u + best.g) + best.u / 2, cy: y + h / 2 }); }); y += h + (li < n - 1 ? VG : 0); }
+    y += PAD; rz[r.side + r.key] = (top + y) / 2; if (ri === 0 || ri === 2) y += VG; });
+  return { vg: VG, bb: bb, ppu: ppu, u: best.u, h: h, g: best.g, k: best.k, lines: best.lines, form: h >= 60 ? "full" : h >= 54 ? "strip" : "small", over: over, room: { l: AL, t: AT, r: AR, b: AB }, gap: gap, rowY: rz, units: out,
+    rails: { l: Math.round(fr.l - bd.l), r: Math.round(bd.r - fr.r) } };
+}
+/* positions are read with the camera at rest where the fit put it: never mid-ease (fit() starts an ease before it syncs) and never shaken */
+function u94AtRest(fn) {
+  var e = camEase && camEase.b, c0 = CAM && { el: CAM.el, d: CAM.d, ox: CAM.ox, oy: CAM.oy }, p0 = camera.position.clone(), q0 = camera.quaternion.clone();
+  if (e) camPut(e.el, e.d, e.ox, e.oy); else if (c0) camPut(c0.el, c0.d, c0.ox, c0.oy);
+  try { return fn(); } finally { if (e && c0) camPut(c0.el, c0.d, c0.ox, c0.oy); camera.position.copy(p0); camera.quaternion.copy(q0); camera.updateMatrixWorld(); }
+}
+function u94Layout(v) { return u94AtRest(function () { return u94Layout0(v); }); }
+function u94Layout0(v) {
+  var P = u94Plan(v); if (!P) return null; var bb = P.bb, list = [], tw = P.u / P.ppu, th = P.h / P.ppu;
+  P.units.forEach(function (q) { var p = bb.toWorld(q.cx, q.cy), un = q.un; if (!p) return; list.push({ uid: un.uid, u: un, x: p.x, z: p.z, s: 1, side: q.side, type: (un.hidden && !un.cls) ? "contact" : "card", tok: { w: P.u, h: P.h, tw: tw, th: th, form: P.form } }); });
+  [["you", "own", bb.edgeYou], ["bot", "foe", bb.edgeFoe]].forEach(function (a) { var bs = (v[a[0]].bases || []), e = a[2] || (a[1] === "own" ? { l: 0, r: W, t: P.room.b, b: P.room.b + 48, h: 48, w: W } : { l: 0, r: W, t: P.room.t - 48, b: P.room.t, h: 48, w: W });
+    var bh = Math.max(20, Math.min(44, e.h - 4)), s = bh / (BH * P.ppu), bw = BW * s * P.ppu, tot = bs.length * bw + Math.max(0, bs.length - 1) * 6;
+    if (tot > W - 8) { s *= (W - 8) / tot; bw = BW * s * P.ppu; tot = W - 8; }
+    bs.forEach(function (b, i) { var p = bb.toWorld(W / 2 - tot / 2 + i * (bw + 6) + bw / 2, e.t + e.h / 2); if (p) list.push({ uid: b.uid, u: b, x: p.x, z: p.z, s: s, side: a[1], type: "base" }); }); });
+  var zf = bb.toWorld(W / 2, P.rowY.ownfront), zr = bb.toWorld(W / 2, P.rowY.ownrear); if (zf && zr) { ROWZ.front = zf.z; ROWZ.rear = zr.z; }   // a card dragged from the hand or a unit dragged to a row lands on the rows as drawn
+  if (P.gap) setFrontGap(P.gap); U94.plan = { ppu: P.ppu, vg: P.vg, u: P.u, h: P.h, g: P.g, k: P.k, lines: P.lines, form: P.form, over: P.over, room: P.room, gap: P.gap, rails: P.rails, n: P.units.length };
+  return list;
+}
+/* the 3D piece takes the token's shape and its texture (sync() calls this before setFace(), so setFace() keeps it) */
+function u94Shape(o, e) {
+  var tk = e.tok;
+  if (!tk || e.type === "base") { if (o.tw) { o.tw = o.th = 0; o.mesh.scale.set(1, 1, 1); o.glow.scale.set(1, 1, 1); o.ring.visible = true; o.shadow.visible = true; o.key = ""; o.tkKey = ""; } return; }
+  o.tw = tk.tw; o.th = tk.th; o.mesh.scale.set(tk.tw / CW, tk.th / CH, 1); o.glow.scale.set(tk.tw / CW, tk.th / CH, 1); o.ring.visible = false; o.shadow.visible = false;
+  var dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1)), fk = faceKey(e), key = [fk, tk.w, tk.h, dpr, e.u.pin ? 1 : 0, e.u.gen || "", e.u.hidden ? 1 : 0].join("|");
+  if (o.tkKey === key) { o.key = fk; return; }
+  var c = drawCard(e.u, 1, { token: { w: tk.w, h: tk.h, dpr: dpr, side: e.side, contact: e.type === "contact", form: tk.form } }), t = new THREE.CanvasTexture(c);
+  t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4;
+  var old = o.mesh.material.map; o.mesh.material.map = t; o.mesh.material.needsUpdate = true; if (old && old !== staticT) old.dispose();
+  o.tkKey = key; o.key = fk; o.tokInfo = c.u94;
+}
+/* which units may be chosen now (white corners), which is chosen (amber) and which acts (two amber corners) */
+function u94Choices() {
+  var out = { legal: {}, chosen: {}, act: null, how: "", can: {} }; if (U94.force) return U94.force;
+  if (!liveDecision() || !G.view) return out; var M = maps(), pend = G.pend, meta = pend.meta || [], has = function (id) { return !!(O[id] && O[id].alive); };
+  if (pvOpen() && G.pv) { out.how = "support"; G.pv.idx.forEach(function (i) { ((meta[i] || {}).sup || []).forEach(function (s) { if (has(s)) out.legal[s] = 1; }); }); (G.pv.ticked || []).forEach(function (s) { if (has(s)) out.chosen[s] = 1; }); if (has(G.pv.dst)) out.chosen[G.pv.dst] = 1; out.act = has(G.pv.src) ? G.pv.src : null; return out; }
+  if (G.sel) { out.how = "target"; Object.keys(M.dsts).forEach(function (id) { if (has(id)) out.legal[id] = 1; }); var ch = G.pvDst || G.hoverDst; if (ch && has(ch)) out.chosen[ch] = 1; out.act = has(G.sel) ? G.sel : null; return out; }
+  if (isMulti(pend)) return out;
+  if (pend.kind === "target") { out.how = "pick"; Object.keys(M.src).forEach(function (id) { var ii = M.src[id]; if (has(id) && ii.length === 1 && !(meta[ii[0]] || {}).dst) out.legal[id] = 1; }); return out; }
+  if (G.wdOpen) { out.how = "withdraw"; pend.options.forEach(function (l, i) { var m = meta[i] || {}; if (m.t === "wd" && has(m.src)) out.legal[m.src] = 1; }); }
+  /* K-11 (Sprint 14 K1): every unit of yours the question is about (the cards the page glows: it can act, be readied or repaired) wears a
+     frame: a dark line 3 px wide round the token with a white line outside it (page/94_units.css), so it stands out from the sand of
+     HIGH DESERT, from the token's own edge and in grey.
+     A unit that cannot act wears none. (The 3D glow stays as it was; on a light table it added almost nothing.) */
+  if (!out.how) Object.keys(M.src).forEach(function (id) { if (has(id) && O[id].side === "own") out.can[id] = 1; });
+  return out;
+}
+function u94Corners() {
+  var el = $("u94c"); if (!u94On()) { if (el && el.dataset.k) { el.innerHTML = ""; el.dataset.k = ""; } return false; }
+  if (!el) { el = document.createElement("div"); el.id = "u94c"; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el); }
+  var tp = $("tplates"); if (tp && tp.innerHTML) { tp.innerHTML = ""; tp.dataset.k = ""; }
+  var C = u94Choices(), ids = {}, can = C.can || {}; Object.keys(C.legal).concat(Object.keys(C.chosen)).concat(Object.keys(can)).forEach(function (id) { ids[id] = 1; }); if (C.act) ids[C.act] = 1;
+  var hide = !!camEase || $("zoom").style.display === "flex", parts = [];
+  if (!hide) Object.keys(ids).forEach(function (id) { var o = O[id]; if (!o || !o.alive) return; var r = objRect(o), cls = C.chosen[id] ? "chosen" : C.legal[id] ? "legal" : id === C.act ? "act" : "can", d = cls === "can" ? 3 : 3;
+    if (cls === "can") { parts.push('<div class="u94k can" data-uid="' + esc(id) + '" style="left:' + Math.round(r.l - d) + "px;top:" + Math.round(r.t - d) + "px;width:" + Math.round(r.r - r.l + 2 * d) + "px;height:" + Math.round(r.b - r.t + 2 * d) + 'px"></div>'); return; }
+    parts.push('<div class="u94k ' + cls + '" data-uid="' + esc(id) + '" style="left:' + Math.round(r.l - 3) + "px;top:" + Math.round(r.t - 3) + "px;width:" + Math.round(r.r - r.l + 6) + "px;height:" + Math.round(r.b - r.t + 6) + 'px">' +
+      (cls === "act" ? '<i class="tl"></i><i class="br"></i>' : '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>') + (cls === "chosen" && C.how !== "support" || cls === "chosen" && id === (G.pv && G.pv.dst) ? '<b>' + esc(U94W.chosen) + "</b>" : cls === "chosen" ? '<b class="sup">✓</b>' : "") + "</div>"); });
+  var h = parts.join(""), key = h + "|" + C.how; if (el.dataset.k === key) return true; el.dataset.k = key; el.innerHTML = h; el.dataset.how = C.how; return true;
+}
+/* a tap on a unit that this layout makes a choice of: a supporter in the attack preview (tick or untick); a unit in the open Withdraw list */
+function u94Tap(o, M, pend) {
+  if (!u94On() || !o) return false; var id = o.uid, meta = pend.meta || [];
+  if (pvOpen() && G.pv) { var el = []; G.pv.idx.forEach(function (i) { ((meta[i] || {}).sup || []).forEach(function (s) { if (el.indexOf(s) < 0) el.push(s); }); }); if (el.indexOf(id) < 0) return false;
+    var k = G.pv.ticked.indexOf(id); if (k < 0) G.pv.ticked.push(id); else G.pv.ticked.splice(k, 1); try { SFX.select(); } catch (e) { } pvAttack(); try { spotlight(); } catch (e) { } return true; }
+  if (!G.sel && G.wdOpen && !isMulti(pend)) { var wi = -1; pend.options.forEach(function (l, i) { var m = meta[i] || {}; if (m.t === "wd" && m.src === id) wi = i; }); if (wi >= 0) { try { SFX.click(); } catch (e) { } choose(wi); return true; } }
+  return false;
+}
+/* the list in the bottom band: the units that may be chosen, as buttons (the frame's place for a list; SS.G.u94List asks the frame to tuck the hand) */
+function u94List(pend, M) {
+  if (!u94On() || !pend) return ""; var meta = pend.meta || [], items = [], C = u94Choices();
+  var name = function (u) { return u.hidden && !u.cls ? U94W.unknown : String(u.name || ""); }, left = function (u) { return u.hidden && !u.cls ? "" : Math.max(0, (u.dur || 0) - (u.dmg || 0)) + "/" + (u.dur || 0); };
+  if (G.sel) Object.keys(M.dsts).forEach(function (id) { var u = findUnit(id); if (!u) return; var foe = (G.view.bot.front.concat(G.view.bot.rear, G.view.bot.bases)).some(function (x) { return x.uid === id; });
+    items.push('<button type="button" class="u94b' + (foe ? " foe" : "") + (C.chosen[id] ? " on" : "") + '" data-u94="' + esc(id) + '"><i aria-hidden="true">' + (foe ? "◆" : "■") + "</i>" + esc(name(u)) + (left(u) ? " <small>" + esc(left(u)) + "</small>" : "") + "</button>"); });
+  else if (pend.kind === "target" && !isMulti(pend)) Object.keys(M.src).forEach(function (id) { var ii = M.src[id]; if (ii.length !== 1 || (meta[ii[0]] || {}).dst) return; items.push(btn(ii[0], pend.options[ii[0]], "opt u94b")); });
+  var had = !!G.u94List; G.u94List = items.length > 0; if (had !== G.u94List)   /* X-1 (Sprint 14 X1): its own report; the frame's FB93.want() alone decides the hand (it was G.fbList, which the frame also wrote) */ requestAnimationFrame(function () { try { drawerAuto(); } catch (e) { } });
+  return items.length ? '<div class="fbl u94l" role="group" aria-label="' + esc(U94W.list_aria) + '"><p class="h u94h">' + esc(U94W.list_head) + "</p>" + items.join("") + "</div>" : "";
+}
+$("prompt").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-u94]"); if (!b || !liveDecision() || !G.sel) return; var M = maps(); if (M.dsts[b.dataset.u94]) chooseTarget(b.dataset.u94, M); });
+$("prompt").addEventListener("pointerover", function (e) { var b = e.target.closest && e.target.closest("button[data-u94]"); G.listHi = b ? b.dataset.u94 : null; });
+$("prompt").addEventListener("pointerout", function () { G.listHi = null; });
+U94.redraw = function () { if (G.view) sync(G.view); try { spotlight(); } catch (e) { } };   // for the proofs: draw the view as it stands now
+U94.choices = u94Choices; U94.on = u94On; U94.info = function () { var out = []; Object.keys(O).forEach(function (k) { var o = O[k]; if (o.tw) out.push({ uid: k, name: o.u && o.u.name, side: o.side, r: objRect(o), t: o.tokInfo }); }); return out; };
 function fitInfo() { return { frame: FR, rw: RW, content: FIT && FIT.content, cap: $("prompt").style.maxHeight, easing: !!camEase, objs: Object.keys(O).map(function (k) { var o = O[k]; return { uid: k, side: o.side, type: o.type, name: o.u && o.u.name, r: objRect(o) }; }) }; }   // for testing: where the frame is and where each card lies on the screen
 addEventListener("resize", function () { fitCheck(); });
 if (window.visualViewport) try { visualViewport.addEventListener("resize", requestFit); } catch (e) { }
@@ -449,13 +708,14 @@ function showPiles(side) { SFX.open();
   el.style.display = "block"; el.scrollTop = 0; }
 /* v0.21 (WP9): on a phone the status bars show Homefront, ISR and Supply; "More" opens this sheet with every number and both sides' piles */
 function showStatus() { var v = G.view; if (!v) return; SFX.open(); var el = $("piles"), clean = function (h) { return h.replace(/ id="hudPiles(Foe)?"/g, function (m, f) { return ' data-pside="' + (f ? "bot" : "you") + '"'; }); };
-  el.innerHTML = '<div class="pb"><div class="shead"><button class="ghost" id="pilesX">Close</button></div><h3 class="t">Status</h3><p class="pd">Round ' + v.round + " of " + v.last + " · " + esc(v.phase) + ".</p>" + (+v.table_cap > 0 && v.you.table != null ? '<p class="pd">Table: you ' + v.you.table + "/" + v.table_cap + ", the enemy " + v.bot.table + "/" + v.table_cap + ".</p>" : "") + "<h4>" + ((G.info && G.info.spectate) ? "North" : "The enemy") + '</h4><div class="stat full">' + clean(stat(v.bot, 0)) + "</div><h4>" + ((G.info && G.info.spectate) ? "South" : "You") + '</h4><div class="stat full mine">' + clean(stat(v.you, 1)) + "</div></div>";
+  el.innerHTML = '<div class="pb"><div class="shead"><button class="ghost" id="pilesX">Close</button></div><h3 class="t">Status</h3><p class="pd">Round ' + v.round + " of " + v.last + " · " + esc(v.phase) + (v.contact ? " · IN CONTACT" : "") + ".</p>" + ((window.FB93 && FB93.on()) ? '<p class="pd">' + esc(FB93.words.ground.replace("{terrain}", v.terrain || "")) + "</p>" : "") + (+v.table_cap > 0 && v.you.table != null ? '<p class="pd">Table: you ' + v.you.table + "/" + v.table_cap + ", the enemy " + v.bot.table + "/" + v.table_cap + ".</p>" : "") + "<h4>" + ((G.info && G.info.spectate) ? "North" : "The enemy") + '</h4><div class="stat full">' + clean(stat(v.bot, 0)) + "</div><h4>" + ((G.info && G.info.spectate) ? "South" : "You") + '</h4><div class="stat full mine">' + clean(stat(v.you, 1)) + "</div></div>";
   el.style.display = "block"; el.scrollTop = 0; }
 document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".sbtn") && !e.target.closest("#piles")) { showStatus(); Array.prototype.forEach.call(document.querySelectorAll(".sbtn"), function (b) { if (!b.closest("#piles")) b.setAttribute("aria-expanded", "true"); }); } });
 function statusClosed() { Array.prototype.forEach.call(document.querySelectorAll(".sbtn"), function (b) { b.setAttribute("aria-expanded", "false"); }); }
 $("piles").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.id === "pilesX") { $("piles").style.display = "none"; statusClosed(); return; } if (b.dataset.pside) return showPiles(b.dataset.pside); if (b.classList.contains("sbtn")) return; if (b.dataset.side) return showPiles(b.dataset.side); var n = b.dataset.pc, f = n && (G.faces || {})[n]; if (f) zoom(f, { hand: true }); });
 document.addEventListener("click", function (e) { if (!e.target.closest) return; if (e.target.closest("#hudPiles")) showPiles("you"); else if (e.target.closest("#hudPilesFoe")) showPiles("bot"); });
-function trackCol(p, own) { var order = own ? [0, 1, 2, 3] : [3, 2, 1, 0], h = ""; order.forEach(function (n) { var cs = p.track.map(function (t, i) { return { t: t, i: i }; }).filter(function (x) { return n === 0 ? x.t.space <= 0 : n === 3 ? x.t.space >= 3 : x.t.space === n; });
+window.S95_WORDS = {"base_aria": "{who} Base {name}, {kind}. Survivability {surv}, Durability {left} of {dur}, Concealment {conc}, Supply {sup} of {stock}{state}. Tap to read it.", "base_degraded": ", degraded", "base_target": ", may be chosen", "slot_aria": "Slot {slot}: {cards}", "slot_empty": "empty", "track": "TRACK", "track_aria_foe": "The enemy's Mission Track", "track_aria_you": "Your Mission Track", "who_foe": "The enemy's", "who_you": "Your", "zone_aria": "Zone {z}{who}", "zone_foe": ", the enemy's Force Marker", "zone_you": ", your Force Marker"};   // patches_95_tracks.py: docs/plans/sprint14/words/tracks_words.json
+function trackCol(p, own) { var order = own || (window.FB95 && FB95.on()) ? [0, 1, 2, 3] : [3, 2, 1, 0], h = "";   /* Sprint 14 T1: flat in each edge band */ order.forEach(function (n) { var cs = p.track.map(function (t, i) { return { t: t, i: i }; }).filter(function (x) { return n === 0 ? x.t.space <= 0 : n === 3 ? x.t.space >= 3 : x.t.space === n; });
     h += '<div class="ms' + (n === 0 ? " hh" : "") + '"><i>' + (n === 0 ? "H" : n) + "</i>" + cs.map(function (x) { var tp = TPL[x.t.cls] || TPL.JOINT; return '<span data-tr="' + x.i + '" data-own="' + own + '" style="border-color:' + tp[0] + ";background-image:url(" + (ART[x.t.id] || "") + ')"><b>' + esc(x.t.name) + "</b></span>"; }).join("") + "</div>"; }); return h; }
 function winTrack() {   // the four ways to win, from the board as it stands (rules: engine Assessment; see the rulebook, Winning)
   var el = $("wint"), v = G.view; if (!el || el.style.display !== "block" || !v) return;
@@ -473,11 +733,11 @@ function winTrack() {   // the four ways to win, from the board as it stands (ru
 function hud() {
   var v = G.view; if (!v) return; winTrack();
   $("foe").innerHTML = stat(v.bot, 0); $("you").innerHTML = stat(v.you, 1);
-  var mt = "<em>MISSION TRACK</em>" + trackCol(v.bot, 0) + '<hr>' + trackCol(v.you, 1); if ($("mtrack").dataset.h !== mt) { $("mtrack").innerHTML = mt; $("mtrack").dataset.h = mt; }
-  $("phase").innerHTML = '<span class="pm"><span class="rl">Round ' + v.round + " of " + v.last + '</span><span class="rs">R' + v.round + "/" + v.last + "</span> · " + esc(G.stepNow && G.stepNow.round === v.round ? (W < 600 && H <= 520 ? stepStage(G.stepNow) : G.stepNow.phase) : v.phase) + (v.contact ? '<span class="ctS"> · IN CONTACT</span>' : "") + "</span><small>" + (v.contact ? '<i class="sep"> · </i>IN CONTACT' : "") + '<i class="sep"> · </i>' + esc(v.terrain) + "</small>"; $("phase").title = "Round " + v.round + " of " + v.last + " · " + v.phase + (v.contact ? " · IN CONTACT" : "") + " · " + v.terrain;   // v0.21 (checkers): Contact first, so on a phone's two fixed lines it is never the part cut off
+  var mt = (window.FB95 && FB95.on()) ? FB95.tracks(v, trackCol) : "<em>MISSION TRACK</em>" + trackCol(v.bot, 0) + '<hr>' + trackCol(v.you, 1);   /* Sprint 14 T1 */ if ($("mtrack").dataset.h !== mt) { $("mtrack").innerHTML = mt; $("mtrack").dataset.h = mt; }
+  $("phase").innerHTML = (window.FB93 && FB93.on()) ? '<span class="pm"><span class="rs">R' + v.round + "/" + v.last + "</span></span>" : '<span class="pm"><span class="rl">Round ' + v.round + " of " + v.last + '</span><span class="rs">R' + v.round + "/" + v.last + "</span> · " + esc(G.stepNow && G.stepNow.round === v.round ? (W < 600 && H <= 520 ? stepStage(G.stepNow) : G.stepNow.phase) : v.phase) + (v.contact ? '<span class="ctS"> · IN CONTACT</span>' : "") + "</span><small>" + (v.contact ? '<i class="sep"> · </i>IN CONTACT' : "") + '<i class="sep"> · </i>' + esc(v.terrain) + "</small>"; $("phase").title = "Round " + v.round + " of " + v.last + " · " + v.phase + (v.contact ? " · IN CONTACT" : "") + " · " + v.terrain;   // v0.21 (checkers): Contact first, so on a phone's two fixed lines it is never the part cut off
   var h = ""; for (var z = v.Z; z >= 1; z--) { var c = (v.Z + 1) / 2 === z, k = v.you.marker === z && v.bot.marker === z; h += '<div class="' + (k ? "k" : c ? "c" : "") + '">' + (v.bot.marker === z ? '<span class="f">▼</span>' : "") + (v.you.marker === z ? '<span class="o">▲</span>' : "") + "</div>"; }
   var ct = v.contact ? '<p class="ctst" title="Frontline contest at Assessment: higher Frontline Strength wins; on a tie, more different Classes in the Frontline wins.">CONTEST<b class="f">' + v.bot.strength + '</b><i>vs</i><b class="o">' + v.you.strength + "</b><em>" + (v.you.strength > v.bot.strength ? "you lead" : v.you.strength < v.bot.strength ? "you trail by " + (v.bot.strength - v.you.strength) : "tied") + "</em></p>" : "";
-  $("route").innerHTML = ct + "<span>ENEMY</span>" + h + "<span>YOU</span>"; $("route").classList.toggle("live", !!(G.pend && !G.playing && G.pend.kind === "maneuver"));
+  $("route").innerHTML = ct + "<span>ENEMY</span>" + h + "<span>YOU</span>"; if (window.FB95) FB95.hud(v);   /* Sprint 14 T1 */ $("route").classList.toggle("live", !!(G.pend && !G.playing && G.pend.kind === "maneuver"));
   frontLine.material.color.set(v.contact ? 0xff6a4a : 0xe0a85a);
 }
 var handKey = "", handCv = {};
@@ -489,7 +749,7 @@ function hand() {
     im.dataset.ix = hi; im.draggable = false; im.tabIndex = 0; im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapHand(c, hi); } }); im.setAttribute("role", "button"); im.setAttribute("aria-label", c.name + (M.card[c.id] && !G.playing ? (blf ? ", can only be deployed face down as a decoy" : ", can be played") : "") + ". Tap to read it"); im.addEventListener("pointerdown", function (e) { peekHide(); handDown(e, c, hi, im); }); im.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !e.buttons) handPeek(im, c); }); im.addEventListener("pointerleave", peekHide); im.oncontextmenu = function (e) { e.preventDefault(); if (rightCancel()) return; readCard(c, hi); };   /* v0.20.2: right-click cancels a selection, otherwise reads the card. v0.21: a tap is read on the pointer's up (input section) */ el.appendChild(im); });
   hand0.insertAdjacentHTML("beforeend", '<button type="button" class="hnav l" aria-label="Scroll the hand left">‹</button><button type="button" class="hnav r" aria-label="Scroll the hand right">›</button><button type="button" class="hhandle" aria-expanded="false"></button>');
   drawerFit(el); el.scrollLeft = keepX; drawerAuto(); readyTabs(el, M);
-  if (G.pend && !G.playing && isMulti(G.pend)) pickHand(el, M);
+  if (G.pend && !G.playing && isMulti(G.pend)) pickHand(el, M); if (window.FB93 && FB93.on()) FB93.tiles(el, M);
 }
 /* v0.21 (WP9, spec 2): on a phone held upright the hand is a drawer. Tucked, it is a 48 px handle ("HAND 6 · 3 READY") under the table; open,
    its cards are 132 px tall in a strip that scrolls sideways, laid over the foot of the table, so the table never moves for it. It opens by
@@ -516,7 +776,7 @@ function placeTabs(strip) { Array.prototype.forEach.call(strip.querySelectorAll(
     if (t.offsetWidth > room) { t.style.letterSpacing = "0"; t.style.paddingLeft = t.style.paddingRight = "4px"; }
     for (var fz = 9.5; t.offsetWidth > room && fz >= 7.5; fz -= .5) t.style.fontSize = fz + "px"; }); }
 /* v0.21 (Council M8): while targeting, each legal target carries a TARGET plate under it, so the choice is plain at any card size */
-function targetPlates() {
+function targetPlates() { if (u94Corners()) return;   /* Sprint 14 U1: corners on a phone held upright */
   var el = $("tplates"); if (!el) { el = document.createElement("div"); el.id = "tplates"; document.body.appendChild(el); }
   var M = liveDecision() && G.sel ? maps() : null, ids = M ? Object.keys(M.dsts) : [], key = ids.join(",") + "|" + W + "x" + H + "|" + (G.fitN || 0) + "|" + (camEase ? "e" : "") + "|" + ($("zoom").style.display === "flex" ? "z" : "") + "|" + (pvOpen() ? "p" : "");
   if (el.dataset.k === key) return; el.dataset.k = key; el.innerHTML = ""; if (camEase || $("zoom").style.display === "flex" || pvOpen()) return;
@@ -525,7 +785,7 @@ function targetPlates() {
 function isPh() { return document.documentElement.classList.contains("ph"); }
 function drawerFit(strip) {   // cards side by side while they fit, then overlapping down to 44 px each, then the strip scrolls
   var ims = strip.querySelectorAll("img"); Array.prototype.forEach.call(ims, function (im) { im.style.marginLeft = ""; });
-  if (!isPh() || !ims.length) return drawerCue();
+  if (!isPh() || !ims.length || (window.FB93 && FB93.on())) return drawerCue();
   var cw = 77, n = ims.length, avail = Math.max(120, (strip.clientWidth || W) - 24), need = n * cw + (n - 1) * 8, step = need <= avail ? cw + 8 : Math.max(44, (avail - cw) / Math.max(1, n - 1));
   Array.prototype.forEach.call(ims, function (im, k) { im.style.marginLeft = k ? Math.round(step - cw) + "px" : "0px"; });
   strip.classList.toggle("fits", need <= avail); drawerCue();
@@ -547,6 +807,7 @@ function drawerAuto() {
   var sp = spotNow(), list = !sp ? [] : Array.isArray(sp) ? sp : [sp];
   if (list.indexOf("hand") >= 0) want = true; else if (list.some(function (x) { return /front|rear|bases|route|mtrack/.test(x); })) want = false;
   if (G.drawerUser && p && G.drawerUser.n === p.n) want = G.drawerUser.open; if (p && isPh() && H <= 520 && /^(target|reaction)$/.test(p.kind) && (p.options || []).some(function (o) { return String(o).length > 26; })) want = false;
+  if (window.FB93 && FB93.on()) want = FB93.want(want, live, p);   /* Sprint 14 F1 */
   if (drag && drag.on) want = false;
   var was = h.classList.contains("open"); h.classList.toggle("open", want);
   var pk = ""; if (hb && !want && isPh()) { var ims = h.querySelectorAll(".strip img[data-card]"), k7 = Math.min(7, ims.length); for (var q = 0; q < k7; q++) pk += '<img draggable="false" src="' + ims[q].src + '" alt="" class="' + (ims[q].classList.contains("can") ? "r" : ims[q].classList.contains("cant") ? "d" : "") + '">'; pk = pk ? '<span class="pk" aria-hidden="true">' + pk + "</span>" : ""; }   // v0.21 (Council M2b, spec 2.2): tucked, the top of each card peeks out of the handle (cost and Class colour), so you see what you hold
@@ -612,14 +873,14 @@ function prompt() {
     if (G.sel) {   // v0.21 (WP4): targeting. The heading says what to do; CANCEL is in the pinned footer (also Esc, a right-click, empty table, or the card again)
       var direct = G.selT ? [] : M.selOpts.filter(function (i) { return !((pend.meta[i] || {}).dst); }), tg = Object.keys(M.dsts).length;
       h = (pend.coach ? coachBox(pend) : "") + '<p class="tgh" role="status">' + (tg ? "Choose " + (G.selT === "attack" ? "a target to attack" : G.selT === "up" ? "the card to upgrade" : "a target") + " for <b>" + esc(selName()) + "</b>." : "Choose how to play <b>" + esc(selName()) + "</b>.") + "</p>" +
-        (tg ? '<p class="h">Tap a ringed card' + (direct.length ? ", or choose below" : "") + ". Tap empty ground, press Esc or Cancel to stop.</p>" : "") + direct.map(function (i) { return btn(i, pend.options[i], "opt"); }).join("") +
+        (tg ? '<p class="h">' + (u94On() ? esc(U94W.tap_corners) : "Tap a ringed card") + (direct.length ? ", or choose below" : "") + ". Tap empty ground, press Esc or Cancel to stop.</p>" : "") + direct.map(function (i) { return btn(i, pend.options[i], "opt"); }).join("") + u94List(pend, M) +
         '<div class="btns"><button class="ghost" id="pView">Read the card</button><button class="ghost" id="pCancel">Cancel</button></div>';
     } else {
       var lst = false;   /* RC2 (Council F1): while a list is in the panel, its Done row is not pinned: it comes after the whole list, and the panel grows to show it (listGrow) */
       var wdN = pend.kind === "deploy" ? wdCount(pend) : 0; if (wdN) { var wl = wdList(pend); if (wl) { lst = true; var ixw = h.indexOf('<p class="instr">'), ew = ixw >= 0 ? h.indexOf("</p>", ixw) : -1; h = ew >= 0 ? h.slice(0, ew + 4) + wl + h.slice(ew + 4) : h + wl; } }
       if (pend.kind === "ready_select" || pend.kind === "ready") { var rl0 = readyList(pend, M); if (rl0 && !pend.coach) { lst = true; h = rl0 + h; } else if (rl0) { var ix0 = h.indexOf('<p class="instr">'), e0 = ix0 >= 0 ? h.indexOf("</p>", ix0) : -1; h = e0 >= 0 ? h.slice(0, e0 + 4) + rl0 + h.slice(e0 + 4) : h + rl0; } }   /* the list first, Ready all (or Repair all) its gold button; Basic Training keeps the lesson's card as the one gold button, under the instruction */   /* v0.21 (checkers F): Basic Training's ready steps show the scripted card's button, as lesson v0.3.6 says */
       if (n) h += '<p class="h tip">' + (pend.kind === "target" ? "Tap a glowing card to choose it." : pend.kind === "reaction" ? "Choose below, or drag a glowing Reaction card onto the Mission Track." : "Glowing cards can act. Tap one to read it and choose, or drag it.") + "</p>";
-      h += hintBox(pend);
+      h += hintBox(pend) + u94List(pend, M);   /* Sprint 14 U1 */
       if (pend.kind === "reaction") { var all = M.free.slice(); Object.keys(M.card).concat(Object.keys(M.src)).forEach(function (k) { (M.card[k] || M.src[k] || []).forEach(function (i) { if (all.indexOf(i) < 0) all.push(i); }); }); all.sort(function (a, b) { return a - b; }); M.free = all; }   // v0.21: in a reaction prompt every answer has its own button too
       var long = M.free.filter(function (i) { return pend.options[i].length > 26; }), shortO = M.free.filter(function (i) { return pend.options[i].length <= 26; });
       h += (lst ? long.map(function (i) { return btn(i, pend.options[i]); }).join("") : "") + '<div class="btns' + (lst ? " lstfoot" : "") + '">' + (lst ? "" : long.map(function (i) { return btn(i, pend.options[i], "opt s7ans"); }).join("")) + shortO.map(function (i) { return btn(i, pend.options[i], /^(Pass|Done|Do not|No\b|Keep|Leave|Stay)/.test(pend.options[i]) ? "ghost" : pend.kind === "maneuver" ? "go" : ""); }).join("") + (wdN && !G.wdOpen ? '<button class="ghost" id="wdT" aria-expanded="false" aria-label="Withdraw a card: ' + wdN + ' can go">WITHDRAW ▸</button>' : "") + (G.canUndo ? '<button class="ghost" id="pUndo" aria-label="Undo"><span class="ic">↶</span><span class="tx"> Undo</span></button>' : "") + (hintable(pend) && !(pend.coach && !pend.coach.free) && !(G.hint && G.hint.n === pend.n) ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "") + "</div>";
@@ -644,7 +905,7 @@ function setPrompt(el, h, top) {
   body = el.querySelector(".pbody"); while (t.firstChild) body.appendChild(t.firstChild);
   if (foot.firstChild) el.appendChild(foot);
   if (foot.classList.contains("cmp")) { var ck = body.querySelector(".coach .ck"); if (ck) { var fk = document.createElement("span"); fk.className = "fk"; fk.textContent = ck.textContent; ck.remove(); foot.appendChild(fk); } foot.appendChild(el.querySelector(".pmore")); } else if (foot.firstChild) { foot.classList.add("pmr"); foot.appendChild(el.querySelector(".pmore")); try { if (window.SS_R2 && SS_R2.placeMore) SS_R2.placeMore(foot); } catch (e) { } }   /* the kicker ("BRIEFING · 3 OF 13") rides in the control row, so the text gets its line */
-  listGrow(el); body.scrollTop = keep; G.pbUser = !!keep; body.addEventListener("pointerdown", function () { G.pbUser = true; }); body.addEventListener("wheel", function () { G.pbUser = true; }, { passive: true }); body.addEventListener("keydown", function () { G.pbUser = true; });
+  listGrow(el); if (window.FB93 && FB93.on()) { if (FB93.panel) FB93.panel(el); } body.scrollTop = keep; G.pbUser = !!keep; body.addEventListener("pointerdown", function () { G.pbUser = true; }); body.addEventListener("wheel", function () { G.pbUser = true; }, { passive: true }); body.addEventListener("keydown", function () { G.pbUser = true; });
   body.addEventListener("scroll", function () { if (!G.pbUser && body.scrollTop && isPh() && $("hand").classList.contains("open")) body.scrollTop = 0; promptCue(); }, { passive: true });   /* with the hand open the instruction always starts at its first line; only the player scrolls it */ promptCue(); requestAnimationFrame(function () { if (!keep) { var pb2 = el.querySelector(".pbody"); unslice(pb2, $("prompt").classList.contains("more") || $("prompt").querySelector(".pfoot .pmore") ? 0 : 28); if (pb2) pb2.scrollTop = 0; } promptCue(); });
 }
 /* RC2 (Council F1): a panel holding a list (ready, repair, or an opened Withdraw list) with its Done row after the list grows upward over the
@@ -656,7 +917,7 @@ function listGrow(el) { return panelFit(el); }
    lines of the instruction (or all of it), plus the More cue's row when text follows. It grows upward over the table, up to 62% of the screen;
    the table does not move (its foot stays at the panel's usual top). If even 62% cannot hold it, the buttons scroll inside the foot, with a cue,
    and the instruction keeps its two lines. Measured each time the panel is drawn and when the layout changes. */
-function panelFit(el) { if (!el || isDesk()) return; var cap = +el.dataset.cap; if (!cap || !isPh()) return;
+function panelFit(el) { if (!el || isDesk() || (window.FB93 && FB93.on())) return; var cap = +el.dataset.cap; if (!cap || !isPh()) return;
   if (document.documentElement.classList.contains("tut") || (G.info && G.info.tutorial)) { if (el.dataset.grown) { el.dataset.grown = ""; el.style.height = el.style.maxHeight = cap + "px"; } return; }   /* RC2.3d: Basic Training keeps its own panel (sized for its 160-character pages); growing it over the table hid the very cards the lesson asks the player to tap at 175% text */
   var body = el.querySelector(".pbody"), ft = el.querySelector(".pfoot"); if (!body) return;
   var open = !!document.querySelector("#bot #hand.open") && !document.documentElement.classList.contains("tut");   /* RC2.3b: with the hand open the slim panel (height auto, riding above the strip) was still capped at the usual height, so at large text its instruction and buttons were squeezed. It now grows too, upward only: its bottom stays above the hand strip (the hand is never covered) and its top stays below the top band */
@@ -789,7 +1050,7 @@ function stepMerge(f, text) {   // a side's Force Posture told in one beat: "The
   if (cards.length < 2) return null; return { f: last, text: who + " deploys " + cards.slice(0, -1).join(", ") + " and " + cards[cards.length - 1] + "." }; }
 function stepTrack() {   // the step line under the round line
   var el = STEPT; if (!el) return; var s = G.stepNow, ov = G.over && !G.playing && !G.queue.length, short = W < 600 && H <= 520;
-  document.documentElement.classList.toggle("short", short); var home = short ? $("phase") : $("top"); if (el.parentNode !== home) { if (short) home.appendChild(el); else home.insertBefore(el, $("phase").nextSibling); }
+  document.documentElement.classList.toggle("short", short); var home = short ? $("phase") : (window.FB93 && FB93.on()) ? $("tools") : $("top"); if (el.parentNode !== home) { if (short || home.id === "tools") home.appendChild(el); else home.insertBefore(el, $("phase").nextSibling); }
   if (!G.info || !s) { el.hidden = !G.info; el.innerHTML = '<span class="sx"><span class="sn">Steps of the round</span></span><span class="sl" aria-hidden="true">▾</span>'; return; }
   el.hidden = false;
   var head = ov ? "Game over in " + stepHead(s) : short ? (s.title || s.name || stepStage(s)) : stepHead(s), side   /* a short phone: the stage sits in the round line above, so the step line is the title and whose it is, on one line */ = ov ? "" : stepSide(s), part = ov ? "" : stepPart(s), key = head + "|" + side + "|" + part;
@@ -1109,7 +1370,7 @@ function tapObj(o) {
   if (liveDecision()) {
     var M = maps(), pend = G.pend;
     if (!o) { cancelTargeting(); return; }   // empty table while targeting: targeting stops, nothing is played
-    var id = o.uid;
+    var id = o.uid; if (u94Tap(o, M, pend)) return;   /* Sprint 14 U1 */
     if (G.sel && M.dsts[id]) return chooseTarget(id, M);
     if (G.sel && id === G.sel) { cancelTargeting(); return; }   // the acting card again: stop targeting
     if (G.sel) return inspectObj(o, { notTarget: "Not a target for " + selName() + ". Close this to carry on choosing, or press Cancel." });
@@ -1132,7 +1393,8 @@ function tapHand(c, ix) {
   readCard(c, ix);
 }
 var ray = new THREE.Raycaster(), press = null;
-function objAt(x, y) { ray.setFromCamera({ x: x / W * 2 - 1, y: -(y / H) * 2 + 1 }, camera); var hh = ray.intersectObjects(pickables); return hh.length ? hh[0].object.userData.obj : null; }
+function objAt(x, y) { if (window.FB95 && FB95.on()) { var pb95 = FB95.plateAt(x, y); if (pb95) return pb95; }   /* Sprint 14 X1: a tap on a Base plate picks the Base */
+ ray.setFromCamera({ x: x / W * 2 - 1, y: -(y / H) * 2 + 1 }, camera); var hh = ray.intersectObjects(pickables); return hh.length ? hh[0].object.userData.obj : null; }
 /* the drop target under a point: the card under it, or else a legal target whose outline, grown by 12 px, holds the point (spec 1.3) */
 function targetAt(x, y, dsts) {
   var o = objAt(x, y); if (o && (!dsts || dsts[o.uid])) return o; if (!dsts) return o;
@@ -1209,7 +1471,7 @@ $("prompt").addEventListener("click", function (e) { var t = e.target.closest &&
 $("prompt").onclick = function (e) {
   var b = e.target.closest("button"); if (!b) return;
   if (b.classList.contains("pmore")) { G.pbUser = true; }
-  if (b.classList.contains("pmore")) { var pb = $("prompt").querySelector(".pbody"); if (pb) pb.scrollBy({ top: Math.max(30, pb.clientHeight * .8), behavior: G.rm ? "auto" : "smooth" }); return; }
+  if (b.classList.contains("pmore")) { if ((window.FB93 && FB93.on()) && FB93.more && FB93.more()) return; var pb = $("prompt").querySelector(".pbody"); if (pb) pb.scrollBy({ top: Math.max(30, pb.clientHeight * .8), behavior: G.rm ? "auto" : "smooth" }); return; }
   if (b.dataset.i != null) return choose(+b.dataset.i);
   if (b.id === "pCancel") { cancelTargeting(); return render(); }
   if (b.id === "pView") { var u = findUnit(G.sel) || (G.view.you.hand || []).filter(function (c) { return c.id === G.sel; })[0]; if (u) zoom(u, { hand: !u.uid }); return; }
@@ -1447,7 +1709,8 @@ addEventListener("keydown", function (e) {
 });
 function routeZones() { return Array.prototype.slice.call($("route").querySelectorAll("div")); }
 function routeMoves() { var pend = G.pend, out = {}; if (!pend || pend.kind !== "maneuver") return out; pend.options.forEach(function (o, i) { var m = o.match(/^Advance (\d+) Zone/); if (m) out[+m[1]] = i; else if (/^Fall back/.test(o)) out[-1] = i; else if (/^Hold/.test(o)) out[0] = i; }); return out; }
-function zoneAtY(y) { var zs = routeZones(), v = G.view; for (var k = 0; k < zs.length; k++) { var r = zs[k].getBoundingClientRect(); if (y >= r.top - 2 && y <= r.bottom + 2) return v.Z - k; } return null; }
+function zoneAtY(y) { if (window.FB95 && FB95.on()) return FB95.zoneAt(routeZones(), G.view);   /* Sprint 14 T1: the Zones lie left to right */
+  var zs = routeZones(), v = G.view; for (var k = 0; k < zs.length; k++) { var r = zs[k].getBoundingClientRect(); if (y >= r.top - 2 && y <= r.bottom + 2) return v.Z - k; } return null; }
 function routeHover(y) { var z = zoneAtY(y), v = G.view; routeZones().forEach(function (d, k) { d.classList.toggle("hov", z != null && v.Z - k === z); }); }
 function routeDrop(y) { var z = zoneAtY(y), v = G.view, mv = routeMoves(); routeZones().forEach(function (d) { d.classList.remove("hov"); }); if (z == null) return; var steps = z - v.you.marker;   // you move up the route toward the enemy
   if (mv[steps] != null) return choose(mv[steps]); feed(steps > 0 && !Object.keys(mv).some(function (k) { return +k > 0; }) ? "You cannot advance right now." + ((G.pend.notes || [])[0] ? " " + G.pend.notes[0] : "") : "That move is not allowed. Your choices: " + G.pend.options.join(", ") + "."); }
@@ -1731,6 +1994,7 @@ function showSettings() { audioInit(); unlock(); SFX.open && SFX.open(); G.retFo
     segRow("shake", "Screen shake", "", [[true, "On"], [false, "Off"]]) +
     segRow("opening", "Opening film", "Plays before the Main Menu each time the game opens. Skip or Esc goes straight to the menu; Reduced motion skips it.", [[true, "On"], [false, "Off"]]) +
     segRow("glance", "Card faces", "Glance: cards in your hand and on the table show their cost, key numbers and ability tags, large. Tap or click any card to read all of it. Full print: the printed card, shrunk.", [[true, "Glance"], [false, "Full print"]]) +
+    (innerWidth < 600 && innerHeight > innerWidth ? segRow("tokens", (window.S93_WORDS && S93_WORDS.tokens_label) || "Token table", (window.S93_WORDS && S93_WORDS.tokens_line) || "Units as tokens on a bigger board. Starts with your next game.", [[false, "Off"], [true, "On"]]) : "") +   /* Sprint 14 S2 */
     segRow("shapes", "Side markers", "Adds a shape to the side colours: your cards a rectangle, the enemy's a diamond, as on a map.", [[false, "Colour only"], [true, "Colour and shape"]]) +
     "<h4>Sound</h4>" + '<div class="row"><span>Mute everything</span><label class="ck"><input type="checkbox" id="sMute"' + (G.muted ? " checked" : "") + "> Mute</label></div>" + rng("sFx", "Effects", G.volFx) + rng("sMus", "Music", G.volMus) + rng("sVox", "Radio voices", G.volVox) +
     "<h4>Gameplay</h4>" + segRow("speed", "Speed", "How fast the bot's moves play out.", [[.5, "½×"], [1, "1×"], [2, "2×"]]) +
@@ -2035,7 +2299,7 @@ function setupBody(d) {
 /* v0.21 (WP8, spec 5.2; Menu, About and Briefing content pack v0.1, section 3): the Main Menu is one big action and four short ones.
    START BASIC TRAINING is the primary until training is done, then PLAY (with the last setup under it) and TRAINING joins the list.
    Each label's description is its accessible description; only the primary's is printed. */
-function buildTag(d) { return "Battlefield v0.25.0 · playtest cards and decks v0.12" + (d && d.version ? " · game " + d.version : "") + ""; }
+function buildTag(d) { return "Battlefield v0.26.0 · playtest cards and decks v0.12" + (d && d.version ? " · game " + d.version : "") + ""; }
 /* v0.21 (checkers A): the lead edits notices.js by hand, so its data is checked once: lists that are not lists become empty, entries
    without a text id, title and body are dropped, and anything unusable hides the bell; the Main Menu never depends on it */
 (function () { try { var N = window.SS_NOTICES; if (!N || typeof N !== "object" || Array.isArray(N)) { window.SS_NOTICES = null; return; }
@@ -2419,5 +2683,5 @@ var fontReady = (document.fonts && document.fonts.load) ? Promise.race([Promise.
 (function () { var rj = document.getElementById("ss-replay"); if (!rj) return; try { window.SS_REPLAY = JSON.parse(rj.textContent); } catch (e) { return; }   // a saved-replay file: no engine, just the game
   Promise.all([artReady, fontReady]).then(function () { $("cover").classList.add("map"); $("cover").firstElementChild.innerHTML = standaloneCover(window.SS_REPLAY); requestAnimationFrame(function () { contourMap($("suMap"), (window.SS_REPLAY.meta || {}).terrain || window.SS_TNAME || ""); }); }); })();
 window.SSMomentsAPI = { screenPos: function (o) { return screenPos(o.grp.position); }, shake: function (v) { if (!G.calm) shake = Math.max(shake, v); }, SFX: SFX, vox: vox };
-window.SS = { poll: poll, render: function () { if (G.pend) G.pend = Object.assign({}, G.pend); handKey = ""; $("prompt").dataset.h = ""; render(); }, unslice: unslice, spotCheck: spotCheck, rowRect: function (k) { return rowRect(ROWZ[k]); }, sendForm: sendForm, showSend: showSend, site: SITE, copyWhere: copyWhere, optWhere: optWhere, quitApp: quitApp, winTrack: winTrack, showLibrary: showLibrary, toggleWin: toggleWin, glossFor: glossFor, hintBox: hintBox, PREF: PREF, applyPrefs: applyPrefs, showSettings: showSettings, caption: caption, TER: TER, SND: SND, readCard: readCard, showPiles: showPiles, hitsBox: hitsBox, isCause: isCause, saveReplay: saveReplay, playReplay: playReplay, buildReplayFile: buildReplayFile, listReplays: listReplays, loadReplay: loadReplay, showDebrief: showDebrief, replayJump: replayJump, set: SET, drawCard: function (u, S) { return drawCard(u, S || 1); }, engine: function (handle) { Promise.all([artReady, fontReady]).then(function () { engineOk(handle); G.engineUp = true; var gate = window.SSOpening && window.SSOpening.gate && window.SSOpening.gate(); (gate || Promise.resolve()).then(showSetup); }); }, op: OPDIR, G: G, api: api, objs: function () { return O; }, inspectObj: function (o) { return inspectObj(o); }, fitInfo: fitInfo, choose: choose, tapObj: tapObj, routeDrop: function (y) { return routeDrop(y); }, objAt: objAt, peekAt: peekAt, zoom: zoom, resume: function () { $("cover").style.display = "none"; reset(); fit(); MUS.on = true; return poll(); } };
+window.SS = { poll: poll, render: function () { if (G.pend) G.pend = Object.assign({}, G.pend); handKey = ""; $("prompt").dataset.h = ""; render(); }, unslice: unslice, spotCheck: spotCheck, rowRect: function (k) { return rowRect(ROWZ[k]); }, sendForm: sendForm, showSend: showSend, site: SITE, copyWhere: copyWhere, optWhere: optWhere, quitApp: quitApp, winTrack: winTrack, showLibrary: showLibrary, toggleWin: toggleWin, glossFor: glossFor, hintBox: hintBox, PREF: PREF, applyPrefs: applyPrefs, showSettings: showSettings, caption: caption, TER: TER, SND: SND, readCard: readCard, showPiles: showPiles, hitsBox: hitsBox, isCause: isCause, saveReplay: saveReplay, playReplay: playReplay, buildReplayFile: buildReplayFile, listReplays: listReplays, loadReplay: loadReplay, showDebrief: showDebrief, replayJump: replayJump, set: SET, drawCard: function (u, S) { return drawCard(u, S || 1); }, engine: function (handle) { Promise.all([artReady, fontReady]).then(function () { engineOk(handle); G.engineUp = true; var gate = window.SSOpening && window.SSOpening.gate && window.SSOpening.gate(); (gate || Promise.resolve()).then(showSetup); }); }, op: OPDIR, G: G, api: api, objs: function () { return O; }, inspectObj: function (o) { return inspectObj(o); }, fitInfo: fitInfo, boardBands: boardBands, setFrontGap: setFrontGap, choose: choose, tapObj: tapObj, routeDrop: function (y) { return routeDrop(y); }, objAt: objAt, peekAt: peekAt, zoom: zoom, resume: function () { $("cover").style.display = "none"; reset(); fit(); MUS.on = true; return poll(); } };
 })();

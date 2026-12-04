@@ -10,6 +10,12 @@ window.SS_NOTICES = {
   },
   "whatsNew": [
     {
+      "id": "2026-12-04-v0-26-0-token-table",
+      "date": "2026-12-04",
+      "title": "New in Settings: Token table",
+      "body": "On a phone held upright, **Settings › Display › Token table** shows units as tokens on a bigger board. It is off until you turn it on."
+    },
+    {
       "id": "2026-11-30-v0-25-0-ait",
       "date": "2026-11-30",
       "title": "AIT, after Basic Training",
