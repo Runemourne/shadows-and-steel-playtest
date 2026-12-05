@@ -16,7 +16,7 @@
       "terrain": "MOUNTAIN PASS",
       "first": "random",
       "scenario": {"sides": [{"isr": 8, "rear": ["RED BALL"]}, {}]},
-      "levels": {"easy": {"bot_level": 2, "bot_slip": 63}, "medium": {"bot_level": 1, "bot_slip": 27}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"isr": 8, "rear": ["RED BALL"]}, {"homefront": 16}]}, "note": "On Hard the enemy starts with 16 Homefront, not 20."}},
+      "levels": {"easy": {"bot_level": 2, "bot_slip": 63}, "medium": {"bot_level": 1, "bot_slip": 27}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"isr": 8, "rear": ["RED BALL"]}, {"homefront": 16}]}, "note": "On Advanced the enemy starts with 16 Homefront, not 20."}},
       "handicap": "",
       "order": {
         "situation": "Enemy SPECTRUM forces, irregulars backed by jammers and rockets, defend MOUNTAIN PASS with jamming, deception and dummy positions. They trade ground for time and drain our ISR and our Bases' Supply. Their jammers exhaust our Frontline cards, and their rockets strike every Exhausted one. They raid our Bases, the Staging Base first. Higher has given our attack priority of intelligence collection: we start with 8 ISR. Our Force Marker is in Zone 1.",
@@ -75,7 +75,7 @@
           }
         ]
       },
-      "levels": {"easy": {"bot_level": 2, "bot_slip": 40, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 5, "devastated": false}], "marker": 3}, {"marker": 5, "homefront": 7}]}, "note": "On Easy your Staging Base starts whole with 5 Supply, not devastated."}, "medium": {"bot_level": 1, "bot_slip": 20, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 0, "devastated": true}], "marker": 3}, {"marker": 5, "homefront": 9}]}, "note": "On Medium the enemy starts with 9 Homefront, not 7."}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 0, "devastated": true}], "marker": 3}, {"marker": 5, "homefront": 8, "isr": 8}]}, "note": "On Hard the enemy starts with 8 Homefront, not 7, and 8 ISR, not 4."}},
+      "levels": {"easy": {"bot_level": 2, "bot_slip": 40, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 5, "devastated": false}], "marker": 3}, {"marker": 5, "homefront": 7}]}, "note": "On Beginner your Staging Base starts whole with 5 Supply, not devastated."}, "medium": {"bot_level": 1, "bot_slip": 20, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 0, "devastated": true}], "marker": 3}, {"marker": 5, "homefront": 9}]}, "note": "On Intermediate the enemy starts with 9 Homefront, not 7."}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"bases": [{"supply": 10}, {"supply": 0, "devastated": true}], "marker": 3}, {"marker": 5, "homefront": 8, "isr": 8}]}, "note": "On Advanced the enemy starts with 8 Homefront, not 7, and 8 ISR, not 4."}},
       "handicap": "",
       "order": {
         "situation": "We hold the crest of MOUNTAIN PASS, cut off. A heavier enemy BULWARK force masses at the far exit to retake it. Losing the pass left its Homefront at 7: it cannot afford a long fight. Relief follows round 6. BULWARK moves first.",

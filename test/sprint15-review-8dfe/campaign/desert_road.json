@@ -27,7 +27,7 @@
      }
     ]
    },
-   "levels": {"easy": {"bot_level": 2, "bot_slip": 80, "scenario": {"sides": [{"marker": 2}, {"isr": 0, "homefront": 17}]}, "note": "On Easy the enemy starts with 17 Homefront, not 20."}, "medium": {"bot_level": 1, "bot_slip": 60}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 2}, {"isr": 0, "homefront": 17}]}, "note": "On Hard the enemy starts with 17 Homefront, not 20."}},
+   "levels": {"easy": {"bot_level": 2, "bot_slip": 80, "scenario": {"sides": [{"marker": 2}, {"isr": 0, "homefront": 17}]}, "note": "On Beginner the enemy starts with 17 Homefront, not 20."}, "medium": {"bot_level": 1, "bot_slip": 60}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 2}, {"isr": 0, "homefront": 17}]}, "note": "On Advanced the enemy starts with 17 Homefront, not 20."}},
    "lists": {
     "you": {
      "name": "THE LEAD DIVISION",
@@ -173,7 +173,7 @@
      }
     ]
    },
-   "levels": {"easy": {"bot_level": 2, "bot_slip": 45}, "medium": {"bot_level": 1, "bot_slip": 25}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 3, "isr": 3, "bases": [{"supply": 8}, {"supply": 3}]}, {"marker": 4, "track": [{"card": "DUST WALL"}], "homefront": 17}]}, "note": "On Hard the enemy starts with 17 Homefront, not 20."}},
+   "levels": {"easy": {"bot_level": 2, "bot_slip": 45}, "medium": {"bot_level": 1, "bot_slip": 25}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 3, "isr": 3, "bases": [{"supply": 8}, {"supply": 3}]}, {"marker": 4, "track": [{"card": "DUST WALL"}], "homefront": 17}]}, "note": "On Advanced the enemy starts with 17 Homefront, not 20."}},
    "lists": {
     "you": {
      "name": "THE ROAD GUARD",
@@ -311,7 +311,7 @@
      }
     ]
    },
-   "levels": {"easy": {"bot_level": 2, "bot_slip": 100, "scenario": {"sides": [{"marker": 2}, {"marker": 5, "bases": [{}, {"supply": 4}], "homefront": 17}]}, "note": "On Easy the enemy starts in Zone 5, not Zone 4, and with 17 Homefront, not 20."}, "medium": {"bot_level": 1, "bot_slip": 80}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 2}, {"marker": 4, "bases": [{}, {"supply": 4}], "homefront": 8}]}, "note": "On Hard the enemy starts with 8 Homefront, not 20."}},
+   "levels": {"easy": {"bot_level": 2, "bot_slip": 100, "scenario": {"sides": [{"marker": 2}, {"marker": 5, "bases": [{}, {"supply": 4}], "homefront": 17}]}, "note": "On Beginner the enemy starts in Zone 5, not Zone 4, and with 17 Homefront, not 20."}, "medium": {"bot_level": 1, "bot_slip": 80}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 2}, {"marker": 4, "bases": [{}, {"supply": 4}], "homefront": 8}]}, "note": "On Advanced the enemy starts with 8 Homefront, not 20."}},
    "lists": {
     "you": {
      "name": "THE LEAD DIVISION",
@@ -463,7 +463,7 @@
      }
     ]
    },
-   "levels": {"easy": {"bot_level": 2, "bot_slip": 100}, "medium": {"bot_level": 1, "bot_slip": 70}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 3, "bases": [{"supply": 15}, {"supply": 2}], "rear": ["RED BALL"]}, {"marker": 4, "homefront": 10, "isr": 2, "frontline": ["BUSHWHACKER", "TRENCHER"], "rear": ["STEEL RAIN"], "bases": [{"supply": 6}, {"supply": 3}]}]}, "note": "On Hard the enemy's Hub starts with 6 Supply and its Staging Base with 3, not 15 and 10."}},
+   "levels": {"easy": {"bot_level": 2, "bot_slip": 100}, "medium": {"bot_level": 1, "bot_slip": 70}, "hard": {"bot_level": 0, "bot_slip": 0, "scenario": {"sides": [{"marker": 3, "bases": [{"supply": 15}, {"supply": 2}], "rear": ["RED BALL"]}, {"marker": 4, "homefront": 10, "isr": 2, "frontline": ["BUSHWHACKER", "TRENCHER"], "rear": ["STEEL RAIN"], "bases": [{"supply": 6}, {"supply": 3}]}]}, "note": "On Advanced the enemy's Hub starts with 6 Supply and its Staging Base with 3, not 15 and 10."}},
    "lists": {
     "you": {
      "name": "THE BRIGADE COLUMN",
