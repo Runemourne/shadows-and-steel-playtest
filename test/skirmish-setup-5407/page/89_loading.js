@@ -29,7 +29,7 @@
       if (d) return { kind: "drill", id: d.id, kick: (A.words && A.words.name) || "", title: d.title, task: "", line: "" };
       return { kind: "training", kick: "TRAINING", title: "Basic Training", task: "", line: "" }; }   // the page's own words (the Main Menu, the Training screen)
     var sk = (O() && O().copy && O().copy("skirmish")) || "SKIRMISH", tpl = (lw.skirmish || {}).line || "";
-    return { kind: S.mode === "watch" ? "watch" : "skirmish", kick: "", title: sk, task: "", line: tpl.replace("{you}", S.you || "").replace("{bot}", S.bot || "").replace("{ground}", S.terrain ? String(S.terrain).toLowerCase() : "random ground") }; }
+    return { kind: S.mode === "watch" ? "watch" : "skirmish", kick: "", title: sk, task: "", line: tpl.replace("{you}", S.you || "").replace("{bot}", S.bot || "").replace("{ground}", S.terrain ? String(S.terrain).charAt(0) + String(S.terrain).slice(1).toLowerCase() : "Random") }; }
   // an AIT drill is started from the AIT's own buttons: the drill they start is noted at the press (the AIT keeps it to itself)
   document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-s83]"); if (!b) return; var A = window.S83Ait, a = b.dataset.s83, B = A && A.book && A.book(), ds = (B && B.drills) || [];
     if (a === "drill") NEXT = b.dataset.d || null;

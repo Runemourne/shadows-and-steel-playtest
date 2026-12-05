@@ -21,10 +21,10 @@
   "use strict";
   var W = {   // every word of these screens that a player reads
     opp: "OPPONENT", oppBot: "The bot", oppFriend: "A friend",
-    friend: "PLAY A FRIEND", host: "HOST A GAME", join: "JOIN A GAME",
+    friend: "PLAY A FRIEND", host: "HOST A MATCH", join: "JOIN A MATCH",
     friendLine: "Two people, each on their own device. No account.",
     hostLine: "You make an invite; your friend opens it.", joinLine: "Open the invite your friend sent you.",
-    back: "BACK", yourName: "Your name", yourDeck: "Your deck", ground: "Ground", random: "Random",
+    back: "BACK", yourName: "Your name", yourDeck: "Your deck", ground: "Map", random: "Random",
     make: "MAKE THE INVITE", making: "Making the invite…",
     inviteHead: "Your invite", copy: "COPY LINK", copied: "Copied", share: "SHARE",
     waitFriend: "Waiting for your friend to open it. Keep this page open.",
@@ -33,14 +33,14 @@
     replyHead: "Your friend's reply", replyPaste: "Paste the reply here", useReply: "USE THE REPLY", scan: "SCAN REPLY", scanStop: "STOP THE CAMERA",
     noReply: "That is not a reply from this page. Copy the whole reply link and paste it here.",
     pasteInvite: "Paste the invite here", openInvite: "OPEN THE INVITE", noInvite: "That is not an invite from this page.",
-    hostSetup: "Your friend's game", joinBtn: "JOIN", joining: "Connecting…",
+    hostSetup: "Your friend's match", joinBtn: "JOIN", joining: "Connecting…",
     tryPublic: "Connecting through the public meeting point…",
     replyNow: "Send this reply to {host}, then keep this page open.", replyWhy: "The one-tap way did not answer, so this is the two-step way.",
     replyOnly: "Send this reply to {host}, then keep this page open.",
-    setup: "The game", you: "You", them: "Your friend", first: "Who goes first", firstLine: "the game's own draw",
+    setup: "The match", you: "You", them: "Your friend", first: "Who goes first", firstLine: "the game's own draw",
     rules: "Skirmish on the playtest cards, with the campaign's rules. No Hint and no Undo.",
     ready: "READY", readyWait: "Waiting for {name} to press READY.", leave: "LEAVE",
-    starting: "Starting the game…",
+    starting: "Starting the match\u2026",
     linkActive: "LINK ACTIVE", linkQuiet: "CHECKING THE LINK", linkLost: "LINK LOST", light: "Link to {name}: {state}",
     waiting: "WAITING FOR OPPONENT", yourTurn: "YOUR DECISION",
     lost: "The link to {name} dropped.", fresh: "MAKE A FRESH INVITE", freshLine: "Send it to {name}: the game goes on where it stopped.",
@@ -57,7 +57,7 @@
     endAsk: "End the game?", endAskLine: "This ends the game for both of you.", endIt: "END THE GAME", keepOn: "KEEP PLAYING",
     hostEnded: "{name} ended the game.", lostHead: "The link to {name} is lost.",
     lostWait: "If it is not back within 2 minutes, the game ends.", lostOver: "The link did not come back. The game is over.",
-    playBot: "PLAY ON AGAINST THE BOT", botLine: "The bot takes {name}'s side, at Medium.",
+    playBot: "PLAY ON AGAINST THE BOT", botLine: "The bot takes {name}'s side, at Intermediate.",
     feedback: "PROVIDE FEEDBACK", toMenu: "MAIN MENU"
   };
   var RX_NAME = /^[A-Za-z0-9 .'_-]{1,24}$/, PUBLIC_WAIT = 15000, KEEP = "ss86.seat", NAME = "ss86.name";
