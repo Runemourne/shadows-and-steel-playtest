@@ -1,0 +1,335 @@
+/* Sprint 13, the broad pass, U1 "the way in" (ui-frontend, number 91; marks section 10): the kit of look B (page/88_kit.css) on every
+   screen on the way into a game. Composition only; colours and type from tokens.css and the kit. The rules each piece keeps: body text
+   18 px or more, targets 44 px or more, a cyan focus ring outside every control (the plates are drawn on ::before and ::after, never by
+   clipping the control), the lit way on told by its plate, its glow and its place as well as by colour, reduced motion and reduced
+   transparency honoured. Pieces the kit lacks and this file adds: the number badge (.w91num via ::before), the emblem (.w91em), the
+   picture card (--w91-pic), the course rank (.w91rank). */
+
+:root { --w91-face: rgba(17, 29, 31, .94); --w91-glow: rgba(216, 182, 106, .55); }
+
+/* ================= the plates: one lit way on per screen, and the kit's plain plate for the rest ================= */
+#opBar #opSkip, #notice #ntOk, #wNote #wGot, #notices #nClose,
+#cover[data-screen=play] #suBody #pgo, #cover[data-screen=train] #suBody button.big, #cover[data-screen=about] #abPlay,
+#s7ops[data-w91] .s7foot button.big, #s7ops[data-w91] .s83foot button.big, #send .sf button[data-send],
+#opBar #opMute, #notice #ntSet, #s7ops[data-w91] .s7back, #send #sendX, .w91wmore,
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) #suBack,
+#cover[data-screen=train] #suBody button.ghost, #cover[data-screen=about] #suBody button.ghost {
+  position: relative; isolation: isolate; clip-path: none !important; border: 0 !important; background: none !important; border-radius: 0 !important;
+  min-height: 48px; min-width: 48px; padding: 0 18px; color: var(--ss-text); text-transform: uppercase; letter-spacing: .08em;
+  font: 600 calc(19px * var(--ts, 1))/1.15 var(--ss-type-control-family) !important; }
+#opBar #opSkip::before, #notice #ntOk::before, #wNote #wGot::before, #notices #nClose::before,
+#cover[data-screen=play] #suBody #pgo::before, #cover[data-screen=train] #suBody button.big::before, #cover[data-screen=about] #abPlay::before,
+#s7ops[data-w91] .s7foot button.big::before, #s7ops[data-w91] .s83foot button.big::before, #send .sf button[data-send]::before,
+#opBar #opMute::before, #notice #ntSet::before, #s7ops[data-w91] .s7back::before, #send #sendX::before, .w91wmore::before,
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) #suBack::before,
+#cover[data-screen=train] #suBody button.ghost::before, #cover[data-screen=about] #suBody button.ghost::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; --ss-cut: 8px; clip-path: var(--ss-clip); background: var(--ss-boundary); }
+#opBar #opMute::after, #notice #ntSet::after, #s7ops[data-w91] .s7back::after, #send #sendX::after, .w91wmore::after,
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) #suBack::after,
+#cover[data-screen=train] #suBody button.ghost::after, #cover[data-screen=about] #suBody button.ghost::after {
+  content: ""; position: absolute; inset: 1px; z-index: -1; pointer-events: none; --ss-cut: 8px; clip-path: var(--ss-clip); background: var(--w91-face); }
+/* the lit one: amber, glowing, the action's dark lettering */
+#opBar #opSkip, #notice #ntOk, #wNote #wGot, #notices #nClose,
+#cover[data-screen=play] #suBody #pgo, #cover[data-screen=train] #suBody button.big, #cover[data-screen=about] #abPlay,
+#s7ops[data-w91] .s7foot button.big, #s7ops[data-w91] .s83foot button.big, #send .sf button[data-send] {
+  color: var(--ss-color-action-text) !important; font-weight: 700 !important; min-height: 56px; padding: 0 26px; filter: drop-shadow(0 0 12px var(--w91-glow)); }
+#opBar #opSkip::before, #notice #ntOk::before, #wNote #wGot::before, #notices #nClose::before,
+#cover[data-screen=play] #suBody #pgo::before, #cover[data-screen=train] #suBody button.big::before, #cover[data-screen=about] #abPlay::before,
+#s7ops[data-w91] .s7foot button.big::before, #s7ops[data-w91] .s83foot button.big::before, #send .sf button[data-send]::before {
+  background: linear-gradient(90deg, #E2C47E, var(--ss-action) 70%, #C9A658); }
+#opBar #opSkip:hover::before, #notice #ntOk:hover::before, #wNote #wGot:hover::before, #cover[data-screen=play] #suBody #pgo:hover::before,
+#cover[data-screen=train] #suBody button.big:hover::before, #cover[data-screen=about] #abPlay:hover::before, #s7ops[data-w91] .s7foot button.big:hover::before,
+#send .sf button[data-send]:hover::before { background: linear-gradient(90deg, #EBD08F, #E2C47E 70%, #D2B166); }
+#opBar button:focus-visible, #notice button:focus-visible, #wNote button:focus-visible, #notices button:focus-visible, #s7ops[data-w91] button:focus-visible,
+#send button:focus-visible, #cover:is([data-screen=play], [data-screen=train], [data-screen=about]) button:focus-visible, #notices summary:focus-visible,
+#cover[data-screen=train] summary:focus-visible, #s7ops summary:focus-visible { outline: 3px solid var(--ss-focus) !important; outline-offset: 4px !important; }
+
+/* ================= row 1: the opening (the film and its title stay as they are; its two buttons and its prompt in the kit) ================= */
+#opBar { gap: 10px; }
+#opBar #opMute { padding: 0; width: 48px; }
+#opPrompt { border-radius: 0 !important; --ss-cut: 8px; clip-path: var(--ss-clip); background: rgba(17, 29, 31, .86) !important; border: 0; font-family: var(--ss-type-control-family) !important;
+  letter-spacing: .12em; text-transform: uppercase; font-size: calc(18px * var(--ts, 1)) !important; color: var(--ss-text) !important; }
+
+/* ================= row 2: the playtest notice, the kit's framed dialog (its words untouched) ================= */
+#notice { background: rgba(4, 6, 6, .78) !important; }
+#notice .nt { border: 1px solid var(--ss-boundary) !important; border-left: 1px solid var(--ss-boundary) !important; background: #111D1F !important;   /* opaque: no word behind shows through */ padding: 22px 24px 18px !important; }
+#notice .nt.k88-frame::after { inset: -10px; }
+#notice h2 { font-family: var(--ss-type-display-family, var(--ss-type-section-family)) !important; font-weight: 700 !important; font-size: calc(30px * var(--ts, 1)) !important; color: var(--ss-text) !important; letter-spacing: .06em !important; }
+#notice h2::after { content: ""; display: block; height: 3px; width: 72px; margin-top: 8px; background: var(--ss-action); }
+#notice p { font-size: calc(18px * var(--ts, 1)) !important; color: var(--ss-text); }
+#notice .ntb { gap: 14px !important; }
+
+/* ================= row 3: the Welcome, a framed card over the key art ================= */
+#wNote { border: 1px solid var(--ss-boundary) !important; border-left: 4px solid var(--ss-action) !important; background: rgba(17, 29, 31, .93) !important; border-radius: 0 !important; }
+#wNote .wk { font-family: var(--ss-type-telemetry-family) !important; letter-spacing: .2em !important; color: var(--ss-action) !important; font-size: calc(16px * var(--ts, 1)) !important; }
+#wNote .wm, #wNote .wm2, #wNote .wl { font-size: calc(18px * var(--ts, 1)) !important; }
+#wNote #wX { min-width: 44px; min-height: 44px; }
+
+/* ================= row 5: Notices, a framed sheet with three tabs ================= */
+#notices.w91 .npanel { border: 1px solid var(--ss-boundary) !important; background: #111D1F !important; border-radius: 0 !important; }
+#notices.w91 .npanel.k88-frame::after { inset: -8px; }
+#notices.w91 .nhead h2 { font-family: var(--ss-type-display-family, var(--ss-type-section-family)) !important; font-size: calc(28px * var(--ts, 1)) !important; letter-spacing: .06em; }
+#notices.w91 .w91tabs { flex: none; padding: 0 8px; }
+#notices.w91 .w91tabs .k88-tabarr { display: none; }
+#notices.w91 .w91tabs button.k88-tab { min-height: 44px; padding: 0 12px; font-size: calc(18px * var(--ts, 1)); }
+#notices.w91 details.w91np > summary { display: none; }
+#notices.w91 details.w91np { border: 0 !important; margin: 0; padding: 0; }
+#notices.w91 details.w91np[hidden] { display: none !important; }
+#notices.w91 .nbody, #notices.w91 .nbody p { font-size: calc(18px * var(--ts, 1)); line-height: 1.45; }
+#notices.w91 .w91card { position: relative; margin: 0 0 10px; padding: 0 14px 4px; border: 1px solid rgba(117, 133, 141, .45); background: rgba(12, 20, 22, .7); }
+#notices.w91 .w91card.w91open, #notices.w91 .w91card.w91rules { border-left: 4px solid var(--ss-action); }
+#notices.w91 .w91card p.nt { margin: 0; }
+#notices.w91 .w91rules p.nt { padding: 12px 0 4px; }
+#notices.w91 button.w91nt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; width: 100%; min-height: 48px; padding: 10px 0; margin: 0; text-align: left; clip-path: none; border: 0;
+  background: none; color: var(--ss-text); text-transform: none; letter-spacing: .02em; font: 600 calc(19px * var(--ts, 1))/1.25 var(--ss-type-control-family); }
+#notices.w91 button.w91nt b { font-weight: 700; }
+#notices.w91 button.w91nt small { color: var(--ss-muted); font-family: var(--ss-type-telemetry-family); font-size: calc(16px * var(--ts, 1)); }
+#notices.w91 .w91ntw { margin-left: auto; font-style: normal; font-family: var(--ss-type-telemetry-family); font-size: calc(16px * var(--ts, 1)); letter-spacing: .1em; text-transform: uppercase; color: var(--ss-action); }
+#notices.w91 .w91nb { padding: 0 0 8px; }
+#notices.w91 .nnew { background: var(--ss-action); color: var(--ss-color-action-text); padding: 0 6px; font-family: var(--ss-type-telemetry-family); font-size: calc(16px * var(--ts, 1)); }
+#notices.w91 .w91wl { font-size: calc(20px * var(--ts, 1)); color: var(--ss-text); }
+#notices.w91 .w91wfull { padding: 4px 0 4px 14px; border-left: 2px solid var(--ss-boundary); }
+
+/* ================= the header of the cover's screens (rows 10, 11, 13): the kit's back plate, the screen's name, the game's title small ================= */
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 14px; margin-bottom: 14px; }
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h #suBack { order: 0; float: none; position: relative; top: auto; flex: none; }
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h .w91st { order: 1; margin: 0; min-width: 0; font-size: calc(30px * var(--ts, 1)); line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h h1 { order: 2; margin-left: auto; font-size: calc(24px * var(--tsz, 1)); color: var(--ss-muted); white-space: nowrap; }
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h h1 small { font-size: calc(16px * var(--ts, 1)); }
+#cover:not([data-screen=play]):not([data-screen=train]) .su-h .w91st { display: none; }
+@media (max-width: 760px), (max-height: 560px) { #cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h h1 { display: none; } }
+@media (max-height: 560px) { #cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su { padding-top: 6px; }
+  #cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-h { margin-bottom: 8px; } }
+
+/* ================= row 10: the Skirmish set-up ================= */
+#cover[data-screen=play] #suBody section.step { margin: 0 0 14px; }
+#cover[data-screen=play] #suBody section.step > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 600 calc(19px * var(--ts, 1))/1.2 var(--ss-type-section-family); letter-spacing: .14em; text-transform: uppercase; color: var(--ss-muted); }
+#cover[data-screen=play] #suBody section.step > h2 > i { font-style: normal; display: inline-grid; place-items: center; width: 32px; height: 36px; color: var(--ss-color-action-text); background: var(--ss-action);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font-family: var(--ss-type-counter-family, var(--ss-type-telemetry-family)); font-size: 18px; }
+#cover[data-screen=play] #suBody .forces { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px; }
+#cover[data-screen=play] #suBody .force { min-height: 0; border: 1px solid var(--ss-boundary); background: #0f1a1d; }
+#cover[data-screen=play] #suBody .force img, #cover[data-screen=play] #suBody .force .noart { height: clamp(64px, 12vh, 150px); }
+#cover[data-screen=play] #suBody .force .fx-t { padding: 6px 8px 8px; }
+#cover[data-screen=play] #suBody .force .fx-t b { font-size: calc(18px * var(--ts, 1)) !important; line-height: 1.05; overflow-wrap: anywhere; }
+#cover[data-screen=play] #suBody .force .fx-t small, #cover[data-screen=play] #suBody .force .fx-t em { display: none !important; }
+#cover[data-screen=play] #suBody .forces .force.on { box-shadow: inset 0 0 0 2px currentColor, 0 0 14px rgba(0, 0, 0, .4); }
+#cover[data-screen=play] #suBody .forces.you .force.on { border-color: var(--ss-color-friendly, #8AB9D1); color: var(--ss-text); }
+#cover[data-screen=play] #suBody .forces.bot .force.on { border-color: var(--ss-color-hostile, #E89A8C); color: var(--ss-text); }
+#cover[data-screen=play] #suBody .force .tag { font: 700 calc(16px * var(--ts, 1))/1.1 var(--ss-type-control-family) !important; letter-spacing: .06em; text-transform: uppercase; }
+#cover[data-screen=play] #suBody .w91fl { margin: 6px 0 0; padding: 6px 12px; border-left: 3px solid var(--ss-boundary); background: rgba(12, 20, 22, .72); font-size: calc(18px * var(--ts, 1)); line-height: 1.35; color: var(--ss-text); }
+#cover[data-screen=play] #suBody .w91fl b { font-family: var(--ss-type-control-family); letter-spacing: .06em; }
+#cover[data-screen=play] #suBody .w91fl b.w91fl-you { color: var(--ss-color-friendly, #8AB9D1); }
+#cover[data-screen=play] #suBody .w91fl b.w91fl-bot { color: var(--ss-color-hostile, #E89A8C); }
+#cover[data-screen=play] #suBody .w91fl .w91box { color: var(--ss-muted); font-size: calc(16px * var(--ts, 1)); }
+/* the choices as the kit's switches: a pressed one amber with a tick (by class, so another lane's row takes the same look) */
+#cover[data-screen=play] #suBody :is(.seg, .seg2, .chips2) { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .9); width: fit-content; max-width: 100%; }
+#cover[data-screen=play] #suBody :is(.seg, .seg2, .chips2) > button { min-height: 48px; min-width: 64px; margin: 0; padding: 0 14px; clip-path: none; border: 0; border-right: 1px solid rgba(117, 133, 141, .5);
+  border-radius: 0; background: none; color: var(--ss-muted); font: 600 calc(18px * var(--ts, 1))/1.1 var(--ss-type-control-family) !important; letter-spacing: .05em; text-transform: none; }
+#cover[data-screen=play] #suBody :is(.seg, .seg2, .chips2) > button:last-child { border-right: 0; }
+#cover[data-screen=play] #suBody :is(.seg, .seg2, .chips2) > button[aria-pressed="true"] { background: linear-gradient(180deg, #E2C47E, var(--ss-action)) !important; color: var(--ss-color-action-text) !important; }
+#cover[data-screen=play] #suBody :is(.seg, .seg2, .chips2) > button[aria-pressed="true"]::before { content: "✓ "; }
+#cover[data-screen=play] #suBody .hint { font-size: calc(18px * var(--ts, 1)); }
+#cover[data-screen=play] #suBody details.more { border: 1px solid rgba(117, 133, 141, .45); background: rgba(12, 20, 22, .7); padding: 0 12px; margin: 0 0 12px; }
+#cover[data-screen=play] #suBody details.more > summary { min-height: 48px; display: flex; align-items: center; font: 600 calc(19px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+#cover[data-screen=play] #suBody details.more .opts label { font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-control-family); }
+#cover[data-screen=play] #suBody .go { border-top: 1px solid var(--ss-boundary); padding: 10px 0 12px; gap: 6px 16px; background: linear-gradient(0deg, rgba(12, 18, 21, .98) 80%, rgba(12, 18, 21, 0)); }
+#cover[data-screen=play] #suBody .go p { margin: 0; font-size: calc(18px * var(--ts, 1)); color: var(--ss-muted); }
+@media (max-width: 760px), (max-height: 560px) {
+  /* a phone: each side's four forces two by two, each a row of its picture and its whole name */
+  #cover[data-screen=play] #suBody .forces { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px; }
+  #cover[data-screen=play] #suBody .force { flex-direction: row; align-items: center; min-height: 48px; }
+  #cover[data-screen=play] #suBody .force img, #cover[data-screen=play] #suBody .force .noart { flex: none; width: 64px; height: 48px; }
+  #cover[data-screen=play] #suBody .force .fx-t { padding: 0 8px; min-width: 0; }
+  #cover[data-screen=play] #suBody .force .fx-t b { overflow-wrap: normal; white-space: nowrap; letter-spacing: .02em; }
+  #cover[data-screen=play] #suBody .force .tag { top: auto; bottom: 0; left: 0; padding: 1px 5px; font-size: calc(16px * var(--ts, 1)) !important; }
+  #cover[data-screen=play] #suBody section.step { margin-bottom: 10px; }
+  #cover[data-screen=play] #suBody section.step > h2 { margin-bottom: 6px; }
+  #cover[data-screen=play] #suBody .w91fl { padding: 4px 10px; }
+  /* the pinned row: START at the left, the set-up's line and the difficulty's stacked at its right, each one line (whole words in "Rules for this game" and in the tiles above) */
+  #cover[data-screen=play] #suBody .go { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 6px 0 8px; }
+  #cover[data-screen=play] #suBody .go #pgo { grid-row: 1 / span 3; flex: none; white-space: nowrap; min-height: 52px; padding: 0 16px; }
+  #cover[data-screen=play] #suBody .go p { grid-column: 2; font-size: calc(16px * var(--ts, 1)); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #cover[data-screen=play] #suBody section.step > h2 > i { width: 28px; height: 32px; }
+  #cover[data-screen=play] #suBody :is(.seg, .seg2, .chips2) > button { min-width: 48px; padding: 0 10px; }
+  #cover[data-screen=play] #suBody .hint { margin: 4px 0 0; line-height: 1.3; }
+  #cover[data-screen=play] #suBody .seg[data-set=mode] { margin-bottom: 8px; }
+}
+/* the Welcome on a short screen held sideways: a framed card over the middle of the Main Menu, whole, GOT IT in view */
+@media (max-height: 560px) and (orientation: landscape), (max-height: 560px) and (min-width: 421px) {
+  #wNote { position: fixed !important; z-index: 20; left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; transform: translate(-50%, -50%);
+    width: min(560px, calc(100% - 32px)) !important; max-height: calc(100% - 24px) !important; overflow-y: auto; box-shadow: 0 0 0 100vmax rgba(4, 6, 6, .6); }
+}
+/* ABOUT: the film's place is its button until the film is asked for */
+#cover[data-screen=about] #suBody .film:has(video[hidden]) { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; background: none !important; display: block; }
+/* no text under 16 px on the cover's screens (secondary text; body is 18) */
+#cover:is([data-screen=train], [data-screen=play], [data-screen=about]) #suBody small { font-size: calc(16px * var(--ts, 1)) !important; }
+/* the lists on a phone: a drill or a mission a compact card; the AIT's eight drills two across */
+@media (max-height: 560px) {
+  #s7ops[data-w91] .s7mb { gap: 1px; }
+  #s7ops[data-w91] .s7mb b { font-size: calc(19px * var(--tsz, 1)) !important; }
+  #s7ops[data-w91=op] .s7m .s7f, #s7ops[data-w91=op] .s7m .s7mb > span { font-size: calc(16px * var(--tsz, 1)); line-height: 1.25; }
+}
+@media (min-width: 400px) and (max-width: 899px) { #s7ops[data-w91=ait] .s7ms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #s7ops[data-w91=ait] .s7m { padding: 8px 10px; } #s7ops[data-w91=ait] .s7go { display: none; } #s7ops[data-w91=ait] .s7ms > li:has(.s7m.ready) { grid-column: 1 / -1; } }
+
+/* ================= row 11: TRAINING, two framed courses ================= */
+#cover[data-screen=train] #suBody section.step.train, #cover[data-screen=train] #suBody #s83In { position: relative; padding: 16px 18px 6px 18px; margin: 0 0 16px;
+  border: 1px solid var(--ss-boundary); background: linear-gradient(180deg, rgba(17, 29, 31, .93), rgba(12, 20, 22, .86)); }
+#cover[data-screen=train] #suBody section.step.train::after, #cover[data-screen=train] #suBody #s83In::after { content: ""; position: absolute; inset: -6px; pointer-events: none; --c: var(--ss-boundary);
+  background: linear-gradient(var(--c), var(--c)) 0 0 / 18px 3px no-repeat, linear-gradient(var(--c), var(--c)) 0 0 / 3px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 18px 3px no-repeat, linear-gradient(var(--c), var(--c)) 100% 100% / 3px 18px no-repeat; }
+#cover[data-screen=train] #suBody :is(section.step.train, #s83In):has(.s84gold)::after { --c: var(--ss-action); }
+#cover[data-screen=train] #suBody :is(section.step.train, #s83In) > h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; margin: 0 0 6px; padding-right: 56px;
+  font: 700 calc(26px * var(--ts, 1))/1.1 var(--ss-type-display-family, var(--ss-type-section-family)); letter-spacing: .05em; text-transform: uppercase; }
+#cover[data-screen=train] #suBody :is(section.step.train, #s83In) > h2 > i { display: none; }
+#cover[data-screen=train] #suBody .w91rank { position: absolute; top: 10px; right: 12px; width: 48px; height: 48px; }
+#cover[data-screen=train] #suBody .w91rank .k88-pc { width: 100%; height: 100%; color: var(--ss-action); }
+#cover[data-screen=train] #suBody .lead2, #cover[data-screen=train] #suBody .hint, #cover[data-screen=train] #suBody .s84n { font-size: calc(18px * var(--ts, 1)); line-height: 1.4; }
+#cover[data-screen=train] #suBody details.w91les { margin: 4px 0 6px; }
+#cover[data-screen=train] #suBody details.w91les > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .08em; text-transform: uppercase; color: var(--ss-action); }
+#cover[data-screen=train] #suBody .w91bar { margin: 4px 0 2px; max-width: 360px; }
+#cover[data-screen=train] #suBody .s84go button.s84main { font-size: calc(20px * var(--ts, 1)) !important; min-height: 52px; }
+#cover[data-screen=train] #suBody .s84go button.s84small { font-size: calc(18px * var(--ts, 1)) !important; min-height: 44px; }
+#cover[data-screen=train] #suBody .s84go.s84gold { background: linear-gradient(0deg, rgba(12, 18, 21, .98) 78%, rgba(12, 18, 21, 0)); }
+#cover[data-screen=train] #suBody .s84next { padding: 4px 18px; border-left: 3px solid var(--ss-boundary); }
+@media (min-width: 900px) and (min-height: 600px) {
+  #cover[data-screen=train] #suBody { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: stretch; }
+  #cover[data-screen=train] #suBody > :not(section.step.train):not(#s83In) { grid-column: 1 / -1; }
+  #cover[data-screen=train] #suBody :is(section.step.train, #s83In) { display: flex; flex-direction: column; }
+  #cover[data-screen=train] #suBody :is(section.step.train, #s83In) .s84go { margin-top: auto; }
+}
+@media (max-height: 560px) {
+  #cover[data-screen=train] #suBody section.step.train, #cover[data-screen=train] #suBody #s83In { padding: 10px 14px 2px; margin-bottom: 12px; }
+  #cover[data-screen=train] #suBody :is(section.step.train, #s83In) > h2 { font-size: calc(22px * var(--ts, 1)); }
+  #cover[data-screen=train] #suBody .w91rank { width: 36px; height: 36px; top: 8px; }
+}
+
+/* ================= row 13: ABOUT, three tabs ================= */
+#cover[data-screen=about] #suBody article.about2.w91 h2.mh2 { font-family: var(--ss-type-display-family, var(--ss-type-section-family)); font-size: calc(30px * var(--ts, 1)); letter-spacing: .05em; margin: 0 0 8px; }
+#cover[data-screen=about] #suBody .w91tabs { margin: 0 0 10px; }
+#cover[data-screen=about] #suBody .w91tabs .k88-tabarr { display: none; }
+#cover[data-screen=about] #suBody .w91tabs button.k88-tab { min-height: 44px; padding: 0 14px; font-size: calc(18px * var(--ts, 1)); }
+#cover[data-screen=about] #suBody .w91ap { max-width: 860px; padding: 4px 4px 12px; font-size: calc(18px * var(--ts, 1)); line-height: 1.45; }
+#cover[data-screen=about] #suBody .w91ap[hidden] { display: none !important; }
+#cover[data-screen=about] #suBody .w91ap h3 { font: 600 calc(19px * var(--ts, 1))/1.2 var(--ss-type-section-family); letter-spacing: .14em; text-transform: uppercase; color: var(--ss-action); margin: 14px 0 6px; }
+#cover[data-screen=about] #suBody .w91ap .w91hide { display: none; }
+#cover[data-screen=about] #suBody .w91ap .cap, #cover[data-screen=about] #suBody .w91ap li, #cover[data-screen=about] #suBody .w91ap .sub { font-size: calc(18px * var(--ts, 1)); }
+#cover[data-screen=about] #suBody .w91ap-game .film { margin: 6px 0; }
+@media (max-height: 560px) { #cover[data-screen=about] #suBody article.about2.w91 h2.mh2 { font-size: calc(22px * var(--ts, 1)); } }
+
+/* ================= rows 6, 7, 8, 12: the operation screens' overlay: the scene, the back plate, the kit's title ================= */
+#s7ops[data-w91] { background: linear-gradient(180deg, rgba(12, 18, 21, .93), rgba(12, 18, 21, .86)), url("../menu/keyart_wide_2560.webp") 62% center / cover no-repeat, var(--ss-bg) !important; }
+#s7ops[data-w91] .s7in { max-width: 1180px; }
+#s7ops[data-w91] .s7back { margin: 0 0 10px; }
+#s7ops[data-w91] .s7t { font-family: var(--ss-type-display-family, var(--ss-type-section-family)) !important; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+#s7ops[data-w91] .s7t::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 6px; background: var(--ss-action); }
+/* a card: the kit's tile, its picture under a scrim (--w91-pic), drawn on ::before (edge) and ::after (face) */
+#s7ops[data-w91] .s7m { position: relative; isolation: isolate; clip-path: none !important; border: 0 !important; background: none !important; padding: 12px 14px; min-height: 64px; }
+#s7ops[data-w91] .s7m::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; --ss-cut: 10px; clip-path: var(--ss-clip); background: var(--ss-boundary); }
+#s7ops[data-w91] .s7m::after { content: ""; position: absolute; inset: 1px; z-index: -1; pointer-events: none; --ss-cut: 10px; clip-path: var(--ss-clip);
+  background: linear-gradient(90deg, rgba(12, 18, 21, .97) 0, rgba(12, 18, 21, .9) 55%, rgba(12, 18, 21, .6)), var(--w91-pic, none) center / cover no-repeat, #0f1a1d; }
+#s7ops[data-w91] .s7m.ready { filter: drop-shadow(0 0 14px var(--w91-glow)); }
+#s7ops[data-w91] .s7m.ready::before { background: var(--ss-action); inset: -1px; }
+#s7ops[data-w91] .s7m.ready .s7go { color: var(--ss-action); }
+#s7ops[data-w91] .s7m.locked { opacity: .78; }
+#s7ops[data-w91] .s7m.locked::before { background: repeating-linear-gradient(90deg, var(--ss-boundary) 0 10px, transparent 10px 16px); }
+#s7ops[data-w91] .s7m:hover:not(.locked)::before { background: var(--ss-action); }
+#s7ops[data-w91] .s7mb b { font-family: var(--ss-type-control-family); text-transform: uppercase; letter-spacing: .06em; }
+/* the number badge: a hexagon with the mission's or the drill's number */
+#s7ops[data-w91] .s7n { flex: none; display: grid; place-items: center; width: 46px; min-width: 46px; height: 52px; margin-top: 2px; color: var(--ss-text); background: rgba(12, 20, 22, .9);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); box-shadow: inset 0 0 0 2px var(--ss-boundary); font-size: calc(22px * var(--tsz, 1)) !important; }
+#s7ops[data-w91] .s7n { background: radial-gradient(circle, rgba(12, 20, 22, .95) 60%, var(--ss-boundary) 61%); }
+#s7ops[data-w91] .s7m.ready .s7n { background: var(--ss-action); color: var(--ss-color-action-text); }
+#s7ops[data-w91] .s7m.done .s7st { color: var(--ss-color-text-secondary, #B5C1C2); }
+/* the emblem */
+#s7ops[data-w91] .w91em { flex: none; display: block; width: 72px; height: 72px; color: var(--ss-action); }
+#s7ops[data-w91] .w91em svg { display: block; width: 100%; height: 100%; }
+#s7ops[data-w91] .w91bar { display: block; width: 100%; max-width: 280px; height: 14px; margin-top: 4px; }
+#s7ops[data-w91] .w91bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #B8964F, var(--ss-action)); }
+
+/* row 6: PLAY, two picture tiles side by side, CAMPAIGN lit */
+#s7ops[data-w91=play] .s7in.s7play { max-width: 1100px; }
+#s7ops[data-w91=play] .s7ms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#s7ops[data-w91=play] .s7c { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px; min-height: clamp(190px, 30vh, 320px); padding: 16px 18px 18px; }
+#s7ops[data-w91=play] .s7c::after { background: linear-gradient(180deg, rgba(12, 18, 21, .25) 0, rgba(12, 18, 21, .7) 45%, rgba(12, 18, 21, .96) 80%), var(--w91-pic, none) center / cover no-repeat, #0f1a1d; }
+#s7ops[data-w91=play] .s7c .w91em { width: clamp(56px, 9vh, 96px); height: clamp(56px, 9vh, 96px); }
+#s7ops[data-w91=play] .s7c .s7mb b { font-family: var(--ss-type-display-family, var(--ss-type-section-family)); font-size: calc(30px * var(--tsz, 1)) !important; letter-spacing: .08em; }
+#s7ops[data-w91=play] .s7c .s7go { position: absolute; right: 16px; top: 14px; font-size: calc(26px * var(--tsz, 1)); }
+
+/* row 7: the operations, a tile each */
+#s7ops[data-w91=ops] .s7ms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+#s7ops[data-w91=ops] .s7c { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; min-height: clamp(200px, 40vh, 420px); padding: 16px 18px 18px; }
+#s7ops[data-w91=ops] .s7c::after { background: linear-gradient(180deg, rgba(12, 18, 21, .2) 0, rgba(12, 18, 21, .72) 42%, rgba(12, 18, 21, .97) 78%), var(--w91-pic, none) center / cover no-repeat, #0f1a1d; }
+#s7ops[data-w91=ops] .s7c .s7mb b { font-family: var(--ss-type-display-family, var(--ss-type-section-family)); font-size: calc(26px * var(--tsz, 1)) !important; }
+#s7ops[data-w91=ops] .s7c .s7go { position: absolute; right: 16px; top: 14px; }
+#s7ops[data-w91=ops] .s80won { font-family: var(--ss-type-telemetry-family); letter-spacing: .08em; }
+
+/* row 8: an operation's missions, cards (two across on a wide screen) */
+#s7ops[data-w91=op] details.w91sit { margin: 8px 0 4px; border-left: 3px solid var(--ss-boundary); padding: 0 0 0 12px; }
+#s7ops[data-w91=op] details.w91sit > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 600 calc(18px * var(--tsz, 1))/1.2 var(--ss-type-control-family); letter-spacing: .12em; color: var(--ss-action); }
+#s7ops[data-w91=op] .s7ms { margin-top: 10px; }
+@media (min-width: 900px) { #s7ops[data-w91=op] .s7ms, #s7ops[data-w91=ait] .s7ms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+/* row 12: the AIT: a short line under each drill; the whole idea under the next drill (and for a screen reader, on every row) */
+#s7ops[data-w91=ait] .s7m:not(.ready) .w91idea { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#s7ops[data-w91=ait] .s7m.ready .w91short { display: none; }
+#s7ops[data-w91=ait] .w91short { color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops[data-w91=ait] .s83done { color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops[data-w91=ait] .s83close, #s7ops[data-w91=aitclose] .s83close { margin-top: 16px; padding: 12px 16px; border-left: 4px solid var(--ss-action); background: rgba(12, 20, 22, .72); }
+#s7ops[data-w91=aitopen] .s83open { counter-reset: w91; display: grid; gap: 10px; margin-top: 8px; }
+#s7ops[data-w91=aitopen] .s83open p { counter-increment: w91; position: relative; margin: 0; padding: 10px 14px 10px 62px; border: 1px solid rgba(117, 133, 141, .45); background: rgba(12, 20, 22, .72); }
+#s7ops[data-w91=aitopen] .s83open p::before { content: counter(w91); position: absolute; left: 12px; top: 10px; width: 36px; height: 40px; display: grid; place-items: center;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--ss-action); color: var(--ss-color-action-text); font-family: var(--ss-type-counter-family, var(--ss-type-telemetry-family)); font-weight: 600; }
+#s7ops[data-w91] .s7foot { background: rgba(12, 18, 21, .96); }
+
+/* the phone: tiles stack into rows where two would not fit; a short screen trims the pictures */
+@media (max-width: 560px), (max-height: 560px) {
+  #s7ops[data-w91] .s7in { padding: 8px 12px 14px; }
+  #s7ops[data-w91] .s7t { font-size: calc(26px * var(--tsz, 1)); }
+  #s7ops[data-w91] .s7tag { margin-bottom: 4px; }
+  #s7ops[data-w91] .s7ms { gap: 8px; margin-top: 8px; }
+  #s7ops[data-w91=play] .s7c { min-height: 200px; padding: 12px; }
+  #s7ops[data-w91=play] .s7c .s7mb b { font-size: calc(24px * var(--tsz, 1)) !important; }
+  #s7ops[data-w91=play] .s7c .s7mb span { font-size: calc(16px * var(--tsz, 1)); line-height: 1.3; }
+  #s7ops[data-w91=ops] .s7ms { grid-template-columns: 1fr; }
+  #s7ops[data-w91=ops] .s7c { flex-direction: row; align-items: center; min-height: 0; }
+  #s7ops[data-w91=ops] .s7c .w91em { width: 56px; height: 56px; }
+  #s7ops[data-w91=ops] .s7c .s7mb b { font-size: calc(22px * var(--tsz, 1)) !important; }
+  #s7ops[data-w91=ops] .s7c .s7go { position: static; }
+  #s7ops[data-w91] .s7m { padding: 10px 12px; }
+  #s7ops[data-w91] .s7n { width: 40px; min-width: 40px; height: 46px; }
+}
+
+/* ================= row 14: Provide Feedback, the kit's sheet ================= */
+#send { background: linear-gradient(180deg, rgba(12, 18, 21, .95), rgba(12, 18, 21, .9)), url("../menu/keyart_wide_2560.webp") 62% center / cover no-repeat, var(--ss-bg) !important; }
+#send .sb.w91 { max-width: 860px; }
+#send .sb.w91 #sendX { float: none; position: relative; top: auto; margin: 0 0 8px; }
+#send .sb.w91 h3.t { font-family: var(--ss-type-display-family, var(--ss-type-section-family)) !important; font-size: calc(30px * var(--ts, 1)) !important; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 10px !important; }
+#send .sb.w91 h3.t::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 6px; background: var(--ss-action); }
+#send .sf { font-size: calc(18px * var(--ts, 1)) !important; }
+#send .sf .q { font: 600 calc(19px * var(--ts, 1))/1.25 var(--ss-type-control-family); letter-spacing: .03em; margin: 18px 0 8px; }
+#send .sf .qh, #send .sf .gn, #send .sf .ends, #send .sf .st { font-size: calc(18px * var(--ts, 1)) !important; }
+#send .sf .gn { background: rgba(12, 20, 22, .8); border-left: 3px solid var(--ss-boundary); }
+#send .sf input[type=text], #send .sf textarea { font-size: calc(18px * var(--ts, 1)) !important; min-height: 48px; background: rgba(12, 20, 22, .92); border: 1px solid var(--ss-boundary); }
+#send .sf :is(.scale, .opt) { gap: 0; border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .9); width: fit-content; max-width: 100%; }
+#send .sf .opt { width: 100%; }
+#send .sf :is(.scale, .opt) > button { margin: 0; clip-path: none; border: 0 !important; border-radius: 0; background: none; color: var(--ss-muted); min-height: 48px; min-width: 52px;
+  font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-control-family) !important; letter-spacing: .03em; text-transform: none; }
+#send .sf .scale > button + button { border-left: 1px solid rgba(117, 133, 141, .5) !important; }
+#send .sf .opt > button + button { border-top: 1px solid rgba(117, 133, 141, .5) !important; }
+#send .sf :is(.scale, .opt) > button[aria-pressed=true] { background: linear-gradient(180deg, #E2C47E, var(--ss-action)) !important; color: var(--ss-color-action-text) !important; }
+#send .sf :is(.scale, .opt) > button[aria-pressed=true]::before { content: "✓ "; }
+#send .sf .go2 { position: sticky; bottom: 0; z-index: 2; margin: 14px -14px 0; padding: 10px 14px 12px; border-top: 1px solid var(--ss-boundary); background: rgba(12, 18, 21, .97); }
+#send .sf details summary { min-height: 44px; display: flex; align-items: center; font-size: calc(18px * var(--ts, 1)); cursor: pointer; }
+#send .s84more, #send .s84more p, #send .s84more label { font-size: calc(18px * var(--ts, 1)) !important; }
+#send .s84more button { min-height: 44px; }
+#cover:is([data-screen=play], [data-screen=train], [data-screen=about]) .su-f { font-size: calc(16px * var(--ts, 1)); color: var(--ss-muted); }
+
+/* ================= reduced motion and reduced transparency ================= */
+html.rm [class*="w91"], html.rm [class*="w91"]::before, html.rm [class*="w91"]::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { [class*="w91"], [class*="w91"]::before, [class*="w91"]::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --w91-face: var(--ss-glass-fallback); }
+  #s7ops[data-w91], #send { background: var(--ss-bg) !important; }
+  #s7ops[data-w91] .s7m::after { background: var(--ss-glass-fallback); }
+  #notice .nt, #wNote, #notices.w91 .npanel, #cover[data-screen=train] #suBody section.step.train, #cover[data-screen=train] #suBody #s83In { background: var(--ss-glass-fallback) !important; }
+}
