@@ -18,7 +18,7 @@
     always: "",   // bot_slip 100, at any bot_level (the marker move never slips)
     rate: { under: "", once: "", about: "", most: "" }
   };
-  var NAME = { easy: "Easy", medium: "Medium", hard: "Hard" }, BOT = { hard: 0, medium: 1, easy: 2 };
+  var NAME = { easy: "Beginner", medium: "Intermediate", hard: "Advanced" }, BOT = { hard: 0, medium: 1, easy: 2 };
   function whole(v, lo, hi, dflt) { var n = Math.round(Number(v)); return isFinite(n) && v !== null && v !== "" ? Math.max(lo, Math.min(hi, n)) : dflt; }
   function pairOf(x, k) { x = x || {}; return { bot_level: whole(x.bot_level, 0, 2, BOT[k]), bot_slip: whole(x.bot_slip, 0, 100, 0) }; }
   function rate(s) { var n = Math.round(s / 10); return s < 10 ? W.rate.under : s < 15 ? W.rate.once : n >= 10 ? W.rate.most : W.rate.about.replace("{n}", n); }

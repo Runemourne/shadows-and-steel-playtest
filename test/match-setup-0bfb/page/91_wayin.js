@@ -92,7 +92,7 @@
   var MINE = { play: "setup.title", train: "training.title", about: "" };
   function coverUp() { var cv = $("cover"); return !!(cv && cv.style.display !== "none"); }
   function header() { var cv = $("cover"), h = cv && cv.querySelector(".su-h"); if (!h || !coverUp()) return; var sc = cv.dataset.screen || "", st = h.querySelector(".w91st");
-    var want = MINE[sc] ? own(MINE[sc]) : ""; if (!want) { if (st && st.textContent) st.textContent = ""; return; }
+    var want = (sc === "play" && window.S99Setup && window.S99Setup.isOpen()) ? window.S99Setup.title() : MINE[sc] ? own(MINE[sc]) : ""; if (!want) { if (st && st.textContent) st.textContent = ""; return; }
     if (!st) { st = document.createElement("h2"); st.className = "w91st k88-title"; var bk = $("suBack"); if (bk) bk.after(st); else h.appendChild(st); }
     if (st.textContent !== want) st.textContent = want; }
 

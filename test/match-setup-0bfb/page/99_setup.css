@@ -1,0 +1,70 @@
+/* Sprint 15, package 7: the Skirmish set-up (page/99_setup.js). Composition only; the colours are the kit's tokens. */
+/* the rows behind CHANGE SETTINGS and the two old rows of choices: in the page, hidden until asked for */
+#cover[data-screen=play] #suBody.z99:not(.s86friend) > #s86Opp,
+#cover[data-screen=play] #suBody.z99 > .seg[data-set=mode],
+#cover[data-screen=play] #suBody.z99 .z99p,
+#cover[data-screen=play] #suBody.z99 .go > p,
+#cover[data-screen=play] #suBody.z99 #z99Done { display: none !important; }
+#cover[data-screen=play] #suBody.z99.s86friend > #s86Opp > :is(h2, .s86seg, p.hint) { display: none !important; }
+#cover #suBody.z99.s86friend > .z99type { display: block !important; order: -1; }
+#cover[data-screen=play] #suBody.z99.s86friend { display: flex; flex-direction: column; }   /* host or join under the tiles, without moving the page's row */
+#cover #suBody.z99.s86friend > .z99type .z99wrow { display: none; }
+
+/* 1. MATCH TYPE: two wide tiles, each its name and one line */
+#cover[data-screen=play] #suBody .z99type { margin: 0 0 2px; }
+#cover[data-screen=play] #suBody .z99type > h2 { margin: 0 0 6px; }
+#suBody .z99tiles { display: grid; grid-template-columns: 1fr; gap: 6px; }
+#suBody .z99tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; width: 100%; min-height: 52px; margin: 0; padding: 4px 8px 4px 36px;
+  position: relative; text-align: left; clip-path: none; border: 1px solid var(--ss-boundary, #75858D); border-radius: 0; background: rgba(12, 20, 22, .9); color: var(--ss-color-text-primary, #E8ECEA); text-transform: none; }
+#suBody .z99tile::after { content: ""; position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border: 2px solid var(--ss-boundary, #75858D); border-radius: 50%; box-sizing: border-box; }
+#suBody .z99tile[aria-pressed="true"] { border-color: var(--ss-action, #C9A24A); background: rgba(201, 162, 74, .16); box-shadow: inset 4px 0 0 var(--ss-action, #C9A24A); }
+#suBody .z99tile[aria-pressed="true"]::after { border-color: var(--ss-action, #C9A24A); background: radial-gradient(circle, var(--ss-action, #C9A24A) 0 4px, transparent 5px); }
+#suBody .z99tile .z99tn { font: 700 calc(18px * var(--ts, 1))/1.15 var(--ss-type-control-family); letter-spacing: .08em; }
+#suBody .z99tile .z99tl { font-size: calc(16px * var(--ts, 1)); line-height: 1.25; color: var(--ss-muted, #A9B4B8); }
+#suBody .z99wrow { display: flex; justify-content: flex-end; margin: 2px 0 -6px; }
+#suBody .z99watch { min-height: 44px; min-width: 44px; margin: 0; padding: 0 12px; clip-path: none; border: 1px solid transparent; border-radius: 0; background: none;
+  color: var(--ss-muted, #A9B4B8); font: 600 calc(16px * var(--ts, 1))/1.1 var(--ss-type-control-family); letter-spacing: .04em; text-decoration: underline; text-underline-offset: 3px; text-transform: none; }
+#suBody .z99watch[aria-pressed="true"] { color: var(--ss-color-text-primary, #E8ECEA); border-color: var(--ss-action, #C9A24A); text-decoration: none; }
+#suBody .z99watch[aria-pressed="true"]::before { content: "✓ "; }
+
+/* 3. the ready line: the rest already chosen; the whole frame opens CHANGE SETTINGS */
+#suBody .z99ready { display: flex; flex-direction: column; align-items: stretch; gap: 2px; width: 100%; min-height: 52px; margin: 0 0 10px; padding: 4px 12px; clip-path: none; text-align: left;
+  border: 1px solid var(--ss-boundary, #75858D); border-radius: 0; background: rgba(12, 20, 22, .9); color: var(--ss-color-text-primary, #E8ECEA); text-transform: none; }
+#suBody .z99ready .z99rl { font: 600 calc(18px * var(--ts, 1))/1.25 var(--ss-type-control-family); letter-spacing: .02em; }
+#suBody .z99ready .z99cs { align-self: flex-end; font: 700 calc(16px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .08em; color: var(--ss-action, #C9A24A); }
+#suBody :is(.z99tile, .z99watch, .z99ready):focus-visible { outline: 3px solid var(--ss-focus, #FFD166) !important; outline-offset: 2px !important; }
+
+/* 4. START MATCH alone in the pinned row */
+#cover[data-screen=play] #suBody.z99:not(.s86friend) .go { display: flex !important; }
+#cover[data-screen=play] #suBody.z99 .go > .big { flex: 1 1 auto; width: 100%; grid-row: auto; }
+
+/* CHANGE SETTINGS open: the kit's tabs, one row of choices at a time, DONE in START's place */
+#cover[data-screen=play] #suBody.z99set > :not(.z99tabs):not(.go):not(pre):not(.z99p),
+#cover[data-screen=play] #suBody.z99set > .go > #pgo { display: none !important; }
+#cover[data-screen=play] #suBody.z99set .z99p:not([hidden]) { display: block !important; }
+#cover[data-screen=play] #suBody.z99set .z99p[hidden] { display: none !important; }
+#cover[data-screen=play] #suBody.z99set #z99Done { display: block !important; }
+#cover[data-screen=play] #suBody.z99set .z99p > h2 { display: none; }
+#cover[data-screen=play] #suBody.z99set details.z99p > summary { display: none; }
+#cover[data-screen=play] #suBody.z99set details.z99p { border: 0; background: none; padding: 0; }
+/* the briefing's three emblems on a phone (page/89_brief.js): the longer names (Intermediate) whole, on a line of their own under the
+   emblem and its CHOSEN mark, inside the plate's height as it was */
+@media (max-width: 599px) {
+  #s7ops .s89 button.s89lv { display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: "em on" "nm nm"; align-items: center; column-gap: 6px; row-gap: 2px; padding: 3px 6px; }
+  #s7ops .s89lv .s89em { grid-area: em; width: 24px; height: 24px; }
+  #s7ops .s89lv .s89ln { display: contents; }
+  #s7ops .s89lv .s89ln b { grid-area: nm; font-size: calc(16px * var(--tsz, 1)); letter-spacing: 0; white-space: nowrap; }
+  #s7ops .s89lv .s89on { grid-area: on; }
+}
+#suBody .z99tabs { margin: 0 0 12px; }
+#suBody .z99tabs button.k88-tab { padding: 0 12px; font-size: calc(18px * var(--ts, 1)); letter-spacing: .06em; }
+/* M-1: all four tab names whole at phone widths, by narrower spacing only (as package 4c did for the notices); the text stays 18px, a tab stays 44px or more */
+@media (max-width: 599px) {
+  #suBody .z99tabs .k88-tabbar { justify-content: stretch; gap: 0; }
+  #suBody .z99tabs .k88-tabbar .k88-strip { flex: 1 1 auto; }
+  #suBody .z99tabs button.k88-tabarr { display: none; }
+  #suBody .z99tabs .k88-tabbar .k88-strip::before { clip-path: none; }
+  #suBody .z99tabs .k88-tabs { flex: 1 1 auto; gap: 0; padding: 8px 2px; justify-content: space-between; }
+  #suBody .z99tabs button.k88-tab { min-height: 44px; padding: 0 7px; letter-spacing: .02em; }
+}
+#suBody.z99 .z99deck { margin-bottom: 8px; }

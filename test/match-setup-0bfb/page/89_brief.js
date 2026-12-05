@@ -30,7 +30,7 @@
   function groundRule(name) { var d = window.SS && window.SS.G && window.SS.G.setupData, t = ((d && d.terrain) || []).filter(function (x) { return x.name === name; })[0]; return t ? t.text : ""; }
   // the ground's printed rule and the rules line, in page/80_ops.js's words and form (they were on the order's head)
   function groundLines(m) { var L = L80(), h = "";
-    if (m.terrain) { var r = groundRule(m.terrain); h += '<p class="s80g"><b>' + esc(L.ground || "GROUND") + "</b> " + esc(m.terrain) + (r ? ": " + esc(r) : "") + "</p>"; }
+    if (m.terrain) { var r = groundRule(m.terrain); h += '<p class="s80g"><b>' + esc(L.ground || "TERRAIN") + "</b> " + esc(m.terrain) + (r ? ": " + esc(r) : "") + "</p>"; }
     if (L.rules) h += '<p class="s80g s80r"><b>' + esc(L.rules) + "</b> " + esc(m.table_limit_and_withdraw === false ? L.rulesOff : L.rulesOn) + "</p>";
     return h; }
   function shortOp(s) { return String(s || "").replace(/^OPERATION\s+/i, ""); }

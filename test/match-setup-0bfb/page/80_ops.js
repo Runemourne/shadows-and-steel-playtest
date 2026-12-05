@@ -15,21 +15,21 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   // the strength words: shown to the player (listed in the hand-back for review)
   var LEVEL = {
-    order: { mission: ["easy", "medium", "hard"], skirmish: ["hard", "medium", "easy"] },
-    name: { easy: "Easy", medium: "Medium", hard: "Hard" },
+    order: { mission: ["easy", "medium", "hard"], skirmish: ["easy", "medium", "hard"] },
+    name: { easy: "Beginner", medium: "Intermediate", hard: "Advanced" },
     // N14: in the engine report's own words, as the weaker bots are after N16 (docs/plans/Sprint_10_Night_Engine_v0.1.md, the N16
     // addendum: Medium and Easy keep Hard's look-ahead for their moves; Medium takes one of its next two best in half its other choices,
     // Easy one of its next three best whenever it has another)
     line: { hard: "", medium: "", easy: "" },
     fair: "",
     rules: "RULES", rulesOn: "Table limit of 10 and Withdraw: on.", rulesOff: "Table limit of 10 and Withdraw: off for this mission.",
-    label: "Difficulty", heading: "Difficulty", play: "Difficulty: {level}.", ground: "GROUND"
+    label: "Difficulty", heading: "Difficulty", play: "Difficulty: {level}.", ground: "TERRAIN"
   };
   // the bot judges only what its seat could see when the build's rules set bot_fair (the night's trial rules do); read from the manifest
   var FAIR = false; try { fetch("gamefiles/manifest.json").then(function (r) { return r.json(); }).then(function (j) { FAIR = !!(((j.slice_page || {}).rules || {}).bot_fair); fairShow(); }, function () { }); } catch (e) { }
   function fairShow() { Array.prototype.forEach.call(document.querySelectorAll(".s80fair"), function (x) { x.hidden = !FAIR; }); }
   function fairP(cls) { return '<p class="' + cls + ' s80fair"' + (FAIR ? "" : " hidden") + ">" + esc(LEVEL.fair) + "</p>"; }
-  var BOT = { hard: 0, medium: 1, easy: 2 }, FIRST = { mission: "medium", skirmish: "hard" }, MEM = {};
+  var BOT = { hard: 0, medium: 1, easy: 2 }, FIRST = { mission: "medium", skirmish: "easy" }, MEM = {};
   function saved(k) { var v = null; try { v = localStorage.getItem("ss.s80.level." + k); } catch (e) { } v = v || MEM[k]; return BOT[v] != null ? v : FIRST[k]; }
   function keep(k, v) { if (BOT[v] == null) return; MEM[k] = v; try { localStorage.setItem("ss.s80.level." + k, v); } catch (e) { } }
   function O() { return window.S7OPS; }

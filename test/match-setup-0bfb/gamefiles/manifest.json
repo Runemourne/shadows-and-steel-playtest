@@ -22,13 +22,13 @@
    "decks": "SS_Merged_Decks_v0.17.2.csv"
   }
  ],
- "built": "04 Dec 2026, 4:42 PM EST",
+ "built": "04 Dec 2026, 9:34 PM EST",
  "engine": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py @ 7328a998",
  "sha256": {
   "SS_Merged_Cards_v0.17.2.csv": "481f4add46c541c91be0738c9f40eb0fc649733c5c97b51aba353abd8c184946",
   "SS_Merged_Decks_v0.17.2.csv": "14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b",
   "basic_training.json": "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4",
-  "browser_play.py": "95a75d2c3f345b4214f814a4ee0628eae82b13b0a4b7baac596defeeacfcc90c",
+  "browser_play.py": "c7992e681bd41aff9c0f7fc3ab82ec08c6363f82b4479c5d5ae96303ef01e7aa",
   "merged_engine.py": "90dc90bcb9c319457ef33de86f5b3488b5a35067c95cb268b973385982724cda",
   "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv": "ec7617d3a8633cbe8864700eeaae4cfcc9bda3df42d156a525aada537884849f",
   "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv": "3daa3c71dff780df988dfbc3c872c2877036233e7896062e8c9fa961574354c7"
@@ -88,7 +88,7 @@
    "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py",
    "sha256": "90dc90bcb9c319457ef33de86f5b3488b5a35067c95cb268b973385982724cda",
    "commit": "7328a998",
-   "branch_head": "ac1d289b"
+   "branch_head": "93d73958"
   },
   "cards": "SS_Merged_Cards_v0.17.2.csv",
   "decks": "SS_Merged_Decks_v0.17.2.csv",
@@ -118,7 +118,8 @@
     "patches_96_words.py",
     "patches_97_lessons.py",
     "patches_98_whats_new.py",
-    "patches_99_roadmap.py"
+    "patches_99_roadmap.py",
+    "patches_99_setup.py"
    ],
    "session": [
     "00_slice.py",
@@ -169,7 +170,8 @@
     "96_words.js",
     "97_lessons.js",
     "99_roadmap.js",
-    "99_roadmap_data.js"
+    "99_roadmap_data.js",
+    "99_setup.js"
    ],
    "page_css": [
     "10_table.css",
@@ -194,7 +196,8 @@
     "94_units.css",
     "95_tracks.css",
     "97_lessons.css",
-    "99_roadmap.css"
+    "99_roadmap.css",
+    "99_setup.css"
    ]
   },
   "trial": {
