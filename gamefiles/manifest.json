@@ -22,20 +22,20 @@
    "decks": "SS_Merged_Decks_v0.17.2.csv"
   }
  ],
- "built": "05 Dec 2026, 7:40 AM EST",
+ "built": "09 Dec 2026, 11:33 AM EST",
  "engine": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py @ 7328a998",
  "sha256": {
   "SS_Merged_Cards_v0.17.2.csv": "481f4add46c541c91be0738c9f40eb0fc649733c5c97b51aba353abd8c184946",
   "SS_Merged_Decks_v0.17.2.csv": "14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b",
   "basic_training.json": "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4",
-  "browser_play.py": "ce54652548f68bea4ff02996c3e8d38633f44a1ac21cac8bda679497211aab35",
+  "browser_play.py": "be83c0b3764a6cfee52a3d4ae16aa9e3dd6087d1c53f1e91192ebf108db6a4a8",
   "merged_engine.py": "90dc90bcb9c319457ef33de86f5b3488b5a35067c95cb268b973385982724cda",
   "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv": "ec7617d3a8633cbe8864700eeaae4cfcc9bda3df42d156a525aada537884849f",
   "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv": "3daa3c71dff780df988dfbc3c872c2877036233e7896062e8c9fa961574354c7"
  },
  "slice_page": {
-  "label": "Battlefield v0.27.0 \u00b7 playtest cards and decks v0.12",
-  "name": "Battlefield v0.27.0",
+  "label": "Battlefield v0.28.0 \u00b7 playtest cards and decks v0.12",
+  "name": "Battlefield v0.28.0",
   "rules_line": "the playtest rules",
   "rules": {
    "as_printed": 1,
@@ -88,7 +88,7 @@
    "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py",
    "sha256": "90dc90bcb9c319457ef33de86f5b3488b5a35067c95cb268b973385982724cda",
    "commit": "7328a998",
-   "branch_head": "09ca6f87"
+   "branch_head": "3a055890"
   },
   "cards": "SS_Merged_Cards_v0.17.2.csv",
   "decks": "SS_Merged_Decks_v0.17.2.csv",
@@ -120,7 +120,16 @@
     "patches_98_whats_new.py",
     "patches_99_roadmap.py",
     "patches_99_setup.py",
-    "patches_99_whats_new.py"
+    "patches_99_whats_new.py",
+    "patches_99_x_host.py",
+    "patches_99_x_lines.py",
+    "patches_99_x_manual.py",
+    "patches_99_x_notices.py",
+    "patches_99_x_order.py",
+    "patches_99_x_tablemenu.py",
+    "patches_99_x_training.py",
+    "patches_99_y_maps.py",
+    "patches_99_z_whats_new.py"
    ],
    "session": [
     "00_slice.py",
@@ -172,7 +181,14 @@
     "97_lessons.js",
     "99_roadmap.js",
     "99_roadmap_data.js",
-    "99_setup.js"
+    "99_setup.js",
+    "99_x_host.js",
+    "99_x_manual.js",
+    "99_x_notices.js",
+    "99_x_order.js",
+    "99_x_tablemenu.js",
+    "99_x_training.js",
+    "99_y_maps.js"
    ],
    "page_css": [
     "10_table.css",
@@ -198,7 +214,14 @@
     "95_tracks.css",
     "97_lessons.css",
     "99_roadmap.css",
-    "99_setup.css"
+    "99_setup.css",
+    "99_x_host.css",
+    "99_x_manual.css",
+    "99_x_notices.css",
+    "99_x_order.css",
+    "99_x_tablemenu.css",
+    "99_x_training.css",
+    "99_y_maps.css"
    ]
   },
   "trial": {
@@ -216,7 +239,7 @@
    "cards_count": 98,
    "label": "Playtest cards and decks v0.12"
   },
-  "release": "0.27.0",
+  "release": "0.28.0",
   "with_ait": true,
   "with_two": true
  }

@@ -49,7 +49,7 @@
   function paras(a) { return (a || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""); }
   function showOpening() { setSeen();
     show(head("train") + '<div class="s83open">' + paras(BOOK.opening) + "</div>", W.name + ", " + W.full, "[data-s83=list]", '<button class="big" data-s83="list">' + esc(W.next) + "</button>"); }
-  function showList() { var ds = drills();
+  function showList() { if (window.X99Training && window.X99Training.showAit()) return; var ds = drills();   // patches_99_x_training.py (T-1)
     var h = head("train") + '<ol class="s7ms s83ms" aria-labelledby="s7h">' + ds.map(function (d, i) { var dn = isDone(d.id);
       return '<li><button class="s7m' + (dn ? " done" : i === firstOpen() ? " ready" : "") + '" data-s83="drill" data-d="' + esc(d.id) + '"><span class="s7n" aria-hidden="true">' + (i + 1) + '</span><span class="s7mb"><b>' + esc(d.title) + "</b><span>" + esc(d.idea) + "</span>" +
         (dn ? '<span class="s7st s83done"><i aria-hidden="true">✓</i> ' + esc(W.done) + "</span>" : "") + '</span><i class="s7go" aria-hidden="true">→</i></button></li>'; }).join("") + "</ol>";
@@ -188,7 +188,7 @@
 
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-s83]"); if (!b || !BOOK) return;
     e.stopPropagation(); var a = b.dataset.s83;
-    if (a === "open") return seen() ? showList() : showOpening();
+    if (a === "open") return (window.X99Training && window.X99Training.showAit()) ? undefined : seen() ? showList() : showOpening();   // patches_99_x_training.py (T-6)
     if (a === "train") { hide(); var s = $("s83In"), ob = s && s.querySelector("[data-s83=open]"); try { if (ob) ob.focus({ preventScroll: true }); } catch (x) { } return; }
     if (a === "list") return showList();
     if (a === "drill") return startDrill(b.dataset.d);

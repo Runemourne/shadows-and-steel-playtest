@@ -1,5 +1,5 @@
 {
-"build": "Battlefield v0.27.0 (playtest website, 2026-12-09) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
+"build": "Battlefield v0.28.0 (playtest website, 2026-12-09) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
 "files": {
 ".nojekyll": [
 0,
@@ -674,8 +674,8 @@
 "5c08fed729b064f290d5ba6767c04f4e06e3bc9f15c1136d6558a46c1f678b24"
 ],
 "battle.js": [
-428991,
-"f0675ed5d9beeb153f68bd93403cecd0bff866c2b151ef01e47642cc510df3c2"
+428931,
+"b7e1c6ca8e779941742a03db4119aa8360bb13301a24d80f39230a99dcbcb56a"
 ],
 "brand.js": [
 25649,
@@ -770,12 +770,12 @@
 "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4"
 ],
 "gamefiles/browser_play.py.txt": [
-119681,
-"ce54652548f68bea4ff02996c3e8d38633f44a1ac21cac8bda679497211aab35"
+120179,
+"be83c0b3764a6cfee52a3d4ae16aa9e3dd6087d1c53f1e91192ebf108db6a4a8"
 ],
 "gamefiles/manifest.json": [
-5731,
-"82fc25123191fd3a2a842bde8fa40d38e02a98903196ee5049f2c2b626e748c5"
+6322,
+"d74e6d1bb5a31317d5a5e7ccd1aae392b2496daf418b04edfe0291bf4142b213"
 ],
 "gamefiles/merged_engine.py.txt": [
 256509,
@@ -786,8 +786,8 @@
 "9ead3fd8b37e76cf2cc592dedc4ad87885b1af8f13963e4de7548b687f7b14db"
 ],
 "index.html": [
-97609,
-"b0e722c5657357b38e43122ca8f8d63ae0f34f9f38f14fcb95b6e3499e105b93"
+98276,
+"329d9bce69b033ce69b4ea3ce53d6ab6846b5e44b5c93cfb74cdb0649c2cf3fd"
 ],
 "input.js": [
 3209,
@@ -806,8 +806,8 @@
 "3f462d71753cd4e1d5c4b10f0a528fd45c199f691da3dd7d6686137911865de9"
 ],
 "notices.js": [
-7131,
-"6aa468f590c1b1070219351df040921a6e66ec1651f3e8c23a03d62e72d80017"
+7850,
+"056772a8d3e03d5ee26c3d510fcd235ec208143ffbf0e54b3a73d363b8970f67"
 ],
 "opening/opening.js": [
 18108,
@@ -858,8 +858,8 @@
 "5d2f885022b4d803ad6b8eda1536153945e570536bb9fd96b6b944ae26662380"
 ],
 "page/30_ops.js": [
-26646,
-"60cbe4b128d9c7540b34ccefb8ea50e88dccd0e9b7b09f7c31c8d73eb073a79d"
+26934,
+"61bea75c31b3d8368cea9f57f4ecb896c27c1378d4006c0c9ee7876351d33a6f"
 ],
 "page/40_brief.css": [
 1330,
@@ -891,7 +891,7 @@
 ],
 "page/50_r2_play.js": [
 7224,
-"aecb86700f8d4aaf48ca44e3830acaa4fa0b4ffcbed59caa4fd99570fea39acf"
+"bed779328d15d7ec180f84f9ac5f8fb2a9fbbb78e488132f8d0d4ef0459e0fbf"
 ],
 "page/70_cut_sentence.js": [
 2113,
@@ -934,8 +934,8 @@
 "dc349ae46d1e95fb3770d90bce1e7bf3355289df4d6ddc58c35ca51cbc55fd3d"
 ],
 "page/83_ait.js": [
-23307,
-"19e8dc3230e407d797f044284ed437c70479e1beace7d2c4f559b7b9a4e64eba"
+23510,
+"2e3fa396caa5205ca9772524869e8b85129559923c3d9f38bfa3b5b8fa9ec7e7"
 ],
 "page/84_feedback.js": [
 6152,
@@ -954,8 +954,8 @@
 "640456528baab409494ebaa54f86f38f9ea9097c4e19c1f148290f8c7c79f0dd"
 ],
 "page/86_two.js": [
-50752,
-"794664ae11eaa3f1a1011930e23e010ce03f493a704b13b9812c76c6b6e62da2"
+50931,
+"2a0a042e57ab385dbf465d1ebcca9f996ef88d59e5960a0aa45dac4a1e23c0df"
 ],
 "page/87_menu.js": [
 10560,
@@ -1010,8 +1010,8 @@
 "7cd2341576133256ab2240f7edb932318131258dc4096f788135bcb6744c4e50"
 ],
 "page/91_wayin.js": [
-20645,
-"d301571670853a42a5949662aa2c016709ecf0a38096ed72f1f08dbc90b61443"
+20688,
+"ecee4fae0abded89f000cafa7d9a80b4510494fdfe0c5dbe935784db709af1a9"
 ],
 "page/92_shelves.css": [
 28269,
@@ -1073,6 +1073,62 @@
 17876,
 "65cedd38efae52b1eaf00d4689c4ca39d68ef442c7b19eb4f08f8cc650c64b60"
 ],
+"page/99_x_host.css": [
+5508,
+"381ea52ba0ebe1e1766645fa89cbda3e9afb6c946098954184446bed910e26c7"
+],
+"page/99_x_host.js": [
+7676,
+"496d88ad49d07ac365d1b4b34e4c0b130394f198b7b3e6d78d8166d9425af157"
+],
+"page/99_x_manual.css": [
+9763,
+"6cd0de48aecf8f2f4dffb96f40e190bf2f2cdfa31e66984e1ec3cf6b7260a74c"
+],
+"page/99_x_manual.js": [
+109143,
+"a28b5f65a688315c14f999dce37fc349bfc846967fd935351501f6908b368a8e"
+],
+"page/99_x_notices.css": [
+2985,
+"ce245a8a08389ecbb024b609e948497599b857b4eefe2a3c732002eb0de920a2"
+],
+"page/99_x_notices.js": [
+6785,
+"cd88d88ec4df4af27d12637ac6a777b983a3511b081fab6f890dce31f59d85f6"
+],
+"page/99_x_order.css": [
+4924,
+"fbcfe83f6360e7d2e1121f63c90cc1e43fce6316c833bd2f79f6caba054169f3"
+],
+"page/99_x_order.js": [
+9092,
+"7ef2b21f922a819be8e77535dfe549c031cb715b3061f9f47b1de2834ca3dac9"
+],
+"page/99_x_tablemenu.css": [
+2660,
+"69f54a842815c3c38f598d28c1c8a75a04e325b213058aef81923640260158df"
+],
+"page/99_x_tablemenu.js": [
+7212,
+"e29ddf109357380b05157e7242b3a7cf4784933e469b9cdc5680ab65119dd9e2"
+],
+"page/99_x_training.css": [
+8691,
+"a9a948e6ccd93adb550ba2fd70b99b4ccc31f24b4110cda7891251f0ca7fb8a7"
+],
+"page/99_x_training.js": [
+15355,
+"b8469c986303d8d0e0e7591e97f365a58485d5788fb6c542436bd1996f083a85"
+],
+"page/99_y_maps.css": [
+5827,
+"ab8cba6c608191d393ba5e94c4f8b58da0cbd59b8477d1043968280ad88ec761"
+],
+"page/99_y_maps.js": [
+5072,
+"dbc7cebb70d9f4b9bbd013ee7285282d674936d039929e18c15320843cbd4896"
+],
 "page/lib86/LICENSE-jsQR.txt": [
 11358,
 "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
@@ -1131,7 +1187,7 @@
 ],
 "site.js": [
 5562,
-"3c78f3aa463e9901cacd2ebf7e958c3d168b8a22838a6469c880e7f8127140d2"
+"3826c2cc960debca566db57df766fb68cbbed5a592c7712abc9dbe087d1efd38"
 ],
 "sound.js": [
 11743,

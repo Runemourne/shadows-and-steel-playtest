@@ -113,9 +113,10 @@
   // ---- the orders during the mission: an entry in the ☰ menu ----
   function menuEntry() { var mn = $("menu"), b = $("s7Orders"); if (!mn) return;
     if (!CUR) { if (b) b.remove(); return; }
-    if (!b) { b = document.createElement("button"); b.className = "ghost"; b.id = "s7Orders"; var first = mn.querySelector("button"); mn.insertBefore(b, first); }
+    if (!b) { b = document.createElement("button"); b.className = "ghost"; b.id = "s7Orders"; var first = mn.querySelector(":scope > button"); mn.insertBefore(b, first); }   /* patches_99_x_tablemenu.py: the first entry, never a tab */
     b.textContent = headLine(CUR).replace(/&amp;/g, "&"); }
   function showOrdersInGame() { if (!CUR) return; var o = CUR.order || {};
+    if (window.S99xOrder && !window.S99X_OFF) try { if (window.S99xOrder.inGame(CUR)) return; } catch (e99x) { try { console.warn("99_x_order: the order in play", e99x); } catch (x) { } }   // patches_99_x_order.py
     var h = '<div class="s7scroll"><div class="s7in"><header class="s7oh"><p>' + esc(OP.name) + '</p><h2 class="s7t" id="s7h">' + headLine(CUR) + "</h2></header>" +
       (o.mission ? "<h3>2. " + esc(lab("mission")) + "</h3>" + paras(o.mission) : "") + (CUR.intent ? '<div class="s7int"><h3>' + esc(lab("intent")) + "</h3>" + paras(CUR.intent) + "</div>" : "") + "</div></div>" +
       '<div class="s7foot"><button class="big" data-s7="close">' + esc(lab("close")) + "</button></div>";

@@ -605,6 +605,13 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <link rel="stylesheet" href="page/97_lessons.css">
 <link rel="stylesheet" href="page/99_roadmap.css">
 <link rel="stylesheet" href="page/99_setup.css">
+<link rel="stylesheet" href="page/99_x_host.css">
+<link rel="stylesheet" href="page/99_x_manual.css">
+<link rel="stylesheet" href="page/99_x_notices.css">
+<link rel="stylesheet" href="page/99_x_order.css">
+<link rel="stylesheet" href="page/99_x_tablemenu.css">
+<link rel="stylesheet" href="page/99_x_training.css">
+<link rel="stylesheet" href="page/99_y_maps.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -645,7 +652,7 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <div id="lib" role="dialog" aria-label="Card library"></div>
 <div id="fm" role="dialog" aria-label="Field Manual"></div>
 <div id="capt" aria-live="polite"></div>
-<div id="cover"><div class="in"><h1 class="t">Shadows <span>&amp;</span> Steel</h1><p class="lead" id="lmsg">Loading the game engine. The first time takes the longest.</p><div class="bar" id="lbar"><i></i></div><pre id="lerr"></pre></div></div>
+<div id="cover"><div class="in"><h1 class="t">Shadows <span>&amp;</span> Steel</h1><p class="lead" id="lmsg">Loading the game. The first time takes the longest.</p><div class="bar" id="lbar"><i></i></div><pre id="lerr"></pre></div></div>
 <script src="three.min.js"></script>
 <script src="heights.js"></script>
 <script src="terrain.js"></script>
@@ -657,7 +664,7 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="sound.js"></script>
 <script src="input.js"></script>
 <script src="notices.js"></script>
-<script>window.SS_RELEASE = "0.27.0"; try { delete window.SS_TEST_NAME; } catch (e) { } if (window.SS_TEST_NAME) window.SS_TEST_NAME = undefined; try { document.title = "Shadows & Steel: Battlefield"; } catch (e) { }</script>
+<script>window.SS_RELEASE = "0.28.0"; try { delete window.SS_TEST_NAME; } catch (e) { } if (window.SS_TEST_NAME) window.SS_TEST_NAME = undefined; try { document.title = "Shadows & Steel: Battlefield"; } catch (e) { }</script>
 <script src="site.js"></script>
 <script src="battle.js"></script>
 <script src="opening/opening.js"></script>
@@ -696,6 +703,13 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="page/99_roadmap.js"></script>
 <script src="page/99_roadmap_data.js"></script>
 <script src="page/99_setup.js"></script>
+<script src="page/99_x_host.js"></script>
+<script src="page/99_x_manual.js"></script>
+<script src="page/99_x_notices.js"></script>
+<script src="page/99_x_order.js"></script>
+<script src="page/99_x_tablemenu.js"></script>
+<script src="page/99_x_training.js"></script>
+<script src="page/99_y_maps.js"></script>
 <script type="module">
 const msg = t => { const m = document.getElementById("lmsg"); if (m) m.textContent = t; };
 try {

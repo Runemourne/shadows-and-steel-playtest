@@ -116,6 +116,7 @@
     show(head(W.host) + '<p class="s86line">' + esc(W.hostLine) + '</p><label class="s86l" for="s86name">' + esc(W.yourName) + '</label><input id="s86name" maxlength="24" autocomplete="nickname" value="' + esc(T.me.name) + '">' +
       '<p class="s86l">' + esc(W.yourDeck) + "</p>" + picks("deck", cs, T.me.deck) + '<p class="s86l">' + esc(W.ground) + "</p>" + picks("ground", grounds(), T.ground, W.random) +
       '<p class="s86msg" id="s86msg" role="status"></p><div class="s86go">' + btn("make", W.make, true) + "</div>", W.host, "#s86name");
+    if (window.X99Host && !window.X99H_OFF) try { window.X99Host.dress(T, W); } catch (e99h) { try { console.warn("99_x_host: the host's form", e99h); } catch (x) { } }   // patches_99_x_host.py
     if (msg) say("s86msg", msg, true);
   }
   function nameOk(n) { return RX_NAME.test(n) && n.toLowerCase() !== "you"; }
@@ -317,7 +318,7 @@
       if (path === "/play/record") return JSON.stringify(T.record || { mode: "Game against a person", two_people: true, note: "The game record is given when the game is over." });
     }
     if (path === "/play/undo") return JSON.stringify({ ok: false });
-    if (path === "/play/replay") return JSON.stringify({ error: "A game between two people is not kept as a replay in this version." });
+    if (path === "/play/replay") return JSON.stringify({ error: "A game between two people is not kept as a replay." });
     return handle(p, b);
   }
 
