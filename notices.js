@@ -10,6 +10,12 @@ window.SS_NOTICES = {
   },
   "whatsNew": [
     {
+      "id": "2026-12-05-v0-27-0-skirmish-setup",
+      "date": "2026-12-05",
+      "title": "New Skirmish set-up, and a roadmap",
+      "body": "**Skirmish:** choose a match type and your deck, then **Start Match**. Opponent, map, difficulty and rules are under **Change Settings**.\n\n**Difficulty:** Beginner, Intermediate or Advanced.\n\n**Your opponent has a name:** the AI Opponent in a Skirmish, Red Cell in the Campaign, OPFOR in Training.\n\n**Roadmap:** the tab beside this one shows what is planned."
+    },
+    {
       "id": "2026-12-04-v0-26-0-token-table",
       "date": "2026-12-04",
       "title": "New in Settings: Token table",

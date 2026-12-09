@@ -61,9 +61,9 @@
     pan.classList.add("k88-frame");
     var map = {}, tabs = [];
     arr(body.querySelectorAll(":scope > details")).forEach(function (d) { var s = d.querySelector("summary"), t = s ? s.textContent.trim() : "";
-      var id = /WHAT/i.test(t) ? "news" : /DEV/i.test(t) ? "dev" : /WELCOME/i.test(t) ? "welcome" : null; if (!id || map[id]) return;
+      var id = d.classList.contains("rm99") ? "road" : /WHAT/i.test(t) ? "news" : /DEV/i.test(t) ? "dev" : /WELCOME/i.test(t) ? "welcome" : null; if (!id || map[id]) return;
       d.open = true; d.classList.add("w91np"); map[id] = d; d.addEventListener("toggle", function () { if (!d.open) d.open = true; }); });
-    ["news", "dev", "welcome"].forEach(function (id) { var d = map[id]; if (d) tabs.push({ id: id, label: d.querySelector("summary").textContent.trim() }); });
+    ["news", "road", "dev", "welcome"].forEach(function (id) { var d = map[id]; if (d) tabs.push({ id: id, label: d.querySelector("summary").textContent.trim() }); });
     if (!tabs.length) return;
     // the welcome: its line first, its paragraphs one press away; Read the playtest notice stays in view
     var wl = map.welcome, line = cut("notices.first.welcome"), more = cut("notices.buttons.welcome_more");
@@ -85,14 +85,14 @@
         var set = function (open) { bd.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.querySelector(".w91ntw").textContent = open ? own("notices.less") || "−" : own("notices.more") || "+"; n.classList.toggle("w91open", open); };
         set(i < 3 || !!n.querySelector(".nnew")); b.addEventListener("click", function (e) { e.stopPropagation(); set(bd.hidden); }); }); });
     var host = document.createElement("div"); host.className = "w91tabs"; pan.insertBefore(host, body);
-    K().tabs(host, { label: (el.querySelector("#nTitle") || {}).textContent || "", tabs: tabs, panel: function (id) { return map[id]; }, start: map[NOTICE_TAB] ? NOTICE_TAB : tabs[0].id, onChange: function (id) { NOTICE_TAB = id; body.scrollTop = 0; } });
+    K().tabs(host, { label: (el.querySelector("#nTitle") || {}).textContent || "", tabs: tabs, panel: function (id) { return map[id]; }, start: map.road && (el.querySelector(".rm99new") || (map.road.classList && map.road.classList.contains("rm99new"))) && !(map.news && map.news.querySelector(".nnew")) ? "road" : map[NOTICE_TAB] ? NOTICE_TAB : tabs[0].id, onChange: function (id) { NOTICE_TAB = id; body.scrollTop = 0; } });
     NOTICE_TAB = "news"; }
 
   // ================= the header of the cover's screens (rows 10, 11, 13): the kit's back plate and the screen's name =================
   var MINE = { play: "setup.title", train: "training.title", about: "" };
   function coverUp() { var cv = $("cover"); return !!(cv && cv.style.display !== "none"); }
   function header() { var cv = $("cover"), h = cv && cv.querySelector(".su-h"); if (!h || !coverUp()) return; var sc = cv.dataset.screen || "", st = h.querySelector(".w91st");
-    var want = MINE[sc] ? own(MINE[sc]) : ""; if (!want) { if (st && st.textContent) st.textContent = ""; return; }
+    var want = (sc === "play" && window.S99Setup && window.S99Setup.isOpen()) ? window.S99Setup.title() : MINE[sc] ? own(MINE[sc]) : ""; if (!want) { if (st && st.textContent) st.textContent = ""; return; }
     if (!st) { st = document.createElement("h2"); st.className = "w91st k88-title"; var bk = $("suBack"); if (bk) bk.after(st); else h.appendChild(st); }
     if (st.textContent !== want) st.textContent = want; }
 
