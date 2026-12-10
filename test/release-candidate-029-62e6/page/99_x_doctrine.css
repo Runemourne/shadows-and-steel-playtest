@@ -1,0 +1,29 @@
+/* Sprint 16, package 19, the mission's DOCTRINE tab on a tablet or a computer (page/99_x_doctrine.js; marks D-1 to D-6 in
+   docs/plans/sprint16/build_marks.md). Composition only; colours and type from tokens.css and the kit.
+   Below the wide switch nothing here shows: the DOCTRINE tab's two boxes (.s99xdq, .s99xds) are plain blocks and its START MISSION is
+   not shown, so a phone's DOCTRINE tab is as it was. */
+#s7ops .s89doc .s99xdfoot { display: none; }
+
+/* ---- a wide and tall screen (a tablet held wide, a computer): the BRIEF tab's own switch (page/89_brief.css), as ORDER's
+   (page/99_x_order.css). The BRIEF tab's frame, columns and gap: on the left, where BRIEF has its picture, DOCTRINE IN PRACTICE in a
+   quotation box the height of the column; on the right, where BRIEF has its words, the quotation's source; START MISSION at the foot of
+   the right column, in BRIEF's own box. Each box scrolls by itself if its words do not fit; the page never does. ---- */
+@media (min-width: 900px) and (min-height: 640px) {
+  #s7ops .s89doc.s99xd { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 40px; overflow: visible; }
+  #s7ops .s89doc.s99xd > .s7in, #s7ops .s89doc.s99xd .s7learn { display: contents; }
+  #s7ops .s89doc .s99xdq { grid-column: 1; grid-row: 1 / 3; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    padding: 28px 36px 32px; border: 1px solid var(--ss-color-control-boundary, #75858D); border-left: 4px solid var(--ss-color-action, #D8B66A);
+    background: rgba(17, 29, 31, .6); color: var(--ss-color-text-secondary, #B5C1C2); }
+  #s7ops .s89doc .s99xdq h3 { margin: 0 0 18px; font: 600 calc(18px * var(--tsz, 1))/1.2 var(--ss-type-telemetry-family); letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ss-color-text-secondary, #B5C1C2); }   /* as BRIEF's headings (.s89lab) */
+  #s7ops .s89doc .s99xdq blockquote { margin: 0; }
+  #s7ops .s89doc .s99xdq blockquote p { max-width: 58ch; margin: 0 0 18px; font-size: calc(24px * var(--tsz, 1)); line-height: 1.5; color: var(--ss-color-text-primary, #E8EDE8); }   /* as BRIEF's sentence */
+  #s7ops .s89doc .s99xdq blockquote p:last-child { margin-bottom: 0; }
+  #s7ops .s89doc .s99xds { grid-column: 2; grid-row: 1; align-self: start; min-width: 0; min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    padding: 14px 0 0; border-top: 1px solid var(--ss-color-control-boundary, #75858D); }
+  #s7ops .s89doc .s99xds cite { max-width: 60ch; font-size: calc(18px * var(--tsz, 1)); line-height: 1.5; color: var(--ss-color-text-secondary, #B5C1C2); }
+  #s7ops .s89doc .s99xdfoot { display: block; grid-column: 2; grid-row: 2; position: relative; z-index: 1; padding: 0; border-top: 0; background: transparent; }
+  #s7ops .s89doc .s99xdfoot button.s99xdgo { display: block; width: 100%; max-width: none; min-height: 60px; margin: 12px 0 0; letter-spacing: .12em; }   /* BRIEF's START MISSION: the same box */
+  #s7ops .s89doc .s99xdfoot button.s99xdgo:focus-visible { outline: 3px solid var(--ss-color-focus, #4FD1E8) !important; outline-offset: 3px !important; }
+}
