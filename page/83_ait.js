@@ -55,14 +55,16 @@
         (dn ? '<span class="s7st s83done"><i aria-hidden="true">✓</i> ' + esc(W.done) + "</span>" : "") + '</span><i class="s7go" aria-hidden="true">→</i></button></li>'; }).join("") + "</ol>";
     show(h + closingBlock(), W.name + ", " + W.full, ".s7m.ready, .s7m"); }
   function firstOpen() { var ds = drills(); for (var i = 0; i < ds.length; i++) if (!isDone(ds[i].id)) return i; return -1; }
-  function showClosing() { show(head("list") + closingBlock(true), W.name + ", " + W.full, "[data-s83=campaign]"); }
+  function showClosing() { show(head("list") + closingBlock(true), W.name + ", " + W.full, "#zzwSkC, [data-s83=campaign]"); }
   // the closing page and its button: OPERATION DESERT ROAD, MISSION 1: THE BERM, in the operation file's own words
   function berm() { var O = window.S7OPS, ops = (O && O.ops && O.ops()) || [];
     var op = ops.filter(function (o) { return o.file === "desert_road.json"; })[0] || ops.filter(function (o) { return /DESERT ROAD/.test(o.name || ""); })[0];
     var m = op && (op.missions || [])[0]; if (!m) return null;
     var c = op.copy || {}, lab = (c.labels && c.labels.mission) || "MISSION";
     return { op: op, m: m, words: (c.list_heading || op.name) + ", " + lab + " " + m.number + ": " + m.title }; }
-  function closingBlock(big) { var b = berm();
+  function closingBlock(big) { var zzc = window.ZZWays && window.ZZWays.closing ? window.ZZWays.closing(big) : null;   /* patches_99_zz_ways.py (W-9) */
+    if (zzc) return '<div class="s83close">' + paras(BOOK.closing) + zzc + "</div>";
+    var b = berm();
     return '<div class="s83close">' + paras(BOOK.closing) + (b ? '<div class="s83foot"><button class="' + (big ? "big" : "ghost") + ' s83berm" data-s83="campaign">' + esc(b.words) + ' <i aria-hidden="true">→</i></button></div>' : "") + "</div>"; }
   function openBerm() { var b = berm(), O = window.S7OPS; if (!b || !O) return;
     O.use(b.op); O.showOperation();
@@ -143,6 +145,7 @@
   function showEnd() { var g = G(), d = byId(CUR); if (!d || !window.S7OPS) return;
     var t = (g.info && g.info.tutorial) || {}, e = t.end || {}, x = MET ? (e.win || e.done || {}) : null, nx = after(CUR);
     var first = MET ? (nx ? ["next", W.nextDrill] : ["finish", W.finish]) : ["again", W.again], rest = (MET ? [["again", W.again]] : nx ? [["next", W.nextDrill]] : []).concat([["tolist", W.listBtn]]);
+    if (window.ZZWays && window.ZZWays.drillEnd) { var zzw = window.ZZWays.drillEnd(first, rest, MET, !!nx); first = zzw[0]; rest = zzw[1]; }   /* patches_99_zz_ways.py (W-2) */
     show('<div class="s83end"><p class="s7tag s83k">' + esc(W.name + " · " + (((g.info || {}).ait || {}).title || d.title)) + '</p><h2 class="s7t" id="s7h">' + esc(x ? x.title : W.over) + "</h2>" +
       ((x && x.pages) || []).map(function (p) { return "<p>" + esc(typeof p === "object" ? p.t : p) + "</p>"; }).join("") +
       '<div class="s83foot s83ways"><button class="big" data-s83="' + first[0] + '">' + esc(first[1]) + "</button>" + rest.map(function (r) { return '<button class="ghost" data-s83="' + r[0] + '">' + esc(r[1]) + "</button>"; }).join("") +
@@ -195,6 +198,7 @@
     if (a === "campaign") return openBerm();
     if (a === "send") { if (site()) window.SS.showSend(); return; }
     var id = CUR, nx = after(id);
+    if (a === "zzwSkirmish" && window.ZZWays) return leave(window.ZZWays.toSkirmish);   /* patches_99_zz_ways.py (W-2) */
     if (a === "again") return leave(function () { startDrill(id); });
     if (a === "next" && nx) return leave(function () { startDrill(nx.id); });
     if (a === "finish") return leave(function () { toTraining(); showClosing(); });

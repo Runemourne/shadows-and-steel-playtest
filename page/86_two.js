@@ -20,24 +20,24 @@
 (function () {
   "use strict";
   var W = {   // every word of these screens that a player reads
-    opp: "OPPONENT", oppBot: "The bot", oppFriend: "A friend",
-    friend: "PLAY A FRIEND", host: "HOST A MATCH", join: "JOIN A MATCH",
+    opp: "OPPONENT", oppBot: "The bot", oppFriend: "Another player",
+    friend: "PLAYER VS PLAYER", host: "HOST A MATCH", join: "JOIN A MATCH",
     friendLine: "Two people, each on their own device. No account.",
-    hostLine: "You make an invite; your friend opens it.", joinLine: "Open the invite your friend sent you.",
+    hostLine: "Create an invite. The other player opens it.", joinLine: "Open the invite you were sent.",
     back: "BACK", yourName: "Your name", yourDeck: "Your deck", ground: "Map", random: "Random",
     make: "MAKE THE INVITE", making: "Making the invite…",
     inviteHead: "Your invite", copy: "COPY LINK", copied: "Copied", share: "SHARE",
-    waitFriend: "Waiting for your friend to open it. Keep this page open.",
-    publicLine: "One tap uses a public meeting point run by others: it sees this device's internet address, nothing of the game.",
-    swapOnly: "USE THE TWO-STEP WAY ONLY", swapOnlyLine: "The two-step way uses nothing outside the two devices; best on one Wi-Fi. Your friend sends you a reply.",
-    replyHead: "Your friend's reply", replyPaste: "Paste the reply here", useReply: "USE THE REPLY", scan: "SCAN REPLY", scanStop: "STOP THE CAMERA",
+    waitFriend: "Waiting for the other player to open the invite.",
+    publicLine: "To connect by itself, the match uses a free internet service, run by others, that helps the two devices find each other. It sees each device's internet address and nothing of the match.",
+    swapOnly: "CONNECT BY REPLY ONLY", swapOnlyLine: "Use this if the match has not started about 15 seconds after the other player presses JOIN. It works when both devices are on the same Wi-Fi.",
+    replyHead: "The other player's reply", replyPaste: "Paste the reply here", useReply: "USE THE REPLY", scan: "SCAN REPLY", scanStop: "STOP THE CAMERA",
     noReply: "That is not a reply from this page. Copy the whole reply link and paste it here.",
     pasteInvite: "Paste the invite here", openInvite: "OPEN THE INVITE", noInvite: "That is not an invite from this page.",
-    hostSetup: "Your friend's match", joinBtn: "JOIN", joining: "Connecting…",
-    tryPublic: "Connecting through the public meeting point…",
-    replyNow: "Send this reply to {host}, then keep this page open.", replyWhy: "The one-tap way did not answer, so this is the two-step way.",
-    replyOnly: "Send this reply to {host}, then keep this page open.",
-    setup: "The match", you: "You", them: "Your friend", first: "Who goes first", firstLine: "the game's own draw",
+    hostSetup: "The host's match", joinBtn: "JOIN", joining: "Connecting…",
+    tryPublic: "Connecting over the internet\u2026",
+    replyNow: "Show this code to {host}, who presses SCAN REPLY and points their camera at it. If you are not in the same room, press COPY LINK and send them the link.", replyStepB: "Keep this page open. The match then starts on both devices.", replyWhy: "The match has not started by itself yet. This page keeps trying to connect. If you and {host} are on the same Wi-Fi, you can connect now with this reply code.",
+    replyOnly: "To connect, show this code to {host} to scan, or send them the link. Then keep this page open.",
+    setup: "The match", you: "You", them: "Other player", first: "Who goes first", firstLine: "the game's own draw",
     rules: "Skirmish on the playtest cards, with the campaign's rules. No Hint and no Undo.",
     ready: "READY", readyWait: "Waiting for {name} to press READY.", leave: "LEAVE",
     starting: "Starting the match\u2026",
@@ -46,11 +46,11 @@
     lost: "The link to {name} dropped.", fresh: "MAKE A FRESH INVITE", freshLine: "Send it to {name}: the game goes on where it stopped.",
     sending: "Sending your move…", notSent: "LINK LOST: your move was not sent. It waits until the link is back.",
     otherLeft: "{name} left the game.",
-    viaSwap: "Connected the two-step way.", viaPublic: "Connected through the public meeting point.",
+    viaSwap: "Connected by reply code.", viaPublic: "Connected over the internet.",
     tookReply: "The reply went to your waiting game. Go back to that page.",
     noTaker: "No game in this browser is waiting for this reply. Copy it and paste it into the page that made the invite:",
-    otherBuild: "Your page is another build than your friend's. Reload this page, then open the invite again. If this shows again, ask your friend for a fresh invite.",
-    nameRule: "A name is 1 to 24 letters, digits or spaces, and not You.", sameName: "Your friend is called {name} too: choose another name.",
+    otherBuild: "Your page is a different version of the game from the host's. Reload this page, then open the invite again. If this shows again, ask the host for a fresh invite.",
+    nameRule: "A name is 1 to 24 letters, digits or spaces, and not You.", sameName: "The host is called {name} too: choose another name.",
     noDecks: "This page has no playtest cards, so it cannot host a game between two people.",
     full: "This game already has its players.", rejoin: "Rejoining your game…",
     // T3: a game one player leaves
@@ -140,6 +140,7 @@
       (T.publicOn ? '<p class="s86line">' + esc(W.publicLine) + "</p><p>" + btn("swaponly", W.swapOnly) + "</p>" : "") +
       (T.swap ? '<p class="s86line">' + esc(W.swapOnlyLine) + '</p><h3 class="s86l">' + esc(W.replyHead) + '</h3><textarea id="s86reply" rows="2" placeholder="' + esc(W.replyPaste) + '"></textarea>' +
         '<div class="s86two">' + btn("usereply", W.useReply) + btn("scan", W.scan) + '</div><video id="s86cam" hidden playsinline muted></video><p class="s86msg" id="s86rmsg" role="status"></p>' : ""), W.inviteHead, '[data-s86="copy"]');
+    if (window.X99Invite && !window.X99I_OFF) try { window.X99Invite.dress(T, W); } catch (e99i) { try { console.warn("99_x_invite: the invite", e99i); } catch (x) { } }   // patches_99_x_invite.py
     drawQR($("s86qr"), T.invite); listenReply();
   }
   function useReply(code) {
@@ -188,7 +189,7 @@
   function showReply(late) {
     var el = $("s86rep"); if (!el || T.link || !T.replyCode || el.dataset.on) { if (el && !T.replyCode && !T.link) setTimeout(function () { showReply(late); }, 500); return; }
     el.dataset.on = "1"; var r = SS86Link.reply(location.href, T.replyCode);
-    el.innerHTML = (late ? '<p class="s86line">' + esc(W.replyWhy) + "</p>" : "") + '<p class="s86msg">' + esc(fill(late ? W.replyNow : W.replyOnly, { host: T.inv.name })) + '</p><div class="s86inv"><canvas id="s86qr" class="s86qr" role="img" aria-label="QR code of the reply link"></canvas><div class="s86invr"><div class="s86two">' + btn("copy", W.copy, true, ' data-of="s86link"') +
+    el.innerHTML = (late ? '<p class="s86line">' + esc(fill(W.replyWhy, { host: T.inv.name })) + "</p>" : "") + (late && W.replyStepB ? '<ol class="x99isteps x99ijoin" type="A"><li>' + esc(fill(W.replyNow, { host: T.inv.name })) + '</li><li>' + esc(fill(W.replyStepB, { host: T.inv.name })) + '</li></ol>' : '<p class="s86msg">' + esc(fill(late ? W.replyNow : W.replyOnly, { host: T.inv.name })) + '</p>') + '<div class="s86inv"><canvas id="s86qr" class="s86qr" role="img" aria-label="QR code of the reply link"></canvas><div class="s86invr"><div class="s86two">' + btn("copy", W.copy, true, ' data-of="s86link"') +
       (navigator.share ? btn("share", W.share, false, ' data-of="s86link"') : "") + '</div><p class="s86link" id="s86link">' + esc(r) + "</p></div></div>";
     drawQR($("s86qr"), r);
   }

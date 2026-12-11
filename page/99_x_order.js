@@ -48,6 +48,14 @@
   }
   function set(li, open) { li.classList.toggle("s99xshut", !open); var b = li.querySelector(".s99xt"), m = li.querySelector(".s99xm");
     if (b) b.setAttribute("aria-expanded", String(open)); if (m) m.textContent = open ? WORDS.hide : WORDS.read; }
+  // package 18: on a wide and tall screen (the BRIEF tab's own switch, page/89_brief.css; page/99_x_order.css lays it out) the order is
+  // open, all five rows, each saying so; the rows still fold and open by a press. A style alone cannot open them: each heading's
+  // aria-expanded must say the truth, so the rows are opened here. A phone's layout is untouched (the first row open, the others folded).
+  var WIDE = "(min-width: 900px) and (min-height: 640px)";
+  function wide() { try { return window.matchMedia(WIDE).matches; } catch (e) { return false; } }
+  function openAll(root) { Array.prototype.forEach.call(root.querySelectorAll(".s89order .s99xr"), function (li) { set(li, true); }); }
+  try { var mq = window.matchMedia(WIDE), grow = function () { var ov = document.getElementById("s7ops"); if (mq.matches && !off() && ov) openAll(ov); };
+    if (mq.addEventListener) mq.addEventListener("change", grow); else if (mq.addListener) mq.addListener(grow); } catch (e) { }
   function howTo() { return '<div class="s99xhow"><p>' + esc(WORDS.howTo) + '</p><button type="button" class="s99xall">' + esc(WORDS.readAll) + "</button></div>"; }
   // one listener on the overlay: a row's heading opens or closes it; a tap anywhere on a folded row opens it; READ ALL opens all five
   function wire(root) {
@@ -76,7 +84,7 @@
       if (r && b) r.innerHTML = "<b>" + esc(b.textContent) + "</b> " + esc(m.table_limit_and_withdraw === false ? WORDS.rulesOff : WORDS.rulesOn);
     }
     // how to read and READ ALL under the rows (READ ALL where the sketch draws it): the first view keeps the terrain and the first row
-    var ol = inn.querySelector(".s7o"); if (ol) { ol.insertAdjacentHTML("afterend", howTo()); rows(ol, 0); }
+    var ol = inn.querySelector(".s7o"); if (ol) { ol.insertAdjacentHTML("afterend", howTo()); rows(ol, 0); if (wide()) openAll(sec.parentNode); }
     inn.classList.add("s99xin");
     sec.insertAdjacentHTML("beforeend", '<div class="s7foot s99xfoot"><button class="big s7start s99xgo" data-s7="start" data-m="' + esc(m.id) + '">' + esc(WORDS.go) + "</button></div>");
     wire(ov);
@@ -111,5 +119,5 @@
     return true;
   }
 
-  window.S99xOrder = { words: WORDS, inGame: inGame, lastTab: function (id) { return LAST[id] || "brief"; } };
+  window.S99xOrder = { words: WORDS, wide: WIDE, inGame: inGame, lastTab: function (id) { return LAST[id] || "brief"; } };
 })();

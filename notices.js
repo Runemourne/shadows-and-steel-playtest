@@ -10,6 +10,12 @@ window.SS_NOTICES = {
   },
   "whatsNew": [
     {
+      "id": "2026-12-10-random-opponent-invites",
+      "date": "2026-12-10",
+      "title": "Random AI Opponent, clearer invites",
+      "body": "**Random AI Opponent:** in a Skirmish, you can now face an AI Opponent chosen at random.\n\n**Invites:** Host a match now explains its invite in numbered steps.\n\n**Missions:** on a computer or tablet, each mission tab shows the map beside its words.\n\n**Training:** Basic Training now points to AIT, Advanced Individual Training, and AIT to a Skirmish or the Campaign."
+    },
+    {
       "id": "2026-12-09-v0-28-0-field-manual",
       "date": "2026-12-09",
       "title": "New Field Manual, and map pictures",

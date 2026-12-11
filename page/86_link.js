@@ -142,10 +142,10 @@
     var f = ["1", tag(o.build), pw, o.offer || "-", setup].join(".");
     return base(o.base) + "#ss86=" + f + "." + sum(f);
   }
-  var CUT = "This invite was cut short or changed on the way: ask your friend to send it again.";
+  var CUT = "This invite was cut short or changed on the way: ask the host to send it again.";
   function readInvite(href) {
     var m = /#ss86=([^#\s]+)/.exec(String(href || "")); if (!m) return null;
-    var f = m[1].split("."); if (f[0] !== "1") return { bad: "This invite is from another version of the page: ask your friend to send a new one." };
+    var f = m[1].split("."); if (f[0] !== "1") return { bad: "This invite is from another version of the page: ask the host to send a new one." };
     if (f.length !== 6 || sum(f.slice(0, 5).join(".")) !== f[5]) return { bad: CUT };
     var s; try { s = unutf8(unb64(f[4])).split("\n"); } catch (e) { return { bad: CUT }; }
     return { build: f[1], pw: f[2] === "-" ? "" : f[2].replace(/^~/, ""), pub: f[2] !== "-" && f[2].charAt(0) !== "~", offer: f[3] === "-" ? "" : f[3], name: s[0] || "", deck: s[1] || "", ground: s[2] || "" };

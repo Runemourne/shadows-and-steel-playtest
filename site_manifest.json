@@ -1,5 +1,5 @@
 {
-"build": "Battlefield v0.28.0 (playtest website, 2026-12-09) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
+"build": "Battlefield v0.29.0 (playtest website, 2026-12-11) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
 "files": {
 ".nojekyll": [
 0,
@@ -674,16 +674,16 @@
 "5c08fed729b064f290d5ba6767c04f4e06e3bc9f15c1136d6558a46c1f678b24"
 ],
 "battle.js": [
-428931,
-"b7e1c6ca8e779941742a03db4119aa8360bb13301a24d80f39230a99dcbcb56a"
+429805,
+"f4785f7ed5bcc1469cf9c899aed25ab2babf673d60d3ee65212756624ed8ee21"
 ],
 "brand.js": [
 25649,
 "f41cce32429a3051163d23fc86879705722090c2720f0caa2bb2e2359cbd20b4"
 ],
 "campaign/ait.json": [
-84561,
-"b482929085e371d431d9c068f36f42f0abde2beee6bfde9e97c311f3f77e7f4e"
+84548,
+"23c046ebb4f010ba3975b197afd8189db89285cb7a19d019c41bd27ea017ead7"
 ],
 "campaign/desert_road.json": [
 31424,
@@ -770,12 +770,12 @@
 "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4"
 ],
 "gamefiles/browser_play.py.txt": [
-120179,
-"be83c0b3764a6cfee52a3d4ae16aa9e3dd6087d1c53f1e91192ebf108db6a4a8"
+120583,
+"f8e1b8a686c5a40ecaf1bdd7efa86688c16e9e2838737f5840d8074327c46eba"
 ],
 "gamefiles/manifest.json": [
-6322,
-"d74e6d1bb5a31317d5a5e7ccd1aae392b2496daf418b04edfe0291bf4142b213"
+6801,
+"68a457238071c79cfbff5dfc5055598c5c1f05fba91b463f23b58a6a4521dad1"
 ],
 "gamefiles/merged_engine.py.txt": [
 256509,
@@ -786,8 +786,8 @@
 "9ead3fd8b37e76cf2cc592dedc4ad87885b1af8f13963e4de7548b687f7b14db"
 ],
 "index.html": [
-98276,
-"329d9bce69b033ce69b4ea3ce53d6ab6846b5e44b5c93cfb74cdb0649c2cf3fd"
+98907,
+"23e86c9bbb31a25b197ffa4ac8be3f53d22b6d67229c5e65228b272d01be0657"
 ],
 "input.js": [
 3209,
@@ -806,8 +806,8 @@
 "3f462d71753cd4e1d5c4b10f0a528fd45c199f691da3dd7d6686137911865de9"
 ],
 "notices.js": [
-7850,
-"056772a8d3e03d5ee26c3d510fcd235ec208143ffbf0e54b3a73d363b8970f67"
+8383,
+"6cbd79c8ce0b493765422c7eb14fc7d09053df7921c3a5f8028e1078a87207fc"
 ],
 "opening/opening.js": [
 18108,
@@ -858,8 +858,8 @@
 "5d2f885022b4d803ad6b8eda1536153945e570536bb9fd96b6b944ae26662380"
 ],
 "page/30_ops.js": [
-26934,
-"61bea75c31b3d8368cea9f57f4ecb896c27c1378d4006c0c9ee7876351d33a6f"
+27072,
+"faf20df1089d3f5c43e9467609bed7f0e6c46d52da5d56a9753c5a0b5e155469"
 ],
 "page/40_brief.css": [
 1330,
@@ -891,7 +891,7 @@
 ],
 "page/50_r2_play.js": [
 7224,
-"bed779328d15d7ec180f84f9ac5f8fb2a9fbbb78e488132f8d0d4ef0459e0fbf"
+"ea7e52452508f1f1378e02cc1f748b9d5ffd4acd6cd01bdc2d6e9959de34adfd"
 ],
 "page/70_cut_sentence.js": [
 2113,
@@ -934,16 +934,16 @@
 "dc349ae46d1e95fb3770d90bce1e7bf3355289df4d6ddc58c35ca51cbc55fd3d"
 ],
 "page/83_ait.js": [
-23510,
-"2e3fa396caa5205ca9772524869e8b85129559923c3d9f38bfa3b5b8fa9ec7e7"
+24030,
+"a2539c4e4f0c756866e3407e08ab415a1808f57b5466e873d2536bcaf06c1fa4"
 ],
 "page/84_feedback.js": [
 6152,
 "df1763db590bb5dcd861a5be425d44733389cc6c16accb6768a112a0f2009c1f"
 ],
 "page/86_link.js": [
-15343,
-"af1559f63ac77b3d72be635ce50fe223b23d1c87582140890a50140e13e5bbaf"
+15337,
+"0fa5fbbaf52d6c81e10b9d5a08922f3e3eae273b1d853f59b48e004041cb9812"
 ],
 "page/86_meet.js": [
 6834,
@@ -954,12 +954,12 @@
 "640456528baab409494ebaa54f86f38f9ea9097c4e19c1f148290f8c7c79f0dd"
 ],
 "page/86_two.js": [
-50931,
-"2a0a042e57ab385dbf465d1ebcca9f996ef88d59e5960a0aa45dac4a1e23c0df"
+51760,
+"7673a99eb9148aca88efa58d2bd8a15cde705092ee1bdfc38e739a9479693bfe"
 ],
 "page/87_menu.js": [
-10560,
-"de5fee72ba5500506efc82feea294a9de1eb954054b3b3cb4845468935311cf4"
+10676,
+"2b11401b26cd5f4c21fade581208a3d82849b5ced191bb957a77edc8c89db50e"
 ],
 "page/88_kit.css": [
 25628,
@@ -986,8 +986,8 @@
 "6758a600b60d95f5e0bfc78e25f711de2b797b93baad3c520d297a659c6982a4"
 ],
 "page/89_loading.js": [
-8248,
-"f893ae858e58a83cff9d44017826d4bba27223e6f1ff6e1f2ccd54062152d9eb"
+8352,
+"04b147c2a6a7d5ffaa55f93ee8b5853c98e1e397caf83de7af9d8f2068ee133b"
 ],
 "page/90_debrief.css": [
 9125,
@@ -1070,16 +1070,32 @@
 "26b7a2ebfc6e951ddfa2b0d4f4d40d2bb26012785aa39cfd3ac308abe4d3be3e"
 ],
 "page/99_setup.js": [
-17876,
-"65cedd38efae52b1eaf00d4689c4ca39d68ef442c7b19eb4f08f8cc650c64b60"
+19544,
+"f4ff56730f6c4e202ed988dc95fe80c011c2398283a6c1b152fdebb4e78cfc93"
+],
+"page/99_x_doctrine.css": [
+3760,
+"751bfd52ac8db3d27a05c347e828f3b00a89ed1480b7b08aa76b6be8da00c644"
+],
+"page/99_x_doctrine.js": [
+3560,
+"6ba73876748d036be0f515a0f2ea21fe2899657a4705c97c6f3d7f1a2ebc197a"
 ],
 "page/99_x_host.css": [
 5508,
 "381ea52ba0ebe1e1766645fa89cbda3e9afb6c946098954184446bed910e26c7"
 ],
 "page/99_x_host.js": [
-7676,
-"496d88ad49d07ac365d1b4b34e4c0b130394f198b7b3e6d78d8166d9425af157"
+7686,
+"04d7609447f738cc77e437335f16531029cfd155881300854c621f7ee89024a6"
+],
+"page/99_x_invite.css": [
+3149,
+"0bcf926c2b1f1565dcf83811504bf3e10a3560bf1a4ba38e61b9fca5b18d938c"
+],
+"page/99_x_invite.js": [
+9025,
+"fbaa72ae6a296a91cdd20c2e589c98861aff309c73ab7afc1fb663a4c8912d10"
 ],
 "page/99_x_manual.css": [
 9763,
@@ -1098,12 +1114,12 @@
 "cd88d88ec4df4af27d12637ac6a777b983a3511b081fab6f890dce31f59d85f6"
 ],
 "page/99_x_order.css": [
-4924,
-"fbcfe83f6360e7d2e1121f63c90cc1e43fce6316c833bd2f79f6caba054169f3"
+7259,
+"3c5ac90de33e428616b74ae656bb62b39e94a9df44b03247ea9053bcebd82491"
 ],
 "page/99_x_order.js": [
-9092,
-"7ef2b21f922a819be8e77535dfe549c031cb715b3061f9f47b1de2834ca3dac9"
+10123,
+"ddac57c3d5eb0bc75c7c1c983cd4d95f0306aac104e54cff4493c7a69a79e2e5"
 ],
 "page/99_x_tablemenu.css": [
 2660,
@@ -1128,6 +1144,42 @@
 "page/99_y_maps.js": [
 5072,
 "dbc7cebb70d9f4b9bbd013ee7285282d674936d039929e18c15320843cbd4896"
+],
+"page/99_y_random.css": [
+3693,
+"2d06ee847242addcfff836890e993ef3544900b25799f1ade5c115e6ca755594"
+],
+"page/99_y_random.js": [
+10899,
+"36969f863ee9d065761d948992f2dcd610066cebcea48a6c1391d67bd8d473b6"
+],
+"page/99_z_btend.css": [
+4564,
+"b386e26d17ff87db74f542cdad3c746af058d9cef0d688a4f8f31ba9783e6606"
+],
+"page/99_z_btend.js": [
+10078,
+"09be8c52fa4b90a03a59992490e08ef6838c1b441cb7bf223faf09bd4fc68f86"
+],
+"page/99_z_panel.css": [
+1206,
+"24a6f6e5579fdeb48d6dd26bdfd1a3ff15f4f90e89dbe3afa4f06d9adca8ab3c"
+],
+"page/99_zz_surface.css": [
+1247,
+"e8a83e1030b588f48d0e7ea1c982b1098977e1e22b12a02e13c666a80cc4f3ca"
+],
+"page/99_zz_surface.js": [
+8094,
+"6612951e2eaf0d5ea33a18ffc6eb3b6588fee9f34d4a35bff96cbe4ed8c6a41e"
+],
+"page/99_zz_ways.css": [
+1218,
+"45db2cc55cfe57e1948a3f1813073e229f12ede444cfcaa274e89d48cc3645f4"
+],
+"page/99_zz_ways.js": [
+9885,
+"36eb71c857e699489df9824dc18c2a29cae9c02e4229ac9202d5940a005b92c4"
 ],
 "page/lib86/LICENSE-jsQR.txt": [
 11358,
@@ -1187,7 +1239,7 @@
 ],
 "site.js": [
 5562,
-"3826c2cc960debca566db57df766fb68cbbed5a592c7712abc9dbe087d1efd38"
+"9d9e13290bc385b685313428cc304518b3327aa151b0f1f35e7d6639f07c9a8d"
 ],
 "sound.js": [
 11743,
@@ -1198,8 +1250,8 @@
 "4375c707869e66609cba496ad02d6b396dc16c5946f9231ac1816bad24d2f036"
 ],
 "terrain.js": [
-11663,
-"bdd9a64077d7f14216a2ad5e2ac62e9d086d8008a87da5b37730d9b84dc96313"
+11707,
+"351308ce22172fb2cbe25f63a3e29fedc7a5efc30033f9813f204d9aca6d0b2a"
 ],
 "terrain/desert.jpg": [
 339922,

@@ -69,7 +69,7 @@
         return { op: op && op.file, key: op && (op.progress_key || "ss.s7ops.progress"), mission: m.id }; } },
     skirmish: { go: "last",
       label: function () { return opCopy("skirmish") || W.skirmish; },
-      line: function (r, last) { var s = r.set; if (!s || !s.you || !s.bot) return last || ""; return s.you + " vs " + s.bot + " · " + (s.terrain || "RANDOM MAP"); },   // the page's own form of the last set-up (battle.js menuBody)
+      line: function (r, last) { var s = r.set; if (!s || !s.you || !s.bot) return last || ""; return s.you + " vs " + (window.Y99Random ? window.Y99Random.vs(s.bot, s.mode) : s.bot) + " · " + (s.terrain || "RANDOM MAP"); },   // the page's own form of the last set-up (battle.js menuBody)
       open: function (r) { var host = $("suBody"); if (!host) return false; put(r.set);
         var t = document.createElement("button"); t.dataset.go = "play"; t.dataset.s7pass = "1"; t.hidden = true; host.appendChild(t); t.click(); if (t.parentNode) t.remove(); return true; },   // the cover's own handler draws its Play screen, as CAMPAIGN's neighbour SKIRMISH does (page/30_ops.js)
       from: function (q) { var S = SET(); return { set: { you: S.you, bot: S.bot, terrain: S.terrain || "", first: S.first || "", mode: q.spectate ? "watch" : "bot", level: S.level, fd: S.fd, end: S.end, trial: S.trial } }; } }
@@ -98,7 +98,7 @@
     if (b.dataset.way !== t.way) b.dataset.way = t.way;
     if (s && t.label && s.textContent !== t.label) s.textContent = t.label;
     if (l && t.line && l.textContent !== t.line) l.textContent = t.line; }
-  function lastOf() { var S = SET(); return (S.you && S.bot ? S.you + " vs " + S.bot : "") + " · " + (S.terrain || "RANDOM MAP"); }
+  function lastOf() { var S = SET(); return (S.you && S.bot ? S.you + " vs " + (window.Y99Random ? window.Y99Random.vs(S.bot, S.mode) : S.bot) : "") + " · " + (S.terrain || "RANDOM MAP"); }
 
   // ---- the one press of the big button when it is not TRAINING (TRAINING is the page's own data-go="train") ----
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('#suBody nav.mm > .mprim[data-go="last"]'); if (!b) return;

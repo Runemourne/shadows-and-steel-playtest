@@ -16,9 +16,9 @@
   var X = {
     back: "‹ Skirmish",
     title: "Host a match",                       // the title itself stays the page's own (HOST A MATCH, Sprint 15's words file); the same words
-    line: "Create an invite. Your friend opens it.",
+    line: "Create an invite. The other player opens it.",
     name_label: "Your name",
-    name_hint: "The name your friend sees",
+    name_hint: "The name the other player sees",
     deck_label: "Your deck",
     map_line: "Map: Random",                     // "Random" is put back by the chosen map's name once one is chosen (hand-back, C-4)
     change: "Change settings ›",

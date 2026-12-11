@@ -65,7 +65,7 @@
     if (!b || PASS || window.S89_LOAD_OFF) return;
     if (ON) { e.stopImmediatePropagation(); e.preventDefault(); return; }   // a second press while the first is on its way: the first stands
     if (b.disabled || !(G() && G().engineUp)) return;
-    e.stopImmediatePropagation(); e.preventDefault(); show(what());
+    e.stopImmediatePropagation(); e.preventDefault(); try { if (window.Y99Random) window.Y99Random.beforeStart(); } catch (x) { } show(what());   // patches_99_y_random.py
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       if (!document.contains(b) || b.disabled) { NEXT = null; return hide("not started"); }
       PASS = true; try { b.click(); } finally { PASS = false; } NEXT = null;

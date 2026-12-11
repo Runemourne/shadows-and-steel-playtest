@@ -47,5 +47,28 @@
 #s7ops .s99xplay li.s99xshut .s99xf, #s7ops .s99xplay .s99xhow p { font-size: calc(18px * var(--tsz, 1)); }
 #s7ops .s99xplay .s99xt .s99xm, #s7ops .s99xplay button.s99xall { font-size: calc(18px * var(--tsz, 1)); letter-spacing: .08em; }
 
+/* ---- package 18: a wide and tall screen (a tablet held wide, a computer). The BRIEF tab's own switch (page/89_brief.css), so the two
+   tabs never disagree; below it nothing here applies. The BRIEF tab's frame, columns and gap: on the left the terrain's picture alone,
+   in BRIEF's own box; on the right, where BRIEF has its words, the head (with its forces, TERRAIN and RULES, as BRIEF has them there)
+   over the order's five paragraphs, all open (page/99_x_order.js opens them), which alone scroll; START MISSION at the foot of the right
+   column, where BRIEF has it. ---- */
+@media (min-width: 900px) and (min-height: 640px) {
+  #s7ops .s89order.s99x { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "pic head" "pic note" "pic order" "pic go"; column-gap: 40px; overflow: visible; }
+  #s7ops .s89order.s99x > .s7in { display: contents; }
+  #s7ops .s89order .s99xin .s7oh { grid-area: head; min-width: 0; margin: 0 0 14px; padding-bottom: 10px; }
+  #s7ops .s89order .s99xin .s7oh p.s99xk { font-size: calc(16px * var(--tsz, 1)); }
+  #s7ops .s89order .s99xin .s7hc { grid-area: note; margin: 0 0 14px; }
+  #s7ops .s89order .s99xin .s7pic { grid-area: pic; align-self: start; width: 100%; height: auto; aspect-ratio: 11 / 8; max-height: 100%; min-height: 280px; margin: 0; }   /* BRIEF's own box: the whole left column, from its top */
+  #s7ops .s89order .s99xin ol.s99xo { grid-area: order; min-width: 0; min-height: 0; margin: 0; padding: 6px 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+  #s7ops .s89order .s99xin ol.s99xo > li.s99xr { margin-bottom: 12px; padding: 2px 16px 12px; }
+  #s7ops .s89order .s99xin ol.s99xo > li.s99xr:last-child { margin-bottom: 0; }
+  #s7ops .s89order .s99xt .s99xm { font-size: calc(16px * var(--tsz, 1)); }
+  #s7ops .s89order .s99xb p { margin-bottom: 10px; line-height: 1.5; }
+  #s7ops .s89order .s99xhow { display: none; }   /* every row is open here: the line on how to read and READ ALL have nothing to do */
+  #s7ops .s89order .s99xfoot { grid-area: go; padding: 0; border-top: 0; background: transparent; }
+  #s7ops .s89order .s99xfoot button.s99xgo { max-width: none; min-height: 60px; margin: 12px 0 0; }   /* BRIEF's START MISSION: the same box */
+}
+
 /* a short screen: the picture smaller, as page/40_brief.css draws it there */
 @media (max-height: 520px) { #s7ops .s99xfoot { padding-top: 4px; } #s7ops .s99xfoot button.s99xgo { min-height: 46px; } }

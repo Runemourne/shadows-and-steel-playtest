@@ -33,7 +33,7 @@ function create(o) {
   function imgUrl(key) { return key === "open" ? (window.SS_TERRAIN || base + "terrain.jpg") : ((window.SS_TIMG || {})[key] || base + "terrain/" + key + ".jpg"); }
   function loadTex(key) {
     if (tex[key]) return Promise.resolve(tex[key]);
-    return new Promise(function (res, rej) { new THREE.TextureLoader().load(imgUrl(key), function (t) { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex[key] = t; res(t); }, undefined, function () { rej(new Error(imgUrl(key) + " did not load")); }); });
+    return new Promise(function (res, rej) { new THREE.TextureLoader().load(imgUrl(key), function (t) { t.anisotropy = (o.live ? o.live() : renderer).capabilities.getMaxAnisotropy(); tex[key] = t; res(t); }, undefined, function () { rej(new Error(imgUrl(key) + " did not load")); }); });
   }
   function load(name) { var key = keyOf(name); return Promise.all([loadData(key), loadTex(key)]).then(function (a) { return { key: key, D: a[0], t: a[1] }; }); }
   function set(name) {   // show this terrain; asking again for the one in view (or on its way) does nothing
@@ -46,7 +46,7 @@ function create(o) {
     for (var i = 0; i < pos.count; i++) pos.setZ(i, (parseInt(D.d.substr(i * 2, 2), 16) / 255 - .30) * D.s);
     pos.needsUpdate = true; geo.computeBoundingSphere(); geo.computeBoundingBox();
     mat.map = t; mat.needsUpdate = true; cur = key; look = Object.assign({}, OPEN_LOOK, D.look || {});
-    var hz = new THREE.Color(look.haze); renderer.setClearColor(hz); if (scene.fog) scene.fog.color.copy(hz);
+    var hz = new THREE.Color(look.haze); (o.live ? o.live() : renderer).setClearColor(hz); if (scene.fog) scene.fog.color.copy(hz);
     skirt.material.color.set(look.skirt);
     drift.forEach(function (d) { d.s.material.color.set(look.dust); });
     shade.material.depthTest = !look.shade; shade.renderOrder = look.shade ? -1 : 0; shade.material.needsUpdate = true;   // over tall ground too
