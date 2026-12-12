@@ -1,0 +1,22 @@
+Libraries kept in the page for a game between two people (Sprint 12, number 86). Each was fetched from the npm package registry at a
+fixed version and copied here; nothing is loaded from another site when the page runs. page/86_two.js loads each file only when it is
+needed (the QR picture, the camera's reader, the public way), so a page that never opens PLAY A FRIEND loads none of them.
+
+qrcode-generator-2.0.4.js     qrcode-generator 2.0.4, Kazuhiko Arase, MIT (LICENSE-qrcode-generator.txt)
+                              https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz, its dist/qrcode.js unchanged
+                              tarball sha256 02e2e18a99a90b02dad940851f59b7c3c5fd1ab79cbdece8595cb06328878159
+jsQR-1.4.0.js                 jsqr 1.4.0 (https://github.com/cozmo/jsQR), Apache-2.0 (LICENSE-jsQR.txt)
+                              https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz, its dist/jsQR.js unchanged
+                              tarball sha256 b5299b37917a1fe7a8cab9dd5cc6b8accf82663add80abe5bf7761a921cc6602
+trystero-nostr-0.27.0.js      one file made with esbuild 0.24.2 (iife, es2020, minified, licence comments kept) from:
+                              trystero 0.27.0, Dan Motzenbecker, MIT (LICENSE-trystero.txt)
+                                https://registry.npmjs.org/trystero/-/trystero-0.27.0.tgz
+                                tarball sha256 b284f9b3600168ee30b36b7af7d4e12e09f6285d43f8f364a6ba1ca73588e9d3
+                              @trystero-p2p/nostr 0.27.0, Dan Motzenbecker, MIT (the same licence text)
+                                https://registry.npmjs.org/@trystero-p2p/nostr/-/nostr-0.27.0.tgz
+                                tarball sha256 92949b08f8edfd018a6643a1165116ff71b7f5b2eabb28cd1deda3cdb645f7d4
+                              @trystero-p2p/core 0.27.0, Dan Motzenbecker, MIT (the same licence text)
+                                https://registry.npmjs.org/@trystero-p2p/core/-/core-0.27.0.tgz
+                              @noble/secp256k1 3.2.0, Paul Miller, MIT (LICENSE-noble-secp256k1.txt)
+                                https://registry.npmjs.org/@noble/secp256k1/-/secp256k1-3.2.0.tgz
+                              The bundle's entry: import * as T from 'trystero'; globalThis.SS86Trystero = T
