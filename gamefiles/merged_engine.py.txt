@@ -609,6 +609,11 @@ class Game:
     def is_the_one_asked(s, owner, asked):   # "your" card: as released, the person's; with every_player_a_person, the asked player's
         if asked is not None and s.R.get("every_player_a_person", 0): return owner is asked
         return s.is_human(owner)
+    def may_move(s, waiting, rounds):
+        """A person's ADVANCE or DELAY of a Mission Track card: "never past space 3" (Rulebook 3.6.5, ADVANCE X / DELAY X; fault
+        F37, drafts entry Q). An ADVANCE from space 1 to H-Hour only under rule inject_hhour."""
+        if rounds > 0: return waiting["t"] < 3
+        return waiting["t"] > 1 or bool(s.R.get("inject_hhour", 0))
     def track_label(s, q, t, d, asked=None):
         whose = "your" if s.is_the_one_asked(q, asked) else "the enemy's"
         if t["t"] + d == 0: return "Advance %s %s to H-Hour: it resolves now" % (whose, t["c"].name)   # rule inject_hhour 1
@@ -677,7 +682,7 @@ class Game:
         return unit.k("HOLD") or 1
     def strength(s, p):
         v = (sum(s.frontline_count(u) for u in p.front() if not u.hidden and u.c.cap and not (u.pin and s.R["pin_str"]))
-             + p.fl.get("str", 0) + (2 if s.cond(p, "E_BATTLEPOS") and p.fl.get("held") else 0))
+             + p.fl.get("str", 0) + (2 if s.battle_position_counts(p) else 0))
         if s.pos[p.i] == (1 if p.i == 0 else s.Z): v += s.R["home_bonus"] or sum(1 for b in p.bases if not b.dev)
         return v
     def track_threat(s, o):   # how much the enemy's Mission Track is worth disrupting (bot)
@@ -1827,13 +1832,13 @@ class Game:
         elif k == "A_INJECT":
             p.isr -= 1; s.gain_isr(o, -2); et = [t for t in o.track if t["t"] < 3]; mt = [t for t in p.track if t["kind"] == "op" and t["t"] > 1]
             if s.is_human(p):   # printed: "ADVANCE or DELAY 1 track card by 1": every legal card and direction, on either side
-                ch = [(0, s.track_label(q, t, d, asked=p), (t, d)) for q in (o, p) for t in q.track for d in (-1, 1) if d > 0 or t["t"] > 1 or s.R.get("inject_hhour", 0)]
+                ch = [(0, s.track_label(q, t, d, asked=p), (t, d)) for q in (o, p) for t in q.track for d in (-1, 1) if s.may_move(t, d)]
                 if ch:
                     t, d = s.decide(p, "target", "INJECT: move which Mission Track card 1 round, and which way?", ch); t["t"] += d
-                    s.say(s.who(o if t in o.track else p) + "'s", t["c"].name, "is %s 1 round." % ("delayed" if d > 0 else "advanced"))
+                    s.say_track_move(o if t in o.track else p, t, d)
                     if t["t"] <= 0: s.advanced_to_h_hour(o if t in o.track else p, t)
-            elif et: et[0]["t"] += 1; s.say(s.who(o) + "'s", et[0]["c"].name, "is delayed 1 round.")
-            elif mt: mt[0]["t"] -= 1; s.say(mt[0]["c"].name, "is advanced 1 round.")
+            elif et: et[0]["t"] += 1; s.say_track_move(o, et[0], 1)
+            elif mt: mt[0]["t"] -= 1; s.say_track_move(p, mt[0], -1, released_words="name")
         elif k == "A_HIJACK":
             drones = [x for x in o.units if not x.hidden and (x.c.tags & {"DRONE", "ROBOT"}) and x.c.atk]
             strongest = lambda: max(drones, key=lambda drone: drone.c.atk)
@@ -1857,8 +1862,7 @@ class Game:
             if s.is_human(p):   # printed: "ADVANCE 1 friendly Mission Track card by 1" (any kind; one already at 1 round has nowhere to go)
                 mt = [t for t in p.track if t["t"] > 1]
                 if len(mt) > 1: mt = [s.decide(p, "target", "RETRANSMIT: advance which of your Mission Track cards 1 round?", [(0, s.track_label(p, t, -1), t) for t in mt])]
-                if mt: s.say(mt[0]["c"].name, "is advanced 1 round.")
-            if mt: mt[0]["t"] -= 1
+            if mt: s.say_track_move(p, mt[0], -1, released_words="name" if s.is_human(p) else None); mt[0]["t"] -= 1
             s.gain_isr(p, 1)
         elif k == "A_UPLINK": s.dig(p, 3)
         elif k == "A_PREDICT": p.isr -= 1; s.dig(p, 3)
@@ -2052,7 +2056,7 @@ class Game:
         m = s.decide(p, "maneuver", "Move your Force Marker. The markers are %d Zone%s apart.%s" % (s.dist(), "" if s.dist() == 1 else "s", " An enemy FIX card stops you falling back." if s.fixed(p) and s.pos[p.i] != (1 if p.i == 0 else s.Z) else ""), [(vals[m], lab[m], m) for m in mv])
         if not m:
             p.fl["held"] = 1
-            if s.cond(p, "E_BATTLEPOS"): s.say(s.who(p), "holds position: BATTLE POSITION gives +2 Frontline Strength this round.")
+            if s.cond(p, "E_BATTLEPOS"): s.say_hold_position(p)
         if m and m > 0 and s.cond(s.opp(p), "E_NAVWAR"):
             p.isr -= s.R.get("navwar", 1); s.say(s.who(p), "pays %d ISR to move under %s." % (s.R.get("navwar", 1), s.track_card_name(s.opp(p), "E_NAVWAR")))
         if m: s.pos[p.i] += m if p.i == 0 else -m; s.say(s.who(p), "advances %d Zone%s." % (m, "" if m == 1 else "s") if m > 0 else "falls back 1 Zone.")
@@ -2105,7 +2109,7 @@ class Game:
             cards = [s.decide(player, "target", "RETRANSMIT: advance which of your Mission Track cards 1 round?", options)]
         elif not s.is_human(player): cards = s.bot_retransmit_choice(player)
         if not cards or cards[0] is None: return
-        entry = cards[0]; entry["t"] -= 1; s.say(entry["c"].name, "is advanced 1 round.")
+        entry = cards[0]; entry["t"] -= 1; s.say_track_move(player, entry, -1, released_words="name")
         if entry["t"] <= 0: s.advanced_to_h_hour(player, entry)
     def bot_retransmit_choice(s, player):
         """The bot never advances a Condition (that ends it sooner); of its Plans and Operators it advances the one closest to
@@ -2136,7 +2140,7 @@ class Game:
             entry = s.decide(player, "target", question, options)
         else: entry = next(iter(s.ready_for_h_hour(player)), None)
         if entry is None: return s.gain_isr(player, 1)
-        entry["t"] -= 1; s.say(entry["c"].name, "is advanced 1 round.")
+        entry["t"] -= 1; s.say_track_move(player, entry, -1, released_words="name")
         if entry["t"] <= 0: s.advanced_to_h_hour(player, entry)
     # Rule draw_fire 1 (Sprint 9 round two, trial v0.10): DRAW FIRE, "While this card is in your Frontline, enemy attacks on your
     # Frontline must target it. Attacking it costs no ISR." A face-down card has no lines, so it does not draw fire.
@@ -2221,10 +2225,18 @@ class Game:
             for _ in range(entry.get("dis", 0)): s.cancel_track(o, c.name)
             s.grayzone(player, c)
             ot = [x for x in s.opp(player).track if x["t"] < 3]
-            if ot and entry.get("op", "INF_PSYOP") == "INF_PSYOP": ot[0]["t"] += 1
+            if ot and entry.get("op", "INF_PSYOP") == "INF_PSYOP": s.delay_an_enemy_track_card(player, c, ot)
             return
         s.say("H-Hour:", s.who(player) + "'s", c.name, ("resolves." if entry["kind"] == "op" else "ends.")); s.ev(player, "H:" + next(iter(c.keys)))
         (player.ash if c.expend else player.discard).append(c); s.resolve(player, c); s.grayzone(player, c)
+    def delay_an_enemy_track_card(s, player, operator, can_move):
+        """The mission's "DELAY 1 enemy track card", among the enemy cards that can move (never past space 3). A person chooses the
+        card when more than one can move (the lead, 13 Dec 2026, drafts entry Q); the bot takes the first, as released."""
+        enemy = s.opp(player); chosen = can_move[0]
+        if s.is_human(player) and len(can_move) > 1:
+            choices = [(0, s.track_label(enemy, waiting, 1, asked=player), waiting) for waiting in can_move]
+            chosen = s.decide(player, "target", "%s: delay which enemy Mission Track card 1 round?" % operator.name, choices)
+        chosen["t"] += 1; s.say_track_move(enemy, chosen, 1, released_words=None)
     def start_of_operations_abilities(s, order):
         """BLACKOUT, "at the start of each Operations phase". As released, before the Mission Tracks move; with rule
         ops_start_after_track 1, after both tracks have moved (Rulebook 3.6.5, section 12; backlog F14)."""
@@ -2315,6 +2327,7 @@ class Game:
         if s.contact():
             sa, sb = s.strength(a), s.strength(b)
             if sa == sb: sa += 0.1 * len({u.c.cls for u in a.front() if not u.hidden}); sb += 0.1 * len({u.c.cls for u in b.front() if not u.hidden})
+            s.say_battle_position_counted()
             s.say("Frontline contest: %s %d, %s %d." % (s.who(a), s.strength(a), s.who(b), s.strength(b)))
             for h, e, vh, ve in ((a, b, sa, sb), (b, a, sb, sa)):  # count last stands: a contest fought with a marker in its own end Zone
                 if s.pos[h.i] == (1 if h.i == 0 else s.Z):
@@ -2481,6 +2494,26 @@ class Game:
     def no_room_words(s, side):   # the loser of the Frontline contest at its own end of the route
         if s.R.get("log_words", 0) and side.name == "You": return "have no Zone left to retreat into."
         return "has no Zone left to retreat into."
+    # Sprint 16 (package 26a, faults F35 and F36, drafts entry O), still behind log_words: the log says every DELAY and ADVANCE of
+    # a Mission Track card, and says BATTLE POSITION's +2 at the Frontline contest that counts it, not at Maneuver.
+    def say_track_move(s, owner, entry, rounds, released_words="whose"):
+        """A card or a Concept benefit moved a Mission Track card 1 round (never the round's own countdown). With log_words: whose
+        card, which card and which way, every time. As released: the line it had, with whose card ("whose"), without ("name"), or none."""
+        way = "is %s 1 round." % ("delayed" if rounds > 0 else "advanced")
+        if s.R.get("log_words", 0) and rounds > 0 and entry["kind"] == "cond": way = way[:-1] + ": it lasts 1 round longer."   # the lead: "when a delay extends a card"
+        if s.R.get("log_words", 0) or released_words == "whose": s.say(s.who(owner) + "'s", entry["c"].name, way)
+        elif released_words == "name": s.say(entry["c"].name, way)
+    def battle_position_counts(s, side):   # "In a round your Force Marker does not move, your Frontline gets +2 Frontline Strength"
+        return s.cond(side, "E_BATTLEPOS") and side.fl.get("held")
+    def say_hold_position(s, side):   # at Maneuver: the card can still leave the track before the contest, so no +2 is promised
+        if s.R.get("log_words", 0): return s.say(s.spoken(side, "hold position.", "holds position."))
+        s.say(s.who(side), "holds position: BATTLE POSITION gives +2 Frontline Strength this round.")   # the released line, word for word
+    def say_battle_position_counted(s):   # at the Frontline contest, for each side whose Strength counts the +2
+        if not s.R.get("log_words", 0): return
+        for side in [side for side in s.P if s.battle_position_counts(side)]:
+            card = s.track_card_name(side, "E_BATTLEPOS")
+            if side.name == "You": s.say("%s: your Frontline gets +2 Frontline Strength in this contest, as you held position this round." % card)
+            else: s.say("%s: %s's Frontline gets +2 Frontline Strength in this contest, as it held position this round." % (card, side.name))
     def spoken(s, player, you_say, others_say): return "%s %s" % (player.name, you_say if player.name == "You" else others_say)   # "You win"
     def tell_the_check(s, text):   # the account of step 15, through the step-account event (as_printed only)
         step = getattr(s, "open_step", None)

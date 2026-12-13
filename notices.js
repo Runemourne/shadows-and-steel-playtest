@@ -10,6 +10,12 @@ window.SS_NOTICES = {
   },
   "whatsNew": [
     {
+      "id": "2026-12-12-clearer-game-log",
+      "date": "2026-12-12",
+      "title": "A clearer battle log, two fixes",
+      "body": "**Battle log:** the log lists what happens in a match. It now says each Mission Track delay or advance, and BATTLE POSITION's +2 Frontline Strength only when it counts.\n\n**DELAY:** moves a Mission Track card 1 round farther from H-Hour, never past space 3. POLTERGEIST now keeps that limit; GHOSTVOICE lets you choose which enemy card it delays."
+    },
+    {
       "id": "2026-12-10-random-opponent-invites",
       "date": "2026-12-10",
       "title": "Random AI Opponent, clearer invites",

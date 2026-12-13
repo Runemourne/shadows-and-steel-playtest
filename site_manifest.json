@@ -1,5 +1,5 @@
 {
-"build": "Battlefield v0.29.0 (playtest website, 2026-12-11) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.2 \u00b7 playtest cards and decks v0.12",
+"build": "Battlefield v0.29.1 (playtest website, 2026-12-13) \u00b7 Basic Training v0.3.8 on cards and decks v0.17.3 \u00b7 playtest cards and decks v0.12",
 "files": {
 ".nojekyll": [
 0,
@@ -675,7 +675,7 @@
 ],
 "battle.js": [
 429805,
-"f4785f7ed5bcc1469cf9c899aed25ab2babf673d60d3ee65212756624ed8ee21"
+"6099448b08f342e8e00a72171bee5cae2995db4066ae9e602ce10706b105600e"
 ],
 "brand.js": [
 25649,
@@ -749,37 +749,37 @@
 125080,
 "bdfdce9e26b5301ac5adbb50b27249fb7647ee5fdeee453bc06b385810800468"
 ],
-"gamefiles/SS_Merged_Cards_v0.17.2.csv.txt": [
-33848,
-"481f4add46c541c91be0738c9f40eb0fc649733c5c97b51aba353abd8c184946"
-],
 "gamefiles/SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv.txt": [
 40313,
 "ec7617d3a8633cbe8864700eeaae4cfcc9bda3df42d156a525aada537884849f"
 ],
-"gamefiles/SS_Merged_Decks_v0.17.2.csv.txt": [
-4564,
-"14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b"
+"gamefiles/SS_Merged_Cards_v0.17.3.csv.txt": [
+33825,
+"1c9ebef15f9b8a1ebaffbebb3e5005e34f94e0eb3f3b99a2d0ac89c00307e205"
 ],
 "gamefiles/SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv.txt": [
 4636,
 "3daa3c71dff780df988dfbc3c872c2877036233e7896062e8c9fa961574354c7"
+],
+"gamefiles/SS_Merged_Decks_v0.17.3.csv.txt": [
+4564,
+"14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b"
 ],
 "gamefiles/basic_training.json.txt": [
 20526,
 "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4"
 ],
 "gamefiles/browser_play.py.txt": [
-120583,
-"f8e1b8a686c5a40ecaf1bdd7efa86688c16e9e2838737f5840d8074327c46eba"
+120614,
+"90cb650b93b9a6275c5cfc0aabc589dcbb07df4b3ddc3edc89ec266634d04f28"
 ],
 "gamefiles/manifest.json": [
-6801,
-"68a457238071c79cfbff5dfc5055598c5c1f05fba91b463f23b58a6a4521dad1"
+6837,
+"fad92cc97079177343978cc1fd10767a98f39646341ea968114aa4b0e565b40b"
 ],
 "gamefiles/merged_engine.py.txt": [
-256509,
-"90dc90bcb9c319457ef33de86f5b3488b5a35067c95cb268b973385982724cda"
+259696,
+"34251a8881c20e3e78fa51ac3171afbda69577ddfb3416981d401b64ac77e684"
 ],
 "heights.js": [
 43686,
@@ -787,7 +787,7 @@
 ],
 "index.html": [
 98907,
-"23e86c9bbb31a25b197ffa4ac8be3f53d22b6d67229c5e65228b272d01be0657"
+"9c929b888726fb9ca6c9cb031cebad229d0d3184b8e10cf34b9f813962c5c846"
 ],
 "input.js": [
 3209,
@@ -806,8 +806,8 @@
 "3f462d71753cd4e1d5c4b10f0a528fd45c199f691da3dd7d6686137911865de9"
 ],
 "notices.js": [
-8383,
-"6cbd79c8ce0b493765422c7eb14fc7d09053df7921c3a5f8028e1078a87207fc"
+8881,
+"626865776c4f988acf07fabff682330f4dfb7fac0b63924149c985ec680bd0f7"
 ],
 "opening/opening.js": [
 18108,
@@ -891,7 +891,7 @@
 ],
 "page/50_r2_play.js": [
 7224,
-"ea7e52452508f1f1378e02cc1f748b9d5ffd4acd6cd01bdc2d6e9959de34adfd"
+"8d492b51bdb48e3a13daa1e7589c80cf2e3e6a420affb9dbf5587b017416b537"
 ],
 "page/70_cut_sentence.js": [
 2113,
@@ -1239,7 +1239,7 @@
 ],
 "site.js": [
 5562,
-"9d9e13290bc385b685313428cc304518b3327aa151b0f1f35e7d6639f07c9a8d"
+"16f2fd5994764a85803c3040399b33910f7c087d2394cdf299271e11db707cd8"
 ],
 "sound.js": [
 11743,
