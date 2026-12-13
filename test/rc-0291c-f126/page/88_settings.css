@@ -1,0 +1,65 @@
+/* Sprint 13, the menus, package K (ui-frontend, number 88; marks section 6, K3 to K5): SETTINGS as five tabs, laid out from the kit's
+   pieces (page/88_kit.css). This file sets composition only: where the header, the tab strip, the list and the description pane go, on a
+   desktop (1649 by 1355) and on a phone (430 by 405). The page's own rows are moved into the tabs by page/88_settings.js. */
+#settings.s88 { padding: 0 16px 24px; }
+#settings.s88 .sb.s88-sb { max-width: 1240px; }
+#settings.s88 .shead { top: 0; margin: 0 -16px 8px; padding: 12px 16px 10px; justify-content: flex-start; align-items: center; gap: 16px; background: rgba(12, 18, 21, .96); box-shadow: 0 6px 8px -6px rgba(0, 0, 0, .6); }
+#settings.s88 .shead .s88-h { margin: 0; font: 700 calc(40px * var(--ts, 1))/1.1 var(--ss-type-screen-title-family); letter-spacing: .04em; text-transform: uppercase; color: var(--ss-text); }
+#settings.s88 .s88-tabhost { margin-top: 18px; }
+#settings.s88 .k88-tabbar { justify-content: center; }
+#settings.s88 .s88-hid { display: none !important; }
+
+/* the list and the description pane */
+#settings.s88 .s88-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 520px); gap: 48px; margin-top: 30px; align-items: start; }
+#settings.s88 .s88-body[hidden], #settings.s88 .s88-ctl[hidden] { display: none; }
+#settings.s88 .s88-list { padding: 8px 0; }
+#settings.s88 .s88-metre { height: 12px; margin: 4px 14px 6px; }
+#settings.s88 .k88-row { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 0; min-height: 72px; }
+#settings.s88 .k88-row > .k88-lab { min-width: 0; flex: 1 1 160px; font: 600 calc(20px * var(--ts, 1))/1.2 var(--ss-type-control-family); color: var(--ss-text); }
+/* the stepper is a span in the row: the page's rule for a row's spans (#settings .row>span: flex 1, at least 170 px) must not squeeze it */
+#settings.s88 .k88-row > .k88-step { flex: none; min-width: 0; }
+#settings.s88 .k88-desc { position: sticky; top: 90px; }
+/* the description of each row: read aloud with its controls everywhere; shown under the chosen row on a phone only */
+#settings.s88 .k88-dline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; padding: 0; }
+#settings.s88 .k88-dline:empty { display: none; }
+#settings.s88 input[type=range] { width: min(320px, 56vw); accent-color: var(--ss-action); }
+#settings.s88 label.ck { font: 600 calc(19px * var(--ts, 1))/1.1 var(--ss-type-control-family); border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .9); color: var(--ss-text); }
+#settings.s88 label.ck input { accent-color: var(--ss-action); }
+#settings.s88 > .sb > p.hint { margin: 22px 0 0; color: var(--ss-muted); font: 400 calc(18px * var(--ts, 1))/1.4 var(--ss-type-body-family); }
+
+/* Controls: three legends side by side */
+#settings.s88 .s88-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 34px; align-items: start; }
+#settings.s88 .k88-desc .s88-opt { margin-top: 12px; color: var(--ss-text); }
+#settings.s88 .k88-desc .s88-opt:empty { display: none; }
+#settings.s88 .k88-key.s88-wide { height: auto; min-height: 44px; padding: 6px 10px; white-space: normal; text-align: center; line-height: 1.2; }
+#settings.s88 .k88-lrow { grid-template-columns: minmax(0, 44%) 1fr; }
+#settings.s88 .s88-kname { font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-telemetry-family); color: var(--ss-muted); }
+
+@media (max-width: 1100px) {
+  #settings.s88 .s88-ctl { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+/* a phone */
+@media (max-width: 760px) {
+  #settings.s88 { padding: 0 12px 20px; }
+  #settings.s88 .shead { margin: 0 -12px 4px; padding: 6px 12px 6px; gap: 12px; }
+  #settings.s88 .shead .s88-h { font-size: calc(28px * var(--ts, 1)); }
+  #settings.s88 .s88-tabhost { margin-top: 8px; }
+  #settings.s88 .k88-tabbar { justify-content: stretch; gap: 4px; }
+  #settings.s88 .k88-tabbar .k88-strip { flex: 1 1 auto; }
+  #settings.s88 .k88-tabbar .k88-strip::before { clip-path: none; }
+  #settings.s88 .k88-tabs { padding: 8px 6px; flex: 1 1 auto; }
+  #settings.s88 button.k88-tab { padding: 0 12px; font-size: calc(18px * var(--ts, 1)); }
+  #settings.s88 button.k88-tabarr { width: 44px; }
+  #settings.s88 .s88-body { display: block; margin-top: 14px; }
+  #settings.s88 .k88-desc { display: none; }
+  #settings.s88 .k88-row { min-height: 56px; padding: 4px 10px; }
+  #settings.s88 .k88-row > .k88-lab { font-size: calc(18px * var(--ts, 1)); flex-basis: 120px; }
+  #settings.s88 .k88-row.k88-sel > .k88-dline { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal; padding: 0 4px 6px 22px; }
+  #settings.s88 .k88-v { min-width: 92px; font-size: calc(18px * var(--ts, 1)); }
+  #settings.s88 .k88-switch button { min-width: 64px; font-size: calc(18px * var(--ts, 1)) !important; }
+  #settings.s88 .s88-ctl { margin-top: 14px; gap: 18px; }
+  #settings.s88 .k88-legend { padding: 12px 12px 14px; }
+  #settings.s88 .k88-lrow { grid-template-columns: minmax(48px, auto) 1fr; gap: 12px; min-height: 46px; }
+  #settings.s88 .k88-keys { justify-content: flex-start; }
+  #settings.s88 .k88-glyph { width: 40px; height: 40px; }
+}
