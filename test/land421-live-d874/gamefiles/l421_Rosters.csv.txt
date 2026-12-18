@@ -1,0 +1,108 @@
+﻿concept,pile,card_id,title,copies,investment_each,points
+Spearhead,entry,N01,Armored Brigade Combat Team,1,5,5
+Spearhead,entry,N02,Mechanized Infantry,2,3,6
+Spearhead,entry,N03,Airborne Infantry,2,2,4
+Spearhead,entry,P01,Logistics: Unmanned,2,3,6
+Spearhead,entry,S40,Forward Repair Team,1,2,2
+Spearhead,entry,P10,Accept the Risk,1,2,2
+Spearhead,entry,T01,Marine Infantry,1,4,4
+Spearhead,main,N01,Armored Brigade Combat Team,2,5,10
+Spearhead,main,N02,Mechanized Infantry,1,3,3
+Spearhead,main,N03,Airborne Infantry,1,2,2
+Spearhead,main,M42,Mechanized Infantry II,1,4,4
+Spearhead,main,M43,Mechanized Infantry III,1,5,5
+Spearhead,main,P01,Logistics: Unmanned,1,3,3
+Spearhead,main,S40,Forward Repair Team,1,2,2
+Spearhead,main,R01,UGVs | Unmanned Ground Vehicles,1,4,4
+Spearhead,main,P07,Recovery Section,1,2,2
+Spearhead,main,P10,Accept the Risk,2,2,4
+Spearhead,main,P08,Break Formation,1,2,2
+Spearhead,main,S41,Convoy Schedule,2,2,4
+Spearhead,main,P15,Reconstitution,1,2,2
+Spearhead,main,R06,Close Air Support,1,3,3
+Spearhead,main,T04,FOB | Forward Operating Base,1,4,4
+Spearhead,main,P12,Behind Enemy Lines,1,2,2
+Spearhead,main,N05,Attack Aviation,1,4,4
+Spearhead,bases,T02,Sustainment Base,1,6,6
+Spearhead,bases,T03,Intermediate Staging Base,1,5,5
+Kill Chain,entry,N08,Reconnaissance Team,1,2,2
+Kill Chain,entry,N14,Forward Observer,1,2,2
+Kill Chain,entry,N10,Field Artillery Battalion,1,4,4
+Kill Chain,entry,T01,Marine Infantry,1,4,4
+Kill Chain,entry,P02,Quadcopter Drone,2,3,6
+Kill Chain,entry,P03,Joint Fires Team,1,4,4
+Kill Chain,entry,C40,Shared Picture,1,2,2
+Kill Chain,entry,P12,Behind Enemy Lines,1,2,2
+Kill Chain,entry,P17,Battle Damage Assessment,1,2,2
+Kill Chain,main,N10,Field Artillery Battalion,1,4,4
+Kill Chain,main,N08,Reconnaissance Team,1,2,2
+Kill Chain,main,N14,Forward Observer,1,2,2
+Kill Chain,main,F42,Field Artillery Battalion II,1,5,5
+Kill Chain,main,F43,Field Artillery Battalion III,1,6,6
+Kill Chain,main,P03,Joint Fires Team,2,4,8
+Kill Chain,main,R04,AI | Artificial Intelligence Battle Networks,1,4,4
+Kill Chain,main,B02,FOB | Forward Operating Base — Coordination,1,4,4
+Kill Chain,main,N16,Security Force,1,2,2
+Kill Chain,main,N13,Space Satellites,1,2,2
+Kill Chain,main,C40,Shared Picture,1,2,2
+Kill Chain,main,P08,Break Formation,1,2,2
+Kill Chain,main,P17,Battle Damage Assessment,2,2,4
+Kill Chain,main,N15,Displacement,1,2,2
+Kill Chain,main,C41,Mission Update,1,2,2
+Kill Chain,main,R05,ANGLICO | Air Naval Gunfire Liaison Company,1,5,5
+Kill Chain,main,P12,Behind Enemy Lines,1,2,2
+Kill Chain,main,N23,Air Defense Battalion,1,3,3
+Kill Chain,bases,T02,Sustainment Base,1,6,6
+Kill Chain,bases,T03,Intermediate Staging Base,1,5,5
+Bulwark,entry,N24,Reserve Brigade,2,4,8
+Bulwark,entry,N16,Security Force,2,2,4
+Bulwark,entry,N22,Maintenance Company,1,2,2
+Bulwark,entry,P04,Relief Force,2,3,6
+Bulwark,entry,R11,COMBAT ENGINEER,1,4,4
+Bulwark,entry,N23,Air Defense Battalion,1,3,3
+Bulwark,entry,D40,Counterattack,1,2,2
+Bulwark,main,N24,Reserve Brigade,1,4,4
+Bulwark,main,N22,Maintenance Company,1,2,2
+Bulwark,main,D42,Reserve Brigade II,1,4,4
+Bulwark,main,D43,Reserve Brigade III,1,5,5
+Bulwark,main,T04,FOB | Forward Operating Base,1,4,4
+Bulwark,main,B01,FOB | Forward Operating Base — Support,1,3,3
+Bulwark,main,B02,FOB | Forward Operating Base — Coordination,1,4,4
+Bulwark,main,P04,Relief Force,1,3,3
+Bulwark,main,R11,COMBAT ENGINEER,1,4,4
+Bulwark,main,P07,Recovery Section,1,2,2
+Bulwark,main,P09,Mutual Support,3,2,6
+Bulwark,main,N13,Space Satellites,1,2,2
+Bulwark,main,P08,Break Formation,1,2,2
+Bulwark,main,D40,Counterattack,2,2,4
+Bulwark,main,X01,Air Patrol,1,3,3
+Bulwark,main,R05,ANGLICO | Air Naval Gunfire Liaison Company,1,5,5
+Bulwark,main,N23,Air Defense Battalion,1,3,3
+Bulwark,bases,T02,Sustainment Base,1,6,6
+Bulwark,bases,T03,Intermediate Staging Base,1,5,5
+Spectrum,entry,N35,Partner Force,2,2,4
+Spectrum,entry,N36,Influence Team,1,3,3
+Spectrum,entry,N14,Forward Observer,1,2,2
+Spectrum,entry,P05,PAO | Public Affairs Officer,1,4,4
+Spectrum,entry,P06,Signal Management,1,3,3
+Spectrum,entry,P11,PSYOP | Psychological Operations,1,3,3
+Spectrum,entry,P14,False Choice,1,4,4
+Spectrum,entry,I40,False Traffic,1,2,2
+Spectrum,entry,I41,Compromised Channel,1,2,2
+Spectrum,main,N35,Partner Force,1,2,2
+Spectrum,main,N36,Influence Team,2,3,6
+Spectrum,main,I42,Partner Force II,1,3,3
+Spectrum,main,I43,Partner Force III,1,4,4
+Spectrum,main,P05,PAO | Public Affairs Officer,2,4,8
+Spectrum,main,N23,Air Defense Battalion,1,3,3
+Spectrum,main,I44,Signals Detachment,1,2,2
+Spectrum,main,P11,PSYOP | Psychological Operations,2,3,6
+Spectrum,main,P14,False Choice,2,4,8
+Spectrum,main,P13,Local Cooperation,1,3,3
+Spectrum,main,B03,FOB | Forward Operating Base — Liaison,1,3,3
+Spectrum,main,P16,Counterclaim,2,2,4
+Spectrum,main,T01,Marine Infantry,1,4,4
+Spectrum,main,R11,COMBAT ENGINEER,1,4,4
+Spectrum,main,C41,Mission Update,1,2,2
+Spectrum,bases,T02,Sustainment Base,1,6,6
+Spectrum,bases,T03,Intermediate Staging Base,1,5,5

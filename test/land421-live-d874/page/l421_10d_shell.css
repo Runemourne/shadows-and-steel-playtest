@@ -1,0 +1,18 @@
+/* Land 4.2.1 on the live page (Sprint 17, 10d): the shell and its words. Staged only with --land421. Composition only;
+   colours and type from the page's tokens. */
+#nBell, #wNote, #welcome { display: none !important; }                       /* the released game's notices and first-visit note */
+#bSaveRep, #bSend, #pSend, #dSave, #dFeedback, #dDl, #suSend { display: none !important; }   /* replays and feedback: not in this build */
+.k88-tab[data-tab="map"], .k88-tab[data-tab="level"], .z99p[aria-labelledby$="_map"], .z99p[aria-labelledby$="_level"] { display: none !important; }   /* Skirmish settings: map and difficulty */
+.l421d-hide { display: none !important; }
+#stepsP .sg3 { display: none; }                                              /* the 4.2.1 steps have no stage apart from the phase */
+.l421d-whats { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--gold, #d8b25a); background: rgba(14, 18, 20, .82);
+  font-size: calc(16px * var(--ts, 1)); line-height: 1.4; text-align: left; }
+.l421d-whats > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold, #d8b25a); font-weight: 600; }
+.l421d-whats ul, .l421d-about ul { margin: 4px 0 8px 1.1em; padding: 0; }
+.l421d-whats li, .l421d-about li { margin: 2px 0; }
+.l421d-sub { margin: 8px 0 2px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #d8b25a); font-size: .85em; }
+.l421d-intro { margin: 4px 0; }
+.l421d-about { margin-top: 16px; text-align: left; font-size: calc(16px * var(--ts, 1)); line-height: 1.4; }
+.l421d-about h3 { margin: 0 0 4px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #d8b25a); font-size: 1em; }
+body.l421d-panel #s81end { display: none !important; }                     /* 10j, J8: the "Ends after round" line gives way to an open panel */

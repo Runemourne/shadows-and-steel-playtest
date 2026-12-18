@@ -1,0 +1,49 @@
+/* Land 4.2.1 on the live page (Sprint 17, package 10c): the fight panel, the Response window, the landing, the pair's reader.
+   Staged only with stage.py --land421. The live page's own colours and fonts (game/tokens.css, the preview's own classes). */
+#preview.l421xp .l421xt{width:100%;border-collapse:collapse;margin:4px 0 6px;font-size:calc(15px * var(--ts))}
+#preview.l421xp .l421xt th{text-align:left;font-weight:400;color:var(--dim);padding:5px 4px 5px 0;white-space:nowrap}
+#preview.l421xp .l421xt td{text-align:center;padding:5px 4px;font-family:'Black Ops One',Impact,sans-serif;font-size:calc(18px * var(--ts));border-top:1px solid rgba(255,255,255,.1)}
+#preview.l421xp .l421xt tr:first-child td{border-top:0;font-family:inherit;font-size:calc(13px * var(--ts));vertical-align:bottom}
+#preview.l421xp .l421xt td.you b{color:#7fb6d8;display:block;font-weight:600}#preview.l421xp .l421xt td.foe b{color:#ff9a7a;display:block;font-weight:600}
+#preview.l421xp .l421xt td span{display:block;line-height:1.15}
+#preview.l421xp .l421xt td.hot{color:#ff9a7a}
+#preview.l421xp .l421xi{display:block;margin:0 auto 3px;width:44px;height:auto;border-radius:3px}
+#preview.l421xp .res{color:var(--amber);margin:4px 0}
+#preview.l421xp .l421xs p{margin:0 0 3px;color:var(--dim)}
+#preview.l421xp .l421xs button{display:block;width:100%;text-align:left;margin:0 0 4px;min-height:44px;font-size:calc(13px * var(--ts))}
+#preview.l421xp .l421xs button.on{border-color:var(--amber);color:var(--amber)}
+#l421cResp{position:fixed;left:10px;right:10px;z-index:24;display:none;overflow:auto;padding:8px 10px;background:rgba(16,18,16,.94);border:1px solid var(--amber);color:var(--ink);font-size:calc(15px * var(--ts))}
+@media (min-width:700px){#l421cResp{left:auto;right:14px;width:min(520px,60vw)}}
+.l421r .l421rh{margin:0 0 2px;color:var(--ink)}
+.l421r .l421rr{margin:0 0 4px;color:var(--dim);font-size:calc(13px * var(--ts))}
+.l421r .l421ro{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(255,255,255,.14);padding:5px;margin:4px 0;font-size:calc(13px * var(--ts))}
+.l421r .l421ro p{margin:0 0 2px}
+.l421r .l421xi{width:40px;height:auto;flex:none;border-radius:3px}
+#l421cLand{position:fixed;left:50%;transform:translateX(-50%);z-index:30;display:none;max-width:min(92vw,560px);padding:6px 12px;background:rgba(16,18,16,.92);border:1px solid var(--amber);color:var(--ink);font-size:calc(14px * var(--ts));text-align:center;pointer-events:none}
+#l421cHits{position:fixed;inset:0;pointer-events:none;z-index:29}
+.l421cHit{position:absolute;transform:translate(-50%,-50%);font-family:'Black Ops One',Impact,sans-serif;font-size:26px;color:#ff9a7a;text-shadow:0 2px 4px #000;animation:l421cRise 1.6s ease-out forwards}
+.l421cHit.b{color:#ffd28a}
+@keyframes l421cRise{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-34px}}
+@media (prefers-reduced-motion: reduce){.l421cHit{animation:none}}
+.l421cZc{margin:8px 0 4px;color:var(--dim);font-size:calc(13px * var(--ts))}
+/* a short screen (a phone on its side): the numbers first, no card pictures in the panel or the Response window */
+@media (max-height:500px){#preview.l421xp .l421xi,.l421r .l421xi{display:none}#preview.l421xp .l421xt td,#preview.l421xp .l421xt th{padding-top:2px;padding-bottom:2px}}
+/* package 10k, K1: a phone on its side shows the whole panel without scrolling: the eyebrow goes (the heading names both
+   cards), the table on the left and the sentence and notes on the right, the buttons a little lower */
+@media (max-height:500px) and (min-width:600px){
+  #preview.l421xp .pvh{padding:4px 14px 3px}#preview.l421xp .pve{display:none}#preview.l421xp .pvh h3{font-size:calc(16px * var(--tsz))}
+  #preview.l421xp .pvb.l421x{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:16px;align-items:start;padding:3px 14px 3px}
+  #preview.l421xp .l421xs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}#preview.l421xp .l421xs p{width:100%;margin:0}
+  #preview.l421xp .l421xs button{width:auto;flex:1 1 40%;margin:0;min-height:44px;padding:2px 8px;font-size:calc(12px * var(--tsz))}
+  #preview.l421xp .l421xt{grid-column:1;grid-row:span 8;margin:0}
+  #preview.l421xp .pvb.l421x>p{grid-column:2;margin:0 0 3px;font-size:calc(13px * var(--tsz));line-height:1.25}
+  #preview.l421xp .l421xt td{font-size:calc(15px * var(--tsz));padding:1px 4px}#preview.l421xp .l421xt th{font-size:calc(13px * var(--tsz));padding:1px 4px 1px 0}
+  #preview.l421xp .l421xt tr:first-child td span{display:none}#preview.l421xp .l421xt tr:first-child td{font-size:calc(12px * var(--tsz))}
+  #preview.l421xp .pvf{padding:5px 14px}#preview.l421xp .pvf button{min-height:44px}
+  #l421cResp{padding:5px 8px;font-size:calc(13px * var(--ts))}.l421r .l421rh{margin:0 0 1px}.l421r .l421rr{font-size:calc(12px * var(--ts));margin:0 0 2px}
+  .l421r .l421ro{padding:3px 5px;margin:3px 0;font-size:calc(12px * var(--ts))}.l421r .l421rr.why{display:none}
+  #route .ctst{position:absolute;right:100%;top:0;margin-right:6px;transform:none;width:auto;min-width:0;padding:4px 6px;overflow-wrap:normal;white-space:nowrap}
+}
+/* K2: on a narrow phone the CONTEST box's two numbers wrap inside it rather than run past the screen's edge */
+@media (max-width:599px){#route .ctst{white-space:normal;overflow-wrap:normal;max-width:56px}#route .ctst b,#route .ctst i{display:inline-block}}
+img.l421cZ2{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
