@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shadows &amp; Steel: notes kept in this browser</title>
+<!--
+  The notes reader (Studio Lead's tool, 17 Dec 2026). A player's notes are kept in the browser they played in: the playtest
+  website's game store (IndexedDB "shadows-and-steel", store "docs", keys "games/...", written by site.js and battle.js) and the
+  last game's notes in localStorage "ss_notes". This page, served from the same website, reads them and shows them as plain text
+  to copy. It reads only; it writes nothing, loads nothing from any other address and sends nothing anywhere.
+  It must be opened in the same browser, on the same device, that the games were played in.
+-->
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #10160f; color: #e9ecdf; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 4px 0 8px; }
+  p { margin: 8px 0; }
+  .dim { color: #a9b09b; }
+  #count { font-weight: 700; margin-top: 14px; }
+  textarea { box-sizing: border-box; width: 100%; height: 52vh; margin-top: 10px; padding: 10px; background: #18201b; color: #e9ecdf;
+    border: 1px solid #4a5545; border-radius: 4px; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button { margin-top: 12px; min-height: 52px; width: 100%; font: 700 18px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: .04em; color: #17140a; background: #d9b968; border: 0; border-radius: 4px; }
+  button:disabled { opacity: .5; }
+  #said { min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notes kept in this browser</h1>
+  <p>This page reads the notes the game saved in this browser and shows them below, so you can copy them. It only reads. Nothing is sent anywhere.</p>
+  <p class="dim">Open it in the same browser, on the same device, that you played in.</p>
+  <p id="count" aria-live="polite">Reading…</p>
+  <textarea id="out" readonly aria-label="Your notes"></textarea>
+  <button id="copy" type="button" disabled>COPY ALL</button>
+  <p id="said" class="dim" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var out = document.getElementById("out"), count = document.getElementById("count"), copy = document.getElementById("copy"), said = document.getElementById("said");
+
+  function readStore() {   // every game the website kept in this browser; an empty list if there is no store or it cannot be read
+    return new Promise(function (ok) {
+      var req;
+      try { req = indexedDB.open("shadows-and-steel"); } catch (e) { return ok([]); }
+      req.onupgradeneeded = function () { try { req.result.createObjectStore("docs"); } catch (e) { } };   // no store yet: make the same empty one the game makes
+      req.onerror = function () { ok([]); };
+      req.onblocked = function () { ok([]); };
+      req.onsuccess = function () {
+        var db = req.result, games = [];
+        try {
+          var cur = db.transaction("docs", "readonly").objectStore("docs").openCursor();
+          cur.onsuccess = function () {
+            var c = cur.result;
+            if (!c) { db.close(); return ok(games); }
+            if (String(c.key).indexOf("games/") === 0 && c.value) games.push({ key: String(c.key), v: c.value });
+            c.continue();
+          };
+          cur.onerror = function () { db.close(); ok(games); };
+        } catch (e) { try { db.close(); } catch (e2) { } ok(games); }
+      };
+    });
+  }
+
+  function readLast() {   // the last game's notes, which the game also keeps apart from the store
+    try { var sv = JSON.parse(localStorage.getItem("ss_notes") || "null"); return sv && sv.notes && sv.notes.length ? sv : null; } catch (e) { return null; }
+  }
+
+  function noteLine(n, i) {
+    return (i + 1) + ". Round " + (n.round == null ? "?" : n.round) + ", " + (n.phase || "") + (n.card ? " · " + n.card : "") + " [" + (n.kind || "Note") + "]: " + (n.text || "");
+  }
+
+  function gameHead(g, k) {
+    var v = g.v, parts = [];
+    if (v.savedAt) parts.push("saved " + v.savedAt);
+    if (v.you || v.bot) parts.push((v.you || "?") + " against " + (v.bot || "?"));
+    if (v.buildLabel || v.build) parts.push(String(v.buildLabel || v.build));
+    if (v.round) parts.push("round " + v.round);
+    if (v.finished) parts.push("finished" + (v.winner ? ", winner: " + v.winner : ""));
+    if (v.recovered) parts.push("recovered notes");
+    if (v.seed != null) parts.push("seed " + v.seed);
+    return "GAME " + (k + 1) + " (" + parts.join("; ") + ")";
+  }
+
+  Promise.all([readStore()]).then(function (r) {
+    var games = r[0].filter(function (g) { return g.v.notes && g.v.notes.length; }), last = readLast(), text = [], total = 0;
+    games.sort(function (a, b) { return String(a.v.savedAt || "") < String(b.v.savedAt || "") ? -1 : 1; });
+    games.forEach(function (g, k) {
+      text.push(gameHead(g, k));
+      g.v.notes.forEach(function (n, i) { text.push(noteLine(n, i)); total++; });
+      text.push("");
+    });
+    if (last) {
+      var same = games.some(function (g) { return JSON.stringify(g.v.notes) === JSON.stringify(last.notes); });
+      if (!same) {
+        text.push("LAST GAME'S NOTES, kept apart from the games above" + (last.seed != null ? " (seed " + last.seed + ")" : ""));
+        last.notes.forEach(function (n, i) { text.push(noteLine(n, i)); total++; });
+        text.push("");
+      }
+    }
+    var kept = r[0].length;
+    if (!total) {
+      count.textContent = "No notes were found in this browser.";
+      out.value = "No notes were found (" + kept + " game" + (kept === 1 ? "" : "s") + " kept here, none with a note).\n\nIf you wrote notes, this is likely a different browser from the one you played in, or that one was a private window. Open this page the same way you opened the game.";
+      return;
+    }
+    count.textContent = total + " note" + (total === 1 ? "" : "s") + " found, from " + (games.length || 1) + " game" + ((games.length || 1) === 1 ? "" : "s") + ".";
+    out.value = text.join("\n").trim();
+    copy.disabled = false;
+  });
+
+  copy.onclick = function () {
+    function byHand() { out.focus(); out.select(); try { out.setSelectionRange(0, out.value.length); } catch (e) { } said.textContent = "The notes are selected. Press Copy in your browser's menu, then paste them into the chat."; }
+    try { navigator.clipboard.writeText(out.value).then(function () { said.textContent = "Copied. Paste them into the chat."; }, byHand); } catch (e) { byHand(); }
+  };
+})();
+</script>
+</body>
+</html>
