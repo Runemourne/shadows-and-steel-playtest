@@ -1,0 +1,15 @@
+{
+ "about": "The bot's three strengths in a Skirmish: what the page sends to the engine for each. Set by marks section 36 (L7), the same for every deck (no handicap, RD-292).",
+ "easy": {
+  "bot_level": 2,
+  "bot_slip": 100
+ },
+ "medium": {
+  "bot_level": 1,
+  "bot_slip": 25
+ },
+ "hard": {
+  "bot_level": 0,
+  "bot_slip": 0
+ }
+}
