@@ -1,0 +1,32 @@
+/* Sprint 19 S3c (package of patches_99_zzzz_s19e_badge.py): two rulings of the project lead, 20 Dec 2026, on the sideways table.
+   Composition only: colours are the style guide's tokens (Primary text #E8EDE8, Background #0C1215, amber #E0A85A;
+   docs/style-guide/Digital_Studio_Style_Guide_v0.2.md, section 4). Every rule is under html.s19s, which only the sideways frame sets;
+   with the switch off none applies. Loaded after page/99_zzzz_s19c_hand.css and page/99_zzzz_s19d_cues.css. */
+
+/* ---- 1. "Make the can act brackets stronger": each corner bracket 18 px long (was 10) and 5 px thick (was 2): a bright core 3 px
+   (1 px in the gap outside the token, 2 px over the token's own side edge, inside which lie only the dark name and number bars) with a
+   dark keyline 2 px outside it, so it reads against a light ground and against the dark token alike; no motion. The name, the numbers,
+   the band and the side mark start 2.5 px or more inside the token, so nothing written is covered. ---- */
+html.s19s #s19dCues div.act i { width: 18px; height: 18px; border-color: #E8EDE8; }
+html.s19s #s19dCues div.act .tl { left: -1px; top: -1px; border-left-width: 3px; border-top-width: 3px; }
+html.s19s #s19dCues div.act .tr { right: -1px; top: -1px; border-right-width: 3px; border-top-width: 3px; }
+html.s19s #s19dCues div.act .bl { left: -1px; bottom: -1px; border-left-width: 3px; border-bottom-width: 3px; }
+html.s19s #s19dCues div.act .br { right: -1px; bottom: -1px; border-right-width: 3px; border-bottom-width: 3px; }
+html.s19s #s19dCues div.act i::before { content: ""; position: absolute; width: 20px; height: 20px; box-sizing: border-box; border: 0 solid #0C1215; }
+html.s19s #s19dCues div.act .tl::before { left: -5px; top: -5px; border-left-width: 2px; border-top-width: 2px; }
+html.s19s #s19dCues div.act .tr::before { right: -5px; top: -5px; border-right-width: 2px; border-top-width: 2px; }
+html.s19s #s19dCues div.act .bl::before { left: -5px; bottom: -5px; border-left-width: 2px; border-bottom-width: 2px; }
+html.s19s #s19dCues div.act .br::before { right: -5px; bottom: -5px; border-right-width: 2px; border-bottom-width: 2px; }
+
+/* ---- 2. The hand at rest as a row of small card faces (s19eRest sets the size); one press on the box still raises the hand ---- */
+html.s19s:not(.s19cUp) #s19cHand .ls.s19eRow { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 0; margin-top: 2px; }
+html.s19s:not(.s19cUp) #s19cHand .s19eRow .r { position: relative; display: block; flex: 0 0 auto; width: var(--s19eW) !important; height: var(--s19eH) !important; min-height: 0 !important;
+  padding: 0 !important; border: 0 !important; background: none !important; box-sizing: border-box; border-radius: 4px; }
+html.s19s:not(.s19cUp) #s19cHand .s19eRow .r img { display: block; width: 100%; height: 100%; border-radius: 4px; pointer-events: none; box-shadow: -2px 0 3px rgba(4, 6, 7, .85); }
+/* playable now: an amber edge and a triangle tab at the foot's left (a shape as well as a colour) */
+html.s19s:not(.s19cUp) #s19cHand .s19eRow .r.ok::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--amber, #E0A85A); border-radius: 4px; pointer-events: none; }
+html.s19s:not(.s19cUp) #s19cHand .s19eRow .r em { display: none; }
+html.s19s:not(.s19cUp) #s19cHand .s19eRow .r.ok em { display: block; position: absolute; left: 2px; bottom: 2px; z-index: 1; padding: 2px 3px; font: 700 9px/1 Rajdhani, var(--font-ui, sans-serif); font-style: normal;
+  color: #14110A; background: var(--amber, #E0A85A); border-radius: 2px; }
+/* the cost and name as hidden words (the face prints both) */
+html.s19s:not(.s19cUp) #s19cHand .s19eRow .r .c, html.s19s:not(.s19cUp) #s19cHand .s19eRow .r .n { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; padding: 0 !important; margin: 0 !important; }
