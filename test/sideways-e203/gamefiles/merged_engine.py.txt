@@ -1,5 +1,8 @@
 """[Candidate v0.16-SC: SPECTRUM control keys added by apply_sc_keys.py; RD-143]
 Shadows & Steel: Merged Baseline rules engine (Beta 3.5 structure + the Gemini v5.1 changes + the pieces kept from the Core Set).
+21 Dec 2026 (Sprint 19, package U2, drafts entries U and V; OFF by default, so the game is unchanged): undo_vs_computer 1 = in a game
+against the computer its choices no longer lock Undo; a card drawn from a deck and a Hidden card revealed still do. Every lock is
+now named (new_information), so the page can say why Undo is locked.
 30 Nov 2026 (Sprint 12, the decoy rule C, drafts entry B; OFF by default, so the game is unchanged): strike_face_up_only 1 = an
 Operator's strike at H-Hour may be aimed only at a face-up enemy card, unless the Operator's own card says STRIKE HIDDEN (a new card
 word, TRIAL_TEXT; on no released card): then every face-down enemy card is offered too, and a decoy struck is discarded, the strike spent.
@@ -559,6 +562,7 @@ class Game:
         s.P = [Player(0, a, cards, s.R, s.rs("deck", 0), 0), Player(1, b, cards, s.R, s.rs("deck", 1), 1 if same else 0)]   # rng_split: each player's own shuffle dice
         s.Z = s.R["zones"]; s.pos = [1, s.Z]; s.round = 0; s.first = s.rng.randrange(2) if first is None else first
         s.log = [] if log else None; s.why = [{}, {}]; s.info = 0; s.on_event = None; s.on_decide = None; s.fx = None; s.meta = []; s.endq = []; s.human = None; s.human_pid = None; s.winner = None; s.how = ""; s.ending = None; s.phase = "Set up"; s.stats = dict(attacks=0, kills=0, supported=0, effects=0, reactions=0, hidden=0)
+        s.information_seen = []   # what each step of s.info was (new_information)
         s.result = None; s.scenario = checked_scenario(scenario); s.first = s.scenario.get("first", s.first)
         s.give_the_start_bonus(); s.evl = []; s.set_up_the_scenario()
     # ------------------------------------------------------------ Sprint 7: the start bonus and a mission's starting situation
@@ -634,7 +638,7 @@ class Game:
         """COMPROMISE n: p looks at the top n cards of the enemy Main Force, discards any of them and puts the rest back (in any order)."""
         o = s.opp(p); top = o.mf[-n:] if n > 0 else []
         if not top: return 0
-        s.info += 1; out = []
+        s.new_information("deck_seen"); out = []
         if s.is_human(p):   # a person picks, one at a time, and may stop
             pool = list(top)
             while pool:
@@ -717,10 +721,21 @@ class Game:
         if s.is_human(p):
             s.meta = [s.opt_meta(o[2]) for o in opts]; s.opt_vals = [o[0] for o in opts]   # the bot's own rating of each option, for the screen's Hint (changes nothing)
             return opts[s.human(s, p, kind, prompt, [o[1] for o in opts])][2]
-        s.info += 1  # the bot chose something: you cannot take a move back past this point
+        if not s.undo_passes_the_computers_choices(): s.new_information("bot")   # as released, Undo cannot go back past a bot's choice
         chosen = s.bots[p.i].choose(s, p, kind, prompt, opts)   # Sprint 18: the seat's bot (class Bot above)
         if s.on_decide: s.on_decide(p, kind, prompt, opts, chosen)  # for the screens: what the bot chose, and how it rated every option (changes nothing)
         return chosen[2]
+    def new_information(s, what):
+        """Something a player did not know before: Undo cannot go back past it. what names it for the page's words:
+        "drawn" a card drawn from a deck, "hidden" a Hidden card revealed, "deck_seen" cards of a deck looked at,
+        "hand_seen" a hand revealed, "bot" a bot's choice."""
+        s.info += 1; s.information_seen.append(what)
+    def undo_passes_the_computers_choices(s):
+        """Rule undo_vs_computer (0 as released; drafts entries U and V, 21 Dec 2026). At 1, in a game against the computer, its
+        choices (its pass, its move, its attack, a card it plays face up from its hand) are play on the table and do not lock Undo;
+        a card drawn from a deck and a Hidden card revealed still do. A game between two people keeps the released rule."""
+        against_the_computer = s.human is not None and not s.R.get("every_player_a_person", 0)
+        return bool(s.R.get("undo_vs_computer", 0)) and against_the_computer
     # The bot's strength is set by the rules bot_level and bot_slip, for a bot's seat only; its dice are the game's, kept with the game.
     def bot_level(s, player): return 0 if s.is_human(player) else max(0, min(2, s.R.get("bot_level", 0)))
     def bot_slip(s, player): return 0 if s.is_human(player) else max(0, min(100, s.R.get("bot_slip", 0)))
@@ -821,7 +836,7 @@ class Game:
                     _w = max([t["c"].keys.get("E_WEARY", 0) for t in s.opp(p).track if t["kind"] == "cond"] + [0])
                     if _w: s.lose_hf(p, _w, "WAR WEARINESS")
             if not d: return
-            p.hand.append(d.pop()); s.info += 1
+            p.hand.append(d.pop()); s.new_information("drawn")
     def span(s, p): return min(s.R["span_max"] + (1 if p.fl.get("sync") else 0), 1 + sum(u.k("COMMAND") for u in p.units) + p.span_bonus) if not p.fl.get("sync") else 4
     def frontline_count(s, unit):   # HOLD N counts as N (as released); with rule hold_adds 1, HOLD N adds N to the card's 1 (RD-286 (h))
         if s.R.get("hold_adds", 0): return 1 + unit.k("HOLD")
@@ -1106,7 +1121,7 @@ class Game:
     def first_to_be_hit(s, bases):   # a raid or GRAY ZONE hits a forward Base first (the Staging Base), else the first Base standing
         return next((base for base in bases if base.forward()), bases[0])
     def reveal(s, p, u, forced=False):
-        u.hidden = False; s.info += 1
+        u.hidden = False; s.new_information("hidden")
         if not u.c.cap:
             p.units.remove(u); p.discard.append(u.c); s.say(s.who(p) + "'s", "Hidden card was a decoy (%s). It is discarded." % u.c.name,
                                                             fact=s.fact("decoy", p, unit=u, card=u.c)); return False
@@ -1955,7 +1970,7 @@ class Game:
     @effect("E_COMMS", worth=compromised_comms_worth)
     def compromised_comms(s, player, card, keyword):   # the enemy reveals its hand; discard 1 Effect. ADVANTAGE: any 1 card instead, and draw 1
         enemy = s.opp(player)
-        advantage = s.adv(player); pool = [x for x in enemy.hand if advantage or not x.cap]; s.info += 1
+        advantage = s.adv(player); pool = [x for x in enemy.hand if advantage or not x.cap]; s.new_information("hand_seen")
         s.say(s.who(enemy), "reveals its hand:", (", ".join(x.name for x in enemy.hand) or "no cards") + ".", fact=s.fact("hand_revealed", enemy, cards=list(enemy.hand)))
         if pool:
             asked = "%s: discard which card from the enemy's hand?" % card.name
@@ -2005,7 +2020,7 @@ class Game:
                 s.say("%s: %s has no Supply left to keep its systems up." % (card.name, b.name), fact=s.fact("base_hit", enemy, base=b, n=n, card=card))
                 s.ev(player, "CASCADE HIT"); s.hit_base(enemy, b, n)
     def dig(s, p, n):
-        d = p.mf if p.mf else s.deck(p); top = d[-n:]; s.info += 1
+        d = p.mf if p.mf else s.deck(p); top = d[-n:]; s.new_information("deck_seen")
         if not top: return
         x = s.decide(p, "target", "Choose 1 card to take.", [((c.cost + 2 if c.cap else 1.5), "%s (%s)" % (c.name, c.kind()), c) for c in dict.fromkeys(top)]); d.remove(x); p.hand.append(x)
         rest = [c for c in d[-(n - 1):]] if n > 1 else []
@@ -2014,7 +2029,7 @@ class Game:
         else: s.rs("deck", p.i).shuffle(d)   # rng_split: the player's own shuffle dice
         s.say(s.who(p), "takes a card from the deck.", fact=s.fact("drew", p, n=1))
     def new_equipment(s, p, n):   # trial FIELDING TEAM · NEW EQUIPMENT: look at the top n of your Main Force; you may take 1 that can upgrade a revealed card of yours in play; the rest to the bottom
-        top = p.mf[-n:] if n > 0 else []; s.info += 1
+        top = p.mf[-n:] if n > 0 else []; s.new_information("deck_seen")
         if not top: return
         ok = [x for x in dict.fromkeys(reversed(top)) if s.upgrade_for(p, x)]
         lab = lambda x: "Take %s (it can upgrade your %s)" % (x.name, ", ".join(u.c.name for u in s.up_hosts(p, x)))

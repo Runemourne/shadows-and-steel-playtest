@@ -993,6 +993,55 @@ S19C.info = function () {
     more: R(document.querySelector("#prompt .pmore")), win: R($("bWin")), menu: R($("bMenu")) };
 };
 setInterval(function () { try { s19cLayout(); } catch (e) { } }, 250);
+/* Sprint 19 S3t (patches_99_zzzz_s19j_hand.py): the hand from his first play on a laptop; the way back to the upright layout. */
+var S19J = window.S19J = { pend: null, user: 0, wasOn: false, raised: 0, restored: 0, restDrags: 0, lowered: 0, cleared: 0 };
+function s19jOn() { return !!(window.S19C && S19C.on()); }
+function s19jAct() { window.S19_ON = (window.S19_ON || 0) + 1; }
+/* 1a. the drag from the hand at rest */
+document.addEventListener("pointerdown", function (e) {
+  if (!s19jOn() || S19C.up) return; var r = e.target && e.target.closest ? e.target.closest("#s19cHand .r[data-s19c]") : null; if (!r) return;
+  if (!okPointer(e) || !liveDecision() || isMulti(G.pend)) return;
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#s19cHand .r[data-s19c]")), i = rows.indexOf(r), im = $("hand").querySelectorAll("img[data-card]")[i], c = s19cHandList()[i];
+  if (!im || !c || im.dataset.card !== r.dataset.s19c || c.id !== r.dataset.s19c) return;
+  s19jAct(); S19J.restDrags++; peekHide();
+  drag = { kind: "card", c: c, ix: +im.dataset.ix, x: e.clientX, y: e.clientY, im: im, on: false, id: e.pointerId, type: e.pointerType, s19jRest: true };
+}, true);
+/* the click that ends a drag begun on the hand at rest does not raise it; a press on the raised hand's heading or outside it is his own lowering */
+addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target.closest("#s19cHand, #s19cScrim") : null; if (!t || !s19jOn()) return;
+  if (dragged) { e.stopPropagation(); e.preventDefault(); return; }
+  if (S19C.up) S19J.user = Date.now();
+}, true);
+/* 1b. a card lifted from the raised hand lowers it at once */
+document.addEventListener("pointermove", function () { if (drag && drag.on && drag.kind === "card" && s19jOn() && S19C.up) { s19jAct(); S19J.lowered++; s19cRaise(false); } });
+/* 1c, 1d. the hand comes back up: after a drag or a reading that played nothing, or after a play while a card can still be played */
+var s19jRaise0 = s19cRaise;
+s19cRaise = function (up) {
+  var was = !!S19C.up, n0 = S19C.upN; s19jRaise0(up); if (!s19jOn()) return;
+  if (was && !S19C.up) { s19jAct(); S19J.pend = Date.now() - S19J.user < 600 ? null : { n: n0 != null ? n0 : (G.pend && G.pend.n), lc: G.lastChosen || null }; }
+  else if (S19C.up) S19J.pend = null;
+};
+function s19jCalm() { return !!(G.pend && liveDecision() && !G.queue.length && !G.sel && !G.pvDst && !G.landing && !G.confirm && !drag && !pvOpen() && $("zoom").style.display !== "flex" && !G.over); }
+function s19jBack() {
+  if (!S19J.pend || S19C.up || !s19jCalm()) return;
+  var lc = G.lastChosen || null, same = G.pend.n === S19J.pend.n && lc === S19J.pend.lc, played = !!(lc && lc !== S19J.pend.lc && lc.meta && lc.meta.card);
+  var can = Object.keys(s19cPlay()).length > 0; S19J.pend = null;
+  if ((same || played) && can) { s19jAct(); if (same) S19J.restored++; else S19J.raised++; s19cRaise(true); }
+}
+/* 2. off the sideways table into a game the switch leaves upright: what the sideways table kept is cleared and the table laid out again */
+function s19jOff() {
+  if (s19jOn()) { S19J.wasOn = true; return; } if (!S19J.wasOn) return; S19J.wasOn = false;
+  var i = G.info || {}; if (!(i.tutorial || i.ait || i.two_people || G.replay || (window.S86Two && S86Two.on && S86Two.on()))) return;
+  s19jAct(); S19J.cleared++; document.documentElement.classList.remove("s19cUp");
+  /* the bars still hold the sideways table's words when the game starts, so the page draws them anew before it measures them again; three
+     passes, as the game's first frames arrive */
+  [0, 400, 1200].forEach(function (ms) { setTimeout(function () { if (s19jOn()) return; try {
+    ["top", "me"].forEach(function (id) { var e = $(id); if (e) { e.style.minHeight = ""; e.style.maxHeight = ""; } });
+    var pr = $("prompt"); if (pr) { pr.style.height = ""; pr.style.maxHeight = ""; pr.dataset.cap = ""; pr.dataset.grown = ""; pr.dataset.h = ""; }
+    SQ.key = ""; handKey = ""; if (G.pend) G.pend = Object.assign({}, G.pend); render(); fit(); } catch (e) { } }, ms); });
+}
+setInterval(function () { try { s19jOff(); } catch (e) { } if (!s19jOn()) { S19J.pend = null; return; } try { s19jBack(); } catch (e) { } }, 120);
+S19J.info = function () { return { on: s19jOn(), up: !!(window.S19C && S19C.up), pend: S19J.pend ? { n: S19J.pend.n } : null, raised: S19J.raised, restored: S19J.restored, restDrags: S19J.restDrags, lowered: S19J.lowered, cleared: S19J.cleared }; };
 function fitInfo() { return { frame: FR, rw: RW, content: FIT && FIT.content, cap: $("prompt").style.maxHeight, easing: !!camEase, objs: Object.keys(O).map(function (k) { var o = O[k]; return { uid: k, side: o.side, type: o.type, name: o.u && o.u.name, r: objRect(o) }; }) }; }   // for testing: where the frame is and where each card lies on the screen
 addEventListener("resize", function () { fitCheck(); });
 if (window.visualViewport) try { visualViewport.addEventListener("resize", requestFit); } catch (e) { }
@@ -1994,7 +2043,7 @@ addEventListener("pointermove", function (e) {
   if (drag.dead) return;
   if (drag.hs) { var st0 = $("hand").querySelector(".strip"); if (st0) st0.scrollLeft = drag.hs.x0 - (e.clientX - drag.x); e.preventDefault(); return; }   // v0.21 (WP9): the open drawer scrolls sideways under the finger
   if (!drag.on) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) <= SSInput.slop(e.pointerType)) return; if (multiT) return dragCancel();
-    var st1 = drag.kind === "card" && (isPh() || (window.S19C && S19C.on() && S19C.up)) && $("hand").querySelector(".strip");   /* Sprint 19 S3n */
+    var st1 = drag.kind === "card" && (isPh() || (window.S19C && S19C.on() && S19C.up && drag.type !== "mouse")) && $("hand").querySelector(".strip");   /* Sprint 19 S3n; S3t: the mouse lifts a card whichever way it moves */
     if (st1) { var ddx = e.clientX - drag.x, ddy = e.clientY - drag.y;   // v0.21 (checkers): from the phone drawer a card lifts only when the move is more upward than sideways (within 45 degrees of straight up) at the moment it leaves the slop
       if (!(-ddy > Math.abs(ddx))) { if (st1.scrollWidth - st1.clientWidth > 2 && Math.abs(ddx) >= Math.abs(ddy)) { drag.hs = { x0: st1.scrollLeft }; return; } drag.dead = true; return; } }   // sideways scrolls the strip if it can; otherwise (or downward) the press does nothing at all
     dragLift(drag); drawerAuto(); }
