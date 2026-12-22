@@ -1,0 +1,62 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2,
+  4,
+  0,
+  0,
+  0,
+  1,
+  4,
+  4,
+  2,
+  0,
+  7,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "met": {
+  "kind": "ready",
+  "options": [
+   "Pay 2 and remove 1 damage from JUGGERNAUT (2 of 4 Durability left, 3 after)",
+   "Pay 2 and remove 1 damage from JUGGERNAUT (3 of 4 Durability left, 4 after)",
+   "No more repairs"
+  ],
+  "phase": "Sustainment",
+  "prompt": "Sustainment: repair your damaged cards. Each repair removes 1 damage for 2 Supply (shown on the button); you have 16 Supply.",
+  "round": 2
+ },
+ "name": "V-REPAIR",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "the first ready question with three answers or more"
+}

@@ -44,9 +44,11 @@
   function inputs() { return IN.map(function (r) { return ("+" + r.dt + "ms").padStart(8) + " " + r.ty + " " + r.tg + (r.x !== "" ? " @" + r.x + "," + r.y : "") + (r.chose ? "  => CHOSE " + r.chose : ""); }).join("\n"); }
   function boot() {
     badge = document.createElement("div");
-    badge.style.cssText = "position:fixed;left:0;bottom:0;z-index:99;max-width:46vw;overflow:hidden;text-overflow:ellipsis;font:600 9px/10px monospace;color:#9fe;background:rgba(0,0,0,.75);padding:7px 6px calc(7px + env(safe-area-inset-bottom)) 6px;white-space:nowrap;border-top-right-radius:4px";
+    badge.id = "ssTestLabel"; badge.style.cssText = "position:fixed;left:0;bottom:0;z-index:99;max-width:46vw;overflow:hidden;text-overflow:ellipsis;font:600 9px/10px monospace;color:#9fe;background:rgba(0,0,0,.75);padding:7px 6px calc(7px + env(safe-area-inset-bottom)) 6px;white-space:nowrap;border-top-right-radius:4px";
     document.body.appendChild(badge);
-    var st = document.createElement("style"); st.textContent = "#bot{padding-bottom:calc(26px + env(safe-area-inset-bottom))!important}"; document.head.appendChild(st);   // the game's foot moves up by the label's height, so the label covers no control
+    var st = document.createElement("style"); st.textContent = "#bot{padding-bottom:calc(26px + env(safe-area-inset-bottom))!important}" +
+      // Sprint 19 P1: on the sideways table the label lies in the 20 px margin under the columns and the field, where nothing is read or pressed
+      " html.s19s #ssTestLabel{left:20px!important;bottom:0!important;height:18px!important;box-sizing:border-box!important;padding:4px 6px!important;z-index:2!important;border-radius:0!important}"; document.head.appendChild(st);   // the game's foot moves up by the label's height, so the label covers no control
     var prev = null; try { prev = JSON.parse(localStorage.getItem("ssdiag") || "null"); } catch (e) { }
     if (prev && prev.id) prevLine = "last run " + (prev.clean ? "ok" : "ENDED ABRUPTLY");
     var cv = document.getElementById("gl"); if (cv) { S.canvas = cv.width + "x" + cv.height; cv.addEventListener("webglcontextlost", function () { S.ctxLost++; S.last = "3D context lost"; save(); push(true); }); }

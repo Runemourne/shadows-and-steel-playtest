@@ -5,8 +5,8 @@
    Off unless set: with it off nothing here acts, so the page is the live game (mark S1-1). It is read when the page opens and again as each
    game starts (the "start" hook), never in the middle of a game.
 
-   The sideways table shows when the switch is on AND the screen is held sideways (screen.orientation.type starts "landscape"; where that is
-   missing, the visual viewport wider than 1.05 times its height), AND the screen is 600 or more wide, AND the game is not one the plan leaves
+   The sideways table shows when the switch is on AND the screen is held sideways (the window wider than 1.05 times its height; while a
+   person types, screen.orientation.type instead), AND the screen is 600 or more wide, AND the game is not one the plan leaves
    on today's layout (Basic Training, the AIT, a game between two people, a replay: part 5). Upright, today's table (or the token table,
    which acts upright only): the two never act together.
 
@@ -40,8 +40,9 @@
   // ---- when the frame acts
   function landscape() {
     var t = null; try { t = screen.orientation && screen.orientation.type; } catch (e) { }
-    if (t) return /^landscape/.test(t);
-    var v = window.visualViewport, w = v ? v.width : innerWidth, h = v ? v.height : innerHeight; return w > h * 1.05;
+    var e = document.activeElement, typing = !!(e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
+    if (t && typing) return /^landscape/.test(t);   // a keyboard on the screen shortens the window: then only the phone's own word counts
+    return innerWidth > innerHeight * 1.05;   // Sprint 19 P1: the window's own shape; on his phone the size changes before screen.orientation says so, and the table was left half turned
   }
   function standsAside() {
     var g = G(), i = g.info || {};

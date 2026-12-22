@@ -22,13 +22,13 @@
    "decks": "SS_Merged_Decks_v0.17.3.csv"
   }
  ],
- "built": "22 Dec 2026, 2:18 AM EST",
+ "built": "22 Dec 2026, 11:33 AM EST",
  "engine": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py @ af0c2a0a",
  "sha256": {
   "SS_Merged_Cards_v0.17.3.csv": "1c9ebef15f9b8a1ebaffbebb3e5005e34f94e0eb3f3b99a2d0ac89c00307e205",
   "SS_Merged_Decks_v0.17.3.csv": "14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b",
   "basic_training.json": "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4",
-  "browser_play.py": "0bccad3004d1237f7204d21b8da248014071d0acfd6eb068dc7d00ba361a1b65",
+  "browser_play.py": "48b0539c0bd5d5091e874d93a63a4309c7a99e7672874981ae71366c884b26c8",
   "merged_engine.py": "b0dc9f80ec0d782f1e19d4f3af7e3ba49f4921944224f6382fa1da6295c2af84",
   "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv": "ec7617d3a8633cbe8864700eeaae4cfcc9bda3df42d156a525aada537884849f",
   "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv": "3daa3c71dff780df988dfbc3c872c2877036233e7896062e8c9fa961574354c7"
@@ -90,7 +90,7 @@
    "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py",
    "sha256": "b0dc9f80ec0d782f1e19d4f3af7e3ba49f4921944224f6382fa1da6295c2af84",
    "commit": "af0c2a0a",
-   "branch_head": "5e20114d"
+   "branch_head": "7e2e0721"
   },
   "cards": "SS_Merged_Cards_v0.17.3.csv",
   "decks": "SS_Merged_Decks_v0.17.3.csv",
@@ -230,7 +230,8 @@
     "99_zzzz_s19j_mends.js",
     "99_zzzz_s19k_notes.js",
     "99_zzzz_s19l_left.js",
-    "99_zzzz_s19m_wide.js"
+    "99_zzzz_s19m_wide.js",
+    "99_zzzz_s19n_phone.js"
    ],
    "page_css": [
     "10_table.css",
@@ -283,7 +284,8 @@
     "99_zzzz_s19j_mends.css",
     "99_zzzz_s19k_notes.css",
     "99_zzzz_s19l_left.css",
-    "99_zzzz_s19m_wide.css"
+    "99_zzzz_s19m_wide.css",
+    "99_zzzz_s19n_phone.css"
    ]
   },
   "trial": {
