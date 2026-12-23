@@ -1,0 +1,39 @@
+/* Sprint 19 S3v (page/99_zzzz_s19l_left.js): what is left from the project lead's two plays of the sideways table. Composition only:
+   colours are the style guide's tokens (amber #E0A85A, Background #0C1215, Ink #E8EDE8), as page/99_zzzz_s19k_notes.css uses them.
+   Every rule is under html.s19s, which only the sideways frame sets (the switch on, held sideways); with the switch off none applies.
+   Loaded after page/99_zzzz_s19k_notes.css. */
+
+/* 1. the Ready or Repair list under the action button (S3u's s19kLow) starts at its first answer; the Supply line follows the list */
+html.s19s #prompt.s19kList.s19kLow:not(.s19bOpen) > .pwrap > .pbody { display: flex !important; flex-direction: column !important; }
+html.s19s #prompt.s19kList.s19kLow:not(.s19bOpen) > .pwrap > .pbody > .rlist { order: 1; flex: 0 0 auto !important; }
+html.s19s #prompt.s19kList.s19kLow:not(.s19bOpen) > .pwrap > .pbody > .rsup { order: 2; flex: 0 0 auto !important; margin-top: 4px; }
+
+/* 2. the spacer the panel's words wrap round, the size of the pinned "?" press (kept in the list view too) */
+html.s19s #prompt > .pwrap > .pbody > #s19lQ, html.s19s #prompt.s19kList:not(.s19bOpen) > .pwrap > .pbody > #s19lQ { display: block !important; float: right; margin: 0 0 0 2px; padding: 0; pointer-events: none; }
+#s19lQ { display: none; }
+/* a long answer's button under the "?" keeps clear of it (as page/99_zzzz_s19c_hand.css keeps the other answers; the ids only outweigh
+   page/99_zzzz_s19g_play.css's full-width rule for long answers) */
+html.s19s #prompt .pfoot .btns > button.s19lNarrow:not(#s19l1):not(#s19l2):not(#s19l3):not(#s19l4):not(#s19l5):not(#s19l6) { flex: 0 1 calc(100% - 50px) !important;
+  max-width: calc(100% - 50px) !important; width: calc(100% - 50px) !important; white-space: normal !important; }
+
+/* 4. the greyed Undo (the page's own Undo look, by its id) and the session's words beside it, or under it where the row has no room */
+html.s19s #prompt #pUndo.s19lLocked { opacity: .45; cursor: not-allowed; filter: grayscale(1); }
+html.s19s #prompt .pfoot > .btns > #s19lWhy, html.s19s #s19lUndoRow > #s19lWhy { flex: 1 1 96px; min-width: 0; align-self: center; font: 500 16px/1.25 Rajdhani, var(--font-ui, sans-serif);
+  color: var(--ink, #E8EDE8); white-space: normal; overflow-wrap: anywhere; padding: 2px 4px; order: 5; }
+/* in the panel opened by More: the greyed Undo and the words in a row of their own at the top of the words, under SHUT */
+#s19lUndoRow { display: none; }
+html.s19s #prompt.s19bOpen #s19lUndoRow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 8px; clear: both; }
+html.s19s #s19lUndoRow > #pUndo { min-height: 44px; min-width: 44px; padding: 0 8px; flex: 0 0 auto; }
+html.s19s #prompt .pfoot > .btns:has(#s19lWhy) { flex-wrap: wrap !important; }
+#s19lWhy { display: none; }
+html.s19s #s19lWhy { display: block; }
+
+/* 5 and 6. what a drag on the table carries, and where it may be let go */
+#s19lGhost, #s19lTargets { display: none; }
+html.s19s #s19lGhost { position: fixed; z-index: 35; pointer-events: none; box-sizing: border-box; border: 2px solid #E0A85A; border-radius: 4px; background: rgba(224, 168, 90, .18); }
+html.s19s #s19lGhost.mk { border-radius: 3px; background: rgba(120, 170, 220, .55); border-color: #E8EDE8; }
+html.s19s #s19lTargets { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 3; pointer-events: none; }
+html.s19s #s19lTargets .t { position: fixed; box-sizing: border-box; border: 2px dashed #E0A85A; border-radius: 6px; }
+html.s19s #s19lTargets.over .t { border-style: solid; box-shadow: 0 0 12px rgba(224, 168, 90, .8); }
+html.s19s #s19bField .rt .z.s19lHov { outline: 3px solid #E0A85A; outline-offset: -3px; background: rgba(224, 168, 90, .18); }
+@media (prefers-reduced-motion: reduce) { html.s19s #s19lTargets.over .t { box-shadow: none; } }

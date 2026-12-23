@@ -1,0 +1,46 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2,
+  4,
+  0
+ ],
+ "met": {
+  "enemy_attack": {
+   "dst": "u2",
+   "src": "u8",
+   "sup": [
+    "u6"
+   ]
+  },
+  "kind": "enemy_attack_no_reaction_question",
+  "next_question_kind": "action",
+  "this_question": "q7 R1 Operations action step 7 Then take turns (1 options)"
+ },
+ "name": "P-10",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "the answer before a step the engine passes over for the person: a round's Command with no deploy question, or an enemy attack with no react question"
+}
