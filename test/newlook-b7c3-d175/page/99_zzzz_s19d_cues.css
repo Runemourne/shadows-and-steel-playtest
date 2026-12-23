@@ -1,0 +1,20 @@
+/* Sprint 19 S3r (page/99_zzzz_s19d_cues.js): the field's cues on the sideways table. Composition only: the colours are the style guide's
+   tokens (Primary text #E8EDE8, Friendly #8AB9D1, Background #0C1215; docs/style-guide/Digital_Studio_Style_Guide_v0.2.md, section 4).
+   Every rule that shows anything is under html.s19s, which only the sideways frame sets; with the switch off none applies. */
+#s19dCues { display: none; }
+#s19dCuesSay { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+html.s19s #s19dCues { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; }
+html.s19s #s19dCues .s19dC { position: fixed; box-sizing: border-box; pointer-events: none; }
+/* can act now: four corner brackets, 2 px, in the 2 px just outside the token (the rows stand 3 px apart, the tokens 4 or more), so never
+   over its own or a neighbour's name or numbers */
+html.s19s #s19dCues .act i { position: absolute; width: 10px; height: 10px; box-sizing: border-box; border: 0 solid #E8EDE8; }
+html.s19s #s19dCues .act .tl { left: -2px; top: -2px; border-left-width: 2px; border-top-width: 2px; }
+html.s19s #s19dCues .act .tr { right: -2px; top: -2px; border-right-width: 2px; border-top-width: 2px; }
+html.s19s #s19dCues .act .bl { left: -2px; bottom: -2px; border-left-width: 2px; border-bottom-width: 2px; }
+html.s19s #s19dCues .act .br { right: -2px; bottom: -2px; border-right-width: 2px; border-bottom-width: 2px; }
+/* can only support: a dashed edge in the same 2 px just outside the token, and the word in the picture's top corner */
+html.s19s #s19dCues .sup { outline: 2px dashed #8AB9D1; outline-offset: 0; }
+html.s19s #s19dCues .sup b { position: absolute; right: 2px; padding: 1px 3px; background: #8AB9D1; color: #0C1215; font: 700 10px/1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .4px; border-radius: 2px; }
+/* ready, no action now: the picture only, dimmed slightly */
+html.s19s #s19dCues svg.idle { overflow: visible; }
+html.s19s #s19dCues svg.idle path { fill: #0C1215; fill-opacity: .4; }
