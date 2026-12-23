@@ -1,0 +1,67 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2,
+  4,
+  0,
+  0,
+  0,
+  1,
+  4,
+  4,
+  2,
+  0,
+  7,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  7,
+  2,
+  2,
+  0,
+  9,
+  0,
+  2
+ ],
+ "met": {
+  "next_question": "q36 R3 Operations action step 7 Then take turns (8 options)",
+  "targets_gone": [
+   "u9"
+  ],
+  "this_question": "q33 R3 Operations action step 7 Then take turns (6 options)"
+ },
+ "name": "P-13",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "an attack option open on a target; at the person's next Operations question that target is in no attack option"
+}

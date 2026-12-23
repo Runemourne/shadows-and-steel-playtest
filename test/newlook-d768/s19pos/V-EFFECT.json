@@ -1,0 +1,62 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2,
+  4,
+  0,
+  0,
+  0,
+  1,
+  4,
+  4,
+  2,
+  0,
+  7,
+  0
+ ],
+ "met": {
+  "effects": [
+   "Play MOVEMENT TO CONTACT (1 Supply): Advance your Force Marker 1 Zone."
+  ],
+  "kind": "action",
+  "meta": [
+   {
+    "card": "EFF-109",
+    "t": "effect"
+   }
+  ],
+  "options": [
+   "Use ROUGH RIDER: reveal 1 enemy Hidden card and gain 2 ISR",
+   "Play MOVEMENT TO CONTACT (1 Supply): Advance your Force Marker 1 Zone.",
+   "Pass"
+  ],
+  "phase": "Operations",
+  "round": 2
+ },
+ "name": "V-EFFECT",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "the first action question at which an Effect card can be played"
+}

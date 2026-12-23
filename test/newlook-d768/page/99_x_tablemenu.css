@@ -1,0 +1,35 @@
+/* Sprint 16, package 7b, the table's menu (page/99_x_tablemenu.js). Composition only; colours and type from tokens.css and the kit
+   (page/88_kit.css), the entries' look from page/92_shelves.css. Body text 18 px; every target 44 px or more. */
+
+/* ---- one column: RESUME lit at the top, the three tabs, then the chosen tab's entries as rows the full width ---- */
+#menu.s92m.s99tm:not([hidden]) { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: min(440px, calc(100vw - 16px)); }
+#menu.s99tm > p.mh { display: none; }
+#menu.s92m.s99tm > #s92Resume { order: -2; flex: none; justify-content: flex-start; }
+#menu.s99tm > .s99tm-tabs { order: -1; flex: none; margin: 2px 0 4px; }
+#menu.s92m.s99tm > #s7Orders { order: 0; }
+#menu.s92m.s99tm > button.k88-entry { flex: none; min-height: 52px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+/* only the chosen tab's entries */
+#menu.s99tm[data-s99tab="game"] > button[data-s99tab]:not([data-s99tab="game"]),
+#menu.s99tm[data-s99tab="help"] > button[data-s99tab]:not([data-s99tab="help"]),
+#menu.s99tm[data-s99tab="table"] > button[data-s99tab]:not([data-s99tab="table"]) { display: none !important; }
+
+/* the game's balance provision (page/60_provision.js, a note under "This game" today) stays on THIS GAME, above its rows */
+#menu.s99tm:not([data-s99tab="game"]) > #s60Menu { display: none; }
+#menu.s99tm > #s60Menu { order: 0; flex: none; }
+
+/* ---- the tabs: the kit's strip, the three sharing its width, no arrows ---- */
+#menu.s99tm .s99tm-tabs .k88-tabarr { display: none; }
+#menu.s99tm .s99tm-tabs .k88-tabbar { display: flex; width: 100%; }
+#menu.s99tm .s99tm-tabs .k88-strip, #menu.s99tm .s99tm-tabs .k88-tabs { flex: 1 1 auto; min-width: 0; }
+#menu.s99tm .s99tm-tabs .k88-tabs { display: flex; justify-content: stretch; }
+#menu.s99tm .s99tm-tabs button.k88-tab { flex: 1 1 0; min-width: 0; min-height: 48px; justify-content: center; padding: 0 6px; white-space: nowrap;
+  font-size: calc(17px * var(--ts, 1)); letter-spacing: .08em; }
+
+/* ---- a replay: the page's way out stays lit above the tabs, whatever tab is chosen ---- */
+body.replaying #menu.s92m.s99tm > #bQuit { display: flex !important; order: -3; }
+
+/* ---- a phone with the token table (page/93_frame.css lays the menu above the bottom band): the whole screen, as on any phone ---- */
+@media (max-width: 760px), (max-height: 560px) {
+  #menu.s92m.s99tm:not([hidden]) { width: auto; }
+  html.fb #tools #menu.s92m.s99tm:not([hidden]) { top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; height: auto !important; max-height: none !important; }
+}
