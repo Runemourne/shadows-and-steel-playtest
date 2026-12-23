@@ -1,0 +1,148 @@
+/* Sprint 13, the menus, package B (ui-frontend, number 89; marks section 8): a mission's briefing in three tabs, the difficulty as three
+   emblems, and the loading screen (page/89_brief.js, page/89_loading.js). Composition only; colours and type from tokens.css and the kit
+   (page/88_kit.css). Body text 18 px, secondary 16 px; every target 44 px or more; a cyan focus ring outside every control; the chosen
+   emblem told by a tick and a word as well as by colour; reduced motion honoured (the loading bar steps without sliding).
+   Three layouts: a short screen (430 x 405: BRIEF holds the sentence, the tasks, the emblems and START, the rest one press away on ORDER),
+   a tall narrow one (the sketch and the forces join BRIEF), a wide and tall one (1649 x 1355: the sketch beside the words, as the mock). */
+
+#s7ops .s89 { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto; padding: 8px 16px 10px; box-sizing: border-box; display: flex; flex-direction: column; }
+#s7ops .s89 * { box-sizing: border-box; }
+
+/* ---- the head: the Back plate and the mission's title ---- */
+#s7ops .s89h { flex: none; display: flex; align-items: center; gap: 12px; min-width: 0; }
+#s7ops .s89 button.s89back { position: relative; isolation: isolate; flex: none; display: inline-flex; align-items: center; gap: 8px; margin: 0; min-height: 44px; min-width: 48px; padding: 0 14px;
+  clip-path: none; border: 0; background: none; color: var(--ss-color-text-primary, #E8EDE8); font: 600 calc(18px * var(--tsz, 1))/1 var(--ss-type-control-family); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+#s7ops .s89 button.s89back::before { content: ""; position: absolute; inset: 0; z-index: -1; --ss-cut: 8px; clip-path: var(--ss-clip); background: var(--ss-color-control-boundary, #75858D); }
+#s7ops .s89 button.s89back::after { content: ""; position: absolute; inset: 1px; z-index: -1; --ss-cut: 8px; clip-path: var(--ss-clip); background: rgba(17, 29, 31, .94); }
+#s7ops .s89 .s89bw { display: none; }
+#s7ops .s89ht { min-width: 0; flex: 1 1 auto; }
+#s7ops .s89k { display: none; margin: 0 0 2px; font: 600 calc(16px * var(--tsz, 1))/1.2 var(--ss-type-telemetry-family); letter-spacing: .22em; text-transform: uppercase; color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops .s89 .s89t { margin: 0; font-family: var(--ss-type-display-family, var(--ss-type-section-family)); font-size: calc(26px * var(--tsz, 1)); line-height: 1.1; letter-spacing: .04em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- the tab strip (the kit's), spread across the screen; no arrows: the three tabs always fit ---- */
+#s7ops .s89tabs { flex: none; margin: 6px 0 6px; }
+#s7ops .s89tabs .k88-tabarr { display: none; }
+#s7ops .s89tabs .k88-strip, #s7ops .s89tabs .k88-tabs { flex: 1 1 auto; }
+#s7ops .s89tabs .k88-tabs { padding: 2px 12px; gap: 2px; }
+#s7ops .s89tabs button.k88-tab { flex: 1 1 0; justify-content: center; min-height: 44px; padding: 0 8px; font-size: calc(18px * var(--tsz, 1)); font-weight: 600; letter-spacing: .1em; white-space: nowrap; overflow-wrap: normal; }
+
+/* ---- the panels ---- */
+#s7ops .s89body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#s7ops .s89p { flex: 1 1 auto; min-height: 0; }
+#s7ops .s89p[hidden] { display: none !important; }
+#s7ops .s89order .s7in, #s7ops .s89doc .s7in { padding: 4px 4px 16px; }
+#s7ops .s89order .s89oh { margin: 0 0 4px; font: 700 calc(20px * var(--tsz, 1))/1.2 var(--ss-type-control-family); letter-spacing: .04em; }
+#s7ops .s89brief { display: flex; flex-direction: column; }
+#s7ops .s89bs { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+#s7ops .s89lab { margin: 0 0 2px; font: 600 calc(16px * var(--tsz, 1))/1.2 var(--ss-type-telemetry-family); letter-spacing: .2em; text-transform: uppercase; color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops .s89int { margin: 0 0 6px; font-weight: 600; font-size: calc(18px * var(--tsz, 1)); line-height: 1.25; }
+#s7ops .s89kt { display: none; }
+#s7ops .s89tasks { list-style: none; counter-reset: s89; margin: 0 0 6px; padding: 0; }
+#s7ops .s89tasks li { counter-increment: s89; position: relative; padding-left: 30px; font-size: calc(18px * var(--tsz, 1)); line-height: 1.3; }
+#s7ops .s89tasks li::before { content: counter(s89); position: absolute; left: 4px; top: 0; font-family: var(--ss-type-counter-family, var(--ss-type-telemetry-family)); font-weight: 600; color: var(--ss-color-action, #D8B66A); }
+#s7ops .s89pic, #s7ops .s89more { display: none; }
+#s7ops .s89more p { margin: 0 0 6px; font-size: calc(16px * var(--tsz, 1)); line-height: 1.35; }
+#s7ops .s89more .s7f { font-size: calc(16px * var(--tsz, 1)); }
+
+/* ---- the difficulty emblems and START ---- */
+#s7ops .s89go { flex: none; padding-top: 4px; }
+#s7ops .s89lvs { display: flex; align-items: stretch; gap: 6px; }
+#s7ops .s89lvl { display: none; }
+#s7ops .s89 button.s89lv { position: relative; flex: 1 1 0; min-width: 0; min-height: 48px; margin: 0; padding: 2px 8px; display: flex; align-items: center; gap: 6px; text-align: left;
+  clip-path: none; border: 2px solid var(--ss-color-control-boundary, #75858D); background: linear-gradient(180deg, rgba(17, 29, 31, .94), rgba(12, 20, 22, .9));   /* 2 px, as the chosen one: a press changes no emblem's width */
+  color: var(--ss-color-text-primary, #E8EDE8); font: 600 calc(18px * var(--tsz, 1))/1.1 var(--ss-type-control-family); letter-spacing: .04em; text-transform: none; white-space: nowrap; overflow-wrap: normal; }
+#s7ops .s89lv .s89em { flex: none; width: 30px; height: 30px; color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops .s89lv .s89em svg { display: block; width: 100%; height: 100%; }
+#s7ops .s89lv .s89ln { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#s7ops .s89lv .s89on { display: none; font: 600 calc(14px * var(--tsz, 1))/1 var(--ss-type-telemetry-family); letter-spacing: .08em; color: var(--ss-color-action, #D8B66A); }
+#s7ops .s89 button.s89lv[aria-pressed="true"] { border: 2px solid var(--ss-color-action, #D8B66A); background: linear-gradient(180deg, rgba(216, 182, 106, .22), rgba(216, 182, 106, .08)); box-shadow: 0 0 14px rgba(216, 182, 106, .35); }
+#s7ops .s89lv[aria-pressed="true"] .s89em { color: var(--ss-color-action, #D8B66A); }
+#s7ops .s89lv[aria-pressed="true"] .s89on { display: block; }
+#s7ops .s89lv .s89on::before { content: attr(data-w); }
+#s7ops .s89lv[aria-pressed="true"]::before, #s7ops .s89lv[aria-pressed="true"]::after { content: ""; position: absolute; width: 14px; height: 14px; border: 0 solid var(--ss-color-action, #D8B66A); pointer-events: none; }
+#s7ops .s89lv[aria-pressed="true"]::before { left: 2px; top: 2px; border-width: 3px 0 0 3px; }   /* the brackets inside the plate: nothing reaches past the screen's edge */
+#s7ops .s89lv[aria-pressed="true"]::after { right: 2px; bottom: 2px; border-width: 0 3px 3px 0; }
+#s7ops .s89 button.s89lv:focus-visible, #s7ops .s89 button.s89back:focus-visible, #s7ops .s89 button.s89start:focus-visible { outline: 3px solid var(--ss-color-focus, #4FD1E8) !important; outline-offset: 3px !important; }
+#s7ops .s89note { margin: 0 0 4px; font-size: calc(16px * var(--tsz, 1)); line-height: 1.25; font-weight: 600; color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops .s89 button.s89start { display: block; width: 100%; min-height: 48px; margin: 6px 0 0; letter-spacing: .12em; }
+
+/* ---- a short screen (430 x 405): every line close, so the sentence, the tasks, a level's note of two lines and START fit with no scroll ---- */
+@media (max-height: 520px) {
+  #s7ops .s89 { padding: 6px 16px 4px; }
+  #s7ops .s89tabs { margin: 4px 0; }
+  #s7ops .s89tabs .k88-tabs { padding-top: 0; padding-bottom: 0; }
+  #s7ops .s89lab { margin: 0; line-height: 1.15; }
+  #s7ops .s89int { line-height: 1.2; margin-bottom: 4px; }
+  #s7ops .s89tasks { margin-bottom: 2px; }
+  #s7ops .s89tasks li { line-height: 1.2; }
+  #s7ops .s89go { padding-top: 0; }
+  #s7ops .s89 button.s89lv { min-height: 46px; }
+  #s7ops .s89note { margin-bottom: 3px; line-height: 1.2; }
+  #s7ops .s89 button.s89start { min-height: 46px; margin-top: 4px; }
+}
+
+/* ---- a tall screen: the sketch, the tasks' heading and the forces join BRIEF ---- */
+@media (min-height: 640px) {
+  #s7ops .s89 { padding-top: 14px; }
+  #s7ops .s89pic { display: block; margin-bottom: 8px; }
+  #s7ops .s89pic .s7pic { margin: 0; height: 170px; }
+  #s7ops .s89kt, #s7ops .s89more { display: block; }
+  #s7ops .s89kt { margin-top: 4px; }
+  #s7ops .s89int { font-size: calc(20px * var(--tsz, 1)); }
+  #s7ops .s89 button.s89lv { min-height: 56px; }
+}
+@media (min-width: 600px) { #s7ops .s89 .s89bw { display: inline; } #s7ops .s89k { display: block; } #s7ops .s89 .s89t { font-size: calc(32px * var(--tsz, 1)); } }
+
+/* ---- a wide and tall screen (1649 x 1355): the sketch beside the words, the emblems large, START under them ---- */
+@media (min-width: 900px) and (min-height: 640px) {
+  #s7ops .s89 { padding: 28px 40px 24px; }
+  #s7ops .s89h { align-items: flex-end; gap: 24px; }
+  #s7ops .s89 .s89t { font-size: calc(48px * var(--tsz, 1)); }
+  #s7ops .s89tabs { margin: 18px 0 18px; }
+  #s7ops .s89tabs .k88-strip, #s7ops .s89tabs .k88-tabs { flex: 0 1 auto; }
+  #s7ops .s89tabs button.k88-tab { flex: none; padding: 0 22px; font-size: calc(20px * var(--tsz, 1)); }
+  #s7ops .s89brief { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: 40px; }
+  #s7ops .s89bs { display: contents; }
+  #s7ops .s89pic { grid-column: 1; grid-row: 1 / 3; margin: 0; min-height: 0; }
+  #s7ops .s89pic .s7pic { height: auto; aspect-ratio: 11 / 8; max-height: 100%; min-height: 280px; }   /* the ground's art fills a box of this shape (page/40_brief.js) */
+  #s7ops .s89txt { grid-column: 2; grid-row: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #s7ops .s89go { grid-column: 2; grid-row: 2; position: relative; z-index: 1; padding-top: 16px; }
+  #s7ops .s89lab { font-size: calc(18px * var(--tsz, 1)); }
+  #s7ops .s89int { font-size: calc(24px * var(--tsz, 1)); margin-bottom: 14px; }
+  #s7ops .s89tasks li { margin-bottom: 6px; }
+  #s7ops .s89more { margin-top: 16px; }
+  #s7ops .s89lvl { display: block; margin: 0 0 8px; font: 600 calc(16px * var(--tsz, 1))/1.2 var(--ss-type-telemetry-family); letter-spacing: .2em; text-transform: uppercase; color: var(--ss-color-text-secondary, #B5C1C2); }
+  #s7ops .s89lvs { flex-wrap: wrap; gap: 10px; }
+  #s7ops .s89lvs .s89lvl { flex: 1 0 100%; }
+  #s7ops .s89 button.s89lv { flex-direction: column; justify-content: center; gap: 8px; min-height: 150px; padding: 12px 6px; text-align: center; font-size: calc(20px * var(--tsz, 1)); letter-spacing: .12em; text-transform: uppercase; }
+  #s7ops .s89lv .s89em { width: 64px; height: 64px; }
+  #s7ops .s89lv .s89ln { align-items: center; }
+  #s7ops .s89 button.s89start { min-height: 60px; margin-top: 12px; }
+  #s7ops .s89order .s7in, #s7ops .s89doc .s7in { max-width: 900px; margin: 0; }
+}
+
+/* ================= the loading screen (page/89_loading.js) ================= */
+#s89load { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden;
+  color: var(--ss-color-text-primary, #E8EDE8); font-family: var(--ss-type-body-family); font-size: calc(18px * var(--tsz, 1)); line-height: 1.35; }
+#s89load[hidden] { display: none; }
+#s89load:focus { outline: none; }
+#s89load .s89lin { width: 100%; max-width: 760px; text-align: center; }
+#s89load .s89lem { display: block; width: 56px; height: 56px; margin: 0 auto 8px; color: var(--ss-color-action, #D8B66A); }
+#s89load .s89lem svg { display: block; width: 100%; height: 100%; }
+#s89load .s89lk { margin: 0 0 4px; font: 600 calc(16px * var(--tsz, 1))/1.25 var(--ss-type-telemetry-family); letter-spacing: .1em; text-transform: uppercase; color: var(--ss-color-text-secondary, #B5C1C2); overflow-wrap: anywhere; }
+#s89load .s89lt { margin: 0 0 6px; font: 700 calc(30px * var(--tsz, 1))/1.1 var(--ss-type-display-family, var(--ss-type-section-family)); letter-spacing: .05em; text-transform: uppercase; overflow-wrap: anywhere; }
+#s89load .s89ltask { margin: 0 0 14px; font-weight: 600; }
+#s89load .s89ltask b { margin-right: 6px; font-family: var(--ss-type-telemetry-family); letter-spacing: .16em; color: var(--ss-color-action, #D8B66A); }
+#s89load .s89ls { margin: 0 0 6px; text-align: left; }
+#s89load .s89lbar { margin: 0 0 16px; text-align: left; }
+#s89load .s89ll { margin: 0; color: var(--ss-color-text-secondary, #B5C1C2); }
+#s89load .k88-bar > i { transition: width 240ms ease-out; }
+html.rm #s89load .k88-bar > i { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #s89load .k88-bar > i { transition: none !important; } }
+@media (min-width: 900px) and (min-height: 640px) {
+  #s89load .s89lem { width: 88px; height: 88px; margin-bottom: 16px; }
+  #s89load .s89lt { font-size: calc(48px * var(--tsz, 1)); margin-bottom: 12px; }
+  #s89load .s89ltask { font-size: calc(22px * var(--tsz, 1)); margin-bottom: 28px; }
+  #s89load .s89ll { font-size: calc(20px * var(--tsz, 1)); }
+}

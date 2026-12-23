@@ -1,0 +1,37 @@
+{
+ "answers": [],
+ "met": {
+  "deploys": [
+   "CAP-102",
+   "CAP-103",
+   "CAP-108",
+   "CAP-115"
+  ],
+  "effects": [],
+  "kind": "deploy"
+ },
+ "name": "P-07",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "Operations with two or more effect options, or Command with two or more dep options for different cards"
+}

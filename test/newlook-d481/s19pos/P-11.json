@@ -1,0 +1,39 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2
+ ],
+ "met": {
+  "hand": [
+   "ROUGH RIDER"
+  ],
+  "kind": "arrange",
+  "phase": "Command"
+ },
+ "name": "P-11",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "you.hand has 1 card at an Operations or Command question"
+}

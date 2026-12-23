@@ -1,0 +1,50 @@
+/* Sprint 19 S3n (patches_99_zzzz_s19g_play.py, page/99_zzzz_s19g_play.js): mends from the three-round play of the sideways table.
+   Composition only: colours from the style guide's tokens (var(--amber), var(--ink), var(--line)) with their values as fallbacks.
+   Every rule is under html.s19s, which only the sideways frame sets (the switch on, held sideways); with the switch off none applies. */
+#s19gCost, #s19gCue { display: none; }
+
+/* ---- fault 7: the panel's other answers whole, one or two lines (s19gPanel sets 13 px down to 11 px), each press 44 px tall or more ---- */
+html.s19s #prompt .pfoot .btns > button.s19gAns { white-space: normal !important; overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important;
+  line-height: 1.1 !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding-top: 2px !important; padding-bottom: 2px !important;
+  padding-left: 3px !important; padding-right: 3px !important; letter-spacing: 0 !important; text-overflow: clip !important; overflow: hidden !important; box-sizing: border-box; }
+html.s19s #prompt.s19cExtra .pfoot .btns > button.s19gAns.s19gWide:not(#s19g1):not(#s19g2):not(#s19g3) { flex: 1 1 100% !important; max-width: 100% !important; width: 100% !important; }
+/* a label that does not fit at 11 px: its letters closer and the press's side padding 1 px, before it takes a row of its own */
+html.s19s #prompt .pfoot .btns > button.s19gAns.s19gTight:not(#s19g1) { letter-spacing: -.6px !important; padding-left: 1px !important; padding-right: 1px !important; }
+/* with "?" in the row too: the answer takes a row of its own ("?" goes to the next) */
+html.s19s #prompt.s19cExtra:has(#pHint) .pfoot .btns > button.s19gAns.s19gWide:not(#s19g1):not(#s19g2):not(#s19g3) { flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; }
+/* fault 13: Undo a small labelled press, "↶ UNDO", beside the answers */
+html.s19s #prompt .pfoot .btns > #pUndo.s19gAns { flex: 0 0 auto !important; width: auto !important; min-width: 44px !important; max-width: none !important; padding-left: 8px !important; padding-right: 8px !important; white-space: nowrap !important; }
+html.s19s #prompt .pfoot .btns > #pUndo .tx { display: inline !important; }
+html.s19s #prompt .pfoot .btns > #pUndo .ic { font-size: 15px; }
+
+/* ---- fault 2: the cost on each card you may ready or repair, in the picture's top right corner ---- */
+html.s19s #s19gCost { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; }
+html.s19s #s19gCost .s19gC { position: fixed; padding: 1px 4px; background: var(--amber, #E0A85A); color: #14110A; font: 700 11px/1.1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .3px; border-radius: 2px; white-space: nowrap; box-shadow: 0 0 0 1px #0C1215; }
+
+/* ---- fault 3: the CONTACT tag inside the route band, at its right end (the Zones share what is left), never over a token ---- */
+html.s19s #s19bField .rt .ct { position: static !important; transform: none !important; flex: 0 0 auto; align-self: center; margin: 0 3px; max-width: 70px; white-space: normal; text-align: center; line-height: 1.05 !important; font-size: 12px !important; padding: 1px 3px; }
+
+/* ---- fault 9: a Base tile's status word whole (page/99_zzzz_s19g_play.js narrows its letters when needed) ---- */
+html.s19s .s19bBase em { white-space: nowrap; overflow: visible; letter-spacing: 0 !important; transform-origin: left center; padding: 0 2px !important; }
+
+/* ---- fault 12: an empty band's label whole, across the band ---- */
+html.s19s #s19bField .row em.s19gThin { writing-mode: horizontal-tb; transform: translateY(-50%); letter-spacing: 1px; font-size: 11px; line-height: 1; }
+
+/* ---- fault 8: the raised hand scrolls sideways by a swipe; a cue at the cut edge says there is more ---- */
+html.s19s.s19cUp #s19gCue { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+html.s19s.s19cUp #s19gCue b { display: none; position: absolute; top: 0; bottom: 0; width: 64px; align-items: center; font: 700 13px/1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .5px; color: var(--amber, #E0A85A); }
+html.s19s.s19cUp #s19gCue b.r { right: 0; justify-content: flex-end; padding-right: 6px; background: linear-gradient(90deg, rgba(12, 18, 21, 0), rgba(12, 18, 21, .95) 60%); }
+html.s19s.s19cUp #s19gCue b.l { left: 0; justify-content: flex-start; padding-left: 6px; background: linear-gradient(270deg, rgba(12, 18, 21, 0), rgba(12, 18, 21, .95) 60%); }
+html.s19s.s19cUp #s19gCue.r b.r, html.s19s.s19cUp #s19gCue.l b.l { display: flex; }
+
+/* ---- fault 6: a long question ends at a whole word with "… MORE ▾"; a press shows it whole over the top of the field ---- */
+#s19gQ { display: none; }
+html.s19s #s19gQ:not([hidden]) { display: block; position: fixed; z-index: 8; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: var(--bg, #0C1215); text-align: left; white-space: nowrap; overflow: hidden; cursor: pointer; text-transform: none; min-width: 0; max-width: none; height: auto; clip-path: none; box-shadow: none; }
+html.s19s #s19gQ::before, html.s19s #s19gQ::after { content: none !important; }
+html.s19s #s19gQ b { color: var(--amber, #E0A85A); font-weight: 700; font-size: .8em; letter-spacing: .5px; white-space: nowrap; }
+html.s19s #s19gQ.open { white-space: normal; overflow: visible; padding-bottom: 6px; border-bottom: 1px solid var(--line, rgba(181, 193, 194, .5)); }
+html.s19s #s19gQ:focus-visible { outline: 2px solid #FFD27A; outline-offset: -2px; }
+html.s19s.s19gQ #s19aStrip { visibility: hidden; }
+
+/* ---- fault 11: More hidden when it has nothing to open ---- */
+html.s19s #prompt .pmore.s19gNone { display: none !important; }

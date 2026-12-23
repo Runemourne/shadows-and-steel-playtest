@@ -1,0 +1,47 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2,
+  4,
+  0,
+  0,
+  0
+ ],
+ "met": {
+  "kind": "discard",
+  "options": [
+   "Discard ROUGH RIDER (Capability)",
+   "Keep the rest and draw"
+  ],
+  "phase": "Command",
+  "prompt": "Command, round 2: discard any cards you do not want before you draw back to 5.",
+  "round": 2,
+  "undo_locked": "A card was drawn"
+ },
+ "name": "V-LOCKED",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "the first question at which Undo is locked with the words 'A card was drawn'"
+}

@@ -1,0 +1,165 @@
+{
+ "answers": [
+  6,
+  4,
+  2,
+  2,
+  4,
+  0,
+  0,
+  0,
+  1,
+  4,
+  4,
+  2,
+  0,
+  7,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  7,
+  2,
+  2,
+  0,
+  9,
+  0,
+  2,
+  4,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  13,
+  8,
+  0
+ ],
+ "met": {
+  "all_same": false,
+  "bot": [
+   "BACKTRACK",
+   "DRUMFIRE",
+   "REDLEG",
+   "TRENCHER",
+   "WATCHTOWER",
+   "WRENCH"
+  ],
+  "hand": [
+   "REAVERS",
+   "AIR ASSAULT",
+   "FLYSWATTER",
+   "WARLORD",
+   "RED BALL"
+  ],
+  "kind": "action",
+  "options": [
+   "Attack TRENCHER with REDLEG (ATK 4, costs 2 ISR, should do 2 damage)",
+   "Attack TRENCHER with NIGHT TALON (ATK 6 with support from REDLEG, costs 2 ISR, should do 4 damage)",
+   "Attack TRENCHER with NIGHT TALON alone (ATK 4, costs 2 ISR, should do 2 damage)",
+   "Attack TRENCHER with NIGHT TALON (ATK 6 with support from REDLEG, costs 2 ISR, should do 4 damage)",
+   "Attack TRENCHER with NIGHT TALON alone (ATK 4, costs 2 ISR, should do 2 damage)",
+   "Use ROUGH RIDER: reveal 1 enemy Hidden card and gain 2 ISR",
+   "Use ROUGH RIDER: reveal 1 enemy Hidden card and gain 2 ISR",
+   "Pass"
+  ],
+  "phase": "Operations",
+  "question": 51,
+  "question_38": {
+   "bot": [
+    "BACKTRACK",
+    "REDLEG",
+    "WATCHTOWER"
+   ],
+   "hand": [],
+   "kind": "action",
+   "options": [
+    "Use ROUGH RIDER: reveal 1 enemy Hidden card and gain 2 ISR",
+    "Pass"
+   ],
+   "phase": "Operations",
+   "question": 38,
+   "round": 3,
+   "same_as_picture": {
+    "bot": false,
+    "hand": false,
+    "options": false,
+    "phase": true,
+    "round": false,
+    "you": false
+   },
+   "you": [
+    "CATAPHRACT",
+    "JUGGERNAUT",
+    "JUGGERNAUT",
+    "NIGHT TALON",
+    "NIGHT TALON",
+    "REDLEG",
+    "ROUGH RIDER",
+    "ROUGH RIDER"
+   ]
+  },
+  "round": 4,
+  "same_as_picture": {
+   "bot": false,
+   "hand": false,
+   "options": false,
+   "phase": true,
+   "round": true,
+   "you": false
+  },
+  "situations": [
+   "P-02",
+   "P-05"
+  ],
+  "you": [
+   "CATAPHRACT",
+   "JUGGERNAUT",
+   "NIGHT TALON",
+   "NIGHT TALON",
+   "REDLEG",
+   "ROUGH RIDER",
+   "ROUGH RIDER"
+  ]
+ },
+ "name": "P-01",
+ "seed": 997527,
+ "start": {
+  "bot": "BULWARK",
+  "build": "",
+  "concepts": "0",
+  "engine_rules": {
+   "bot_level": 2,
+   "bot_slip": 100
+  },
+  "first": "you",
+  "forced_discard": "0",
+  "instant_end": "0",
+  "level": "easy",
+  "seed": "997527",
+  "spectate": "",
+  "table_cap": "10",
+  "terrain": "MOUNTAIN PASS",
+  "withdraw": "3",
+  "withdraw_fix": "0",
+  "withdraw_refund": "2",
+  "you": "SPEARHEAD"
+ },
+ "test": "the first picture's game (seed 997527, SPEARHEAD v BULWARK, MOUNTAIN PASS, You first), answered by the top rating, at its first action question of round 4 Operations. The picture's own question 38 is not reached from the seed alone (see met.question_38)"
+}
