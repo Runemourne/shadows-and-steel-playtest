@@ -1,0 +1,44 @@
+/* Sprint 19 S3u (page/99_zzzz_s19k_notes.js): the project lead's second notes on the sideways table. Composition only: colours are the
+   style guide's tokens (amber #E0A85A, Background #0C1215) and the released game's own reticle colour (battle.js retT, #FF8A66).
+   Every rule is under html.s19s, which only the sideways frame sets (the switch on, held sideways); with the switch off none applies.
+   Loaded after page/99_zzzz_s19j_mends.css. */
+
+/* 1. the card moment over the field, the columns and the hand (the hand's preview is 40) */
+html.s19s #ssm { z-index: 45; }
+
+/* 2. the banner is the top layer; it takes no press (index.html: pointer-events none) */
+html.s19s #banner { z-index: 90; }
+
+/* 3. the Ready and Repair answers in the right column, not behind More; a long list scrolls inside the column */
+html.s19s #prompt.s19kList > .pwrap { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; display: flex !important; flex-direction: column !important; }
+html.s19s #prompt.s19kList:not(.s19bOpen) > .pwrap > .pbody { position: static !important; flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+  overflow-y: auto !important; overflow-x: hidden !important; clip-path: none !important; overscroll-behavior: contain; }
+html.s19s #prompt.s19kList:not(.s19bOpen) > .pwrap > .pbody > :not(.rsup):not(.rlist) { display: none !important; }
+/* where the panel has no room for the list (a phone held sideways), the list stands under the action button, over the hand (no card
+   can be played at these questions; the hand comes back with the next question), and scrolls there */
+html.s19s #prompt.s19kList.s19kLow:not(.s19bOpen) > .pwrap > .pbody { position: fixed !important; left: var(--s19c-rl) !important; width: var(--s19c-rw) !important; top: var(--s19k-lT) !important;
+  height: var(--s19k-lH) !important; max-height: var(--s19k-lH) !important; background: var(--bg, #0C1215); box-sizing: border-box; padding: 0 2px 2px; }
+html.s19s:has(#prompt.s19kList.s19kLow:not(.s19bOpen)) #s19cHand { visibility: hidden !important; }
+html.s19s #prompt.s19kList .rlist { display: flex !important; flex-direction: column !important; gap: 4px; }
+html.s19s #prompt.s19kList .rlist > button { min-height: 44px !important; height: auto !important; width: 100% !important; white-space: normal !important; text-align: left; }
+
+/* 4. the reticle over each target's picture (below the columns, above the field's rows) */
+#s19kRet { display: none; }
+html.s19s #s19kRet { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; }
+html.s19s #s19kRet .s19kR { position: fixed; pointer-events: none; overflow: hidden; }
+html.s19s #s19kRet svg { display: block; overflow: hidden; }
+html.s19s #s19kRet circle, html.s19s #s19kRet path, html.s19s #s19kRet rect { fill: none; stroke-linecap: butt; }
+html.s19s #s19kRet .k circle, html.s19s #s19kRet .k path, html.s19s #s19kRet .k rect { stroke: #0C1215; stroke-opacity: .8; }
+html.s19s #s19kRet .c circle, html.s19s #s19kRet .c path, html.s19s #s19kRet .c rect { stroke: #FF8A66; }
+html.s19s #s19kRet .c { filter: drop-shadow(0 0 3px #FF8A66) drop-shadow(0 0 6px rgba(255, 138, 102, .8)); }
+html.s19s:not(.rm) #s19kRet .c { animation: s19kGlow 1.4s ease-in-out infinite alternate; }
+@keyframes s19kGlow { from { opacity: .75; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.s19s #s19kRet .c { animation: none !important; } }
+
+/* 7c. a card's picture on the Mission Track fits its cell (at a laptop's size the page's own 68 px picture was wider than the cell) */
+html.s19s #mtrack .s19bTr .ms { position: relative; overflow: hidden; }
+html.s19s #mtrack .s19bTr .ms span { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+@media (min-width: 1200px) { html.s19s #mtrack .s19bTr .ms span { height: 44px !important; } }
+
+/* 5. no red wash over the enemy's rows: the enemy is marked by the red diamond and the red frame on each token */
+html.s19s #s19bField .row.foerear, html.s19s #s19bField .row.foefront { background: none !important; }

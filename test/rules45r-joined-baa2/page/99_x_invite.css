@@ -1,0 +1,32 @@
+/* Sprint 16, package 16 (the invite lane): the host's invite as steps (page/99_x_invite.js). Every rule is under .s86in.x99i, which that
+   file sets only on the host's invite; the form before it, JOIN A MATCH and the table are not touched. Composition only: the plates, the
+   buttons and the type are the kit's (page/88_kit.css) and page/86_two.css's; text scales with the page's own text size (--ts). */
+#s86 .s86in.x99i .x99ipart { margin: 12px 0 0; }
+/* a thin rule between the parts, so each step reads as its own */
+#s86 .s86in.x99i .x99ipart + .x99ipart { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ss-color-control-boundary, #75858D); }
+#s86 .s86in.x99i .x99ih { margin: 0 0 6px; font-family: var(--ss-type-control-family); font-weight: 700; font-size: calc(20px * var(--ts, 1)); line-height: 1.2;
+  letter-spacing: .02em; color: var(--ss-color-text-primary, #E8EDE8); overflow-wrap: normal; word-break: normal; }
+#s86 .s86in.x99i .x99ipart p { overflow-wrap: normal; word-break: normal; }
+#s86 .s86in.x99i .x99iline { margin: 0 0 10px; font-size: calc(18px * var(--ts, 1)); color: var(--ss-color-text-secondary, #B5C1C2); }
+/* step 1: the code with COPY LINK and SHARE beside it; the link under them stays the page's own (it may break anywhere: it is an address) */
+#s86 .s86in.x99i .x99ipart .s86inv { margin: 0; }
+#s86 .s86in.x99i .x99ipart p.s86link { overflow-wrap: anywhere; word-break: break-all; font-size: calc(16px * var(--ts, 1)); max-height: 3.9em; }   /* three whole lines of the address, none cut through */
+#s86 .s86in.x99i .s86invr .s86two { flex-direction: column; align-items: stretch; margin-top: 0; }
+/* step 2: the waiting line, the screen's status, set apart with the action colour's bar */
+#s86 .s86in.x99i .x99iwait { margin: 0; padding: 8px 12px; min-height: 0; font-size: calc(18px * var(--ts, 1)); border-left: 4px solid var(--ss-color-action, #D8B66A);
+  background: rgba(232, 237, 232, .06); }
+#s86 .s86in.x99i .x99iwait.bad { border-left-color: var(--ss-color-caution, #E8C77B); }
+/* the reply: its box's label */
+#s86 .s86in.x99i .x99ilabel { margin: 4px 0 4px; }
+#s86 .s86in.x99i #x99iReply .s86two { margin-bottom: 4px; }
+#s86 .s86in.x99i #s86rmsg:empty { display: none; }
+/* package 23 (B-4): the second way's steps, lettered A, B, C (the host's) and A, B (the joining player's reply screen) */
+#s86 .x99isteps { margin: 0 0 10px; padding: 0 0 0 1.9em; list-style: upper-alpha; font-size: calc(18px * var(--ts, 1)); line-height: 1.35;
+  color: var(--ss-color-text-primary, #E8EDE8); overflow-wrap: normal; word-break: normal; }
+#s86 .x99isteps > li { margin: 0 0 6px; padding-left: 2px; }
+#s86 .x99isteps > li::marker { font-family: var(--ss-type-control-family); font-weight: 700; color: var(--ss-color-action, #D8B66A); }
+/* last and smallest: about the connection */
+#s86 .s86in.x99i .x99iabout { margin-top: 22px; }
+#s86 .s86in.x99i .x99iabout .x99ih { font-size: calc(18px * var(--ts, 1)); color: var(--ss-color-text-secondary, #B5C1C2); }
+#s86 .s86in.x99i .x99iabout .s86line { font-size: calc(16px * var(--ts, 1)); }
+#s86 .s86in.x99i .x99iabout .x99igo { margin: 4px 0 8px; }

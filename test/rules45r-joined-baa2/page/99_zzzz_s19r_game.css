@@ -1,0 +1,70 @@
+/* Sprint 19, package E5 (number 99_zzzz_s19r): the 4.5R sheets over the new table. Everything here is under #s45, #s45Loud, #s45Entry or a class of
+   its own, none of which exists until a 4.5R page or game is on. Rules text is 14 px or more; every button is 44 px or more. */
+#s45{position:fixed;inset:0;z-index:95;font:400 14px/1.35 Barlow,system-ui,sans-serif;color:#eef3f3;touch-action:pan-y}#s45[hidden]{display:none}
+#s45 .sc{position:absolute;inset:0;background:rgba(4,8,10,.62)}
+#s45 .pn{position:absolute;top:calc(6px + env(safe-area-inset-top));bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));display:flex;flex-direction:column;background:#0d1518;border:1px solid #4f6b75;box-shadow:0 12px 50px #000}
+#s45 header{display:flex;align-items:center;gap:8px;padding:2px 2px 2px 14px;border-bottom:1px solid #30444c;background:#14222a}
+#s45 h2{flex:1;margin:0;font:700 17px/1.2 Rajdhani,Barlow,sans-serif;color:#fff;outline:none;letter-spacing:.01em}
+#s45 .x{order:2;min-width:44px;height:44px;padding:0 8px;border:0;background:none;color:#fff;font:700 18px Rajdhani,sans-serif}#s45 .x.back{order:0;margin-left:-14px;color:#e8c77b;font-size:15px}
+#s45 .bd{flex:1;min-height:0;overflow-y:auto;padding:8px 14px 12px;touch-action:pan-y;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
+#s45.more .bd{box-shadow:inset 0 -22px 16px -14px rgba(232,199,123,.5)}
+#s45 footer{display:flex;gap:8px;padding:6px 10px;border-top:1px solid #30444c;background:#14222a;flex-wrap:wrap;justify-content:flex-end}#s45 footer[hidden]{display:none}
+#s45 button{min-height:44px;border-radius:0;letter-spacing:.02em;text-transform:none;clip-path:none;cursor:pointer}#s45 button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+#s45 button.go,#s45 button.gh{position:static;margin:0;transform:none;box-shadow:none;min-width:0;font:700 15px/1.1 Rajdhani,Barlow,sans-serif;padding:5px 16px;border:1px solid #6d8892;background:#1b2c34;color:#f1f6f6}
+#s45 footer button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#s45.k-read footer{flex-wrap:nowrap;gap:6px}#s45.k-read footer button{flex:0 1 auto;padding:4px 10px;font-size:14px}
+#s45 button.go{background:#d8b66a;border-color:#f2d58d;color:#171106}#s45 button small{display:block;font:600 12px/1.2 Barlow,sans-serif;opacity:.9}#s45 button:disabled{opacity:.45;cursor:default}
+#s45 h3{margin:10px 0 5px;font:700 14px/1.2 Rajdhani,sans-serif;color:#e8c77b;letter-spacing:.05em;text-transform:uppercase}#s45 .bd>h3:first-child{margin-top:0}
+#s45 p{margin:0 0 7px}#s45 .nt,#s45 .hv{color:#b9c8cc;font-size:14px}#s45 .big{font:700 20px/1.25 Rajdhani,sans-serif;color:#fff}
+#s45 .rw{display:flex;margin:0 0 5px;border:1px solid #38505a;background:#16252c}#s45 .rw.hot{border-color:#e8c77b}
+#s45 .rw .an{flex:1;min-width:0;text-align:left;padding:6px 12px;border:0;background:none;color:#fff;font:400 15px/1.25 Barlow,sans-serif}#s45 .rw .an b{font-weight:600}#s45 .rw .an i{font:700 12px Rajdhani,sans-serif;background:#e8c77b;color:#171106;padding:1px 5px}
+#s45 .rw small{font:400 13px/1.3 Barlow,sans-serif;color:#b9c8cc}#s45 .rw .rd{flex:none;width:58px;border:0;border-left:1px solid #38505a;background:none;color:#9fd4f0;font:700 13px Rajdhani,sans-serif;padding:0}
+@media (hover:hover){#s45 .rw .an:hover,#s45 .rw .rd:hover,#s45 .ch button:hover{background:#21373f}}
+#s45 .ls.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px}#s45 .ls.two .rw{margin:0}
+#s45 .ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}#s45 .ch button{padding:5px 12px;border:1px solid #4a626c;background:#16252c;color:#eef3f3;font:600 14px/1.15 Barlow,sans-serif;text-align:left}#s45 .ch button b{font-weight:600}#s45 .ch button.on{background:#d8b66a;border-color:#f2d58d;color:#171106;box-shadow:inset 0 0 0 1px #171106}
+#s45 .ch button.on b::before{content:"\2713 "}
+#s45 table{width:100%;border-collapse:collapse;margin:4px 0 8px}#s45 th{width:112px;text-align:left;vertical-align:top;color:#e8c77b;font:700 14px/1.35 Rajdhani,sans-serif;padding:5px 8px 5px 0}#s45 td{padding:5px 0;font-size:15px}#s45 tr{border-bottom:1px solid #26383f}
+#s45 .tx{font-size:15px;line-height:1.38;padding:6px 10px;background:#15232a;border-left:3px solid #6fc3f2}#s45 .tx.at{border-left-color:#e8c77b}#s45 .tx em{display:block;font:700 13px/1.25 Rajdhani,sans-serif;color:#9fd4f0;font-style:normal;letter-spacing:.03em}#s45 .tx.at em{color:#e8c77b}
+#s45 .kw{font-size:14px}#s45 .kw b{color:#e8c77b}#s45 .kw em{color:#b9c8cc;font-size:13px}#s45 .qc{border:1px solid #38505a;padding:6px 8px 1px;margin-bottom:7px}#s45 .qc>b{display:block;margin-bottom:4px;font-size:15px}
+#s45 .cd{display:flex;gap:14px;align-items:flex-start}#s45 .pc{flex:none;width:clamp(150px,27%,270px);position:sticky;top:0}#s45 .wd{flex:1;min-width:0}#s45 .kd{color:#dbe6e8;font-weight:600}
+#s45 .nu{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}#s45 .nu span{border:1px solid #38505a;padding:3px 8px;background:#111c21}#s45 .nu i{display:block;font:600 11px/1.2 Barlow,sans-serif;font-style:normal;color:#b9c8cc}#s45 .nu b{font:700 16px/1.15 Rajdhani,sans-serif}
+#s45 .py .bs{display:flex;align-items:center;gap:8px;border:1px solid #38505a;background:#16252c;padding:5px 6px 5px 12px;margin-bottom:5px}#s45 .py span{flex:1}#s45 .py small{display:block;color:#b9c8cc;font-size:13px}
+#s45 .py button{width:50px;border:1px solid #6d8892;background:#1b2c34;color:#fff;font:700 22px Rajdhani,sans-serif;padding:0}#s45 .py output{width:34px;text-align:center;font:700 24px Rajdhani,sans-serif}
+#s45 .f45{display:block;width:100%;height:auto}#s45Defs{position:absolute;width:0;height:0;overflow:hidden}
+#s45Loud{position:fixed;z-index:20;left:50%;top:54px;transform:translateX(-50%);width:min(560px,86vw);max-height:calc(100vh - 120px);overflow:hidden;padding:8px 12px 3px;background:rgba(24,12,10,.96);border:1px solid #f0694f;color:#fff;font:400 14px/1.35 Barlow,sans-serif;opacity:0;pointer-events:none;transition:opacity .18s}#s45Loud.on{opacity:1}
+#s45Loud:has(.s45toss){top:58%;width:max-content;max-width:86vw;background:rgba(9,18,22,.96);border-color:#d9b461}#s45Loud .s45toss{font-size:20px;padding-bottom:4px}
+#s45Loud p{margin:0 0 5px}#s45Loud i{font:700 13px Rajdhani,sans-serif;color:#ff9a82;font-style:normal}#s45Loud b{display:block;font:700 17px/1.2 Rajdhani,sans-serif}#s45Loud em{display:block;font:700 12px Rajdhani,sans-serif;color:#ffb8a8;font-style:normal}
+#s45Entry{position:fixed;z-index:12;right:92px;top:12px;min-height:44px;padding:8px 16px;background:#d8b66a;border:1px solid #f2d58d;color:#171106;font:700 15px Rajdhani,sans-serif}#s45Entry[hidden]{display:none}@media (orientation:portrait){#s45Entry{top:auto;bottom:10px;right:10px}}
+#s19qBases .qB .s45lift{font:700 10.5px/1.1 Rajdhani,sans-serif;color:#e8c77b;white-space:nowrap;letter-spacing:.02em}@media (min-width:900px) and (min-height:600px){#s19qBases .qB .s45lift{font-size:12px}}
+@media (min-width:900px) and (min-height:600px){#s45 .pn{top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:86vh;width:min(860px,80vw)}#s45{font-size:16px}#s45 .tx{font-size:17px}#s45 h2{font-size:21px}#s45 .nt,#s45 .hv,#s45 .kw{font-size:15px}#s45Loud{top:90px;font-size:16px}}
+/* the hand's cards in the 4.5R face, over the released picture (which keeps every press); the tab stands at the right, clear of the costs */
+#hand .s45face,#s19cHand .s45face{position:absolute;pointer-events:none;overflow:hidden;border-radius:6px;background:#14191c}.s45face svg{display:block;width:100%;height:100%}#hand .s45face.no{filter:brightness(.62)}
+html.s19s.s19cUp #hand .s45face~.rdy,html.s19s.s19cUp #hand .rdy{z-index:2}html.s45g.s19cUp #hand .strip .rdy{transform:translateX(calc(var(--s19c-cw) - 100% - 8px))}
+html.s45g.s19cUp #prompt .btns [data-s45="ask"]{opacity:0!important;pointer-events:none!important}
+/* a question's line on a phone is whole: a long one runs on to a second line, each on a dark ground so that it reads over a card; at the right it stops short of the Contest's plate, which is wider when it says what a Condition adds */
+html.s45g.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns button[data-i]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.1!important}
+html.s45g.s19s.s19q:not(#q1):not(#q2).s19qD #prompt .pfoot .btns button.s45long[data-i]{font-size:max(15px,calc(var(--q-u)*16px))!important;letter-spacing:.02em!important}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #s19qSay{white-space:normal;overflow:visible;text-overflow:clip;z-index:6;box-sizing:border-box;padding-right:32px}html.s45g.s19s.s19q:not(#q1):not(#q2):has(#s19bField .ct .s45from) #s19qSay{padding-right:120px}
+html.s45g #s19qSay span{background:rgba(8,14,17,.78);box-shadow:0 0 0 2px rgba(8,14,17,.78);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* the token of a card that is away: a dashed, empty place in the Frontline; not a card on the table, so it is never lit, dragged or chosen */
+#s45Away{display:none}html.s45g #s45Away{display:block;position:fixed;inset:0;z-index:2;pointer-events:none}
+#s45Away button{position:absolute;pointer-events:auto;margin:0;padding:0 3px;box-sizing:border-box;min-width:0;min-height:44px;border:2px dashed #6fc3f2;border-radius:0;background:rgba(9,18,22,.72);color:#eef3f3;font:700 11px/.9 Rajdhani,sans-serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden;clip-path:none;letter-spacing:.02em}
+#s45Away button.foe{border-color:#f0694f}#s45Away b{font-weight:700;text-transform:uppercase}#s45Away span{background:#eef3f3;color:#0b1012;padding:0 5px}#s45Away small{font:700 10px/.9 Rajdhani,sans-serif}#s45Away button:focus-visible{outline:3px solid #fff}
+@media (min-width:900px) and (min-height:600px){#s45Away button{font-size:15px;line-height:1.1;gap:3px}#s45Away small{font-size:13px}}
+#s45 .s45why{color:#ffd27a}
+/* what you paid and from which Base, above your Bases, for a few seconds; nothing under it is blocked */
+#s45Paid{position:fixed;z-index:8;display:none;width:128px;padding:4px 6px 4px 8px;box-sizing:border-box;background:rgba(9,16,19,.96);border:1px solid #6d8892;border-left:3px solid #ffd27a;color:#fff;font:600 14px/1.3 Barlow,system-ui,sans-serif;pointer-events:none}#s45Paid.on{display:block}#s45Paid p{margin:0}#s45Paid p+p{margin-top:4px;padding-top:4px;border-top:1px solid #38505a}
+@media (min-width:900px) and (min-height:600px){#s45Paid{font-size:18px;width:min(420px,30vw);padding:6px 12px}}
+/* the released list of the round's steps has none of the 4.5R steps; the log and the plate name each one as it comes */
+html.s45g :is(#stepT,#s19qLinks [data-q="stepT"]){display:none!important}
+/* these menu entries know only the released game: its replays, its review of the sentences, its Field Manual and its card library */
+html.s45g #menu :is(#bAAR,#bSaveRep,#bFM,#bLib){display:none!important}
+/* a taken space of the Mission Track: filled in its side's colour, the number whole (with x2 when two cards stand in one space) */
+html.s45g #mtrack .ms.s45t{background:var(--e)!important}html.s45g #mtrack .ms.s45t span{opacity:0}html.s45g #mtrack .ms.s45t i{inset:0!important;align-items:center!important;justify-content:center!important;color:#0b1012!important;font-size:max(12px,calc(var(--q-val)*.9))!important;letter-spacing:0!important;text-shadow:none!important}
+/* a Condition at work (package E9): a white space with the word NOW and a thick edge in its side's colour, so it is not told by colour alone */
+html.s45g #mtrack .ms.s45c{background:#f4f7f7!important;box-shadow:inset 0 0 0 1px var(--e)}html.s45g #mtrack .ms.s45c i{background:none!important;font-size:10px!important;font-weight:700!important;letter-spacing:-.3px!important}@media (min-width:900px) and (min-height:600px){html.s45g #mtrack .ms.s45c i{font-size:max(11px,calc(var(--q-val)*.7))!important;letter-spacing:0!important}}
+.s45now{display:inline-block;font:700 12px/1.3 Rajdhani,sans-serif;letter-spacing:.04em;background:#f4f7f7;color:#0b1012;padding:0 5px;margin-right:3px}
+html.s45g #s19sSlot .cd:has(.s45now){border:4px double #f4f7f7!important}
+html.s45g #s19bField .ct:has(.s45from){margin-top:-7px;line-height:1.05!important}html.s45g #s19bField .ct .s45from{display:block;font:700 max(10px,.85em)/1.15 Rajdhani,sans-serif;letter-spacing:.02em;text-align:center}
+@media (min-width:900px) and (min-height:600px){html.s45g #s19bField .ct:has(.s45from){margin-top:0}html.s45g #s19bField .ct .s45from{display:inline}html.s45g #s19bField .ct .s45from::before{content:"\00b7  "}}
+html.s45g .s45rule{margin:0 0 8px;font:400 15px/1.4 Barlow,sans-serif;color:#e4ecec}
