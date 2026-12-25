@@ -1,0 +1,104 @@
+/* Sprint 19, package MB1 (number 99_zzzz_s19t): the new menus' shared kit, the look. Every rule stands under .km, a class only the new menus'
+   own elements carry, so with the switch off nothing on the page matches. How to use it: docs/plans/sprint19/build/s19t_runs/Menu_Kit_How_To_v0.1.md.
+   :not(#k1):not(#k2) gives these rules the weight to stand over the older sheets, which style every button of the page by its id. */
+
+/* ---- the measures: colors, type, edges. Change a color or a size here and every new menu follows ---- */
+.km{
+  --km-gold1:#fabc22;--km-gold2:#f6a10e;--km-gold3:#e28308;--km-gold4:#da7806;--km-goldedge:#fde68a;--km-gold:#f59e0b;--km-goldink:#171106;--km-lit:#fde68a;
+  --km-blue:#38bdf8;--km-blueink:#06141d;--km-focus:#91d9e8;
+  --km-ink:#f1f5f9;--km-ink2:#d2d8e0;--km-ink3:#a9b4c2;
+  --km-ground:#0a1017;--km-face1:rgba(23,33,48,.96);--km-face2:rgba(13,20,30,.97);--km-edge:#435368;--km-edge2:#7f93ab;
+  --km-friend:#8ab9d1;--km-enemy:#e89a8c;
+  --km-t:var(--tsz,1);--km-v:var(--km-u,1);
+  --km-f-label:calc(max(11px,12px*var(--km-v))*var(--km-t));   /* a label under an icon, a flag */
+  --km-f-body:calc(max(14px,15px*var(--km-v))*var(--km-t));    /* anything to read */
+  --km-f-ctl:calc(max(13px,14.5px*var(--km-v))*var(--km-t));   /* a button's word */
+  --km-f-name:calc(max(19px,27px*var(--km-v))*var(--km-t));    /* a panel's name, a card's title */
+  --km-f-title:calc(max(20px,25px*var(--km-v))*var(--km-t));   /* the game's name */
+  --km-gap:calc(19px*var(--km-v));--km-pad:calc(20px*var(--km-v));--km-hit:max(44px,48px*var(--km-v));--km-cut:calc(12px*var(--km-v));--km-cutb:calc(7px*var(--km-v));
+  --km-side:max(calc((100vw - var(--km-w,100vw))/2 + 56px*var(--km-v)),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --km-l:var(--km-side);--km-r:var(--km-side);--km-top:calc(24px*var(--km-v));--km-bot:calc(30px*var(--km-v));
+}
+html.km-ph .km{
+  --km-f-label:calc(10px*var(--km-t));--km-f-body:calc(14px*var(--km-t));--km-f-ctl:calc(12.5px*var(--km-t));--km-f-name:calc(18px*var(--km-t));--km-f-title:calc(17px*var(--km-t));
+  --km-gap:10px;--km-pad:11px;--km-hit:44px;--km-cut:9px;--km-cutb:6px;
+  --km-l:max(20px,var(--s19a-safe-l,env(safe-area-inset-left,0px)));--km-r:max(20px,var(--s19a-safe-r,env(safe-area-inset-right,0px)));
+  --km-top:calc(8px + var(--s19a-safe-t,env(safe-area-inset-top,0px)));--km-bot:calc(8px + var(--s19a-safe-b,env(safe-area-inset-bottom,0px)));
+}
+.km,.km *{box-sizing:border-box}
+.km{font:400 var(--km-f-body)/1.3 Barlow,system-ui,sans-serif;color:var(--km-ink);letter-spacing:0;text-align:left}
+.km .km-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- the screen: fills the window; its edges are --km-l, --km-r, --km-top and --km-bot, clear of a phone's notch and home bar ---- */
+.km.km-screen{position:fixed;inset:0;z-index:5;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#1b2835 0,#101821 52%,var(--km-ground) 100%)}
+.km .km-ground{position:absolute;inset:0;width:100%;height:100%;opacity:.3;pointer-events:none}
+.km.km-screen::after{content:"";position:absolute;inset:calc(10px*var(--km-v));pointer-events:none;box-shadow:inset 0 0 calc(34px*var(--km-v)) rgba(96,140,176,.2);border:1px solid rgba(96,130,160,.2)}
+html.km-ph .km.km-screen::after{inset:0 12px;border-width:0 1px}
+
+/* ---- dark glass with two cut corners, as the new table's plates ---- */
+.km .km-glass,.km .km-btn,.km .km-panel{position:relative;isolation:isolate;--c:var(--km-cut);--km-clip:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));--e1:var(--km-edge);--e2:var(--km-edge);--g1:var(--km-face1);--g2:var(--km-face2);--b:1px}
+.km:not(#k1):not(#k2) :is(.km-glass,.km-btn,.km-panel)::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,var(--e1),var(--e2));clip-path:var(--km-clip);border:0;opacity:1;width:auto;height:auto;transform:none;pointer-events:none}
+.km:not(#k1):not(#k2) :is(.km-glass,.km-btn,.km-panel)::after{content:"";position:absolute;inset:var(--b);z-index:-1;background:linear-gradient(180deg,var(--g1),var(--g2));clip-path:var(--km-clip);border:0;opacity:1;width:auto;height:auto;transform:none;pointer-events:none}
+
+/* ---- buttons: at rest, under the mouse, pressed, not available, keyboard focus. 44 by 44 or more, whatever is drawn ---- */
+.km:not(#k1):not(#k2) .km-btn{--c:var(--km-cutb);--km-clip:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:var(--km-hit);min-height:var(--km-hit);margin:0;padding:0 calc(14px*var(--km-v));border:0;border-radius:0;background:none;box-shadow:none;clip-path:none;
+  color:var(--km-ink);font:600 var(--km-f-ctl)/1.1 Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;text-shadow:none;white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.km:not(#k1):not(#k2) .km-btn.km-gold{--e1:var(--km-goldedge);--e2:#f8c65a;color:var(--km-goldink)}
+.km:not(#k1):not(#k2) .km-btn.km-gold::after{background:linear-gradient(180deg,var(--km-gold1) 0,var(--km-gold2) 49%,var(--km-gold3) 51%,var(--km-gold4) 100%)}
+@media (hover:hover){.km:not(#k1):not(#k2) .km-btn.km-quiet:hover{--e1:var(--km-edge2);--e2:var(--km-edge2);--g1:rgba(43,60,82,.98);--g2:rgba(24,35,50,.98)}.km:not(#k1):not(#k2) .km-btn.km-gold:hover::after{filter:brightness(1.1)}}
+.km:not(#k1):not(#k2) .km-btn:active{background:none}
+.km:not(#k1):not(#k2) .km-btn.km-quiet:active{--e1:var(--km-lit);--e2:var(--km-gold);--g1:rgba(8,13,20,.99);--g2:rgba(18,27,39,.99)}
+.km:not(#k1):not(#k2) .km-btn.km-gold:active::after{filter:brightness(.82)}
+.km:not(#k1):not(#k2) .km-btn:active>*{transform:translateY(1px)}
+.km:not(#k1):not(#k2) .km-btn:disabled{--e1:#3a4552;--e2:#3a4552;--g1:rgba(20,27,36,.96);--g2:rgba(20,27,36,.96);color:#a4aeae;opacity:1;cursor:default}
+.km:not(#k1):not(#k2) .km-btn.km-gold:disabled::after{background:rgba(20,27,36,.96);filter:none}
+/* focus is a solid line with a dark one inside it, not a glow */
+.km:not(#k1):not(#k2) :is(button,[tabindex]):focus-visible{outline:3px solid var(--km-focus)!important;outline-offset:2px!important}
+/* an icon over its label */
+.km:not(#k1):not(#k2) .km-btn.km-icon{flex:none;flex-direction:column;gap:calc(3px*var(--km-v));padding:calc(5px*var(--km-v)) calc(6px*var(--km-v));min-width:calc(max(56px,68px*var(--km-v)));font-size:var(--km-f-label);letter-spacing:.04em;color:var(--km-ink2)}
+.km .km-ic{display:block;width:calc(20px*var(--km-v));height:calc(20px*var(--km-v));color:var(--km-ink)}
+html.km-ph .km:not(#k1):not(#k2) .km-btn.km-icon{padding:4px 3px;min-width:56px;letter-spacing:.02em}html.km-ph .km .km-ic{width:17px;height:17px}
+.km:not(#k1):not(#k2) .km-count{position:absolute;top:2px;right:4px;min-width:16px;height:16px;padding:0 4px;background:var(--km-gold);color:var(--km-goldink);font:600 11px/16px Barlow,sans-serif;letter-spacing:0;text-align:center}
+
+/* ---- a panel: a picture place, a name, a line, its buttons. .km-lit is the one that is next ---- */
+.km .km-panel{display:block;min-width:0;min-height:0}
+.km:not(#k1):not(#k2) .km-panel.km-lit{--e1:var(--km-gold);--e2:var(--km-gold);--b:2px}
+/* the painting's own place: an element with class km-art. Until its painting arrives it is a plain dark stand-in with a faint line mark */
+.km .km-art{position:absolute;inset:var(--b);z-index:0;clip-path:var(--km-clip);overflow:hidden;background:var(--km-art,none) center/cover no-repeat,linear-gradient(180deg,#223142 0,#141e2a 55%,#0b1118 100%);display:flex;align-items:flex-start;justify-content:center}
+.km .km-art svg{width:62%;max-height:52%;margin-top:22%;color:#8fb0c8;opacity:.32}
+.km .km-lit .km-art svg{color:#f0c878;opacity:.42}
+.km .km-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,20,0) 38%,rgba(8,13,20,.86) 72%,rgba(8,13,20,.96) 100%)}
+.km:not(#k1):not(#k2) .km-hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;clip-path:none;cursor:pointer;touch-action:manipulation}
+@media (hover:hover){.km:not(#k1):not(#k2) .km-panel:not(.km-lit):hover{--e1:var(--km-edge2);--e2:var(--km-edge2)}.km .km-panel:hover .km-art svg{opacity:.6}}
+.km:not(#k1):not(#k2) .km-panel:not(.km-lit):has(.km-hit:active){--e1:var(--km-lit);--e2:var(--km-gold)}
+.km .km-in{position:absolute;inset:var(--km-pad);z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(6px*var(--km-v));pointer-events:none}
+.km .km-name{flex:none;margin:0;font:600 var(--km-f-name)/1.1 Barlow,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--km-ink)}
+.km .km-lit .km-name{color:var(--km-lit)}
+.km .km-line{margin:0;font-size:var(--km-f-body);line-height:1.28;color:var(--km-ink2);min-height:0}
+.km .km-lit .km-line{font-weight:600;color:var(--km-ink)}
+.km .km-acts{flex:none;display:flex;gap:calc(8px*var(--km-v));margin-top:calc(8px*var(--km-v));justify-content:flex-end}
+.km .km-panel .km-acts .km-gold{flex:1 1 auto}
+.km .km-tag{align-self:flex-start;flex:none;padding:calc(4px*var(--km-v)) calc(8px*var(--km-v));font:600 var(--km-f-label)/1.15 Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.km .km-tag.km-gold{background:var(--km-gold);color:var(--km-goldink)}.km .km-tag.km-blue{background:var(--km-blue);color:var(--km-blueink)}
+.km .km-in>.km-tag{margin-bottom:auto}
+
+/* ---- the star emblems, for the ends of matches (the kit's own finished files, made small) ---- */
+.km .km-emblem{display:block;width:calc(96px*var(--km-v));aspect-ratio:1;background:none center/contain no-repeat}
+.km .km-emblem[data-r=victory]{background-image:url("99_zzzz_s19t_star_victory.webp")}.km .km-emblem[data-r=defeat]{background-image:url("99_zzzz_s19t_star_defeat.webp")}
+.km .km-emblem[data-r=draw]{background-image:url("99_zzzz_s19t_star_draw.webp")}.km .km-emblem[data-r=laurel]{background-image:url("99_zzzz_s19t_star_laurel.webp")}
+
+/* ---- a card over the screen ---- */
+.km.km-over{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:var(--km-top) var(--km-r) var(--km-bot) var(--km-l);background:rgba(4,8,12,.74);touch-action:none}
+/* a card may carry an id the older sheets already frame, tint and place (#wNote, page/91_wayin.css): its outer layer stays bare, so only the card itself has a frame */
+.km.km-over:not(#k1):not(#k2){position:fixed!important;inset:0!important;z-index:100!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;outline:0;background:rgba(4,8,12,.74)!important;box-shadow:none!important;transform:none!important;filter:none!important}
+.km .km-card{display:flex;flex-direction:column;gap:calc(10px*var(--km-v));width:min(100%,calc(500px*var(--km-v)*(.6 + .4*var(--km-t))));max-height:100%;padding:calc(20px*var(--km-v))}
+html.km-ph .km .km-card{padding:14px 16px;gap:8px}
+.km:not(#k1):not(#k2) .km-h{flex:none;margin:0;font:600 var(--km-f-name)/1.12 Barlow,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--km-ink)}
+.km .km-text{flex:0 1 auto;min-height:3em;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;color:var(--km-ink2);user-select:text;-webkit-user-select:text}
+.km:not(#k1):not(#k2) .km-text p{margin:0 0 .6em;font:inherit!important;color:inherit}.km:not(#k1):not(#k2) .km-text p:last-child{margin:0}.km .km-text b{color:var(--km-ink)}
+.km .km-card .km-acts{flex-wrap:wrap}
+
+/* ---- motion: short, and none when the player or the device asks for less ---- */
+@media (prefers-reduced-motion:no-preference){html:not(.rm) .km .km-art svg{transition:opacity .16s}html:not(.rm) .km .km-card{animation:kmIn .18s ease-out}}
+@keyframes kmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-transparency:reduce){.km{--km-face1:#172130;--km-face2:#0d141e}.km.km-over:not(#k1):not(#k2):not(#k3){background:#070c12!important}}

@@ -1,0 +1,46 @@
+/* Sprint 19, E5: the colours and type of the card template, put in here when the page is staged. Only .f45 pictures use them. */
+@font-face{font-family:"Face Display";src:url("../fonts/Barlow-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Face Mono";src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+/* The card's colours and type. Every value is the style guide v8.3.3's own (page beside it)
+   unless the line says "studio choice"; those are listed in Guide_Gaps_v0.1.md. */
+.f45 {
+  /* Page 3: the core stat tiles */
+  --gold: #F2C86C; --gold-ink: #081822;
+  --null: #16303E; --null-ink: #84A0AE;
+  --dur: #0A1A24; --dur-ink: #F4F8FA;
+  --conc: #104C54; --conc-label: #9CE8DE; --conc-ink: #F4F8FA;
+  /* Studio choice: the greys of the brushed metal and the dark glass (the guide gives no numbers) */
+  --glass: #0B1318; --ink: #F4F8FA; --quiet: #B4C2CA;
+  display: block; width: 100%; height: auto; background: transparent;
+  font-kerning: normal; text-rendering: geometricPrecision;
+}
+/* Page 3: class_dark (spine, circuit) and class_light (cap, foot, pill) */
+.f45.c-M2       { --cd: #4A522E; --cl: #CED698; }
+.f45.c-SUST     { --cd: #7A6345; --cl: #E2D2A8; }
+.f45.c-INFO     { --cd: #3A464E; --cl: #D8E0E8; }
+.f45.c-PROT     { --cd: #16524D; --cl: #9CD8CE; }
+.f45.c-INTEL    { --cd: #1F4A68; --cl: #9ECAE6; }
+.f45.c-C2       { --cd: #D45B12; --cl: #FFBA75; --cd2: #8C3808; }
+.f45.c-FIRES    { --cd: #7A2424; --cl: #E69993; }
+.f45.c-JOINT    { --cd: #4E3263; --cl: #CDB3E2; }
+.f45.c-DEGRADED { --cd: #6E2B23; --cl: #F3B391; }
+/* Page 5: Oswald Bold, Inter, JetBrains Mono. Oswald is not in the repository: "Face Display" is
+   Barlow SemiBold (in the repository), squeezed by face45.js to about Oswald's width. Inter is not in
+   the repository either: a device that has it uses it, any other uses its own plain system face. */
+.f45 .d { font-family: "Face Display", sans-serif; font-weight: 600; }
+.f45 .b { font-family: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+.f45 .b .k { font-weight: 700; }
+.f45 .b .g { font-weight: 700; fill: var(--gold); }
+.f45 .tag { font-weight: 600; }
+.f45 .m { font-family: "Face Mono", monospace; font-weight: 600; }
+.f45 text { fill: var(--ink); white-space: pre; }
+.f45 .dk { fill: var(--gold-ink); }
+.f45 .nul { fill: var(--null-ink); }
+.f45 .qt { fill: var(--quiet); }
+.f45 .gd { fill: var(--gold); }
+.f45 .cd { fill: var(--cd); } .f45 .cl { fill: var(--cl); }
+.f45 .cdg { fill: var(--cd); }
+.f45.c-C2 .cdg { fill: url(#f45-c2); }
+.f45 .trace { fill: none; stroke: var(--cl); stroke-opacity: .13; stroke-width: 1.6; }
+.f45 .flag { fill: #FFD400; } .f45 .flag-ink { fill: #101010; }
+

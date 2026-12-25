@@ -1,0 +1,65 @@
+/* Sprint 19, package L4 (99_zzzz_s19u): the new table after the lead's second play. Everything stands under html.s19s.s19q (the new look is
+   on; the two :not() words only give the rules weight, as in 99_zzzz_s19q_table.css). */
+
+/* 1. several answers to choose from: one size, one plate, none gold; an ending answer beside other plays is quiet */
+html.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns button:is(.s19uEq,.s19uQuiet){--e1:var(--edge);--e2:rgba(120,150,160,.3);--g1:rgba(34,50,55,.95);--g2:rgba(11,18,20,.93);color:#e6eeec!important;text-shadow:none;animation:none!important}
+html.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns button:is(.s19uEq,.s19uQuiet):is(:hover,:focus-visible){--e1:#dff6ff;--g1:rgba(56,80,88,.96)}
+html.s19s.s19q{--s19uF:12px}html.s19s.s19q.s19qD{--s19uF:max(15px,calc(var(--q-ctl)*1.05))}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #prompt .pfoot .btns button.s19uEq{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;min-height:max(46px,calc(var(--q-u)*54px))!important;letter-spacing:.05em!important}
+
+html.s19s.s19q:not(#q1):not(#q2) #prompt .pbody button#mAll{background:linear-gradient(180deg,rgba(40,58,64,.97),rgba(13,21,24,.97))!important;border:1px solid var(--edge)!important;color:var(--ink)!important;clip-path:none!important;box-shadow:none!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #prompt .pbody button#mAll:hover{border-color:#dff6ff!important}
+
+/* 2. the phase plate: a second line that is still too long after it is set smaller stands on two */
+html.s19s.s19q:not(#q1):not(#q2) #s19qPhase.s19uTwo span{white-space:normal;line-height:1.02;text-wrap:balance}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19qPhase{padding:0 8px}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19qPhase.s19uTwo{gap:0}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19qPhase.s19uTwo b{line-height:.95}
+
+/* 3. the Battle Log's heading band goes the whole width, so no line shows beside it or half under it; a phone keeps the band to one row */
+html.s19s.s19q:not(#q1):not(#q2) #log.s92>.s92-head{max-width:none!important;width:auto!important;margin:0 -16px 10px!important;padding-left:max(16px,var(--q-l))!important;padding-right:max(16px,var(--q-r))!important;background:#0c1215!important}
+html.s19s.s19q:not(#q1):not(#q2) #log.s92 div.acct{margin-left:14px;padding-left:18px;text-indent:-18px}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #log.s92>.s92-head{flex-wrap:nowrap;gap:12px;padding-top:4px!important;padding-bottom:4px!important}html.s19s.s19q:not(#q1):not(#q2).s19qP #log.s92>.s92-head .s92-h{flex:0 0 auto;font-size:20px!important;white-space:nowrap}html.s19s.s19q:not(#q1):not(#q2).s19qP #log.s92 .s92-jump{flex:1 1 0;min-width:0}
+
+/* 4. the menu's skip when there is nothing to skip: quiet, with its reason under its name */
+#menu #bSkip #s19uWhy{display:none}#menu #bSkip[aria-disabled="true"] #s19uWhy{display:block;font:500 max(12px,.72em)/1.1 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#b9c7c9;white-space:normal}
+#menu #bSkip[aria-disabled="true"]{color:#a4aeae!important;cursor:default;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:1px}#menu #bSkip[aria-disabled="true"]>span{opacity:.75;line-height:1}
+
+/* 5. the attack's preview: the enemy's ready Reactions, quiet, one press away */
+html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx{margin:6px 0 0;border-top:1px solid rgba(150,175,185,.35);color:#c3cfd1;font:500 calc(max(14px,var(--q-u)*15px)*var(--ts,1)/var(--q-u1,1))/1.35 Barlow,system-ui,sans-serif}
+html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx summary{display:flex;align-items:center;min-height:44px;cursor:pointer;list-style:none}html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx summary::-webkit-details-marker{display:none}
+html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx summary::after{content:"\25be";margin-left:auto;padding:0 6px;font-size:1.2em;color:var(--ink)}html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx[open] summary::after{content:"\25b4"}
+html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx summary:focus-visible{outline:3px solid #91d9e8;outline-offset:-2px}
+html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx p{margin:0 0 6px;color:#c3cfd1}html.s19s.s19q:not(#q1):not(#q2) #preview .s19uRx p b{color:var(--ink)}html.s19s.s19q:not(#q1):not(#q2) #preview p.s19uRx{margin:6px 0 0;padding:8px 0}
+
+/* 6. one gold line round the chosen card, with a hair of dark outside it (it was two gold lines) */
+html.s19s.s19q:not(#q1):not(#q2) #s19sSel:not([hidden]){border-width:max(3px,calc(var(--q-u)*5px));outline:0;box-shadow:0 0 0 1px #0c1215}
+/* 6. on a phone SELECTED fits between the name and the numbers */
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSel b{top:calc(var(--q-nm)*1.25 + 5px);padding:1px 3px;font-size:10px}
+
+/* 6. the ring of a hit stays in the picture, off the numbers, on a phone's small cards */
+html.s19s.s19q:not(#q1):not(#q2).s19qP .ssmRing{width:20px;height:20px;margin:-14px 0 0 -13px;transform:none!important}
+/* 8. a Base's details: a number and its "of" never part, and each line's number is on one line */
+html.s19s.s19q:not(#q1):not(#q2) #s19qTip{width:max-content;max-width:calc(100vw - 24px);min-width:calc(var(--q-u)*230px)}
+html.s19s.s19q:not(#q1):not(#q2) #s19qTip :is(dt,dd){white-space:nowrap}
+html.s19s.s19q:not(#q1):not(#q2) #s19qTip :is(p,em){font-size:max(13px,calc(var(--q-u)*15px));white-space:nowrap}
+
+/* 7. how the game ends, said at the opening: under the phase plate and the pieces below it (under the plate and the line of words on a phone), never over them */
+html.s19s.s19q:not(#q1):not(#q2) #s81end{left:var(--q-l)!important;right:auto!important;bottom:auto!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #s81end{top:calc(var(--q-t) + var(--q-u)*190px + max(44px,var(--q-u)*46px))!important;width:max(290px,calc(var(--q-u)*300px))!important;font-size:calc(max(14px,var(--q-u)*15px)*var(--ts,1))!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s81end:not(.full){top:calc(var(--q-t) + 62px)!important;width:300px!important;font-size:min(16px,calc(13px*var(--ts,1)))!important}
+
+/* a very wide window: Undo is never narrower than its word */
+html.s19s.s19q:not(#q1):not(#q2).s19qD #prompt .pfoot #pUndo{min-width:max-content!important}
+
+/* 9. the Command discard: your own plate is the place to drop while a card is held (a dashed frame, a sign and words, not colour alone) */
+#s19uBin,#s19uCard,#s19uSay{display:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19uBin:not([hidden]){display:flex;position:fixed;z-index:40;box-sizing:border-box;align-items:center;justify-content:center;gap:8px;pointer-events:none;border:max(2px,calc(var(--q-u)*3px)) dashed #ffd27a;background:rgba(20,17,10,.9);color:#ffe9bd;font:700 max(14px,calc(var(--q-u)*21px))/1.1 Rajdhani,sans-serif;letter-spacing:.05em;text-align:center}
+html.s19s.s19q:not(#q1):not(#q2) #s19uBin svg{flex:none;width:max(20px,calc(var(--q-u)*30px));height:max(20px,calc(var(--q-u)*30px));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #s19uBin:not([hidden]){align-items:flex-end;padding-bottom:calc(var(--q-u)*14px)}
+html.s19s.s19q:not(#q1):not(#q2) #s19uBin.over{border-style:solid;background:#d8b66a;color:#14110a}
+html.s19s.s19q:not(#q1):not(#q2) #s19uCard:not([hidden]){display:block;position:fixed;left:0;top:0;z-index:41;width:0;height:0;pointer-events:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19uCard img{position:absolute;width:max(84px,calc(var(--q-u)*130px));left:calc(max(84px,var(--q-u)*130px)/-2);bottom:calc(var(--q-u)*18px);transform:rotate(-4deg);filter:drop-shadow(0 12px 12px rgba(0,0,0,.6))}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19uCard img{bottom:8px}
+html.s19s.s19q:not(#q1):not(#q2) #s19uCard.go{transition:transform .28s cubic-bezier(.3,.7,.5,1)}html.s19s.s19q:not(#q1):not(#q2) #s19uCard.go img{transition:transform .28s ease-in,opacity .28s ease-in,bottom .28s;transform:rotate(-70deg) scale(.22);opacity:.1;bottom:-60px}
+html.s19s.s19q:not(#q1):not(#q2) #s19uCard.calm{display:none!important}
+html.s19s.s19q:not(#q1):not(#q2) .s19uAway{opacity:.25!important}
+html.s19s.s19q:not(#q1):not(#q2) #s19uSay{display:block;position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

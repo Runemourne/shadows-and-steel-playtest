@@ -1,0 +1,259 @@
+/* Sprint 13, the broad pass, package U2 (ui-frontend, number 92; marks section 10): the shelves and the table, in the kit of look B.
+   page/92_shelves.js puts these classes on the page's own drawing; everything here is scoped to them, so with window.S92.off the page
+   looks as it did. Composition only where the kit has the piece (page/88_kit.css); the pieces the kit lacks are drawn here and named:
+     .s92-head      a sheet's sticky head: the page's Close as the kit's Back plate, the page's title in the screen-title lettering
+     .s92-drawer    the Card library's filter bar that opens (its chips as the kit's switch halves)
+     .s92-lessons   the Field Manual's lesson tiles (the kit's .k88-tile without a picture)
+     .s92-rc        a saved replay as a card: the battle's ground as its picture, the result as a word and a symbol
+     .s92-wr        an objective of the flag's panel, framed, with its drawn mark; .s92-hot a triangle beside one close to it
+     .s92-shelf     a pile on a shelf (a framed panel, its cards in one row that scrolls inside the shelf)
+     .s92-jump      the battle log's strip of round buttons
+     [data-sure]    the small questions (tap again to ...): a warning plate with a draining bar
+   Rules kept: text 18 px or more (var(--ts) follows Settings > Text size), targets 44 px or more, the kit's cyan focus ring, a chosen or
+   warning state told by a shape as well as a colour, reduced motion and reduced transparency honoured. */
+
+/* ================= the sheet: one look for the Card library, the Field Manual, the piles, MORE and everything in #log ================= */
+#lib.s92, #fm.s92, #piles.s92, #log.s92 { padding: 0 16px 28px; background: linear-gradient(180deg, rgba(12, 18, 21, .985), rgba(10, 16, 18, .985)), var(--ss-bg, #0C1215);
+  color: var(--ss-text); font: 400 calc(18px * var(--ts, 1))/1.45 var(--ss-type-body-family); }
+#lib.s92 *, #fm.s92 *, #piles.s92 *, #log.s92 * { box-sizing: border-box; }
+.s92 .s92-head { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 -16px 10px; padding: 10px 16px 10px;
+  background: rgba(12, 18, 21, .97); border-bottom: 1px solid var(--k88-line); box-shadow: 0 6px 8px -6px rgba(0, 0, 0, .6); }
+.s92 .s92-head .s92-h { order: 1; flex: 1 1 auto; min-width: 0; margin: 0; font: 700 calc(34px * var(--ts, 1))/1.1 var(--ss-type-screen-title-family, var(--ss-type-section-family)) !important;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--ss-text); overflow-wrap: anywhere; }
+.s92 .s92-head .k88-back { order: 0; float: none !important; position: relative !important; top: auto !important; flex: none; margin: 0; }
+#log.s92 button { position: relative; top: auto; float: none; }
+.s92 .s92-body { max-width: 1100px; margin: 0 auto; }
+.s92 h4 { font-family: var(--ss-type-section-family); }
+
+/* ================= row 17: the Card library ================= */
+#lib.s92 .lh.s92-lh { position: static; order: 2; flex: 1 1 100%; padding: 0; border: 0; background: none; }
+#lib.s92 .lh .row { margin-top: 8px; gap: 8px; }
+#lib.s92 input[type=search] { min-height: 48px; font: 400 calc(18px * var(--ts, 1))/1.2 var(--ss-type-body-family); background: rgba(12, 20, 22, .9); border: 1px solid var(--ss-boundary); color: var(--ss-text); }
+#lib.s92 input[type=search]:focus-visible, #fm.s92 input[type=search]:focus-visible, #log.s92 textarea:focus-visible, #log.s92 select:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+#lib.s92 .cnt { margin: 0 4px; color: var(--ss-muted); font: 600 calc(18px * var(--ts, 1))/1 var(--ss-type-telemetry-family); white-space: nowrap; }
+#lib.s92 .s92-filt { flex: none; }
+#lib.s92 .s92-filt[aria-expanded="true"]::before { background: var(--ss-action); }
+.s92-badge { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin-left: 6px; padding: 0 6px; background: var(--ss-action); color: var(--ss-color-action-text, #0C1215);
+  font: 700 18px/1 var(--ss-type-telemetry-family); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+#lib.s92 .s92-drawer { margin-top: 10px; padding: 6px 12px 10px; border: 1px solid var(--ss-boundary); background: rgba(17, 29, 31, .96); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+#lib.s92 .s92-drawer[hidden] { display: none; }
+#lib.s92 .s92-drawer .seg2 { display: flex; flex-wrap: wrap; gap: 6px; border: 0; background: none; }
+#lib.s92 .s92-drawer .seg2 button { min-height: 44px; padding: 0 14px; clip-path: none; border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .9); color: var(--ss-muted);
+  font: 600 calc(18px * var(--ts, 1))/1.1 var(--ss-type-control-family); letter-spacing: .04em; text-transform: none; }
+#lib.s92 .s92-drawer .seg2 button[aria-pressed="true"] { background: linear-gradient(180deg, #E2C47E, var(--ss-action)); color: var(--ss-color-action-text, #0C1215); border-color: var(--ss-action); }
+#lib.s92 .s92-drawer .seg2 button[aria-pressed="true"]::before { content: "✓ "; }
+#lib.s92 .s92-drawer .seg2 button:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+#lib.s92 .s92-dfoot { display: flex; justify-content: flex-end; margin-top: 10px; position: sticky; bottom: -10px; padding: 6px 0; background: rgba(17, 29, 31, .96); }
+/* the cards: framed tiles; the card's own face carries its name, so the words under it are read aloud only */
+#lib.s92 .grid { grid-template-columns: repeat(auto-fill, minmax(calc(150px * var(--ts, 1)), 1fr)); gap: 18px; margin-top: 4px; }
+#lib.s92 .grid button { position: relative; padding: 6px; min-height: 44px; font-size: 0; color: transparent; line-height: 0; border: 1px solid var(--k88-line); background: rgba(17, 29, 31, .7);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: transform 120ms, border-color 120ms; }
+#lib.s92 .grid button:hover { border-color: var(--ss-action); transform: translateY(-2px); }
+#lib.s92 .grid button:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: -3px; }
+#lib.s92 .grid img { margin: 0; border-radius: 6px; }
+
+/* ================= row 18: the Field Manual ================= */
+#fm.s92 .lh.s92-lh { padding: 0 0 4px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; background: rgba(12, 18, 21, .97); border-bottom: 1px solid var(--k88-line); }
+#fm.s92 .lh .s92-head { position: static; margin: 0 -16px; box-shadow: none; border: 0; }
+#fm.s92 .s92-tabs { margin: 2px 0 4px; justify-content: center; }
+#fm.s92 .s92-tabs .k88-strip, #fm.s92 .s92-tabs .k88-tabs { flex: 1 1 auto; }
+#fm.s92 .s92-tabs .k88-tabs { justify-content: center; border: 0; background: none; }
+#fm.s92 .s92-tabs button.k88-tab { flex: 1 1 0; justify-content: center; max-width: 280px; background: none; border: 0; }
+#fm.s92 .fmb { max-width: 900px; padding: 12px 2px 40px; }
+#fm.s92 .fmb p { font-size: calc(18px * var(--ts, 1)); line-height: 1.5; color: var(--ss-text); }
+#fm.s92 .fmb h4 { margin: 18px 0 6px; color: var(--ss-action); font-size: calc(24px * var(--ts, 1)); }
+#fm.s92 .fmb p.fq { margin-top: 18px; padding-left: 12px; border-left: 4px solid var(--ss-action); color: var(--ss-text); font: 700 calc(20px * var(--ts, 1))/1.3 var(--ss-type-control-family); letter-spacing: .03em; }
+#fm.s92 .s92-lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+#fm.s92 .s92-lessons[hidden], #fm.s92 .s92-lesson[hidden], #fm.s92 .s92-fmfoot[hidden] { display: none; }
+#fm.s92 button.s92-ltile { min-height: 128px; justify-content: flex-end; }
+#fm.s92 button.s92-ltile::after { background: linear-gradient(135deg, rgba(31, 51, 55, .95), rgba(12, 20, 22, .96)); }
+#fm.s92 .s92-ltile .s92-lnum { padding: 14px 18px 0; color: var(--ss-action); font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-telemetry-family); letter-spacing: .2em; }
+#fm.s92 .s92-ltile .k88-tn { padding: 6px 18px 18px; font-size: calc(24px * var(--ts, 1)); overflow-wrap: anywhere; }
+#fm.s92 .s92-lbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 4px 0 6px; }
+#fm.s92 .s92-fmfoot { margin-top: 22px; color: var(--ss-muted); }
+#fm.s92 .s92-fmfoot p.hint { color: var(--ss-muted); font-size: calc(18px * var(--ts, 1)); }
+#fm.s92 input[type=search] { min-height: 48px; font-size: calc(18px * var(--ts, 1)); background: rgba(12, 20, 22, .9); border: 1px solid var(--ss-boundary); color: var(--ss-text); }
+#fm.s92 dt { margin-top: 12px; padding: 8px 12px 0; border-top: 1px solid var(--k88-line); color: var(--ss-text); font: 700 calc(20px * var(--ts, 1))/1.25 var(--ss-type-control-family); letter-spacing: .03em; }
+#fm.s92 dt small { font-size: calc(18px * var(--ts, 1)) !important; color: var(--ss-action) !important; font-family: var(--ss-type-telemetry-family); letter-spacing: .12em; text-transform: uppercase; }
+#fm.s92 dd { margin: 2px 0 0; padding: 0 12px 8px; color: var(--ss-muted); font-size: calc(18px * var(--ts, 1)); line-height: 1.45; }
+
+/* ================= row 19: saved replays (a card for each) ================= */
+#suBody .s92-reps .replist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 18px; padding: 0; margin: 10px 0 0; list-style: none; }
+#suBody .s92-reps .replist li.empty { grid-column: 1 / -1; font-size: calc(18px * var(--ts, 1)); color: var(--ss-muted); }
+#suBody .s92-reps li.s92-rc { position: relative; isolation: isolate; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; background: none; }
+#suBody .s92-reps li.s92-rc::before { content: ""; position: absolute; inset: 0; z-index: -2; --ss-cut: 12px; clip-path: var(--ss-clip); background: var(--ss-boundary); }
+#suBody .s92-reps li.s92-rc::after { content: ""; position: absolute; inset: 1px; z-index: -1; --ss-cut: 12px; clip-path: var(--ss-clip); background: rgba(12, 20, 22, .96); }
+#suBody .s92-reps .s92-rpic { height: 96px; margin: 1px 1px 0; background: linear-gradient(180deg, rgba(12, 18, 21, 0), rgba(12, 18, 21, .9)), var(--s92-pic) center / cover no-repeat, #0f1a1d;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+#suBody .s92-reps .rp-main { display: block; padding: 0 16px; margin-top: -34px; }
+#suBody .s92-reps .rp-main b { display: block; margin-top: 4px; color: var(--ss-text); font: 600 calc(20px * var(--ts, 1))/1.3 var(--ss-type-control-family); letter-spacing: .02em; }
+#suBody .s92-reps .rp-main > span { display: block; margin-top: 4px; color: var(--ss-muted); font-size: calc(18px * var(--ts, 1)); }
+#suBody .s92-reps .s92-rbadge { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 2px 12px 2px 6px; background: rgba(12, 18, 21, .92); border: 1px solid var(--ss-boundary);
+  font: 700 calc(20px * var(--ts, 1))/1.3 var(--ss-type-display-family); letter-spacing: .1em; color: var(--ss-text); }
+#suBody .s92-reps .s92-rbadge .k88-pc { width: 30px; height: 30px; }
+#suBody .s92-reps .s92-win .s92-rbadge { border-color: #6FBF8A; } #suBody .s92-reps .s92-win .s92-rbadge .k88-pc { color: #8FD6A6; }
+#suBody .s92-reps .s92-lose .s92-rbadge { border-color: #D8674E; } #suBody .s92-reps .s92-lose .s92-rbadge .k88-pc { color: #E89A8C; }
+#suBody .s92-reps .rp-act { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 16px 16px; margin: 0; }
+#suBody .s92-reps .rp-act button.k88-btn { min-height: 48px; }
+#suBody .s92-reps .rp-msg { padding: 0 16px 12px; font-size: calc(18px * var(--ts, 1)); }
+#suBody .s92-reps > p.hint { margin-top: 18px; color: var(--ss-muted); font-size: calc(18px * var(--ts, 1)); }
+
+/* ================= row 20: the table's menu; row 33: a replay's way out ================= */
+#menu.s92m:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 6px 10px; padding: 14px 14px 16px; width: min(520px, calc(100vw - 16px)); clip-path: none;
+  background: linear-gradient(180deg, rgba(17, 29, 31, .97), rgba(12, 20, 22, .97)); border: 1px solid var(--ss-boundary); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+#menu.s92m > p.mh { grid-column: 1 / -1; margin: 6px 0 0; padding: 4px 2px 2px; font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-section-family); letter-spacing: .16em; text-transform: uppercase; color: var(--ss-muted); border-bottom: 1px solid var(--k88-line); }
+#menu.s92m > button.k88-entry { width: 100%; min-height: 48px; margin: 0; padding: 0 10px 0 24px; text-align: left; white-space: normal; overflow-wrap: anywhere;
+  font: 600 calc(18px * var(--ts, 1))/1.15 var(--ss-type-control-family) !important; letter-spacing: .05em; text-transform: uppercase; }
+#menu.s92m > #s92Resume { order: -2; grid-column: 1 / -1; min-height: 56px; font-size: calc(22px * var(--ts, 1)) !important; }
+#menu.s92m > #s7Orders { order: -1; grid-column: 1 / -1; }
+#menu.s92m > button.s92-quit { color: #F2B8AC; }
+#menu.s92m > button.s92-quit::before { background: linear-gradient(90deg, rgba(216, 103, 78, .9), rgba(216, 103, 78, .35)); }
+/* in a replay the way out is the lit entry, and RESUME is a plain one */
+body.replaying #menu.s92m > #s92Resume { filter: none; color: var(--ss-text); font-size: calc(20px * var(--ts, 1)) !important; min-height: 52px; background: linear-gradient(var(--ss-boundary), var(--ss-boundary)) 0 10px / 4px calc(100% - 20px) no-repeat; }
+body.replaying #menu.s92m > #s92Resume::before { background: linear-gradient(90deg, rgba(117, 133, 141, .95), rgba(117, 133, 141, .35)); }
+body.replaying #menu.s92m > #s92Resume::after { background: linear-gradient(90deg, var(--k88-face), var(--k88-face2)); }
+body.replaying #menu.s92m > #bQuit { order: -3; grid-column: 1 / -1; min-height: 56px; color: var(--ss-color-action-text, #0C1215); filter: drop-shadow(0 0 14px var(--k88-glow)); }
+body.replaying #menu.s92m > #bQuit::before { background: var(--ss-action); }
+body.replaying #menu.s92m > #bQuit::after { background: linear-gradient(90deg, #E2C47E, var(--ss-action) 70%, #C9A658); }
+#tools .s92-repx { display: none; }
+body.replaying:not(.dir) #tools .s92-repx { display: inline-flex; align-items: center; min-height: 48px; font-size: calc(18px * var(--ts, 1)); }
+/* a phone, or a short screen: the menu is a sheet over the table, in two columns, that scrolls inside itself; RESUME stays at its top */
+@media (max-width: 760px), (max-height: 560px) {
+  #menu.s92m:not([hidden]) { position: fixed; inset: 0; z-index: 12; width: auto; max-height: none; height: 100%; align-content: start; overflow-y: auto; padding: 10px 12px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); background: rgba(10, 16, 18, .97); }
+  #menu.s92m > #s92Resume { position: sticky; top: -10px; z-index: 1; }
+  #menu.s92m > button.k88-entry { min-height: 46px; padding-left: 20px; }
+}
+
+/* ================= row 21: how each side can win (the flag) ================= */
+#wint.s92-wint { width: min(94vw, calc(440px * var(--ts, 1))); max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); padding: 12px 14px 14px; clip-path: none;
+  background: linear-gradient(180deg, rgba(17, 29, 31, .97), rgba(12, 20, 22, .97)); border: 1px solid var(--ss-boundary); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); overscroll-behavior: contain; touch-action: pan-y; }
+#wint.s92-wint .s92-whead { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+#wint.s92-wint .s92-whead h4 { margin: 0; font: 700 calc(22px * var(--ts, 1))/1.15 var(--ss-type-section-family); color: var(--ss-text); letter-spacing: .04em; }
+#wint.s92-wint .s92-wx { flex: none; min-height: 44px; font-size: calc(18px * var(--ts, 1)); }
+#wint.s92-wint .s92-wsub { display: block; margin: 0 0 8px; color: var(--ss-muted) !important; font-size: calc(18px * var(--ts, 1)); line-height: 1.35; }
+#wint.s92-wint .wr.s92-wr { position: relative; margin: 8px 0 0; padding: 10px 40px 10px 54px; border: 1px solid var(--k88-line); background: rgba(12, 20, 22, .85);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); }
+#wint.s92-wint .wr.s92-wr .s92-ic { position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; color: var(--ss-muted); }
+#wint.s92-wint .wr.s92-wr > b { font: 700 calc(20px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .04em; text-transform: uppercase; color: var(--ss-text); }
+#wint.s92-wint .wr.s92-wr > small { font-size: calc(18px * var(--ts, 1)); line-height: 1.35; color: var(--ss-muted); margin: 2px 0 6px; }
+#wint.s92-wint .wbar { font-size: calc(18px * var(--ts, 1)); }
+#wint.s92-wint .wbar i { height: 12px; background: rgba(12, 20, 22, .9); border: 1px solid var(--ss-boundary); }
+#wint.s92-wint .wbar u { width: auto; min-width: 5.6em; }
+#wint.s92-wint .wr.hot { border-color: var(--ss-action); background: linear-gradient(90deg, rgba(216, 182, 106, .18), rgba(12, 20, 22, .85)); }
+#wint.s92-wint .wr.hot > b, #wint.s92-wint .wr.hot .s92-ic { color: var(--ss-action); }
+#wint.s92-wint .s92-hot { position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; color: var(--ss-action); }
+#wint.s92-wint .s92-hot .s92-ic { position: static; width: 24px; height: 24px; color: var(--ss-action); }
+
+/* ================= rows 22 and 23: MORE (the status sheet) and the piles ================= */
+#piles.s92 .pb { max-width: 1100px; }
+#piles.s92 .s92-tabs { margin: 0 0 8px; }
+#piles.s92 .s92-tabs .k88-tabs { border: 0; background: none; padding: 6px 12px; }
+#piles.s92 .s92-tabs button.k88-tab { border: 0; min-height: 46px; font-size: calc(18px * var(--ts, 1)); }
+#piles.s92 .pd { font-size: calc(18px * var(--ts, 1)); color: var(--ss-muted); max-width: 70ch; }
+#piles.s92 .s92-shelf { position: relative; margin: 12px 0 0; padding: 10px 14px 12px; border: 1px solid var(--k88-line); clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+#piles.s92 .s92-shelf h4 { margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; font-size: calc(20px * var(--ts, 1)); }
+#piles.s92 .s92-shelf h4 b { display: inline-grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px; background: var(--ss-action); color: var(--ss-color-action-text, #0C1215);
+  font: 700 calc(18px * var(--ts, 1))/1 var(--ss-type-telemetry-family); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); margin: 0; }
+#piles.s92 .s92-shelf h5 { font-size: calc(18px * var(--ts, 1)); margin: 10px 0 4px; }
+#piles.s92 .pt { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding: 4px 2px 10px; gap: 10px; }
+#piles.s92 .pt button { flex: none; min-height: 44px; min-width: 44px; }
+#piles.s92 .pt i { font-size: 18px; }
+#piles.s92 .pe, #piles.s92 .pn { font-size: calc(18px * var(--ts, 1)); }
+#piles.s92 .stat.full { padding: 10px 12px; border: 1px solid var(--k88-line); font-size: calc(18px * var(--ts, 1)); }
+#piles.s92 .stat.full, #piles.s92 .stat.full * { font-size: calc(18px * var(--ts, 1)) !important; }
+#piles.s92 .stat.full button { min-height: 44px; }
+#piles.s92 .s92-shelf { padding: 8px 12px 8px; margin-top: 8px; }
+#piles.s92 .s92-shelf .pd { margin: 0 0 4px; }
+#piles.s92 .s92-head + .pd, #piles.s92 .pb > .pd { margin: 0 0 4px; }
+#suBody .s92-reps .s92-rbadge span { font: inherit !important; color: inherit; }
+
+/* ================= rows 24 to 26: the battle log, the after-action review, Add a note, Game record and notes ================= */
+#log.s92 .s92-body > div { font-size: calc(18px * var(--ts, 1)); line-height: 1.4; padding: 3px 0; }
+#log.s92 .s92-body > div[style] { font-size: calc(18px * var(--ts, 1)) !important; }
+#log.s92 .s92-round { margin: 18px 0 6px !important; padding: 6px 12px !important; color: var(--ss-action) !important; background: linear-gradient(90deg, rgba(216, 182, 106, .16), rgba(216, 182, 106, 0));
+  border-left: 4px solid var(--ss-action); font: 700 calc(18px * var(--ts, 1))/1.2 var(--ss-type-section-family) !important; letter-spacing: .12em; text-transform: uppercase; }
+#log.s92 .s92-jump { order: 3; flex: 1 1 100%; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; padding: 2px 0; }
+#log.s92 .s92-jump::-webkit-scrollbar { display: none; }
+#log.s92 .s92-jump button { flex: none; min-width: 48px; min-height: 44px; padding: 0 10px; clip-path: none; border: 1px solid var(--ss-boundary); background: linear-gradient(180deg, #24363b, #16242a);
+  color: var(--ss-text); font: 600 18px/1 var(--ss-type-telemetry-family); }
+#log.s92 .s92-jump button:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+/* the after-action review */
+#log.s92-aar .s92-aartop { font-size: calc(20px * var(--ts, 1)) !important; }
+#log.s92-aar .s92-tabhost { margin: 6px 0 8px; }
+#log.s92-aar .s92-tabs .k88-tabarr { display: none; }
+#log.s92-aar .s92-tabs .k88-strip, #log.s92-aar .s92-tabs .k88-tabs { flex: 1 1 auto; }
+#log.s92-aar .s92-tabs button.k88-tab { flex: 1 1 0; justify-content: center; font-size: calc(18px * var(--ts, 1)); padding: 0 10px; border: 0; }
+#log.s92-aar .s92-tp[hidden] { display: none; }
+#log.s92-aar .s92-aar p, #log.s92-aar .s92-aar span, #log.s92-aar .s92-aar div { font-size: calc(18px * var(--ts, 1)) !important; }
+/* no text-transform here: the older proofs read these headings' own words from the page (innerText follows text-transform) */
+#log.s92-aar .s92-aar > p:first-child b { font: 700 calc(20px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .04em; color: var(--ss-text); }
+#log.s92-aar .s92-aar div.r { color: var(--ss-action); margin-top: 10px; font-family: var(--ss-type-section-family); letter-spacing: .1em; }
+#log.s92-aar .s92-tw { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y; border: 1px solid var(--k88-line); }
+#log.s92-aar .s92-tw table { font-size: calc(18px * var(--ts, 1)) !important; min-width: 100%; }
+#log.s92-aar .s92-tw td, #log.s92-aar .s92-tw th { padding: 6px 10px !important; white-space: nowrap; }
+/* Add a note: the kit's form, Save note lit, the line about where notes go under it */
+#log.s92-note .s92-body { max-width: 760px; }
+#log.s92-note .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: none; }
+#log.s92-note .form > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#log.s92-note label { color: var(--ss-muted); font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .04em; }
+#log.s92-note select { width: 100%; min-height: 48px; padding: 0 10px; background: rgba(12, 20, 22, .95); color: var(--ss-text); border: 1px solid var(--ss-boundary); font: 400 calc(18px * var(--ts, 1))/1.2 var(--ss-type-body-family); }
+#log.s92-note textarea#nText { display: block; width: 100%; height: 22vh; min-height: 88px; margin-top: 10px; padding: 10px; background: rgba(12, 20, 22, .95); color: var(--ss-text); border: 1px solid var(--ss-boundary);
+  font: 400 calc(18px * var(--ts, 1))/1.4 var(--ss-type-body-family); user-select: text; -webkit-user-select: text; }
+#log.s92-note .btns { display: flex; justify-content: flex-end; gap: 10px; margin: 10px 0 4px; }
+#log.s92-note .s92-hint { margin: 4px 0 0; color: var(--ss-muted); font-size: calc(18px * var(--ts, 1)); }
+#log.s92 .s92-notes { margin-top: 18px; padding: 10px 14px; border: 1px solid var(--k88-line); }
+#log.s92 .s92-notes h3 { margin: 0 0 4px; font: 700 calc(20px * var(--ts, 1))/1.2 var(--ss-type-section-family); letter-spacing: .06em; text-transform: uppercase; }
+#log.s92 .s92-notes pre { margin: 0; white-space: pre-wrap; color: var(--ss-muted); font: 400 calc(18px * var(--ts, 1))/1.45 var(--ss-type-body-family); }
+/* Game record and notes */
+#log.s92-rec .s92-body p { font-size: calc(18px * var(--ts, 1)); }
+#log.s92-rec textarea.s92-rec { border: 1px solid var(--ss-boundary) !important; background: rgba(12, 20, 22, .95) !important; color: var(--ss-text) !important; padding: 10px !important; }
+@media (max-width: 760px), (max-height: 560px) {
+  #lib.s92, #fm.s92, #piles.s92, #log.s92 { padding: 0 12px 20px; }
+  .s92 .s92-head { margin: 0 -12px 8px; padding: 6px 12px; gap: 6px 10px; }
+  .s92 .s92-head .s92-h { font-size: calc(24px * var(--ts, 1)) !important; }
+  #fm.s92 .lh.s92-lh { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+  #fm.s92 .lh .s92-head { margin: 0 -12px; }
+  #fm.s92 .s92-tabs .k88-tabarr { display: none; }
+  #fm.s92 .s92-tabs button.k88-tab { padding: 0 8px; font-size: calc(18px * var(--ts, 1)); }
+  #fm.s92 .s92-tabs .k88-strip::before { clip-path: none; }
+  #fm.s92 .s92-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #fm.s92 button.s92-ltile { min-height: 96px; }
+  #fm.s92 .s92-ltile .k88-tn { font-size: calc(18px * var(--ts, 1)); padding: 4px 12px 12px; }
+  #fm.s92 .s92-ltile .s92-lnum { padding: 10px 12px 0; }
+  #lib.s92 .grid { grid-template-columns: repeat(auto-fill, minmax(calc(118px * var(--ts, 1)), 1fr)); gap: 10px; }
+  #lib.s92 .lh .row:first-child input[type=search] { min-width: 0; flex: 1 1 140px; }
+  #log.s92-aar .s92-tabs button.k88-tab { padding: 0 6px; letter-spacing: .04em; white-space: normal; text-align: center; line-height: 1.1; }
+  #log.s92-note .form { gap: 8px; }
+  #log.s92-note textarea#nText { height: 96px; }
+  #piles.s92 .pt img { height: 96px; }
+  #suBody .s92-reps .s92-rpic { height: 72px; }
+  #suBody .s92-reps .rp-main { margin-top: -30px; }
+}
+@media (orientation: portrait) and (max-width: 599px) { #log.s92-note .form { grid-template-columns: 1fr; } }
+
+/* ================= row 32: the mission's orders during a mission (as the briefing's ORDER tab) ================= */
+#s7ops.s92-ord .s7oh { padding: 6px 0 10px; border-bottom: 1px solid var(--ss-boundary); }
+#s7ops.s92-ord .s7oh p:first-child { font: 600 calc(18px * var(--tsz, 1))/1.2 var(--ss-type-telemetry-family); letter-spacing: .22em; text-transform: uppercase; color: var(--ss-muted); }
+#s7ops.s92-ord .s7t { font-family: var(--ss-type-display-family, var(--ss-type-section-family)); letter-spacing: .04em; text-transform: uppercase; }
+#s7ops.s92-ord .s7in { max-width: 900px; }
+#s7ops.s92-ord .s7in h3 { font: 700 calc(20px * var(--tsz, 1))/1.2 var(--ss-type-control-family); letter-spacing: .04em; text-transform: uppercase; }
+#s7ops.s92-ord .s7in p { font-size: calc(18px * var(--tsz, 1)); line-height: 1.5; }
+#s7ops.s92-ord .s7foot { background: rgba(12, 18, 21, .97); }
+#s7ops.s92-ord .s7foot button.k88-btn { display: block; width: 100%; max-width: 900px; margin: 0 auto; min-height: 52px; }
+
+/* ================= rows 27: the small questions (tap again to abandon, to delete, to quit) and the move confirm ================= */
+button[data-sure="1"] { position: relative; color: #FFE3DB !important; filter: none !important; }
+button[data-sure="1"]:not(.k88-entry):not(.k88-btn) { background: rgba(120, 32, 24, .92) !important; border: 2px solid #E89A8C !important; }
+button.k88-entry[data-sure="1"]::after, button.k88-btn[data-sure="1"]::after { background: linear-gradient(90deg, rgba(120, 32, 24, .96), rgba(84, 22, 18, .92)) !important; }
+button.k88-entry[data-sure="1"]::before, button.k88-btn[data-sure="1"]::before { background: #E89A8C !important; }
+button[data-sure="1"] { box-shadow: inset 0 -4px 0 0 #E89A8C; animation: s92drain 2.5s linear forwards; }
+@keyframes s92drain { from { box-shadow: inset 0 -4px 0 0 #E89A8C, inset 0 -4px 0 0 transparent; } to { box-shadow: inset 0 -4px 0 0 rgba(232, 154, 140, .15); } }
+#prompt .cf #cfYes { color: var(--ss-color-action-text, #0C1215); background: linear-gradient(180deg, #E2C47E, var(--ss-action)); border-color: var(--ss-action); filter: drop-shadow(0 0 10px var(--k88-glow)); }
+
+/* ================= reduced motion and reduced transparency ================= */
+html.rm [class*="s92"], html.rm [class*="s92"] *, html.rm button[data-sure="1"] { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { [class*="s92"], [class*="s92"] *, button[data-sure="1"] { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-transparency: reduce) {
+  #lib.s92, #fm.s92, #piles.s92, #log.s92, #menu.s92m:not([hidden]), #wint.s92-wint, .s92 .s92-head, #lib.s92 .s92-drawer { background: var(--ss-glass-fallback, #111D1F) !important; }
+}
