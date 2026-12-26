@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone size test</title>
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #10161d; --soft: #33404d; --paper: #ffffff; --box: #f1f4f7; --edge: #44525f; --deep: #0b3a5e;
+    --top: env(safe-area-inset-top, 0px); --right: env(safe-area-inset-right, 0px);
+    --bottom: env(safe-area-inset-bottom, 0px); --left: env(safe-area-inset-left, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body {
+    font: 18px/26px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: calc(var(--top) + 10px) calc(var(--right) + 16px) calc(var(--bottom) + 24px) calc(var(--left) + 16px);
+  }
+  /* the phone's own clock is white and sits on the page when it is opened from the icon */
+  #band { position: fixed; top: 0; left: 0; right: 0; height: var(--top); background: var(--deep); z-index: 2; }
+  main { max-width: 1040px; margin: 0 auto; }
+  p, ol { margin: 0; }
+  h1 { font-size: 24px; line-height: 30px; margin: 2px 0 6px; }
+  h1:focus { outline: none; }
+  h2 { font-size: 20px; line-height: 26px; margin: 0 0 6px; }
+  .second { font-size: 16px; line-height: 22px; color: var(--soft); }
+  #how ol { padding-left: 26px; }
+  #how li { padding-left: 2px; }
+  #how p + p, #how ol + p { margin-top: 6px; }
+  #landed button { margin: 6px 0 10px; }
+  @media (orientation: landscape) { .ifupright { display: none; } }
+  #press { margin-top: 12px; }
+  #press > * + * { margin-top: 10px; }
+  button {
+    display: block; width: 100%; min-height: 48px; padding: 8px 14px; font: inherit; font-weight: 600;
+    color: var(--ink); background: var(--paper); border: 2px solid var(--edge); border-radius: 8px; cursor: pointer;
+    touch-action: manipulation;
+  }
+  button.main { color: #ffffff; background: var(--deep); border-color: var(--deep); }
+  button.quiet { min-height: 44px; font-size: 16px; line-height: 22px; font-weight: 400; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #a03000; outline-offset: 2px; }
+  textarea {
+    display: block; width: 100%; font: 16px/22px ui-monospace, Menlo, Consolas, monospace; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--edge); border-radius: 8px; padding: 8px; resize: none;
+  }
+  #record { height: 260px; }
+  #byhand { height: 110px; margin-top: 10px; }
+  .part { margin-top: 26px; padding-top: 16px; border-top: 2px solid var(--edge); }
+  #list { list-style: none; padding: 0; }
+  #list li { display: flex; gap: 12px; padding: 3px 0; }
+  #list .mark { flex: 0 0 64px; font-weight: 600; }
+  #below { display: grid; gap: 10px; margin: 10px 0; }
+  @media (min-width: 700px) {
+    #card.two { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 20px; }
+    #card.two #press { margin-top: 30px; }
+    #below { grid-template-columns: 1fr 1fr; }
+    #landed { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; }
+    #landed p { flex: 1; }
+    #landed button { flex: 0 0 auto; width: auto; margin: 0; }
+  }
+  @media (max-height: 400px) {        /* a phone sideways with browser bars: less air, the same type sizes */
+    body { padding-top: calc(var(--top) + 4px); }
+    h1 { line-height: 28px; margin: 0 0 2px; }
+    #landed { margin-bottom: 2px; }
+  }
+  .probe { position: fixed; left: 0; top: 0; width: 1px; visibility: hidden; pointer-events: none; }
+  #p-safe { height: 1px; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  #p-svh { height: 100svh; } #p-lvh { height: 100lvh; } #p-dvh { height: 100dvh; }
+</style>
+</head>
+<body>
+<div id="band"></div>
+<div class="probe" id="p-safe"></div><div class="probe" id="p-svh"></div><div class="probe" id="p-lvh"></div><div class="probe" id="p-dvh"></div>
+<main>
+  <section id="card" aria-live="polite">
+    <div id="say">
+      <p id="where" class="second"></p>
+      <h1 id="do" tabindex="-1"></h1>
+      <div id="how"></div>
+    </div>
+    <div id="press"></div>
+  </section>
+  <section class="part">
+    <h2>The steps</h2>
+    <ol id="list" class="second"></ol>
+  </section>
+  <section class="part">
+    <h2>The record</h2>
+    <p class="second">You do not need to read this. It is what the copy button copies. The page sends nothing by itself.</p>
+    <div id="below">
+      <button type="button" class="quiet" id="btn-copy-below" data-act="copy">Copy the record</button>
+      <button type="button" class="quiet" id="btn-over" data-act="over">Start over</button>
+    </div>
+    <textarea id="record" readonly spellcheck="false" aria-label="The record"></textarea>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var PRE = 'phonesize2.';           // every saved name of this page starts so; nothing else is read or written
+  var STILL = 1000;                  // the page has settled when its numbers have stood still this long
+  var OPENING_LIMIT = 4;             // seconds: an opening that settles later than this is not taken as "opened sideways"
+  var MOST_LINES = 200;
+  var ICON_NAME = 'Size test';
+  var $ = function (id) { return document.getElementById(id); };
+  var T0 = Date.now();
+
+  // ---- saved values: only by name, only under PRE
+  function get(name) { try { return window.localStorage.getItem(PRE + name); } catch (e) { return null; } }
+  function set(name, v) { try { window.localStorage.setItem(PRE + name, v); return true; } catch (e) { return false; } }
+  function drop(name) { try { window.localStorage.removeItem(PRE + name); } catch (e) {} }
+  function getObj(name) { try { return JSON.parse(get(name)); } catch (e) { return null; } }
+  function folder() { return location.pathname.replace(/[^\/]*$/, ''); }
+  function cookieTail(age) {
+    return '; path=' + folder() + '; max-age=' + age + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function getCookie() {
+    try {
+      var all = document.cookie.split('; '), key = PRE + 'mark=';
+      for (var i = 0; i < all.length; i++) if (all[i].indexOf(key) === 0) return JSON.parse(decodeURIComponent(all[i].slice(key.length)));
+    } catch (e) {}
+    return null;
+  }
+  function setCookie(o) { try { document.cookie = PRE + 'mark=' + encodeURIComponent(JSON.stringify(o)) + cookieTail(172800); } catch (e) {} }
+  function dropCookie() { try { document.cookie = PRE + 'mark=' + cookieTail(0); } catch (e) {} }
+
+  // ---- words for a time, by the phone's own clock
+  function when(ms) {
+    var d = new Date(ms), h = d.getHours(), two = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getDate() + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()] + ' ' + d.getFullYear() +
+      ', ' + (h % 12 || 12) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()) + (h < 12 ? ' AM' : ' PM');
+  }
+
+  // ---- which browser, from its own line
+  var UA = navigator.userAgent;
+  function hit(re) { var m = re.exec(UA); return m ? m[1] : ''; }
+  var KIND = (function () {
+    var touchMac = /Macintosh/.test(UA) && navigator.maxTouchPoints > 1;
+    var dev = /iPhone|iPod/.test(UA) ? 'iPhone' : (/iPad/.test(UA) || touchMac) ? 'iPad' : /Android/.test(UA) ? 'Android' : 'computer';
+    var name = 'Another browser', v = '';
+    var rows = [['Chrome', /CriOS\/(\d+)/], ['Firefox', /FxiOS\/(\d+)/], ['Edge', /Edg(?:iOS|A)?\/(\d+)/], ['Samsung Internet', /SamsungBrowser\/(\d+)/],
+      ['the Google app', /GSA\/(\d+)/], ['Firefox', /Firefox\/(\d+)/], ['Chrome', /Chrome\/(\d+)/], ['Safari', /Version\/([\d.]+).*Safari/]];
+    for (var i = 0; i < rows.length; i++) { v = hit(rows[i][1]); if (v) { name = rows[i][0]; break; } }
+    var apple = dev === 'iPhone' || dev === 'iPad';
+    return { dev: dev, name: name, v: v, apple: apple, inside: apple && (!v || name === 'the Google app'), ios: hit(/OS (\d+[_\d]*) like Mac/).replace(/_/g, '.') };
+  })();
+  function place() { return KIND.name + ' on ' + (KIND.dev === 'computer' ? 'a computer' : KIND.dev === 'Android' ? 'an Android phone' : 'an ' + KIND.dev); }
+
+  // ---- one reading of the page
+  function n2(x) { return Math.round(x * 100) / 100; }
+  function high(id) { return n2($(id).getBoundingClientRect().height); }
+  function modes() {
+    var out = [];
+    ['fullscreen', 'standalone', 'minimal-ui', 'browser'].forEach(function (w) {
+      try { if (window.matchMedia('(display-mode: ' + w + ')').matches) out.push(w); } catch (e) {}
+    });
+    return out;
+  }
+  function read() {
+    var vv = window.visualViewport, sc = window.screen || {}, so = sc.orientation, cs = getComputedStyle($('p-safe'));
+    var m = modes(), alone = navigator.standalone;
+    var angle = [];
+    if (so && so.type) angle.push(so.angle + ' (' + so.type + ')');
+    if (typeof window.orientation === 'number') angle.push('window.orientation ' + window.orientation);
+    return {
+      shape: window.innerWidth > window.innerHeight ? 'sideways' : 'upright',
+      angle: angle.join(', ') || 'not given',
+      w: window.innerWidth, h: window.innerHeight,
+      visual: vv ? n2(vv.width) + ' x ' + n2(vv.height) + (Math.abs(vv.scale - 1) > 0.01 ? ' (zoomed ' + n2(vv.scale) + ' times)' : '') : 'not given',
+      sw: sc.width, sh: sc.height, ratio: n2(window.devicePixelRatio),
+      safe: ['Top', 'Right', 'Bottom', 'Left'].map(function (k) { return n2(parseFloat(cs['padding' + k]) || 0); }),
+      svh: high('p-svh'), lvh: high('p-lvh'), dvh: high('p-dvh'),
+      alone: alone === undefined ? 'not given' : String(alone), modes: m.join(' ') || 'none',
+      icon: alone === true || m.indexOf('standalone') >= 0 || (m.indexOf('fullscreen') >= 0 && !document.fullscreenElement)
+    };
+  }
+  function sig(r) { return JSON.stringify([r.w, r.h, r.visual, r.sw, r.sh, r.safe, r.svh, r.lvh, r.dvh, r.shape, r.angle]); }
+  function outOfSight() { return document.visibilityState === 'hidden'; }
+
+  // ---- this opening, the ones before it, and the marks as they were found, before anything is written
+  var last = read(), lastSig = sig(last);
+  var isIcon = last.icon;
+  var found = { saved: getObj('mark'), cookie: getCookie() };
+  var nav = 'not given';
+  try { nav = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  var before = [], me, prog, saves = true, marksOK = false;
+
+  function loadBefore() {
+    before = [];
+    var count = parseInt(get('count'), 10) || 0;
+    for (var i = 1; i <= count; i++) { var o = getObj('open.' + i); if (o) before.push(o); }
+    return count;
+  }
+  function save() {
+    saves = set('open.' + me.n, JSON.stringify(me));
+    if (isIcon) saves = set('icon', JSON.stringify(prog)) && saves;
+  }
+  function begin(over) {
+    var count = loadBefore(), prev = before[before.length - 1];
+    me = { n: count + 1, at: Date.now(), icon: isIcon, ua: UA, place: isIcon ? '' : place(), nav: nav, found: found, over: !!over, lines: [], more: 0 };
+    // the browser may load the page again by itself: what he said a moment ago still stands
+    if (!over && nav === 'reload' && prev && prev.icon === isIcon && !isIcon) {
+      ['via', 'viaAt', 'from', 'fromAt', 'copied', 'ask', 'no'].forEach(function (k) { if (prev[k]) me[k] = prev[k]; });
+      if (me.via) me.carried = prev.n;
+    }
+    // a mark from an earlier opening: this is not his first visit, so ask first whether the icon brought him
+    if (!over && nav !== 'reload' && !isIcon && (found.saved || found.cookie)) me.ask = true;
+    var gone0 = !over && prev && prev.icon === isIcon && leftLine(prev);
+    if (gone0) me.again = { n: prev.n, s: Math.max(0, (me.at - prev.at) / 1000 - gone0.t).toFixed(1) };
+    prog = getObj('icon') || { skipped: [] };
+    if (!prog.skipped) prog.skipped = [];
+    set('count', String(me.n));
+    if (!isIcon) leaveMarks();
+    save();
+  }
+  // the "left" line an opening ended with, if it did; the size may still have changed after he left
+  function leftLine(o) {
+    for (var i = o.lines.length - 1; i >= 0; i--) {
+      if (/^left/.test(o.lines[i].c)) return o.lines[i];
+      if (!/^changed while/.test(o.lines[i].c)) return null;
+    }
+    return null;
+  }
+  function leaveMarks() {
+    var mark = { where: place(), at: Date.now(), n: me.n };
+    set('mark', JSON.stringify(mark));
+    setCookie(mark);
+    var a = getObj('mark'), b = getCookie();
+    me.left = { at: mark.at, saved: !!a && a.at === mark.at, cookie: !!b && b.at === mark.at };
+    marksOK = me.left.saved && me.left.cookie;
+  }
+
+  // ---- the lines
+  var burst = null;                  // what is still moving: opened, came back, turned, resized or scrolled
+  var stillFrom = Date.now(), leftAt = 0, unseen = 0, selfUntil = 0, gone = false;
+
+  function put(cause, r) {
+    var L = me.lines, prev = L[L.length - 1], t = (Date.now() - T0) / 1000;
+    if (/^scrolled/.test(cause) && prev && prev.c === cause && sig(prev.r) === sig(r)) { prev.k = (prev.k || 1) + 1; prev.t2 = t; }
+    else if (L.length >= MOST_LINES) me.more++;
+    else L.push({ c: cause, t: t, r: r });
+    save();
+    showRecord();
+  }
+  function start(kind, words) { burst = { kind: kind, words: words || kind }; stillFrom = Date.now(); }
+  function runWords(b) {
+    if (b.scrolled) return b.sized ? 'scrolled, and the size changed' : 'scrolled';
+    return b.told ? 'resized' : 'resized, though the browser sent no word of it';
+  }
+  function settle(r) {
+    var b = burst;
+    burst = null;
+    if (b.kind === 'run') { put(runWords(b), r); return; }
+    var extra = [];
+    if (b.sized && !b.told) extra.push('the numbers changed though the browser sent no word of it');
+    if (b.scrolled) extra.push('scrolled meanwhile');
+    put(b.words + ', settled' + (extra.length ? ' (' + extra.join('; ') + ')' : ''), r);
+    advance(b.kind, r);
+    show();
+  }
+  function turned(r, shape, angle) {
+    if (burst && burst.kind === 'run') { if (burst.sized || burst.scrolled) put(runWords(burst), last); burst = null; }
+    if (burst && burst.kind !== 'turned') {
+      put('turned before the ' + (burst.kind === 'opened' ? 'opening' : 'coming back') + ' had settled (it may be the phone settling, not a turn by hand)', r);
+      return;
+    }
+    var first = shape && angle ? 'both' : shape ? 'shape' : 'angle';
+    if (burst && !burst.caught && ((burst.first === 'shape' && first === 'angle') || (burst.first === 'angle' && first === 'shape'))) {
+      burst.caught = true;
+      put('turned, the page and the phone\'s angle now agree', r);
+      return;
+    }
+    start('turned');
+    burst.first = first; burst.told = true;
+    put('turned, at once', r);
+  }
+  function look(why) {
+    var r = read(), s = sig(r), now = Date.now(), moved = s !== lastSig;
+    if (outOfSight()) {
+      if (why !== 'poll' && moved && leftAt && unseen < 4) { unseen++; put('changed while out of sight', r); last = r; lastSig = s; }
+      return;
+    }
+    var shape = r.shape !== last.shape, angle = r.angle !== last.angle;
+    if (shape || angle) turned(r, shape, angle);
+    else if (moved) { if (!burst) start('run'); burst.sized = true; }
+    if (why === 'scroll' && now > selfUntil) {
+      if (!burst) start('run');
+      burst.scrolled = true;
+      if (burst.kind === 'run') stillFrom = now;
+    }
+    if (why === 'size' && burst) burst.told = true;
+    if (moved) stillFrom = now;
+    last = r; lastSig = s;
+    if (burst && now - stillFrom >= STILL) settle(r);
+  }
+  function sight() {
+    var r = read();
+    if (outOfSight()) {
+      if (leftAt) return;
+      var b = burst, note = '';
+      burst = null;
+      if (b && b.kind === 'run') put(runWords(b), last);
+      else if (b) note = ' (before the page had settled)';
+      leftAt = Date.now(); unseen = 0;
+      last = r; lastSig = sig(r);
+      put('left' + note, r);
+      return;
+    }
+    if (!leftAt || gone) return;
+    var away = ((Date.now() - leftAt) / 1000).toFixed(1), late = me.unseenOpening;
+    leftAt = 0; me.unseenOpening = false;
+    last = r; lastSig = sig(r);
+    if (late) start('opened', 'opened, now in sight');
+    else start('came back', 'came back after ' + away + ' s away');
+    put(burst.words + ', at once', r);
+    show();
+  }
+
+  // ---- the steps in the icon, ticked from what the page has seen
+  function advance(kind, r) {
+    if (!isIcon) return;
+    var p = prog, side = r.shape === 'sideways';
+    if (kind === 'opened' || p.opened) p.wrong = '';     // else he must still open it again, and the reason stands
+    if (kind === 'opened' && !p.back) {
+      var real = !me.over && nav !== 'reload', soon = (Date.now() - T0) / 1000 <= OPENING_LIMIT;
+      p.upright = false;
+      p.opened = side && real && soon ? me.n : 0;
+      if (!side) p.wrong = 'It was opened upright this time.';
+      else if (real && !soon) p.wrong = 'The page took too long to settle that time. Please open it once more.';
+    } else if (p.opened && !p.upright) {
+      if (!side) p.upright = true;
+    } else if (p.upright && !p.back) {
+      if (side && kind === 'turned') p.back = true;
+      else if (side) p.upright = false;               // left and came back in the middle of the turn: turn once more
+    } else if (p.back && !p.returned) {
+      var prev = before[before.length - 1];
+      var again = kind === 'came back' || (kind === 'opened' && !me.over && prev && leftLine(prev));
+      if (again && side) p.returned = true;
+      else if (again) p.wrong = 'You came back with the phone upright. Please do it once more.';
+    }
+    save();
+  }
+  var hand = false;                  // the copy button was refused
+  function step() {
+    var a = isIcon ? prog : me;
+    if (isIcon) {
+      if (!a.from) return 'from';
+      if (KIND.dev !== 'computer' && !a.returned) {
+        if (burst && (burst.kind === 'opened' || burst.kind === 'came back')) return 'still';
+        if (!a.opened) return 'open';
+        if (!a.upright) return 'upright';
+        if (!a.back) return 'back';
+        return 'leave';
+      }
+    } else {
+      if (!marksOK) return 'nosave';
+      if (!a.via) return KIND.dev === 'computer' ? 'pc' : KIND.inside ? 'inside' : a.ask && !a.no ? 'ask' : 'add';
+      if (!a.from) return 'from';
+    }
+    return hand ? 'hand' : a.copied ? 'done' : 'copy';
+  }
+
+  // ---- the words of each step
+  var UNLOCK = 'the phone is set to stay upright. Swipe down from its top right corner and tap the lock with an arrow round it.</p>';
+  var LOCK = '<p class="second">If the page does not turn with the phone, ' + UNLOCK;
+  // these two show only while the page is upright; sideways they could not be true
+  var LOCK_IF_UPRIGHT = LOCK.replace('second', 'second ifupright');
+  var LOCK_OPENED = '<p class="second ifupright">If you did hold it sideways, ' + UNLOCK;
+  var SKIP = '<button type="button" class="quiet" data-act="skip">I cannot do this step. Skip it</button>';
+  var FIRST = 'Read these first; the page will be out of sight.';
+  var VIA = '<p class="second">Did you just tap the new icon, and land here? Press this.</p>' +
+    '<button type="button" data-act="via">Yes, the icon brought me here</button>';
+  var NOT_VIA = '<button type="button" class="quiet" data-act="notvia">No, the icon did not bring me here</button>';
+  function addSteps() {
+    var end = '<li>Go to your Home Screen: swipe up from the bottom edge. Hold the phone sideways, even if the icons do not turn with it. Tap the new icon, called ' + ICON_NAME + ': a blue square with a white arrow.</li></ol>';
+    if (KIND.dev === 'Android') {
+      return '<ol><li>Tap the three dots beside the address bar.</li><li>Tap \u201cInstall and create shortcut\u201d or \u201cAdd to Home screen\u201d.</li><li>Tap Install.</li>' + end;
+    }
+    var share = 'the square with an arrow pointing up';
+    var one = KIND.name === 'Chrome' ? 'Tap Share, ' + share + ', at the right of the address bar.'
+      : KIND.name === 'Safari' ? 'Hold the phone upright. Tap Share, ' + share + '. Look along the top and the bottom of the screen. If you do not see it, tap the three dots first.'
+      : 'Tap Share, ' + share + '. If you do not see it, look in the browser\u2019s menu.';
+    return '<ol><li>' + one + '</li><li>Tap \u201cAdd to Home Screen\u201d. If you do not see it, slide the list up. If there is a button called More or View More, tap it.</li>' +
+      '<li>If you see a switch called \u201cOpen as Web App\u201d, leave it on. Tap Add.</li>' + end;
+  }
+  function screenFor(k) {
+    var here = isIcon ? 'You opened this from the icon.' : KIND.inside ? 'This page is open inside another app.' : 'You are in ' + KIND.name + '.';
+    var side = isIcon && prog.opened > 0 ? ' It was opened sideways. Good.' : '';
+    var a = isIcon ? prog : me;
+    var said = a.from ? '<button type="button" class="quiet" data-act="change">You said ' + (a.from === 'Another browser' ? 'another browser' : a.from) + '. Change it</button>' : '';
+    switch (k) {
+      case 'nosave': return [here, 'Open this page in an ordinary tab', '<p>This window does not let the page save anything, and the test needs that. If this is a private or Incognito tab, close it and open the same address in an ordinary tab.</p>', ''];
+      case 'pc': return ['You are in ' + KIND.name + ' on a computer.', 'Open this page on your phone', '<p>This test measures a phone. Open the same address there and do what it says at the top.</p>', ''];
+      case 'inside': return [here, 'Open this page in Chrome or Safari', '<p>Go back to the chat, press and hold the address, copy it, and paste it into Chrome.</p>', VIA];
+      case 'ask': return ['You have opened this page in ' + KIND.name + ' before.', 'Did the new icon bring you here?', '',
+        '<button type="button" class="main" data-act="via">Yes, I tapped the icon</button><button type="button" data-act="no">No, show me how to add it</button>'];
+      case 'add': return [here + ' ' + FIRST, 'Add this page to your Home Screen', '<div id="landed">' + VIA + '</div>' + addSteps(), ''];
+      case 'from': return [here, 'Which browser did you add the icon from?', '<p>Press one. The page cannot tell this by itself.</p>',
+        '<button type="button" class="main" data-act="from" data-v="Chrome">Chrome</button><button type="button" class="main" data-act="from" data-v="Safari">Safari</button><button type="button" class="main" data-act="from" data-v="Another browser">Another browser</button>' + (isIcon ? '' : NOT_VIA)];
+      case 'still': return [here, 'Hold the phone still', '<p>The page is measuring. The next step comes by itself in a moment.</p>', ''];
+      case 'open': return [(prog.wrong || here) + ' ' + FIRST, 'Close this and open it again, sideways',
+        '<ol><li>Swipe up from the bottom edge and stop halfway, until you see your open apps.</li><li>Swipe this one up, off the screen, to close it.</li><li>Go to your Home Screen, and hold the phone sideways.</li><li>Tap the icon ' + ICON_NAME + ', still holding it sideways.</li></ol>' + (/upright/.test(prog.wrong) ? LOCK_OPENED : ''), SKIP];
+      case 'upright': return [here + side, 'Turn the phone upright', '<p>Hold it there until this page gives you the next step.</p>' + LOCK_IF_UPRIGHT, SKIP];
+      case 'back': return [here + side, 'Turn the phone back sideways', '<p>Hold it there until this page gives you the next step.</p>' + LOCK, SKIP];
+      case 'leave': return [(prog.wrong || here) + ' ' + FIRST, 'Leave, then come back, still sideways',
+        '<ol><li>Keep holding the phone sideways the whole time.</li><li>Swipe up from the bottom edge to go to your Home Screen. The icons there may not turn with the phone; that is fine.</li><li>Tap the icon ' + ICON_NAME + ' again.</li></ol>', SKIP];
+      case 'copy': return [isIcon ? here + ' That was the last measurement.' : 'The icon opened an ordinary browser page. That is an answer too.', 'Copy the record',
+        '<p>Press the button. Then paste it into the chat where you were given this page.</p>', '<button type="button" class="main" id="btn-copy" data-act="copy">Copy the record</button>' + said + (isIcon ? '' : NOT_VIA)];
+      case 'hand': return ['The button did not work here.', 'Copy the record by hand', '<p>The words in the box are already chosen. Press and hold on them, then tap Copy. If you see Select All, tap that first.</p><textarea id="byhand" readonly spellcheck="false" aria-label="The record, to copy by hand"></textarea>',
+        '<button type="button" class="main" data-act="byhand">I have copied it</button><button type="button" class="quiet" data-act="copy">Try the button again</button>'];
+      default: return ['Copied.', 'Now paste it into the chat', '<p>Go to the chat where you were given this page, press and hold where you type, and tap Paste. Then you are done. Thank you.</p>',
+        '<button type="button" class="quiet" id="btn-copy" data-act="copy">Copy it again</button>' + said];
+    }
+  }
+  function listFor(k) {
+    var rows, now;
+    if (isIcon) {
+      rows = ['Say which browser you added the icon from', 'Open the icon with the phone sideways', 'Turn the phone upright', 'Turn it back sideways', 'Leave, and come back still sideways', 'Copy the record and paste it into the chat'];
+      now = { from: 0, still: 1, open: 1, upright: 2, back: 3, leave: 4, copy: 5, hand: 5, done: 6 }[k];
+      if (k === 'still' && prog.opened) now = prog.back ? 4 : prog.upright ? 3 : 2;
+    } else if (me.via) {
+      rows = ['Add the icon', 'Say that the icon brought you here', 'Say which browser you added it from', 'Copy the record and paste it into the chat'];
+      now = { from: 2, copy: 3, hand: 3, done: 4 }[k];
+    } else {
+      rows = [marksOK ? 'The page has saved a small note in this browser, to look for later. You will not see it.' : 'The page saves a small note in this browser',
+        'Add the icon to your Home Screen', 'Open the icon, and follow the steps it shows'];
+      now = { nosave: 0, inside: 1, pc: 1, add: 1, ask: 1 }[k];
+    }
+    var skips = isIcon ? prog.skipped : [], names = [0, 'open it sideways', 'turn upright', 'turn back sideways', 'leave and come back'];
+    return rows.map(function (w, i) {
+      return '<li><span class="mark">' + (i < now ? (skips.indexOf(names[i]) >= 0 ? 'Skipped' : 'Done') : i === now ? 'Now' : 'Later') + '</span><span>' + w + '</span></li>';
+    }).join('');
+  }
+  var shown = '', shownKey = '';
+  function show() {
+    var k = step(), s = screenFor(k), all = JSON.stringify(s);
+    if (all === shown) return;
+    var fresh = k !== shownKey, inside = $('card').contains(document.activeElement);
+    shown = all; shownKey = k;
+    $('where').textContent = s[0];
+    $('do').textContent = s[1];
+    $('how').innerHTML = s[2];
+    $('press').innerHTML = s[3];
+    $('card').className = s[3] ? 'two' : '';
+    $('card').setAttribute('data-step', k);
+    $('list').innerHTML = listFor(k);
+    if ($('byhand')) { $('byhand').value = text(); }
+    if (fresh) {
+      if (window.pageYOffset > 0) { selfUntil = Date.now() + 500; window.scrollTo(0, 0); }
+      if (inside && shownKey !== 'hand') { try { $('do').focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+
+  // ---- the record, as text
+  function sizeWords(r) {
+    var side = r.shape === 'sideways', a = Math.min(r.sw, r.sh), b = Math.max(r.sw, r.sh), W = side ? b : a, H = side ? a : b, out = [];
+    if (H > r.h) out.push('height ' + n2(H - r.h) + ' less than the screen\'s ' + H);
+    if (W > r.w) out.push('width ' + n2(W - r.w) + ' less than the screen\'s ' + W);
+    return r.w + ' x ' + r.h + ' (' + (out.join(', ') || 'the whole screen') + ')';
+  }
+  function lineText(o, i) {
+    var l = o.lines[i], r = l.r;
+    return o.n + '.' + (i + 1) + ' ' + l.c + (l.k ? ' (' + l.k + ' times, the last at ' + l.t2.toFixed(1) + ' s)' : '') + ' | ' + l.t.toFixed(1) + ' s | ' + r.shape + ', phone\'s angle ' + r.angle +
+      ' | page ' + r.w + ' x ' + r.h + ', visual ' + r.visual + ' | screen ' + r.sw + ' x ' + r.sh + ' at ' + r.ratio + 'x | safe edges top ' + r.safe[0] + ', right ' + r.safe[1] + ', bottom ' + r.safe[2] + ', left ' + r.safe[3] +
+      ' | svh ' + r.svh + ', lvh ' + r.lvh + ', dvh ' + r.dvh + ' | open as ' + (r.icon ? 'the icon (an app)' : 'a browser page') + ': navigator.standalone ' + r.alone + ', display-mode matches ' + r.modes;
+  }
+  function openWords(o) { return o.icon ? 'opened from the icon, as an app' : 'a browser page, in ' + o.place + (o.via && !o.carried ? ', and he says the new icon brought him here' : ''); }
+  function againWords(o) { return o.again ? '; opened again ' + o.again.s + ' s after opening ' + o.again.n + ' was left' : ''; }
+  function shortFor(o) {
+    var out = [];
+    o.lines.forEach(function (l, i) {
+      if (/^(resized|scrolled|changed)/.test(l.c)) return;
+      // the moments inside a turn stand in the lines below; here only where the turn ended, if it did
+      if (/^turned,/.test(l.c) && !/settled/.test(l.c)) {
+        for (var j = i + 1; j < o.lines.length && !/^left/.test(o.lines[j].c); j++) if (/^turned, settled/.test(o.lines[j].c)) return;
+      }
+      if (/^left/.test(l.c)) out.push(l.c);
+      else out.push(l.c + ': page ' + l.r.shape + (new RegExp(l.r.shape === 'sideways' ? 'portrait' : 'landscape').test(l.r.angle) ? ' (the phone\'s angle says otherwise)' : '') + ', page ' + sizeWords(l.r));
+    });
+    return out.map(function (w) { return '   - ' + w; }).join('\n');
+  }
+  function markWords(o, kind, name, brief) {
+    var f = o.found[kind], all = before.concat([o]).filter(function (x) { return x.n <= o.n; });
+    if (f) return name + ': FOUND. It was left in ' + f.where + ', ' + when(f.at) + ' (opening ' + f.n + ' there' + (o.over ? '; seen as this page was loaded, before Start over' : '') + ').';
+    var wiped = all.filter(function (x) { return x.over && x.icon; })[0];
+    // if the icon never saw this mark, Start over took nothing away, and "not seen here" still stands
+    if (wiped && wiped.n < o.n && o.icon && !(wiped.unseen && wiped.unseen[kind])) return name + ': not found, but Start over was pressed here at ' + when(wiped.at) + ', and that takes the marks away. This says nothing.';
+    if (o.icon || o.via) {
+      if (brief) return name + ': LEFT in the browser the icon was added from, AND NOT SEEN HERE.';
+      return name + ': LEFT, AND NOT SEEN HERE. The page leaves this mark in the browser, and reads it back, before it shows the steps to add the icon. So it was left in the browser he added the icon from, and it cannot be seen from here' +
+        (kind === 'cookie' ? ' (it lasts two days, so this holds only if the icon was opened within two days)' : '') + '.';
+    }
+    var earlier = all.filter(function (x) { return x.n < o.n && x.left && x.left[kind]; }).pop();
+    if (earlier) return name + ': LEFT, AND NOT SEEN HERE. Opening ' + earlier.n + ' left one in this same place at ' + when(earlier.left.at) + (kind === 'cookie' ? ' (it lasts two days)' : '') + '.';
+    return name + ': not found, because NONE WAS LEFT here before this opening.';
+  }
+  function answers() {
+    var out = [], from = isIcon ? prog.from : me.from, at = isIcon ? prog.fromAt : me.fromAt;
+    if (isIcon) out.push('Did the icon open as an app? YES: this page is open as an app, with no browser round it (the browser\'s own answers are on each line below).');
+    else if (me.via) out.push('Did the icon open as an app? NO: he says he tapped the new icon and it brought him here, to an ordinary page in ' + place() + ' (his answer, pressed ' + when(me.viaAt) + (me.carried ? ', in opening ' + me.carried + '; the browser has loaded the page again since' : '') + ').');
+    else out.push('Did the icon open as an app? NOT KNOWN from this record: it was copied in a browser, and he has ' + (me.no ? 'said that the icon did not bring him here.' : 'not said that an icon brought him here.'));
+    if (from) out.push('Which browser was the icon added from? ' + from.toUpperCase() + ' (his answer, pressed ' + when(at) + ').');
+    else out.push('Which browser was the icon added from? Not answered.');
+    return out;
+  }
+  function text() {
+    var all = before.filter(function (o) { return o.n !== me.n; }).concat([me]), out = [];
+    out.push('PHONE SIZE TEST, second edition');
+    out.push('Written ' + when(Date.now()) + ' by the phone\'s clock, in opening ' + me.n + ' (' + openWords(me) + '). Sizes are in the page\'s own pixels.');
+    out.push('', 'IN SHORT');
+    answers().forEach(function (w) { out.push(w); });
+    out.push('Is something left in the browser seen here?');
+    out.push('   - ' + markWords(me, 'saved', 'Saved value', true));
+    out.push('   - ' + markWords(me, 'cookie', 'Cookie', true));
+    all.forEach(function (o) { out.push('Sizes in opening ' + o.n + ' (' + openWords(o) + againWords(o) + '):', shortFor(o)); });
+    out.push('', 'EVERY LINE, IN ORDER');
+    out.push('Seconds are counted from that opening. "At once" is the moment it happened; "settled" is when the numbers had stood still for a second.');
+    all.forEach(function (o) {
+      out.push('Opening ' + o.n + ': ' + when(o.at) + ', ' + openWords(o) + (o.over ? ', begun by pressing Start over (not a real opening)' : '') + '. The browser calls this load: ' + o.nav + '.' +
+        ' Marks found as it opened: saved value ' + (o.found.saved ? 'yes' : 'no') + ', cookie ' + (o.found.cookie ? 'yes' : 'no') + '.' +
+        (o.via && !o.carried ? ' His answers: the new icon brought him here (' + when(o.viaAt) + ')' + (o.from ? '; the icon was added from ' + o.from + ' (' + when(o.fromAt) + ')' : '') + '.' : ''));
+      o.lines.forEach(function (l, i) { out.push(lineText(o, i)); });
+      if (o.more) out.push('(' + o.more + ' more lines were not kept)');
+    });
+    out.push('', 'AFTER THE LINES');
+    out.push(markWords(me, 'saved', 'The browser\'s saved value'));
+    out.push(markWords(me, 'cookie', 'The cookie'));
+    if (me.left) out.push('This opening left its own marks at ' + when(me.left.at) + ' and read them back: saved value ' + (me.left.saved ? 'yes' : 'NO') + ', cookie ' + (me.left.cookie ? 'yes' : 'NO') + '.');
+    if (isIcon && prog.skipped.length) out.push('Steps he skipped: ' + prog.skipped.join(', ') + '.');
+    if (!saves) out.push('The browser refused to save this record. It is lost when the page is closed.');
+    var el = document.documentElement;
+    out.push('Full screen call: requestFullscreen ' + (el.requestFullscreen ? 'exists' : 'missing') + ', webkitRequestFullscreen ' + (el.webkitRequestFullscreen ? 'exists' : 'missing') + ', fullscreenEnabled ' + document.fullscreenEnabled + '. It was not tried.');
+    out.push('Browser line: ' + UA);
+    out.push(isIcon ? 'The browser line of an icon may not name the browser it was added from; go by his answer above.'
+      : 'Read from that line: ' + KIND.name + ' ' + KIND.v + (KIND.ios ? ', iOS ' + KIND.ios + ' as the line gives it (a browser may give an older number; ask him for the phone\'s own)' : '') + '.');
+    return out.join('\n');
+  }
+  function showRecord() { if (me) $('record').value = text(); }
+
+  // ---- presses
+  function copy() {
+    var a = isIcon ? prog : me, t = text();
+    $('record').value = t;
+    var ok = function () { hand = false; a.copied = true; save(); shown = ''; show(); };
+    var no = function () {
+      hand = true; shown = ''; show();
+      var b = $('byhand');
+      if (b) { b.value = t; try { b.focus({ preventScroll: true }); b.setSelectionRange(0, t.length); } catch (e) {} }
+    };
+    // below, a copy made before the last step must not end the test
+    var early = ['copy', 'hand', 'done'].indexOf(step()) < 0;
+    var okEarly = function () { say('btn-copy-below', 'Copied. The steps go on at the top'); };
+    var noEarly = function () { var b = $('record'); b.focus(); b.setSelectionRange(0, t.length); say('btn-copy-below', 'That did not work. Press and hold in the box below, then tap Copy'); };
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { (early ? noEarly : no)(); return; }
+      navigator.clipboard.writeText(t).then(early ? okEarly : ok, early ? noEarly : no);
+    } catch (e) { (early ? noEarly : no)(); }
+  }
+  function say(id, words) {
+    var b = $(id), was = b.getAttribute('data-was') || b.textContent;
+    b.setAttribute('data-was', was);
+    b.textContent = words;
+    clearTimeout(b._t);
+    b._t = setTimeout(function () { b.textContent = was; armed = false; }, 5000);
+  }
+  var armed = false;
+  function over() {
+    if (!armed) { say('btn-over', 'Press again to wipe the record'); armed = true; return; }
+    armed = false;
+    clearTimeout($('btn-over')._t);
+    $('btn-over').textContent = 'Start over';
+    var count = parseInt(get('count'), 10) || 0;
+    for (var i = 1; i <= Math.max(count, me.n); i++) drop('open.' + i);
+    ['count', 'icon', 'mark'].forEach(drop);
+    dropCookie();
+    // which marks no opening here had ever found, so that wiping took nothing of theirs away
+    var unseen0 = {};
+    ['saved', 'cookie'].forEach(function (k) {
+      unseen0[k] = before.concat([me]).every(function (o) { return !o.found[k] && !(o.over && !(o.unseen && o.unseen[k])); });
+    });
+    T0 = Date.now(); hand = false; burst = null;
+    begin(true);
+    me.unseen = unseen0;
+    start('opened', 'started over');
+    put('started over, at once', last = read());
+    lastSig = sig(last);
+    shownKey = '';
+    show();
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act'), a = isIcon ? prog : me, now = Date.now();
+    if (act === 'copy') { copy(); return; }
+    if (act === 'over') { over(); return; }
+    if (act === 'via') { me.via = true; me.viaAt = now; me.no = false; }
+    if (act === 'no') me.no = true;
+    if (act === 'notvia') { me.via = me.carried = me.copied = false; me.from = ''; me.no = true; hand = false; }
+    if (act === 'from') { a.from = b.getAttribute('data-v'); a.fromAt = now; }
+    if (act === 'change') { a.from = ''; a.copied = false; }
+    if (act === 'byhand') { hand = false; a.copied = true; }
+    if (act === 'skip') {
+      var k = step(), f = { open: 'opened', upright: 'upright', back: 'back', leave: 'returned' }[k];
+      if (!f) return;
+      prog[f] = f === 'opened' ? -1 : true;
+      prog.wrong = '';
+      prog.skipped.push(k === 'open' ? 'open it sideways' : k === 'upright' ? 'turn upright' : k === 'back' ? 'turn back sideways' : 'leave and come back');
+    }
+    save(); showRecord(); show();
+  });
+
+  // ---- begin
+  begin(false);
+  if (outOfSight()) {
+    me.unseenOpening = true; leftAt = Date.now();
+    put('opened, out of sight', last);
+  } else {
+    start('opened');
+    put('opened, at once', last);
+  }
+  show();
+  ['resize', 'orientationchange'].forEach(function (e) { window.addEventListener(e, function () { look('size'); }); });
+  window.addEventListener('scroll', function () { look('scroll'); }, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { look('size'); });
+  if (window.screen && screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', function () { look('size'); });
+  document.addEventListener('visibilitychange', sight);
+  window.addEventListener('pagehide', function () { gone = true; if (!leftAt) { leftAt = Date.now(); burst = null; put('left', read()); } });
+  window.addEventListener('pageshow', function () { gone = false; sight(); });
+  window.setInterval(function () { look('poll'); }, 200);
+})();
+</script>
+</body>
+</html>
