@@ -1,0 +1,64 @@
+{
+ "file": "{group}_{state}_{side}.webp",
+ "states": {
+  "whole": "whole",
+  "degraded": "damaged",
+  "destroyed": "destroyed"
+ },
+ "sides": [
+  "friendly",
+  "enemy"
+ ],
+ "size": [
+  384,
+  336
+ ],
+ "anchor": [
+  192,
+  214
+ ],
+ "groups": {
+  "hq": "Command headquarters: large dish, operations block",
+  "staging": "Staging base at an airstrip: runway and transport aircraft",
+  "sustainment": "Theatre sustainment base: large warehouse, containers, storage tank",
+  "fob": "Forward operating base: walls and watch towers",
+  "farp": "Arming and refuelling point: helicopter on a pad, fuel bladders",
+  "depot": "Supply depot: crate stacks, cargo trucks, netting",
+  "ammo": "Ammunition railhead: rail spur and blast berms",
+  "relay": "Signals and electronic-warfare relay: lattice masts",
+  "littoral": "Littoral node: water, pier and landing craft",
+  "hidden": "Hidden cell: village houses and civil trucks under netting"
+ },
+ "byId": {
+  "US-BASE-001": "sustainment",
+  "US-BASE-002": "staging",
+  "DON-BASE-001": "sustainment",
+  "DON-BASE-002": "staging",
+  "AUS-BASE-001": "sustainment",
+  "AUS-BASE-002": "staging",
+  "ARI-BASE-001": "sustainment",
+  "ARI-BASE-002": "staging",
+  "US-G1T9-019": "farp",
+  "US-G2T8-020": "depot",
+  "DON-G1T9-019": "ammo",
+  "DON-G1T9-020": "relay",
+  "AUS-G1T9-019": "fob",
+  "AUS-G2T8-020": "littoral",
+  "ARI-G1T9-019": "hidden",
+  "ARI-G1T9-020": "depot"
+ },
+ "byName": {
+  "IRON MOUNTAIN": "hq",
+  "FORT GRANITE": "hq",
+  "SITE MERIDIAN": "hq",
+  "STATION ECHO": "hq",
+  "FIREBASE ANVIL": "fob",
+  "CAMP FORGE": "fob",
+  "OUTPOST LANTERN": "fob",
+  "CAMP VEIL": "fob"
+ },
+ "byKind": {
+  "Hub": "hq",
+  "Staging Base": "fob"
+ }
+}

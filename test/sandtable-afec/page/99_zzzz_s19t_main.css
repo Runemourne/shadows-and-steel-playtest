@@ -1,0 +1,32 @@
+/* Sprint 19, package MB1 (number 99_zzzz_s19t): the new Main Menu, where its pieces stand. Their look is the kit's (99_zzzz_s19t_kit.css). */
+.km .km-ground{filter:hue-rotate(165deg) saturate(1.4)}
+.km .km-main{position:absolute;inset:var(--km-top) var(--km-r) var(--km-bot) var(--km-l);display:grid;grid-template:auto minmax(0,1fr)/repeat(4,minmax(0,1fr));gap:calc(16px*var(--km-v)) var(--km-gap)}
+html.km-ph .km .km-main{row-gap:8px}
+.km .km-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:calc(16px*var(--km-v));min-width:0}
+.km:not(#k1):not(#k2) .km-title{margin:0;font:600 var(--km-f-title)/1.1 Barlow,system-ui,sans-serif;letter-spacing:.1em;color:#fff;white-space:nowrap;text-transform:none;text-shadow:none}
+.km:not(#k1):not(#k2) .km-title b{color:var(--km-gold);font-weight:600}
+.km .km-icons{display:flex;gap:calc(8px*var(--km-v));min-width:0}
+html.km-ph .km .km-icons{gap:8px}
+/* the new cards' own way in (?rules=45r) stands between the name and the icons while this menu is up, clear of both */
+html.s19t-up:not(#k1) #s45Entry{top:calc(8px + var(--s19a-safe-t,env(safe-area-inset-top,0px)));right:auto;left:50%;bottom:auto;transform:translateX(-62%);max-width:140px;padding:2px 8px;font-size:12px;line-height:1.15;white-space:normal}
+
+/* large text on a phone: the lit panel at the right, whole; the others in one list that scrolls */
+.km .km-main.km-split{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr)}
+.km .km-rows{display:flex;flex-direction:column;gap:calc(8px*var(--km-v));min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:3px}
+.km:not(#k1):not(#k2) .km-row{flex:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:6px 12px;text-align:left;white-space:normal;font-size:calc(var(--km-f-name)*.8)}
+.km:not(#k1):not(#k2) .km-row small{font:400 var(--km-f-body)/1.25 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--km-ink2)}
+.km .km-split .km-line{flex:0 1 auto;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
+.km .km-split .km-art svg{width:30%;margin-top:4%}
+.km .km-split .km-tag{display:none}
+.km .km-split .km-icons{flex-wrap:nowrap}
+.km .km-noname .km-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.km .km-noname .km-icons{flex:1;justify-content:space-between;gap:4px}
+.km:not(#k1):not(#k2) .km-noname .km-btn.km-icon{flex:1 0 auto;letter-spacing:0;min-width:44px}
+
+/* GOT IT keeps the page's own id (wGot), which an older sheet draws bigger and with a glow: here it is the kit's gold button */
+.km:not(#k1):not(#k2) #wGot.km-btn{font:600 var(--km-f-ctl)/1.1 Barlow,system-ui,sans-serif!important;color:var(--km-goldink)!important;filter:none}
+
+/* after QUIT */
+.km.km-gone{z-index:120;display:flex;align-items:center;justify-content:center;outline:0}
+.km .km-end{display:flex;flex-direction:column;align-items:center;gap:calc(18px*var(--km-v));padding:20px;text-align:center}
+.km:not(#k1):not(#k2) .km-end p{margin:0;font-size:calc(var(--km-f-body)*1.25);color:var(--km-ink)}

@@ -1,0 +1,11 @@
+/* Sprint 20, package M0-88f (page/99_zzzz_s20v_f.js): the small signs, each at its measured place. Composition only: the colours are the lights' own. */
+html.s45g.s19q #s19qPhase{pointer-events:auto!important;cursor:pointer}
+html.s45g.s19s.s19q:not(#q1):not(#q2).s19qP #s81end.full{left:8px!important;right:auto!important;top:44px!important;bottom:auto!important;width:min(560px,calc(100vw - 16px))!important;max-height:calc(100vh - 100px);overflow:auto;box-sizing:border-box}
+#s20tSigns span.at.one,#s20vSigns span.at.one{grid-auto-flow:column;column-gap:7px;justify-content:center;align-items:center}
+/* a large screen: the touch file's own rule for these letters lost a space (M0-88b, "700calc") and fell back to another face, wider than the measured one */
+@media (min-height:520px){#s20tSigns b{font:700 calc(max(15px,var(--q-u,1)*17px)*var(--sf,1))/1.2 Rajdhani,sans-serif;letter-spacing:0}}
+#s20vSigns span.at{transform:none!important;box-sizing:border-box;display:grid;justify-items:center;align-content:center;padding:1px 0!important}
+#s20vSigns span.at b{font:700 calc(14px*var(--sf,1))/1 Rajdhani,sans-serif;letter-spacing:-.02em}
+@media (min-height:520px){#s20vSigns span.at b{font:700 calc(max(15px,var(--q-u,1)*17px)*var(--sf,1))/1.2 Rajdhani,sans-serif;letter-spacing:0}}
+/* while he says who supports, the question's panel has nothing to say on a large screen: no empty bar stands over the ways */
+html.s45g.s20tSets #prompt .pbody{visibility:hidden!important}

@@ -1,0 +1,37 @@
+/* Sprint 14, Z1 (ui-frontend, number 97): the lessons on the phone table. Every rule is under html.fb.z97: a lesson (Basic Training or an
+   AIT drill) on a phone held upright (page/97_lessons.js). Composition only; the colours and type are the page's own. */
+
+/* Z-2: the instruction once. The AIT's strip (page/83_ait.js) is not drawn: the coach panel shows the heading and the instruction whole. */
+html.fb.z97 #s83do{display:none!important}
+html.fb.z97 #prompt .coach.z97two .cd{display:none}
+
+/* Z-2: the question's words never under its buttons. In a lesson the page does not size the panel's body (battle.js panelFit() is for a
+   game), so on this layout the body ran on under the row of buttons (the Reactions drill: the bot's attack under SHIELDWALL's button).
+   Here the body is the panel's window: it scrolls, and the page's own More shows when there is more to read (one tap). */
+html.fb.z97 #prompt{display:flex!important;flex-direction:column}
+html.fb.z97 #prompt>.pwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+html.fb.z97 #prompt>.pwrap>.pbody{flex:1 1 0!important;height:auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;display:flex;flex-direction:column}
+html.fb.z97 #prompt>.pwrap>.pbody>*{flex:none}
+/* the coach's note first in the window (its heading and the instruction show with no press); a list the page adds to the question
+   (the units' "Or choose here:", page 94) follows it */
+html.fb.z97 #prompt>.pwrap>.pbody>.coach{order:-1}
+html.fb.z97 #prompt>.pfoot{flex:none}
+
+/* W-6 (Sprint 14 W1): on a note page Back and Next stand in one row (they wrapped into a column of two, 98 px of the box's foot), the
+   page's kicker beside them on up to two lines (never cut with dots), More at the right; the note's window gets the row back */
+html.fb.z97 #prompt .pfoot.go>.btns{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px}
+html.fb.z97 #prompt .pfoot.go>.btns>button{flex:0 0 auto!important;min-width:64px!important;padding-left:10px!important;padding-right:10px!important}
+html.fb.z97 #prompt:has(.coach) .pmore{min-height:44px!important;box-sizing:border-box}   /* W-6: every More 44 px tall (24 seen in Basic Training) */
+html.fb.z97 #prompt .pfoot.cmp .fk{flex:1 1 0;white-space:normal;text-overflow:clip;overflow:visible;align-self:center}
+
+/* the coach panel, compact: the note's title and its kicker at the left of one 44 px row, "Read the note again" at its right; the
+   instruction under them at 18 px */
+html.fb.z97 #prompt .coach{margin:0!important;padding:3px 8px 4px!important}
+html.fb.z97 #prompt .coach:has(>.cr){position:relative;min-height:0}
+html.fb.z97 #prompt .coach:has(>.cr)>.ck,html.fb.z97 #prompt .coach:has(>.cr)>.ct{margin-right:calc(140px * min(var(--ts),1.5))!important}
+html.fb.z97 #prompt .coach:has(>.cr)>.ck{margin:0;line-height:1.2;font-size:calc(13px * min(var(--ts),1.5))!important}
+html.fb.z97 #prompt .coach:has(>.cr)>.ct{margin-top:1px!important;margin-bottom:0!important;line-height:1.1!important;font-size:calc(16px * min(var(--ts),1.5))!important;min-height:calc(44px - 15.6px * min(var(--ts),1.5));box-sizing:border-box}
+html.fb.z97 #prompt .coach>.cr{position:absolute;top:0;right:4px;margin:0!important;max-width:calc(136px * min(var(--ts),1.5))}
+html.fb.z97 #prompt .coach>.cr .lk{min-height:44px;height:44px;padding:0 4px!important;display:inline-flex;align-items:center;text-align:right;line-height:1.1;font-size:calc(13px * min(var(--ts),1.5))!important}
+html.fb.z97 #prompt .coach .cd{font-size:calc(18px * var(--ts))!important;line-height:1.2!important;margin:2px 0 0!important}
+html.fb.z97 #prompt .coach .cn{font-size:calc(16px * var(--ts))!important;line-height:1.2!important;margin:2px 0 0!important}

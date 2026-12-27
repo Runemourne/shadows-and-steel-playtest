@@ -1,0 +1,81 @@
+/* Sprint 20, package M0-88b (ui-frontend): the redesign's phone, its words at 14 px or more. html.s20vP: a 4.5R game in the new look, on a phone
+   (99_zzzz_s20v_b.js sets it, with the sizes --b-…); html.s20vC: the same on a larger screen. Without them nothing here applies.
+   The :not() words only give the rules more weight than the sheets before it. */
+
+/* whose turn it is, first and largest; under it the round and the step */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qPhase{width:var(--b-pw,160px);flex-direction:column-reverse;gap:1px;padding:0 9px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qPhase span{font:700 calc(var(--b-lab,14px) + 4px)/1 Rajdhani,sans-serif!important;letter-spacing:.03em;color:#bfe6fb}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qPhase.foe span{color:#ffb3a2}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qPhase b{font:700 var(--b-lab,14px)/1 Rajdhani,sans-serif!important;letter-spacing:.02em}
+
+/* both sides' counts: each number with its sign and its word */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) :is(#foe,#you .s19bC){--p:2px;gap:0 9px;padding:0 9px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) :is(#foe,#you .s19bC) .c{gap:3px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #foe :is(.who,.c small){font-size:var(--b-lab,14px);letter-spacing:.01em}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #you :is(.who,.c small){font-size:var(--b-lab2,14px);letter-spacing:.01em}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #foe .c b{font-size:var(--b-num,15px)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #you .c b{font-size:var(--b-num2,15px)}
+
+/* a Base: its words first, its picture in what is left (the sizes stand on the box of all four, one pair a side) */
+html.s20vP #s19qBases .qB.own{--b-min:var(--b-min-own,0px);--b-pic:var(--b-pic-own,34px)}html.s20vP #s19qBases .qB.foe{--b-min:var(--b-min-foe,0px);--b-pic:var(--b-pic-foe,34px)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .p{width:auto;min-width:var(--b-min,0);flex:none;gap:2px;padding:1px 4px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .n{font:700 var(--b-base,14px)/1 Rajdhani,sans-serif;letter-spacing:0;white-space:nowrap}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .k{display:none}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .s45lift{font:700 var(--b-base,14px)/1 Rajdhani,sans-serif;letter-spacing:-.01em}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .s45lift.two{display:block}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .v{font:700 var(--b-base,14px)/1 Rajdhani,sans-serif;gap:6px;white-space:nowrap}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .v span{gap:2px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB.low:has(.s45lift.two) .seg{display:none}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB.low:has(.s45lift.two) .p{gap:0}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) .qB .pic{width:calc(var(--b-pic,34px) + 8px)}
+
+/* the Mission Track: a card on it is its painting with the rounds to H-Hour; yours has a square and a blue frame, the enemy's a diamond and a red one */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack{left:calc(var(--q-l) + var(--b-pw,160px) + 8px)!important;width:var(--b-trw,120px)!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;gap:4px;padding:0 6px;--p:2px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack em{position:absolute!important;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s20vT{display:none;flex:none;text-decoration:none;margin:0 5px 0 0}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack.s20vL .s20vT{display:block}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s20vT b{display:block;font:700 var(--b-tz,14px)/1.1 Rajdhani,sans-serif;letter-spacing:.01em;color:var(--ink2);white-space:nowrap}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s20vT b+b{color:var(--act)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack.s20vNo .s20vT b+b{color:#fff;outline:2px solid var(--act)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s19bTr{display:contents}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms:not(.s45t){display:none}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t{order:calc(var(--k,0)*2);flex:0 1 44px!important;width:44px!important;min-width:36px;height:38px!important;border:2px solid var(--e)!important;background:#0b1214}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s19bTr.own .ms.s45t{--e:var(--youg)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s19bTr.foe .ms.s45t{--e:var(--foeg)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t:has(span+span){flex-basis:64px;width:64px!important}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t span{box-shadow:none}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):is(.s20vP,.s20vC) #mtrack .ms.s45t span{opacity:1!important}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):is(.s20vP,.s20vC) #mtrack .ms.s45t{background:#0b1214!important}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t::before{content:"";position:absolute;z-index:3;left:2px;top:2px;width:8px;height:8px;background:var(--e);box-shadow:0 0 0 1.5px #05080a}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .s19bTr.foe .ms.s45t::before{left:3px;top:3px;transform:rotate(45deg)}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t i{position:absolute!important;inset:auto 0 0 auto!important;width:auto!important;height:17px!important;display:block!important;padding:0 3px!important;background:rgba(5,8,10,.88);color:#fff;font:700 16px/17px Rajdhani,sans-serif!important;letter-spacing:0!important;white-space:nowrap}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t i,html.s20vC.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t i{background:rgba(5,8,10,.88)!important;color:#fff!important}
+/* the kit's word on a button (99_zzzz_s19t_kit.css), with a floor of 14 px */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3){--km-f-ctl:max(14px,calc(max(13px,14.5px*var(--km-v))*var(--km-t)))}
+/* the tag on a card of the raised hand: the page's own letters */
+html.s45g #hand .rdy{font-family:Rajdhani,sans-serif!important;font-weight:700!important;letter-spacing:.03em!important}
+html.s20vC.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45t i{font-size:max(14px,calc(var(--q-val)*.9))!important;letter-spacing:0!important;white-space:nowrap;padding:0 2px!important;inset:auto 0 0 auto!important;width:auto!important;display:block!important;line-height:1.05!important}
+html.s20vC.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #mtrack .ms.s45c i{font-size:14px!important}
+html.s20vC.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #mtrack .ms.hh.s45t i{font-size:14px!important;padding:0!important}
+/* a row's label stands clear of the light round its row while a card is lifted */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19bField .row:not(.band) em{left:9px}
+#s20vNone{display:none}
+html.s20vP #s20vNone.on{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.s20vC #s20vNone.on{display:block;position:fixed;z-index:6;pointer-events:none;padding:4px 10px;background:rgba(8,14,17,.92);border-left:3px solid #d8b66a;color:#f4f7f5;font:600 max(14px,calc(var(--q-u,1)*17px))/1.3 Barlow,system-ui,sans-serif}
+
+/* the Contest: whose number is whose in words; the word CONTEST or its sign, as the question leaves room */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19bField .ct{font:700 var(--b-lab,14px)/17px Rajdhani,sans-serif;letter-spacing:0;padding:0 6px;margin:0}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19bField .ct svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px;fill:none;stroke:#0c1215;stroke-width:2.2;stroke-linecap:round}
+
+html.s20vP #s19bField .ct.short .w,html.s20vP #s19bField .ct:not(.short) .sw,html.s20vP #s19bField .ct .s45from{display:none!important}
+
+/* the buttons' small words, and the closed hand's */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19cHand .hd b{font-size:14px!important}
+html.s20vP.s45g.s19s.s19q.s19qP.s19qSlim:not(#q1):not(#q2):not(#q3):not(.s19cUp) #s19cHand .hd{position:relative;top:-4px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button{font-size:max(14px,var(--q-ctl))!important}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) :is(#s19sList,#s19sSel b,#s19lWhy){font-size:14px!important}
+
+/* what was paid, for a screen reader: on a phone the Base itself shows it */
+#s45Paid.s20vSr{display:block!important;position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+/* QUIT on the redesign's menu: 44 by 44 */
+html.s20vW #suQuit{min-width:44px!important;min-height:44px!important}

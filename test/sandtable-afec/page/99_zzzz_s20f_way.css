@@ -1,0 +1,75 @@
+/* Sprint 20, package M0-52b (ui-frontend): the redesign's way in and the box of a card at work. Every line hangs on a name that only the
+   redesign's scripts make (s20nav, s20Skir, s20pay, data-s20f), so today's game and its menus are not touched. */
+
+/* ---- the main menu: PLAY, SET UP beside it, the match named under both ---- */
+#cover[data-screen=menu] .su nav.mm.s20nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+#cover[data-screen=menu] .su nav.mm.s20nav > * { grid-column: 1 / -1; }
+#cover[data-screen=menu] .su nav.mm.s20nav > #s20Play { grid-column: 1; margin: 0; width: auto !important; max-width: none; }
+#cover[data-screen=menu] .su nav.mm.s20nav > #s20Set { grid-column: 2; margin: 0; width: calc(150px * max(1, var(--ts, 1) * .8)); max-width: none; min-height: 56px; padding: 0 12px; display: flex; align-items: center; justify-content: center; position: relative; isolation: isolate; border: 0; background: none; clip-path: none;
+  color: var(--ss-text); font: 700 calc(20px * var(--ts, 1))/1.1 var(--ss-type-control-family); letter-spacing: .1em; text-transform: uppercase; }
+#s20Set::before, #s20Set::after { content: ""; position: absolute; inset: 0; z-index: -1; --ss-cut: 8px; clip-path: var(--ss-clip); background: var(--ss-boundary); }
+#s20Set::after { inset: 1px; background: var(--k88-face); }
+#s20Set:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 3px; }
+#s20Line { margin: 2px 0 8px 12px; color: var(--ss-text); font: 500 calc(18px * var(--ts, 1))/1.3 var(--ss-type-body-family); overflow-wrap: anywhere; text-shadow: 0 1px 3px #000; }
+@media (max-height: 560px) and (min-width: 700px) {
+  #cover[data-screen=menu] .su nav.mm.s20nav > .mlist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; width: 100%; max-width: none; }
+  #s20Line { margin: 0 0 3px 12px; }
+}
+
+/* ---- SKIRMISH, its settings, and a deck to read ---- */
+#s20Skir { position: fixed; inset: 0; z-index: 94; display: flex; flex-direction: column; box-sizing: border-box; color: var(--ss-text); font: 400 calc(18px * var(--ts, 1))/1.35 var(--ss-type-body-family); touch-action: pan-y; outline: none;
+  padding: calc(6px + env(safe-area-inset-top)) max(18px, calc(50vw - 532px), env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(18px, calc(50vw - 532px), env(safe-area-inset-left));
+  background: linear-gradient(180deg, rgba(12, 18, 21, .9), rgba(12, 18, 21, .97)), var(--ss-bg); }
+#s20Skir[hidden] { display: none; }
+#s20Skir header { flex: none; display: flex; align-items: center; gap: 16px; margin: 0 0 4px; flex-wrap: wrap; }
+#s20Skir header h2 { margin: 0; font: 700 calc(30px * var(--ts, 1))/1.05 var(--ss-type-screen-title-family); letter-spacing: .04em; color: var(--ss-text); }
+#s20Skir .wy { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 2px; margin: 0 -2px; }
+#s20Skir h3 { margin: 12px 0 6px; font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .14em; color: var(--ss-muted); }
+#s20Skir .wh { display: flex; align-items: center; justify-content: space-between; } #s20Skir .wh h3 { margin: 0; }
+#s20Skir button { text-transform: none; }
+#s20Skir button:not(.k88-back):not(.k88-btn):not(.k88-tab) { box-sizing: border-box; min-height: 44px; min-width: 44px; margin: 0; clip-path: none; border-radius: 0; box-shadow: none; color: var(--ss-text); text-align: left; letter-spacing: .02em; }
+#s20Skir button:focus-visible { outline: 3px solid var(--ss-focus) !important; outline-offset: 1px !important; }
+#s20Skir button.wl { padding: 0 4px; border: 0; background: none; color: var(--ss-action); font: 600 calc(18px * var(--ts, 1))/1.1 var(--ss-type-control-family); text-decoration: underline; text-underline-offset: 4px; }
+#s20Skir .wd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
+#s20Skir button.wt { position: relative; display: block; width: 100%; padding: 6px 14px; border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .92); }
+#s20Skir button.wt b { display: block; font: 700 calc(19px * var(--ts, 1))/1.15 var(--ss-type-control-family); letter-spacing: .05em; overflow-wrap: anywhere; }
+#s20Skir button.wt small { display: block; margin-top: 2px; font: 400 calc(16px * var(--ts, 1))/1.3 var(--ss-type-body-family); color: var(--ss-muted); letter-spacing: 0; }
+#s20Skir button.wt[aria-pressed="true"] { border-color: var(--ss-action); background: rgba(216, 182, 106, .17); box-shadow: inset 5px 0 0 var(--ss-action); }
+#s20Skir button.deck { min-height: 104px; padding: 10px 14px 10px 184px; } #s20Skir button.deck i { position: absolute; left: 0; top: 0; bottom: 0; width: 170px; background-size: 190%; background-repeat: no-repeat; }
+#s20Skir button.deck em { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 1px 8px; background: var(--ss-friendly); color: #0C1215; font: 700 calc(16px * var(--ts, 1))/1.25 var(--ss-type-control-family); letter-spacing: .08em; }
+#s20Skir button.deck[aria-pressed="true"] { border-color: var(--ss-friendly); background: rgba(138, 185, 209, .16); box-shadow: inset 0 0 0 2px var(--ss-friendly); }
+#s20Skir button.wr { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; width: 100%; padding: 4px 14px; border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .92); font: 600 calc(18px * var(--ts, 1))/1.25 var(--ss-type-control-family); }
+#s20Skir button.wr b { color: var(--ss-action); font-weight: 700; letter-spacing: .08em; }
+#s20Skir footer { flex: none; margin-top: 8px; } #s20Skir footer button.k88-btn { width: 100%; min-height: 50px; font-size: calc(22px * var(--ts, 1)); }
+#s20Skir .wtabs { flex: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; border-bottom: 1px solid var(--ss-boundary); } #s20Skir .wtabs button.k88-tab { min-height: 44px; font-size: calc(19px * var(--ts, 1)); }
+#s20Skir .wg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(300px * var(--ts, 1))), 1fr)); gap: 6px; } #s20Skir .wg.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(236px * var(--ts, 1))), 1fr)); }
+#s20Skir .wg.two button.wt b { font: 500 calc(17px * var(--ts, 1))/1.2 var(--ss-type-body-family); letter-spacing: 0; }
+#s20Skir .wsg { display: flex; flex-wrap: wrap; gap: 6px; } #s20Skir .wsg button.wt { width: auto; flex: 1 1 calc(150px * var(--ts, 1)); } #s20Skir .wdk { flex: none; margin: 2px 0 6px; }
+#s20Skir .wn { margin: 4px 0; }
+@media (max-height: 560px) {
+  #s20Skir header h2 { font-size: calc(26px * var(--ts, 1)); } #s20Skir header button.k88-back { min-height: 44px; font-size: calc(18px * var(--ts, 1)); }
+  #s20Skir button.deck { min-height: 47px; padding: 3px 10px 3px 78px; } #s20Skir button.deck i { width: 68px; background-size: 200%; } #s20Skir button.deck small { font-size: calc(14px * var(--ts, 1)); margin: 0; }
+  #s20Skir button.deck em { font-size: calc(14px * var(--ts, 1)); padding: 0 6px; } #s20Skir h3 { margin-top: 8px; }
+}
+
+/* ---- Settings: the row for paying Supply ---- */
+#settings .row.s20pay > span { font-size: calc(16px * var(--ts, 1)); } #settings .row.s20pay > span small { font-size: calc(14px * var(--ts, 1)); } #settings .row.s20pay .seg2 { flex-wrap: wrap; }
+#settings .row.s20pay .seg2 button { flex: 1 1 auto; min-height: 44px; font-size: calc(17px * var(--ts, 1)); text-transform: none; letter-spacing: .02em; }
+
+/* ---- a card at work: at the side of the table, never over its middle ---- */
+#s20fFace { display: none; }
+html.s45g #ssm[data-s20f] { display: block; left: var(--fx, 6px) !important; top: var(--fy, 6px) !important; width: var(--fw, 262px) !important; max-height: var(--fm, 300px) !important; padding: 7px 9px 8px; background: #0c1418; overflow: hidden; }
+html.s45g #ssm[data-s20f][hidden] { display: none; }
+html.s45g #ssm[data-s20f] #ssmImg, html.s45g #ssm[data-s20f] :is(.hint, .more) { display: none !important; }
+html.s45g #ssm[data-s20f] #s20fFace { display: block; float: left; width: 31%; margin: 0 9px 5px 0; } html.s45g #ssm[data-s20f].noface #s20fFace { display: none; }
+html.s45g #ssm[data-s20f] .tx { display: block; overflow: visible; }
+html.s45g #ssm[data-s20f] :is(.hd, .who, .lab) { font: 700 calc(14px * var(--ts, 1))/1.2 var(--ss-type-control-family); } html.s45g #ssm[data-s20f] .who { font-size: inherit !important; }
+html.s45g #ssm[data-s20f] .nm { font: 700 calc(18px * var(--tn, var(--ts, 1)))/1.1 var(--ss-type-control-family); margin: 3px 0; overflow-wrap: normal; }
+html.s45g #ssm[data-s20f] .nm small { display: block; margin-top: 2px; font: 600 calc(14px * var(--ts, 1))/1.2 var(--ss-type-control-family); color: #b9c8cc; letter-spacing: .03em; }
+html.s45g #ssm[data-s20f] .ln { clear: both; margin: 0; padding: 4px 7px; font: 400 calc(15px * var(--ts, 1))/1.28 var(--ss-type-body-family); } html.s45g #ssm[data-s20f] .ln p { margin: 0; }
+/* the chosen unit: its thick frame in the one cyan of what he has in hand, and no word on it, on any screen (M0-78b). SUPPORT goes over the picture on a wide screen; on the phone the dashed edge says it alone */
+html.s19s.s19q.s45g:not(#q1):not(#q2) #s19sSel:not([hidden]) { border-color: var(--s20-cyan); }
+html.s19s.s19q.s45g:not(#q1):not(#q2) #s19dCues .s19dC.sup b { right: auto; left: 6px; font-size: max(14px, calc(var(--q-lab) * .9)); }
+html.s19s.s19q.s45g:not(#q1):not(#q2) #s19sSel b, html.s19s.s19q.s45g.s19qP:not(#q1):not(#q2) #s19dCues .s19dC.sup b { display: none; }
+html.s45g #ssm[data-s20f] .sbar { margin-top: 5px; height: 3px; }
+@media (min-height: 521px) { html.s45g #ssm[data-s20f] .ln { font-size: calc(18px * var(--ts, 1)); } html.s45g #ssm[data-s20f] .nm { font-size: calc(24px * var(--tn, var(--ts, 1))); } html.s45g #ssm[data-s20f] :is(.hd, .who, .lab, .nm small) { font-size: calc(16px * var(--ts, 1)); } }

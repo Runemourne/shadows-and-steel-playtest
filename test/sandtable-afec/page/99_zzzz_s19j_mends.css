@@ -1,0 +1,26 @@
+/* Sprint 19 S3t (page/99_zzzz_s19j_mends.js): the project lead's first play on a laptop. Composition only: colours from the style
+   guide's tokens (var(--bg), var(--line), var(--amber), var(--ink)) with their values as fallbacks. Every rule is under html.s19s, which
+   only the sideways frame sets (the switch on, held sideways); with the switch off none applies. */
+
+/* ---- 1a. the hand at rest: each small card can be grabbed and dragged (a press still raises the hand) ---- */
+html.s19s:not(.s19cUp) #s19cHand .r[data-s19c] { cursor: grab; }
+html.s19s body.dragging #s19cHand .r[data-s19c] { cursor: grabbing; }
+
+/* ---- 1e. the preview of a hand card under the mouse: above the scrim, the side columns and the raised hand ---- */
+html.s19s #peek { z-index: 40 !important; }
+
+/* ---- 3. the panel opened by More: the whole right column, top to foot (never over the field), scrolling there; at 805 by 368 the
+        question's own place alone holds only the SHUT press, so while it is open it lies over the column's counts, question and hand ---- */
+html.s19s #prompt.s19bOpen > .pwrap > .pbody { left: var(--s19c-rl) !important; top: var(--s19a-ft) !important; width: var(--s19c-rw) !important;
+  max-height: calc(var(--s19a-H) - var(--s19a-ft) - var(--s19a-fb)) !important; height: calc(var(--s19a-H) - var(--s19a-ft) - var(--s19a-fb)) !important; padding-top: 0 !important; }
+/* while it is open the hand at rest steps aside (it would be drawn over the panel's foot), and the panel's lines wrap whole at its width
+   (the first-time tip's "Got it" on its own line, so the tip's words are not squeezed beside it) */
+html.s19s:has(#prompt.s19bOpen) #s19cHand { visibility: hidden !important; }
+html.s19s #prompt.s19bOpen > .pwrap > .pbody, html.s19s #prompt.s19bOpen > .pwrap > .pbody * { white-space: normal !important; text-overflow: clip !important; overflow-wrap: break-word; }
+html.s19s #prompt.s19bOpen > .pwrap > .pbody > * { max-width: 100% !important; box-sizing: border-box; }
+html.s19s #prompt.s19bOpen > .pwrap > .pbody .ftip #tipX { float: none !important; display: block !important; margin: 0 0 4px auto !important; }
+html.s19s #prompt.s19bOpen > .pwrap > .pbody .ftip p { overflow: visible !important; max-height: none !important; display: block !important; -webkit-line-clamp: unset !important; }
+html.s19s #s19jShut { position: sticky; top: 0; z-index: 1; display: block; width: 100%; min-height: 44px; margin: 0 0 6px; padding: 0 8px; box-sizing: border-box;
+  font: 700 15px/44px Rajdhani, var(--font-ui, sans-serif); letter-spacing: .5px; text-align: right; color: var(--amber, #E0A85A);
+  background: var(--bg, #0C1215); border: 0; border-bottom: 1px solid var(--line, rgba(181, 193, 194, .5)); border-radius: 0; cursor: pointer; }
+html.s19s #s19jShut:focus-visible { outline: 2px solid #FFD27A; outline-offset: -2px; }

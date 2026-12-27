@@ -1,0 +1,10 @@
+/* Sprint 20, package M0-30s (99_zzzz_s20s): what the table tells in a fight of the redesign. All of it stands under html.s45g. */
+/* the line of an attack never lies on the raised hand, a sheet or a card being read */
+html.s45g:is(.s19cUp,.s45open) #ssmFx{visibility:hidden}
+html.s45g.s19qP #ssmFx line.atk{stroke-width:2.4}
+/* a stopped telling says so, in the hand's place at the foot */
+#s20sHeld{display:none}
+html.s45g.s19qP:not(.s19cUp) #s20sHeld:not([hidden]){display:flex;align-items:center;position:fixed;z-index:7;height:44px;box-sizing:border-box;padding:0 8px;font:600 15px/1.2 Barlow,system-ui,sans-serif;color:var(--ink,#E8EDE8);pointer-events:none}
+/* a card that can be hit, where the word TARGET has no free ground: a frame in the word's own color; the word stays for a reader */
+html.s45g #tplates span.s20sT{width:0;height:0;padding:0!important;background:none!important;font-size:0!important}
+html.s45g #tplates span.s20sT::before{content:"";position:absolute;left:-2px;top:-2px;width:calc(var(--w) + 4px);height:calc(var(--h) + 4px);box-sizing:border-box;border:2px solid #E89A8C}

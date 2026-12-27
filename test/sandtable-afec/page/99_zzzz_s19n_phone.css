@@ -1,0 +1,13 @@
+/* Sprint 19 P1 (page/99_zzzz_s19n_phone.js): the mark that more answers lie below, and the touch rows. Composition only; the token
+   colours. Under html.s19s only, which the sideways frame alone sets. The panel's own places are set by the script. */
+#s19nCue { display: none; }
+html.s19s #s19nCue:not([hidden]) { display: block; position: fixed; z-index: 5; height: 16px; line-height: 16px; font-size: 12px; text-align: center; pointer-events: none; color: var(--amber, #E0A85A);
+  background: linear-gradient(180deg, rgba(12, 18, 21, 0), rgba(12, 18, 21, .95) 60%); }
+html.s19s:not(.s19m) #prompt.s19bOpen > .pwrap > .pbody > #s19jShut { padding: 0 4px 0 44px; font-size: 14px; white-space: nowrap !important; }
+/* the list's answers: the column's whole width for their words, so no word is broken */
+html.s19s:not(.s19m) #prompt .pbody .rlist > button { padding: 4px 5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; }
+/* the panel's height: here and not on the piece, because the page writes the piece's own height again at each fit */
+html.s19s.s19nOn #prompt:not(#n1):not(#n2) { height: var(--s19n-pH) !important; max-height: var(--s19n-pH) !important; }
+/* a Ready or Repair list starts at its first answer; the line "You have N Supply" stands under the list (as S3v had it) */
+html.s19s.s19nOn #prompt.s19kList:not(.s19bOpen) .pbody > .rlist { order: 1; flex: 0 0 auto; margin: 0 !important; }
+html.s19s.s19nOn #prompt.s19kList:not(.s19bOpen) .pbody > .rsup { order: 2; flex: 0 0 auto; margin: 4px 0 0; }

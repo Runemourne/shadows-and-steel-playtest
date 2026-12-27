@@ -1,0 +1,8 @@
+/* Sprint 20, package M0-88e (ui-frontend, number 99_zzzz_s20v, part e): the light of the Force Marker and of the Zones it may go to. It is the light of a card
+   that can act: a pale edge in a cyan glow, both from the lights' one list (99_zzzz_s20ask_light.css). It takes no press and lies under every sheet. */
+#s20vMove{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+#s20vMove i{position:absolute;box-sizing:border-box;border:2px solid var(--s20-pale);box-shadow:0 0 0 1px var(--s20-edge),0 0 9px 3px var(--s20-cyan),inset 0 0 8px 1px var(--s20-cyan)}
+#s20vMove .z{border-radius:3px}
+#s20vMove .m{border-radius:50%}
+@media (min-height:520px){#s20vMove i{border-width:3px;box-shadow:0 0 0 1.5px var(--s20-edge),0 0 16px 5px var(--s20-cyan),inset 0 0 14px 2px var(--s20-cyan)}}
+html.s20vOver.s45g body,html.s20vOver.s45g canvas{cursor:pointer!important}

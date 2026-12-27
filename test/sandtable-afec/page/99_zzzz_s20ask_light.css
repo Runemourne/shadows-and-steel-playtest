@@ -1,0 +1,48 @@
+/* Sprint 20, package M0-42b (ui-frontend, number 99_zzzz_s20ask): the four lights, the target ring's orange and the plain plate.
+   THE ONE PLACE FOR THEIR COLOURS. Every choice asked on the table draws through window.S20LIGHT (99_zzzz_s20ask_light.js) and sets no
+   colour of its own. No colour value may stand anywhere else in these two files. Nothing here shows until S20LIGHT is called. */
+:root{
+  --s20-emerald:#7dffbd;    /* free, or chosen; this card stands up */
+  --s20-cyan:#16b8d9;       /* you may press this; GUARD; to or from a pile; your line */
+  --s20-amber:#ffd240;      /* a price; hidden; the page passes; BOTTOM; Supply that comes in; exhausts */
+  --s20-crimson:#ff4070;    /* the enemy's line; goes to the discard; lost */
+  --s20-ring:#ff8a66;       /* the released game's target ring, and nothing else */
+  --s20-edge:#070b0d;       /* the dark edge beside every light, and the ground of a sign */
+  --s20-ink:#f4f7f5;        /* the words of a sign */
+  --s20-pale:#dfe9ec;       /* the brackets of a card that can act */
+  --s20-plate:#1d262b;      /* the plain plate, and the plain stamp */
+  --s20-plate-edge:#97a5ab; /* the plain plate's edge; a place at rest, or closed */
+}
+#s20light{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden;contain:strict;font-size:calc(100px*var(--ts,1))}   /* its size is only read (ts() in the script): every sign sets its own */
+#s20light *{pointer-events:none}
+#s20light .m{position:absolute;left:0;top:0;--c:var(--s20-plate-edge);transition:opacity .24s linear}
+#s20light .m.bye{opacity:0}
+#s20light svg{position:absolute;left:0;top:0;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round;font:700 10px Rajdhani,sans-serif}
+#s20light .cE{--c:var(--s20-emerald)} #s20light .cC{--c:var(--s20-cyan)} #s20light .cA{--c:var(--s20-amber)}
+#s20light .cX{--c:var(--s20-crimson)} #s20light .cR{--c:var(--s20-ring)} #s20light .cB{--c:var(--s20-pale)}
+#s20light .cl{stroke:var(--c)} #s20light .cf{fill:var(--c)} #s20light .dl{stroke:var(--s20-edge)} #s20light .df{fill:var(--s20-edge)}
+#s20light .pf{fill:var(--s20-plate)} #s20light .pl{stroke:var(--s20-plate-edge)} #s20light .ink{fill:var(--s20-ink)} #s20light .il{stroke:var(--s20-ink)}
+#s20light .fill{fill:var(--c);fill-opacity:.2} #s20light .net{stroke:var(--c);stroke-opacity:.62} #s20light .shut{fill:var(--s20-edge);fill-opacity:.55}
+#s20light .dim{opacity:.95}
+#s20light .no{--c:var(--s20-plate-edge)} #s20light .no>path:first-child{stroke:var(--s20-plate-edge);stroke-dasharray:3 2} #s20light .no .ink{fill:var(--s20-plate-edge)}
+/* the swell: a band outside the edge, on one beat for all, that ends by itself; the light stays */
+#s20light .swell{position:absolute;border:solid var(--c);opacity:0;border-radius:7px;animation:s20swell 1.8s ease-in-out}
+@keyframes s20swell{0%,100%{opacity:0}50%{opacity:.75}}
+/* the coin on a paying line runs once from clear of the Base's swell, then rests half-way. It has no dark rim while it runs: the line's two changes and
+   the rim's two made a fourth flash in one second (M0-42b2). The rim comes when it rests */
+#s20light .coin{position:absolute;left:0;top:0;offset-distance:var(--rest,50%);offset-rotate:0deg;will-change:transform,offset-distance;animation:s20coin 1.2s ease-in-out}
+@keyframes s20coin{from{offset-distance:var(--from,8%)}to{offset-distance:var(--rest,50%)}}
+/* the page passes: one sweep round the edge, and a bar that fills and then stands */
+#s20light .sweep{animation:s20sweep linear both} @keyframes s20sweep{0%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:-100;opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+#s20light .run{animation:s20run linear both} @keyframes s20run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#s20light .rim{animation:s20rim 1.2s linear} @keyframes s20rim{0%,99%{opacity:0}100%{opacity:1}}
+#s20light .coin.set,#s20light .coin.set .rim{animation:none}
+#s20light.still .swell{animation:none;opacity:0} #s20light.still .coin,#s20light.still .rim,#s20light.still .run{animation:none}
+#s20light.still .sweep{animation-name:s20stay;stroke-dasharray:none} @keyframes s20stay{0%,99%{opacity:1}100%{opacity:0}}
+#s20light.still .m{transition:none}
+/* two opposite answers: equal plain plates. Neither is "the main one". The keyboard's focus outline stays the page's own */
+button.s20plate{box-sizing:border-box!important;min-height:44px!important;min-width:44px;height:auto!important;padding:6px 14px!important;margin:0!important;border:2px solid var(--s20-plate-edge)!important;border-radius:6px!important;
+  background:var(--s20-plate)!important;color:var(--s20-ink)!important;font:700 calc(15px*var(--ts,1))/1.15 Rajdhani,sans-serif!important;letter-spacing:.03em!important;text-transform:none;text-align:center;white-space:normal!important;text-shadow:none!important;opacity:1!important;filter:none!important;animation:none!important}
+/* a plate that cannot be pressed (what cannot be paid): the same size, dark, a broken edge. Not a third choice, and never "the lesser one" */
+button.s20plate:disabled,button.s20plate[aria-disabled="true"]{border-style:dashed!important;background:var(--s20-edge)!important;color:var(--s20-plate-edge)!important;cursor:default}
+button.s20plate:not(:focus-visible){box-shadow:0 0 0 1px var(--s20-edge)!important}

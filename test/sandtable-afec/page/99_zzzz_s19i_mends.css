@@ -1,0 +1,10 @@
+/* Sprint 19 S3q (page/99_zzzz_s19i_mends.js, patches_99_zzzz_s19i_words.py): composition only, the style guide's tokens.
+   The action button on the raised hand's heading line, and the MISSION TRACK heading shown above its two rows (ENEMY, YOURS). */
+#s19iAct { display: none; }
+html.s19s.s19cUp #s19iAct:not([hidden]) { display: flex; align-items: center; justify-content: center; position: fixed; z-index: 9; height: 44px; min-width: 44px; box-sizing: border-box;
+  padding: 0 12px; margin: 0; white-space: nowrap; font: 700 15px/1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .5px; text-transform: uppercase;
+  color: #14110a; background: var(--amber, #E0A85A); border: 2px solid var(--amber, #E0A85A); border-radius: 2px; cursor: pointer; }
+html.s19s.s19cUp #s19iAct:focus-visible { outline: 3px solid var(--ink, #E8EDE8); outline-offset: 2px; }
+html.s19s.s19cUp #s19iAct[disabled] { opacity: .6; }
+html.s19s #mtrack > em { position: static !important; width: 100% !important; height: auto !important; overflow: visible; clip: auto;
+  font: 700 10px/12px Rajdhani, var(--font-ui, sans-serif) !important; letter-spacing: 1px; color: var(--dim, #B5C1C2); font-style: normal; }

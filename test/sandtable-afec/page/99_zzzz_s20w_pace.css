@@ -1,0 +1,41 @@
+/* Sprint 20, package M0-52a (number 99_zzzz_s20w): Page 1, pace. Every rule needs html.s45g: the redesign's game is on the table. */
+/* while the rules answer or lines are told the row is at rest; it waits a moment first, so that a quick answer never dims it */
+html.s45g #prompt .pfoot button { transition: opacity .1s linear; }
+html.s45g.s20wRest #prompt .pfoot button { opacity: .68; transition: opacity .16s linear .35s; }
+/* just after the discard, the button that ends Command is at rest: a second press there ends nothing (M0-78c) */
+html.s45g.s20wSoon #prompt .pfoot button.s19cAct { opacity: .5; transition: none; }
+/* the card shown large and the enemy's notice never take a press */
+html.s45g #ssm, html.s45g #s45Loud, html.s45g #banner { pointer-events: none !important; }
+html.s45g #ssmHint { display: none !important; }   /* "hold to keep it" is no longer so */
+/* on a phone "Ends after round 8" comes by itself in rounds 1, 7 and 8 alone, on free ground (99_zzzz_s20v_f.js, M0-88f); the round's plate tells it at any time on a tap */
+html.s45g.s19s.s19q:not(#q1):not(#q2).s19qP #s81end:not(.full) { visibility: var(--s20vS, hidden) !important; left: var(--s20vX, 8px) !important; top: var(--s20vY, 62px) !important; width: var(--s20vW, 138px) !important; box-sizing: border-box; padding: 4px 8px !important; font-size: min(16px, calc(14px * var(--ts, 1))) !important; line-height: 1.15 !important; }
+html.s45g.s19s.s19q:not(#q1):not(#q2).s19qP #s81end:not(.full) p { display: inline; }   /* who leads follows on the same line: two rows of words, not three */
+html.s45g.s19s.s19q:not(#q1):not(#q2).s19qP #s81end:not(.full) p + p::before { content: "\00a0 "; }
+/* the older card box (ABILITY USED) stands beside the open middle of the table, never on it. Where the faces package draws the box (data-s20f), it places it too */
+html.s45g #ssm:not([data-s20f]) { left: auto !important; right: 20px !important; top: auto !important; bottom: 58px !important; width: var(--s20wBox, 226px) !important; max-height: calc(100vh - 118px) !important; }
+html.s45g #ssm:not([data-s20f]) img { display: none !important; }
+html.s45g[data-s20wbox="whole"] #ssm .more { display: none !important; }   /* nothing is cut, so nothing is to be scrolled for */
+@media (min-height: 521px) { html.s45g #ssm:not([data-s20f]) { right: 19vw !important; bottom: 10px !important; width: max(14vw, var(--s20wBox, 226px)) !important; max-height: 36vh !important; } }
+/* the big words (ROUND 2, IN CONTACT) go when his question or the enemy's next act comes. When that is at once they are not begun: they wait a moment first, or they would be a flash. They end when they did */
+html.s45g #banner.on:not(.y99long) { animation-duration: 1.2s; animation-delay: .3s; }
+html.s45g.rm #banner.on { transition: opacity 0s .3s; }
+/* the round's big words never lie across the enemy's notice */
+html.s45g #s45Loud.s20wKeep { opacity: 1; }
+html.s45g.s20wAct #banner, html.s45g:has(#s45Loud.on) #banner { visibility: hidden !important; }
+/* gold is steady: the button that ends the step never pulses */
+html.s45g.s19s.s19q:not(#q1):not(#q2).s19sDone #prompt .pfoot .btns button.s19cAct { animation: none !important; }
+/* a pressed button goes down a little and keeps its width: it does not shrink and grow again */
+html.s45g.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns button:active { transform: translateY(1px); }
+/* the pause: a plate of its own over the open middle of the table, on no other button's place */
+html:not(.s45g) #s20wPause, html:not(.s45g) #s20wStep, #menu #s20wPause[hidden], #menu #s20wStep[hidden] { display: none !important; }
+#s20wPause:disabled { opacity: .5; }
+#s20wHeld { position: fixed; z-index: 8; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; background: rgba(9, 18, 22, .96); border: 1px solid #d9b461; color: #fff; }
+#s20wHeld[hidden] { display: none; }
+#s20wHeld p { margin: 0; font: 600 max(16px, calc(var(--q-u, 1) * 20px), calc(var(--tsz, 1) * 15px))/1.2 Barlow, sans-serif; }
+#s20wHeld button { display: flex; align-items: center; justify-content: center; text-align: center; min-width: 92px; min-height: 44px; padding: 0 12px; font: 700 max(15px, calc(var(--q-u, 1) * 18px), calc(var(--tsz, 1) * 15px))/1 Rajdhani, sans-serif; text-transform: uppercase; background: #16262c; color: #e6eeec; border: 1px solid rgba(160, 190, 200, .6); }
+#s20wHeld button.go { background: #6b4d1d; color: #ffe2a4; border-color: #ffdf9a; }
+#s20wHeld button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+/* on a phone the pause and ADD NOTE come before the list of what is being played, so that both are on the screen as the menu opens */
+@media (max-height: 520px) { html.s45g #menu.s92m.s99tm > #s7Orders, html.s45g #menu.s99tm > #s60Menu { order: 1; } }
+/* while the menu is open the enemy's notice and the big words do not lie over its entries; they are there again when it closes, if their time still runs */
+html.s45g:has(#menu:not([hidden])) :is(#s45Loud, #banner) { visibility: hidden !important; }

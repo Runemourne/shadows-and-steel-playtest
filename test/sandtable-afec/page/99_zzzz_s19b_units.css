@@ -1,0 +1,139 @@
+/* Sprint 19 S2 (patches_99_zzzz_s19b_units.py): the sideways table's columns, Bases, tracks and the field's layer. Composition only:
+   colours come from the style guide's tokens (var(--ink), var(--dim), var(--line), var(--bg)) with their values as fallbacks.
+   Every rule is under html.s19s, which only the sideways frame sets (the switch on, held sideways); with the switch off none applies. */
+#s19bField { display: none; }
+html.s19s #s19bField { display: block; position: fixed; z-index: 1; left: var(--s19a-fl); top: var(--s19a-ft); width: var(--s19a-fw); height: var(--s19a-fh); pointer-events: none; }
+html.s19s #s19bField .row { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(231, 237, 238, .28); box-sizing: border-box; }
+html.s19s #s19bField .row.foerear { border-top: 0; }
+html.s19s #s19bField .row em { position: absolute; left: 2px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 700 11px/1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: 2px; color: var(--ink, #E8EDE8); opacity: .85; font-style: normal; }
+html.s19s #s19bField .row.foerear, html.s19s #s19bField .row.foefront { background: linear-gradient(90deg, rgba(216, 103, 78, .16), rgba(216, 103, 78, .06)); }
+html.s19s #s19bField .row.ownfront, html.s19s #s19bField .row.ownrear { background: linear-gradient(90deg, rgba(127, 182, 216, .16), rgba(127, 182, 216, .06)); }
+/* the route band: Zone 1 (your end) to Zone 5, the enemy's marker a red diamond, yours a blue square (shape as well as colour) */
+html.s19s #s19bField .rt { position: absolute; left: 0; right: 0; display: flex; align-items: stretch; background: rgba(12, 18, 21, .72); border-top: 2px solid rgba(231, 237, 238, .5); border-bottom: 2px solid rgba(231, 237, 238, .5); box-sizing: border-box; }
+html.s19s #s19bField .rt .z { flex: 1 1 0; position: relative; border-left: 1px solid rgba(231, 237, 238, .35); display: flex; align-items: center; justify-content: center; gap: 4px; }
+html.s19s #s19bField .rt .z:first-child { border-left: 0; }
+html.s19s #s19bField .rt .z span { font: 700 14px/1 Rajdhani, var(--font-ui, sans-serif); color: var(--ink, #E8EDE8); }
+html.s19s #s19bField .rt .mf { width: 13px; height: 13px; background: #D8674E; border: 2px solid #0d0f0e; transform: rotate(45deg); }
+html.s19s #s19bField .rt .mo { width: 14px; height: 11px; background: #7FB6D8; border: 2px solid #0d0f0e; }
+html.s19s #s19bField .rt .ct { position: absolute; right: 4px; top: -1px; transform: translateY(-100%); font: 700 12px/1.2 Rajdhani, var(--font-ui, sans-serif); color: #14110a; background: #E0A85A; padding: 1px 4px; border-radius: 2px; }
+
+/* the counts: an icon, the number, the word; yours one to a line, the enemy's two to a line */
+html.s19s .s19bC { display: grid; grid-template-columns: 1fr; row-gap: 1px; }
+html.s19s .s19bC.foe { grid-template-columns: 1fr 1fr; column-gap: 4px; }
+html.s19s .s19bC .c { display: flex; align-items: center; gap: 4px; min-height: 18px; white-space: nowrap; color: var(--ink, #E8EDE8); }
+html.s19s .s19bC .c svg { flex: 0 0 auto; width: 14px; height: 14px; fill: currentColor; stroke: currentColor; }
+html.s19s .s19bC .c.hf svg { color: #D8674E; }
+html.s19s .s19bC .c.isr svg { color: #7FE0C8; }
+html.s19s .s19bC .c b { font: 700 16px/1 Rajdhani, var(--font-ui, sans-serif); min-width: 1.2em; }
+html.s19s .s19bC .c small { font: 600 12px/1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .5px; color: var(--dim, #B5C1C2); }
+html.s19s .s19bC .c.full b { color: #E0A85A; }
+html.s19s .s19bC .sbtn { min-height: 44px; min-width: 44px; margin-top: 2px; }
+html.s19s #foe { overflow: hidden !important; }
+html.s19s #foe .s19bC .c { gap: 2px; min-height: 17px; }
+html.s19s #foe .s19bC .c svg { width: 12px; height: 12px; }
+html.s19s #foe .s19bC .c b { font-size: 15px; min-width: 0; }
+html.s19s #foe .s19bC .c small { font-size: 11px; letter-spacing: 0; }
+html.s19s #foe .s19bC .c.tbl { grid-column: 1 / -1; }
+html.s19s #me { overflow-y: auto; }
+/* yours: as the enemy's, two to a row, the sixth cell MORE */
+html.s19s #me .s19bC { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3px; row-gap: 1px; }
+html.s19s #me .s19bC .c { gap: 2px; min-height: 18px; }
+html.s19s #me .s19bC .c svg { width: 12px; height: 12px; }
+html.s19s #me .s19bC .c b { font-size: 16px; min-width: 0; }
+html.s19s #me .s19bC .c small { font-size: 11px; letter-spacing: 0; }
+/* your counts are one press: a tap opens every number and pile, both sides (the page's More); the sixth cell says so */
+html.s19s #me button.s19bC { width: 100%; padding: 2px 2px 0; margin: 0; background: rgba(12, 18, 21, .6); border: 1px solid var(--line, rgba(181, 193, 194, .38)); border-radius: 2px; text-align: left; color: inherit; min-height: 44px; cursor: pointer; }
+html.s19s #me button.s19bC .mo { display: flex; align-items: center; justify-content: center; font: 700 12px/1 Rajdhani, var(--font-ui, sans-serif); color: var(--amber, #E0A85A); border: 1px dashed currentColor; border-radius: 2px; min-height: 26px; }
+html.s19s #me button.s19bC:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }
+/* your Bases: side by side under the counts, each a press of 44 px or more */
+html.s19s #me .s19bBases.own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; }
+html.s19s #me .s19bBases.own .s19bBase { min-width: 0; overflow: hidden; }
+html.s19s #me .s19bBases.own .s19bBase .n { font-size: 10px !important; line-height: 11px !important; word-break: normal; overflow-wrap: normal; hyphens: none; }
+html.s19s #me .s19bBases.own .s19bBase .v { display: grid !important; grid-template-columns: 10px auto 10px auto; column-gap: 2px; justify-content: start; align-items: center; font-size: 12px !important; }
+html.s19s #me .s19bBases.own .s19bBase .v svg { width: 10px; height: 10px; }
+html.s19s #me .s19bBases.own .s19bBase .v b { margin: 0 !important; padding: 0 !important; min-width: 0 !important; display: inline !important; font-size: 12px !important; }
+html.s19s #me .s19bBases.own .s19bBase .v b:nth-of-type(1) { margin-right: 3px !important; }
+html.s19s #me .s19bC .c.tbl b { font-size: 14px; }
+html.s19s #me .s19bC .c.tbl small { font-size: 10px; }
+html.s19s #stepT { max-width: var(--s19a-lw); overflow: hidden; box-sizing: border-box; }
+html.s19s #stepT .sx { font-size: 14px; white-space: nowrap !important; overflow: visible !important; }
+html.s19s #stepT { text-align: left; }
+html.s19s #stepT.s19bWrap, html.s19s #stepT.s19bWrap .sx { white-space: normal !important; }
+html.s19s #me .s19bBases.own .s19bBase { padding: 2px 2px 5px 5px; position: relative; }
+html.s19s #me .s19bBases.own .s19bBase .n { font-size: 11px; line-height: 12px; letter-spacing: 0; }
+html.s19s #me .s19bBases.own .s19bBase .v { font-size: 13px; gap: 2px; }
+html.s19s #me .s19bBases.own .s19bBase .seg { position: absolute; left: 5px; right: 3px; bottom: 2px; max-width: none; margin: 0; }
+html.s19s #me .s19bBases.own .s19bBase .seg i { height: 3px; max-width: none; }
+/* the round and step in two lines: the round and phase short on one line, the step as its button */
+html.s19s #phase { font-size: 13px !important; line-height: 15px !important; min-height: 0 !important; white-space: nowrap; }
+html.s19s #phase .rl, html.s19s #phase small { display: none !important; }
+html.s19s #phase .rs { display: inline !important; }
+html.s19s #stepT { min-height: 44px; font-size: 15px !important; line-height: 1.1 !important; white-space: nowrap; }
+html.s19s #stepT .sx { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+/* the newest event alone, in two lines at full strength; a tap opens the whole log */
+html.s19s #feed > *:not(:last-child) { display: none !important; }
+html.s19s #feed > * { opacity: 1 !important; }
+html.s19s #route div.s19bBases { width: 100%; height: auto; border: 0; background: none; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 3px; margin: 0; font-size: inherit; color: inherit; }
+html.s19s .s19bBase { pointer-events: auto; }
+/* the Bases as tiles: the name, the Durability left with its segments (lost ones hollow), the Supply */
+html.s19s .s19bBases { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+html.s19s #route { display: block !important; width: var(--s19a-rw); }
+html.s19s .s19bBase { display: block; width: 100%; min-height: 44px; padding: 2px 4px 2px 7px; text-align: left; box-sizing: border-box; background: rgba(12, 18, 21, .9); border: 1px solid var(--line, rgba(181, 193, 194, .38)); border-left: 4px solid #7FB6D8; border-radius: 2px; color: var(--ink, #E8EDE8); cursor: pointer; }
+html.s19s .s19bBase.foe { border-left-color: #D8674E; }
+html.s19s .s19bBase .n { display: block; font: 700 13px/1.15 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .5px; white-space: normal; }
+html.s19s .s19bBase .v { display: flex; align-items: center; gap: 3px; font: 700 14px/1 Rajdhani, var(--font-ui, sans-serif); }
+html.s19s .s19bBase .v svg { width: 12px; height: 12px; fill: none; stroke: currentColor; flex: 0 0 auto; }
+html.s19s .s19bBase .seg { display: inline-flex; gap: 1px; margin-right: 4px; flex: 1 1 auto; max-width: 52px; }
+html.s19s .s19bBase .seg i { flex: 1 1 0; height: 7px; max-width: 6px; background: var(--ink, #E8EDE8); }
+html.s19s .s19bBase .seg i.lost { background: none; outline: 1px solid #FF6A4A; outline-offset: -1px; }
+html.s19s .s19bBase em { display: block; font: 700 11px/1.1 Rajdhani, var(--font-ui, sans-serif); color: #14110a; background: #E0A85A; padding: 0 3px; font-style: normal; }
+html.s19s .s19bBase:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }
+/* the Mission Tracks: both as rows of H 1 2 3, each named */
+html.s19s #mtrack .s19bTr { display: flex; align-items: stretch; width: 100%; gap: 0; }
+html.s19s #mtrack .s19bTr.foe { flex-direction: row-reverse; justify-content: flex-end; }
+html.s19s #mtrack .s19bTr > b { flex: 0 0 auto; width: 40px; font: 700 10px/10px Rajdhani, var(--font-ui, sans-serif); color: var(--dim, #B5C1C2); align-self: center; white-space: normal; }
+html.s19s #mtrack > em { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip: rect(0 0 0 0); }
+html.s19s #mtrack .s19bTr.foe > b { order: 9; }
+html.s19s #mtrack .s19bTr .ms { flex: 1 1 0 !important; min-width: 0; min-height: 22px; }
+html.s19s #mtrack em { font-size: 11px !important; line-height: 1.1 !important; }
+/* the newest event: two lines, and a tap opens the battle log where every line is whole (F-c) */
+html.s19s #feed { pointer-events: auto !important; cursor: pointer; }
+html.s19s #feed > * { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 11px !important; line-height: 12px !important; }
+/* the question's own words wrap in the column, never cut at its edge (F-e); the panel scrolls when they are long (F-f) */
+html.s19s #prompt .instr { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+html.s19s #prompt { overflow-y: auto !important; }
+@media (prefers-reduced-motion: reduce) { html.s19s .s19bBase { transition: none; } }
+
+/* ---- Sprint 19 S2b: the side columns mended at 805 by 368 (docs/plans/sprint19/briefs/Brief_S19_S2b_Columns_Mend_v0.1.md) ---- */
+/* 1. your Bases whole: the left column gives back the room it wasted. A step that takes two lines keeps the page's 16 px floor
+      (#stepT * in the page) and loses its tall padding; the gap between your counts and your Bases is 3 px; MORE is one count's height */
+/* (the step no longer rises 14 px over the round's line: the two are separate presses and must not overlap) */
+html.s19s #stepT { padding-top: 3px !important; padding-bottom: 3px !important; margin-top: 2px !important; align-items: center; }
+html.s19s #stepT.s19bWrap .sx { line-height: 1.1 !important; }
+html.s19s #you { gap: 3px !important; row-gap: 3px !important; }
+html.s19s #me .s19bBases.own { margin-top: 0; }
+html.s19s #me button.s19bC .mo { min-height: 18px; }
+html.s19s #me .s19bBases.own .s19bBase { padding-bottom: 8px; }
+/* 2. the "?" beside More, never on top of it: the collapsed panel's wrap takes More's height (it was 0 high, so the buttons under it
+      rose over More); its body stays shut as the page shuts it; More gives the "?" its own 44 px at the row's right */
+html.s19s #prompt.more > .pwrap, html.s19s #prompt.s19bOpen > .pwrap { height: auto !important; flex: 0 0 auto !important; min-height: 0 !important; }
+html.s19s #prompt.more:not(.s19bOpen) > .pwrap > .pbody { flex: 0 0 0px !important; height: 0 !important; overflow: hidden !important; }
+/* 5 (F-f). More opens the panel's words whole (the question, "Since your last move", the tips), the panel scrolling as one; a second press shuts them.
+   (More's own press scrolled a body 0 px high, so on the sideways table it showed nothing.) */
+html.s19s #prompt.s19bOpen > .pwrap > .pbody { flex: 0 0 auto !important; height: auto !important; max-height: none !important; overflow: visible !important; clip-path: none !important; }
+html.s19s #prompt.s19bOpen > .pwrap > .pbody * { -webkit-line-clamp: unset; }
+html.s19s #prompt.s19bOpen > .pwrap > .pbody .hits, html.s19s #prompt.s19bOpen > .pwrap > .pbody .hits * { max-height: none !important; overflow: visible !important; }
+html.s19s #prompt { padding-top: 4px !important; padding-bottom: 4px !important; }
+html.s19s #prompt .pmore { margin-bottom: 4px !important; }
+html.s19s #prompt:has(#pHint) .pmore { width: calc(100% - 50px) !important; margin-right: 50px !important; }
+html.s19s #prompt:has(#pHint) #pHint { position: absolute !important; top: 4px; right: 4px; width: 46px; height: 44px; min-height: 44px; margin: 0 !important; }
+/* 3. every answer's words whole in its button: a label wraps whole, the button grows to hold it, never wider than the column */
+html.s19s #prompt .pfoot { padding-top: 0 !important; padding-bottom: 0 !important; }
+html.s19s #prompt .pfoot .btns { flex-wrap: wrap !important; width: 100%; max-width: 100%; gap: 4px; padding: 0 !important; margin: 0 !important; }
+html.s19s #prompt .pfoot .btns > button { max-width: 100%; box-sizing: border-box; height: auto !important; min-height: 44px; white-space: normal !important; overflow: visible !important; word-break: normal !important; overflow-wrap: normal !important; hyphens: none;
+  padding: 4px 3px !important; line-height: 1.1 !important; letter-spacing: .5px !important; text-overflow: clip !important; }
+html.s19s #prompt .pfoot .btns > button:not(#pHint) { flex: 1 1 100% !important; }
+/* 4. the newest event: its two lines whole inside the slot, and a visible cue at the right that a tap opens the whole log */
+html.s19s #feed > *:last-child { padding-top: 1px !important; padding-bottom: 1px !important; padding-right: 14px !important; box-sizing: border-box; }
+html.s19s #feed::after { content: "\203A"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font: 700 16px/1 Rajdhani, var(--font-ui, sans-serif); color: var(--amber, #E0A85A); pointer-events: none; }
+html.s19s #feed:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }

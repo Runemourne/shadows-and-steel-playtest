@@ -1,0 +1,111 @@
+/* Sprint 19 S3w stage 1 (page/99_zzzz_s19m_wide.js): the sideways table on a large display with a mouse (html.s19m). Composition only: the colours and type are the style guide's tokens, as the earlier s19 files use them. Every rule is under
+   html.s19m, which the script sets only when the window is 1400 px wide or more with a mouse; a phone held sideways never matches.
+   The long :not(#m…) chains raise a rule above the earlier s19 files' own chains without touching them. */
+
+/* item 5: the question is printed once, in the panel. The strip keeps its words for a screen reader (it is a live region), drawn nowhere. */
+html.s19m.s19s #s19aStrip { position: fixed !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap; }
+
+/* item 4: the left column's pieces and the enemy's counts and Bases, larger and even (zoom by --s19m-z; the slots are in screen pixels) */
+html.s19m.s19s #tools:not(#m1):not(#m2), html.s19m.s19s #top:not(#m1):not(#m2), html.s19m.s19s #feed:not(#m1):not(#m2),
+html.s19m.s19s #me:not(#m1):not(#m2), html.s19m.s19s #mtrack:not(#m1):not(#m2), html.s19m.s19s #foe:not(#m1):not(#m2), html.s19m.s19s #route:not(#m1):not(#m2) {
+  zoom: var(--s19m-z); left: calc(var(--s19a-ll) / var(--s19m-z)) !important; width: calc(var(--s19a-lw) / var(--s19m-z)) !important; max-width: calc(var(--s19a-lw) / var(--s19m-z)) !important; }
+html.s19m.s19s #tools:not(#m1):not(#m2) { top: calc(var(--s19a-toolsT) / var(--s19m-z)) !important; width: auto !important; }
+html.s19m.s19s #top:not(#m1):not(#m2) { top: calc(var(--s19a-turnT) / var(--s19m-z)) !important; }
+html.s19m.s19s #feed:not(#m1):not(#m2) { top: calc(var(--s19a-feedT) / var(--s19m-z)) !important; height: calc(var(--s19a-feedH) / var(--s19m-z)) !important; max-height: calc(var(--s19a-feedH) / var(--s19m-z)) !important; }
+html.s19m.s19s #me:not(#m1):not(#m2) { top: calc(var(--s19a-meT) / var(--s19m-z)) !important; height: calc(var(--s19a-meH) / var(--s19m-z)) !important; max-height: calc(var(--s19a-meH) / var(--s19m-z)) !important; }
+html.s19m.s19s #mtrack:not(#m1):not(#m2) { top: calc(var(--s19a-mtT) / var(--s19m-z)) !important; }
+html.s19m.s19s #foe:not(#m1):not(#m2) { left: calc(var(--s19a-rl) / var(--s19m-z)) !important; top: calc(var(--s19a-foeT) / var(--s19m-z)) !important; width: calc(var(--s19a-rw) / var(--s19m-z)) !important; max-width: calc(var(--s19a-rw) / var(--s19m-z)) !important; max-height: none !important; overflow: visible !important; }
+html.s19m.s19s #route:not(#m1):not(#m2) { left: calc(var(--s19a-rl) / var(--s19m-z)) !important; top: calc(var(--s19a-routeT) / var(--s19m-z)) !important; width: calc(var(--s19a-rw) / var(--s19m-z)) !important; max-width: calc(var(--s19a-rw) / var(--s19m-z)) !important; }
+/* the enemy's counts are drawn inside #top, which is zoomed already: zoomed once, not twice (twice put them off the window) */
+html.s19m.s19s #top #foe:not(#m1):not(#m2) { zoom: 1; }
+/* the counts across the wider column: two pairs a row, as the enemy's are */
+html.s19m.s19s .s19bC.own { grid-template-columns: 1fr 1fr; column-gap: 6px; }
+html.s19m.s19s #foe .s19bC { width: 100% !important; box-sizing: border-box; grid-template-columns: 1fr 1fr; column-gap: 6px; }
+/* item 6: the Bases in a grid of two a row, so four sit as two rows of two with no change of layout */
+html.s19m.s19s .s19bBases:not(#m1) { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4px !important; width: 100% !important; }
+html.s19m.s19s .s19bBases > .s19bBase:not(#m1) { width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+/* the Mission Track across the column */
+html.s19m.s19s #mtrack:not(#m1):not(#m2) { width: calc(var(--s19a-lw) / var(--s19m-z)) !important; }
+html.s19m.s19s #mtrack:not(#m1):not(#m2) .ms i { line-height: 1 !important; bottom: 1px !important; }
+/* the newest event: whole words, two lines */
+html.s19m.s19s #feed:not(#m1):not(#m2) * { white-space: normal !important; }
+
+/* items 2 and 3: the question's panel at rest (#prompt.s19mRest): the question, then every answer together, then Undo and "?" in a row,
+   then "Since your last move" and the hints; no More press. One flow, the panel scrolls only if the page's text is grown. */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) {
+  display: flex !important; flex-direction: column !important; justify-content: flex-start !important; align-items: stretch !important; gap: calc(8px * var(--s19m-t)) !important;
+  height: var(--s19a-promptH) !important; max-height: var(--s19a-promptH) !important; clip-path: none !important;
+  overflow-y: auto !important; overflow-x: hidden !important; padding: calc(8px * var(--s19m-t)) calc(10px * var(--s19m-t)) !important; box-sizing: border-box !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap,
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody { display: contents !important; overflow: visible !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > * {
+  display: block !important; position: static !important; order: 4; margin: 0 !important; max-width: 100% !important; max-height: none !important; height: auto !important; overflow: visible !important;
+  -webkit-line-clamp: unset !important; white-space: normal !important; text-overflow: clip !important; clip-path: none !important; float: none !important;
+  flex: 0 0 auto !important; width: auto !important; font-size: var(--s19m-c, 20px) !important; line-height: 1.3 !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > * * { font-size: inherit !important; line-height: inherit !important; max-height: none !important; -webkit-line-clamp: unset !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > .instr {
+  order: 1; font: 600 calc(19px * var(--s19m-t))/1.25 Rajdhani, var(--font-ui, sans-serif) !important; color: var(--ink, #E8EDE8) !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > .rlist { order: 2; }
+/* the Supply line reads after the answers, so nothing stands between the question and its first answer */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > .rsup { order: 3; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > #s19lQ { display: none !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) .hits { border-top: 1px solid var(--line, rgba(181,193,194,.38)); padding-top: calc(6px * var(--s19m-t)) !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) .ftip #tipX { display: none !important; }
+/* the answers: one stack, one size, the page's main one filled (its first .go), the others outlined */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot {
+  order: 2; flex: 0 0 auto !important; display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: calc(6px * var(--s19m-t)) !important; width: 100% !important; height: auto !important; max-height: none !important;
+  overflow: visible !important; position: static !important; padding: 0 !important; margin: 0 !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns { display: contents !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > button:not(#pHint):not(#pUndo):not(.pmore) {
+  order: 1; position: static !important; flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; min-height: calc(44px * var(--s19m-t)) !important; height: auto !important;
+  left: auto !important; top: auto !important; margin: 0 !important; padding: calc(6px * var(--s19m-t)) calc(12px * var(--s19m-t)) !important; box-sizing: border-box !important;
+  font: 700 calc(16px * var(--s19m-t))/1.15 Rajdhani, var(--font-ui, sans-serif) !important; letter-spacing: .6px !important; text-transform: uppercase !important; text-align: left !important;
+  white-space: normal !important; justify-content: flex-start !important; clip-path: none !important;
+  background: transparent !important; color: var(--amber, #E0A85A) !important; border: 2px solid var(--amber, #E0A85A) !important; border-radius: 0 !important; box-shadow: none !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > button.s19mMain:not(#pHint):not(#pUndo) { background: var(--amber, #E0A85A) !important; color: #14110A !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > button:not(#pHint):not(#pUndo)::before,
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > button:not(#pHint):not(#pUndo)::after { content: none !important; display: none !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > button:not(#pHint):not(#pUndo) * { font: inherit !important; color: inherit !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > button:focus-visible { outline: 3px solid #FFD27A !important; outline-offset: 2px; }
+/* Undo and "?" in one quiet row after the answers; the locked words beside Undo */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > #pUndo,
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > #pHint {
+  order: 3; position: static !important; flex: 0 0 auto !important; width: auto !important; min-width: 48px !important; max-width: none !important; min-height: 44px !important; height: auto !important; margin: 0 !important;
+  font-size: calc(15px * var(--s19m-t)) !important; padding: 0 calc(10px * var(--s19m-t)) !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > #pHint { margin-left: auto !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pfoot > .btns > #s19lWhy { order: 3; flex: 1 1 120px !important; font-size: calc(14px * var(--s19m-t)) !important; }
+/* More, in the quiet row, only when the context does not all fit; the trimmed context ends on a whole line */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) .pmore { display: none !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8).s19mMore .pmore {
+  display: inline-flex !important; visibility: visible !important; order: 2; position: relative !important; flex: 1 1 80px !important; min-width: 0 !important; width: auto !important; max-width: none !important; min-height: 44px !important; height: 44px !important; margin: 0 !important;
+  align-items: center !important; justify-content: center !important; padding: 0 calc(8px * var(--s19m-t)) !important; font-size: calc(14px * var(--s19m-t)) !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8).s19mDense { gap: calc(5px * var(--s19m-t)) !important; padding: calc(4px * var(--s19m-t)) calc(10px * var(--s19m-t)) !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8).s19mDense > .pwrap > .pbody > .instr { font-size: calc(17px * var(--s19m-t)) !important; line-height: 1.18 !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8).s19mDense > .pfoot > .btns > button:not(#pHint):not(#pUndo):not(.pmore) { min-height: 44px !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+/* the Ready and Repair answers in the list: the answers' own shape, so one stack reads down the panel */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > .rlist button { clip-path: none !important; box-sizing: border-box !important; min-height: 44px !important; padding: 4px calc(12px * var(--s19m-t)) !important; text-align: left !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) .s19mOut { display: none !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) > .pwrap > .pbody > .s19mCut { max-height: var(--s19m-cut) !important; overflow: hidden !important; }
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8).s19mTight > .pwrap > .pbody > .rlist { flex: 0 1 auto !important; min-height: calc(110px * var(--s19m-t)) !important; overflow-y: auto !important; }
+/* the narrow column's own aids for an opened or low list are not needed here: the list stands in the panel, the hand stays in sight */
+html.s19m.s19s #prompt.s19mRest:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8) #s19jShut { display: none !important; }
+html.s19m.s19s:not(.s19cUp):has(#prompt.s19kLow):not(#m1) #s19cHand { visibility: visible !important; }
+
+/* the hand list's names at a size that can be read beside the panel */
+html.s19m.s19s #s19cHand .r .n { font-size: 13px !important; }
+html.s19m.s19s #s19cHand .hd, html.s19m.s19s #s19cHand .hd b, html.s19m.s19s #s19cHand .hd i { font-size: 13px !important; }
+
+/* item 7: the hand card's hover shows the card reader's content (the page's own small copy is not drawn) */
+html.s19m.s19s #peek.hand { display: none !important; }
+/* a raised card stays where it is under the pointer: grown, its name was cut by the hand's top edge, and the box shows it large */
+html.s19m.s19s #hand img:hover:not(#m1) { transform: none !important; }
+#s19mPeek { display: none; position: fixed; z-index: 60; pointer-events: none; gap: calc(12px * var(--s19m-t, 1.4)); padding: calc(10px * var(--s19m-t, 1.4)); box-sizing: border-box; overflow: hidden;
+  background: var(--panel, rgba(14,19,22,.97)); border: 1px solid var(--line, rgba(181,193,194,.38)); box-shadow: 0 10px 30px rgba(0,0,0,.55); color: var(--ink, #E8EDE8); align-items: flex-start; }
+#s19mPeek img { flex: 0 0 auto; width: 250px; height: auto; display: block; }
+#s19mPeek .tx { flex: 1 1 auto; min-width: 0; font: 500 var(--s19m-p, 17px)/1.3 Rajdhani, var(--font-ui, sans-serif); align-self: stretch; overflow-x: hidden; overflow-y: auto; }
+#s19mPeek .tx p { margin: 0 0 .45em; }
+#s19mPeek .nm { font: 700 1.25em/1.1 Rajdhani, var(--font-ui, sans-serif); letter-spacing: .8px; color: var(--amber, #E0A85A); }
+#s19mPeek .cap { color: var(--dim, #B5C1C2); }
+#s19mPeek .gl { border-top: 1px solid var(--line, rgba(181,193,194,.38)); padding-top: .4em; margin-top: .4em; }
+#s19mPeek .gl .zgh { font-weight: 700; color: var(--dim, #B5C1C2); text-transform: uppercase; letter-spacing: .8px; }
+@media (prefers-reduced-transparency: reduce) { #s19mPeek { background: #0E1316; } }

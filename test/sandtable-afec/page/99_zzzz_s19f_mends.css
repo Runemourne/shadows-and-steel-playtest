@@ -1,0 +1,11 @@
+/* Sprint 19 S3m (patches_99_zzzz_s19f_mends.py): three mends from the Studio Lead's first play of the sideways table
+   (docs/plans/sprint19/lead_checks/play1/README.md). Composition only: colours from the style guide's tokens with their values as fallbacks.
+   Every rule is under html.s19s, which only the sideways frame sets (the switch on, held sideways); with the switch off none applies. */
+
+/* ---- 1. the step's name: at most two lines in a fixed box, never under the ▾; its whole text is one tap away (the step list) ---- */
+html.s19s #stepT .sx { overflow: hidden !important; min-width: 0; }
+html.s19s #stepT .sl { flex: 0 0 auto; padding-left: 4px !important; margin-left: auto; }
+html.s19s #stepT.s19bWrap .sx { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; max-height: none !important; line-height: 1.2 !important; white-space: normal !important; overflow-wrap: normal !important; }
+
+/* ---- 2. the action button: one line while it fits at 13 px or more, else two lines (15 px down to 11 px), never cut ---- */
+html.s19s #prompt .pfoot .btns > button.s19cAct.s19fTwo { white-space: normal !important; line-height: 1.08 !important; overflow-wrap: normal !important; word-break: normal !important; hyphens: none; padding: 0 8px !important; }

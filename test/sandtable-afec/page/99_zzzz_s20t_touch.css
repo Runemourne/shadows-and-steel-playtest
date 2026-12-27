@@ -1,0 +1,104 @@
+/* Sprint 20, package M0-51 (ui-frontend, number 99_zzzz_s20t): Page 1, touch. Colours come from the lights' one list (99_zzzz_s20ask_light.css).
+   Everything a player must read is 14 px or more, everything he presses 44 or more; both grow with the text setting (--ts). */
+#s20t{--tw:calc(14px*var(--ts,1))}
+@media (min-height:520px){#s20t{--tw:calc(max(15px,var(--q-u,1)*17px)*var(--ts,1))}}
+#s20t button,#s20tRead button{min-width:44px;min-height:44px;box-sizing:border-box;margin:0;font:700 var(--tw,14px)/1.12 Rajdhani,sans-serif;letter-spacing:.02em;color:var(--s20-ink);background:var(--s20-plate);border:2px solid var(--s20-plate-edge);border-radius:4px;padding:3px 10px;cursor:pointer}
+#s20t button:focus-visible,#s20tRead button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+#s20t button.i{width:44px;padding:0;font-size:calc(20px*min(var(--ts,1),1.6));text-transform:none}
+/* Hidden: only rows take it, so the rings of the cards it could go on when face up are put out */
+html.s20tDown #tplates,html.s20tDown #s19qBases .qB::after{visibility:hidden!important}html.s20tDown #s19qBases .qB{outline:0!important}
+html.s45g.s19s.s19cUp #hand .strip .rdy{font-size:14px!important}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns #pCancel{--e1:var(--edge);--e2:rgba(120,150,160,.3);--g1:rgba(34,50,55,.95);--g2:rgba(11,18,20,.93);color:#e6eeec!important;text-shadow:none;animation:none!important}
+/* the words of touch's buttons in the bottom row grow with the text setting. On a phone those buttons are 44 high and their widths are the table's: two rows of 18 px are the most they hold. On a wide screen 28 px, or a longer line is cut at the button's foot */
+.s20t14{font-size:max(1em,min(max(14px,1em)*var(--ts,1),28px))}
+@media (max-height:519px){.s20t14{display:block;font-size:max(14px,min(14px*var(--ts,1),18px));line-height:1}#pCancel .s20t14{font-size:max(14px,min(14px*var(--ts,1),26px))}}
+html:has(#s20tFoot:not(:empty):not(.over)) #prompt .pfoot .btns button{visibility:hidden!important}
+html:not(.s45g) #s20t,html:not(.s45g) #s20tRead{display:none}
+
+/* his line */
+#s20tSay{position:fixed;z-index:12;pointer-events:none;width:max-content;font:600 var(--tw)/1.28 Barlow,system-ui,sans-serif;color:#f4f7f5}
+#s20tSay:not(:empty){background:rgba(8,14,17,.9);padding:2px 8px 3px;border-left:3px solid var(--s20-amber)}
+@media (max-height:519px){#s20tSay{line-height:1.2}#s20tSay:not(:empty){padding:0 6px 1px}}
+html.s20tSaid #s19qSay{visibility:hidden!important}
+
+html.s45g.s20tQ.s19s.s19q:not(#q1):not(#q2) #s19qSay{font-size:14px!important;line-height:1.2!important}
+
+/* the price and the losses on a lit card */
+#s20tSigns span{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-50%);display:grid;justify-items:center;background:var(--s20-edge);box-shadow:0 0 0 1px var(--s20-plate-edge);padding:0 3px;white-space:nowrap}
+#s20tSigns span.low{transform:translate(-50%,0)}
+#s20tSigns span.tab{transform:translate(-50%,-100%);z-index:21}
+/* --sf: the text setting, as far as the table has room for it (grow(), 99_zzzz_s20t_touch.js) */
+#s20tSigns b{font:700 calc(14px*var(--sf,1))/1.143 Rajdhani,sans-serif;letter-spacing:-.02em;color:var(--s20-ink)}
+@media (min-height:520px){#s20tSigns b{font:700calc(max(15px,var(--q-u,1)*17px)*var(--sf,1))/1.2 Rajdhani,sans-serif;letter-spacing:0}#s20tSigns span{padding:1px 6px}}
+#s20tSigns b.x{color:var(--s20-crimson)}
+
+/* the plates beside a lifted card, and the sets of Supporters at the foot */
+#s20tPlates{position:fixed;z-index:13;display:flex;gap:6px;width:max-content;max-width:calc(100vw - 12px)}
+#s20tPlates:empty{display:none}
+#s20tPlates button{max-width:300px;box-shadow:0 0 0 2px var(--s20-edge)}
+#s20tFoot{position:fixed;z-index:14;left:8px;right:8px;bottom:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:62vh;overflow:auto;padding:6px;background:rgba(8,14,17,.94)}
+#s20tFoot.over{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box}
+@media (max-height:519px){#s20tFoot.over{bottom:62px}}
+#s20tFoot:empty{display:none}
+#s20tFoot button{flex:1 1 220px;max-width:380px;text-align:center}
+#s20tFoot small{display:block;font:600 var(--tw)/1.2 Barlow,sans-serif;letter-spacing:0}
+
+/* the lifted card of the hand: its face at the left, the two-part switch on its top edge */
+#s20tUp{position:fixed;z-index:13;touch-action:none;cursor:grab;left:208px;right:20px;bottom:6px}
+#s20tUp[hidden]{display:none}
+#s20tUp .cd{display:flex;align-items:center;gap:8px;height:52px;padding:0 4px 0 0;background:var(--s20-plate);border:2px solid var(--s20-cyan);overflow:hidden}
+#s20tUp .nm{flex:1;min-width:0;font:700 calc(var(--tw)*1.1)/1.1 Rajdhani,sans-serif;color:var(--s20-ink);text-transform:uppercase}
+#s20tUp .s20tFace{flex:none;width:76px;height:52px;overflow:hidden;align-self:flex-start}
+.s20tFace{display:block}.s20tFace svg{display:block;width:100%;height:auto}
+.s20tSw{display:flex}
+#s20tUp .s20tSw button{border-radius:0;min-width:132px}
+#s20tUp .s20tSw button+button,.s20tSw span+span{border-left:0}
+#s20tUp .s20tSw button.on,#dragGhost .s20tSw .on{background:var(--s20-amber);color:var(--s20-edge);border-color:var(--s20-amber)}
+/* FACE UP, chosen, is the cyan of the lifted card and of the rows it may go to; HIDDEN keeps the lights' amber for a card face down */
+#s20tUp .s20tSw button.on:first-child,#dragGhost .s20tSw .on:first-child{background:var(--s20-cyan);border-color:var(--s20-cyan)}
+#s20tUp .s20tSw button.cant:not(.on){color:#b9c8cc;border-style:dashed}
+/* a phone's rows reach down to the foot, so there the switch stands on the card's own strip and no row lies under it */
+@media (max-height:519px){#s20tUp{display:flex;align-items:stretch;background:rgba(17,26,31,.98);border:2px solid var(--s20-cyan);height:56px;box-sizing:border-box}#s20tUp .s20tSw{order:1;flex:0 1 auto;min-width:252px}#s20tUp .s20tSw button{flex:0 1 auto;min-width:126px;padding:2px 6px;font-size:min(var(--tw),23px);line-height:1}#s20tUp .cd{display:contents}#s20tUp .s20tFace{order:0;align-self:stretch;height:auto}#s20tUp .nm{order:2;align-self:center;padding-left:8px;font-size:min(var(--tw),16px);line-height:1.04;flex:1 0 112px;max-height:52px;overflow:hidden}#s20tUp button.i{order:3;height:auto}}
+@media (min-height:520px){#s20tUp{left:50%;right:auto;width:max(560px,calc(var(--q-u,1)*620px));transform:translateX(-50%);bottom:calc(var(--q-u,1)*14px)}#s20tUp .cd{height:76px}#s20tUp .s20tFace{width:112px;height:76px}#s20tUp .s20tSw button{min-width:190px}}
+#s20tUp button.i.x{order:-1;flex:none}
+html.s20tHeld .s45g #s19cHand,html.s20tHeld:has(#s20tUp:not([hidden])) #s19cHand{visibility:hidden!important}
+html.s20tHeld:has(#s20tUp:not([hidden])) #prompt .pfoot .btns button,html:has(#s20tUp.s20tLeaves:not([hidden])) #prompt .pfoot .btns button,html:has(#s20tUp.s20tLeaves:not([hidden])) #s19cHand,#s20tUp.s20tLeaves .s20tFace{visibility:hidden!important}
+
+/* in the hand */
+#dragGhost .pc.s20tFace{width:84px}
+@media (min-height:520px){#dragGhost .pc.s20tFace{width:max(96px,calc(var(--q-u,1)*150px))}}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost .dtip{width:max-content;max-width:min(330px*var(--ts,1),92vw);white-space:normal!important;overflow:visible!important;font:600 calc(14px*var(--ts,1))/1.25 Barlow,system-ui,sans-serif!important;padding:4px 8px!important;text-align:left}
+@media (min-height:520px){html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost .dtip{font-size:calc(max(15px,var(--q-u,1)*18px)*var(--ts,1))!important;max-width:min(440px*var(--ts,1),92vw)}}
+/* over an enemy card: the line and the card leave the finger and stand clear of it, where clearOf() puts them */
+html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost.s20tOver{left:0!important;top:0!important;transform:none!important}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost.s20tOver .dtip:not(#q3){position:absolute;bottom:auto;right:auto;margin:0!important;transform:none!important;max-width:min(400px*var(--ts,1),92vw)}
+@media (max-height:519px){html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost.s20tOver .dtip:not(#q3){max-width:min(660px,96vw)}}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost.s20tOver .pc:not(#q3){position:absolute;width:58px!important;height:auto!important;margin:0!important;transform:none!important}
+@media (min-height:520px){html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost.s20tOver .pc:not(#q3){width:max(72px,var(--q-u,1)*96px)!important}}
+#dragGhost.s20tOver .s20tSw{display:none}
+html.s20tShut #prompt .pfoot .btns button[data-i]{opacity:.55!important}
+html.s45g #dragGhost.no .dtip{background:#2a1218!important;color:#fff!important;border:1px solid var(--s20-crimson)!important}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost .dtip.low{top:100%;bottom:auto;margin:6px 0 0}
+#dragGhost .s20tSw{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap}
+#dragGhost .s20tSw span{font:700 min(14px*var(--ts,1),23px)/1 Rajdhani,sans-serif;padding:5px 7px;color:var(--s20-ink);background:var(--s20-plate);border:1px solid var(--s20-plate-edge)}
+html.s45g.s19s.s19q:not(#q1):not(#q2) #dragGhost:has(.s20tSw):not(.s19sLow) .dtip:not(.low){margin-bottom:calc(18px + min(14px*var(--ts,1),23px))}
+html.s20tLanding .s19sBack{display:none!important}
+html.s45g .s19sBack.down{display:none!important}
+.s20tLand{position:fixed;z-index:33;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+/* its own name: the released page styles ".go" by itself (the set-up's foot: a dark ground, bottom 0) */
+.s20tLand.s20tFly{transition:left .16s ease-out,top .16s ease-out,width .16s ease-out}
+.s20tLand.bye{opacity:0;transition:opacity .11s linear}
+html.s45g #s19sGone{display:none}
+
+/* the reading at the side */
+#s20tRead{--tw:calc(14px*var(--ts,1));position:fixed;z-index:40;box-sizing:border-box;display:flex;flex-direction:column;background:rgba(16,26,31,.98);border:2px solid #6fc3f2;color:#eef4f4;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#s20tRead[hidden]{display:none}
+#s20tRead header{display:flex;align-items:center;gap:6px;padding:0 0 0 10px;background:#15232a}
+#s20tRead h2{flex:1;margin:0;font:700 calc(17px*var(--ts,1))/1.1 Rajdhani,sans-serif;outline:0;overflow-wrap:anywhere}#s20tRead h2 small{font-size:.8em;color:#b9c8cc}
+#s20tRead header button{flex:none;border:0;background:none;font-size:20px}
+#s20tRead .bd{flex:1;min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding:6px 8px 12px;-webkit-overflow-scrolling:touch}
+#s20tRead .cd{display:flex;flex-direction:column}#s20tRead .wd{order:0}#s20tRead .pc{order:1;width:min(100%,240px);margin:8px auto 0}#s20tRead .pc svg{width:100%;height:auto}
+#s20tRead p{margin:0 0 6px;font:400 calc(15px*var(--ts,1))/1.36 Barlow,sans-serif}#s20tRead .kd,#s20tRead .nt{color:#dbe6e8;font-weight:600;font-size:calc(14px*var(--ts,1))}
+#s20tRead .tx{padding:5px 8px;background:#15232a;border-left:3px solid #6fc3f2}#s20tRead .tx.at{border-left-color:#e8c77b}#s20tRead .tx em{display:block;font:700 calc(14px*var(--ts,1))/1.25 Rajdhani,sans-serif;color:#9fd4f0;font-style:normal}
+#s20tRead h3{margin:8px 0 4px;font:700 calc(15px*var(--ts,1))/1.2 Rajdhani,sans-serif;color:#e8c77b}
+#s20tRead .nu{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}#s20tRead .nu span{border:1px solid #38505a;padding:2px 6px;background:#0c1418}#s20tRead .nu i{display:block;font:600 calc(14px*var(--ts,1))/1.1 Rajdhani,sans-serif;font-style:normal;color:#b9c8cc}#s20tRead .nu b{font:700 calc(16px*var(--ts,1))/1.1 Rajdhani,sans-serif}

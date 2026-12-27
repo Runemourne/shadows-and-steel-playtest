@@ -1,0 +1,10 @@
+/* Sprint 16, package 22: Training's ways on (page/99_zz_ways.js). Composition only: the buttons are the page's kit (ghost, big, cgo).
+   The foot of the AIT list: two ordinary buttons under the list's note, side by side where both labels fit whole, one over the other
+   where they do not; each 48 px tall, never under the pinned START DRILL (they sit in the list's flow, above its foot). */
+#cover[data-screen=train] #suBody.x99on .zzwfoot { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+#cover[data-screen=train] #suBody.x99on .zzwfoot > button { flex: 1 1 12em; min-width: 0; min-height: 48px; margin: 0; white-space: normal; overflow-wrap: normal; word-break: normal; }
+/* the AIT's closing page (FINISH AIT): the same two, the match lit (package 22 short fix, W-9) */
+#s7ops .zzwclose { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+#s7ops .zzwclose > button { flex: 1 1 12em; min-width: 0; min-height: 48px; margin: 0; white-space: normal; overflow-wrap: normal; word-break: normal; }
+/* the panel after Basic Training: the lit way to the AIT may take the row's whole width when the row folds (page/99_z_btend.css) */
+#prompt.z99end .pfoot > .btns > #zzwAitP { flex: 1 1 100%; }

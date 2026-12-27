@@ -1,0 +1,12 @@
+/* Sprint 16, package 20b (ui-frontend, number 99_z; fault F29; marks docs/plans/sprint16/build_marks.md, Package 20b). Composition
+   only; the colours, fonts and buttons are the page's own. Each rule reaches one question of the game and no other.
+
+   Q-1 (F29) the standard table on a phone: a question answered by long buttons (.s7ans, a card's own Reaction) shows its words whole
+       above the buttons (page/10_table.css: the body at its own height, no More). When a first-time tip (#tipX, "Got it") stands in the
+       words too, the panel kept its height and the words ran on under the pinned buttons. Then, and only then, the panel takes the
+       height of what it holds, up to the page's own 62 percent of the window (the rule battle.js's panelFit keeps for lists); it grows
+       upward over the table, as a list's panel does. */
+html.ph:not(.tut) #prompt:has(.s7ans):has(#tipX) { height: auto !important; max-height: 62vh !important; }
+
+/* Q-2 (F27, the token table's repair question) is withdrawn (the short fix of 10 Dec 2026, mark R-1): a third line of words cost the
+   second row of repair buttons, and the buttons come first. The repair question is as it was before this package. */

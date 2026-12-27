@@ -1,0 +1,5 @@
+/* Sprint 20, package M0-88a (number 99_zzzz_s20v): Page 1, the hand and the finger. Every rule needs html.s45g: the redesign's game is on the table. */
+/* a button of the row whose words he cannot have read yet, or whose spot he has just pressed: at rest, in its place, until a press counts */
+html.s45g #prompt .pfoot button.s20vWait { opacity: .5; transition: none; }
+/* a sweep up from HAND, or down from the raised hand's heading, is the page's own and not the browser's (99_zzzz_s20v_a.js) */
+html.s45g #prompt .pfoot button[data-s45="hand"], html.s45g #s19cHand { touch-action: none; }

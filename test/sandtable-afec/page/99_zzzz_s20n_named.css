@@ -1,0 +1,9 @@
+/* M0-34p: the ring round what a card names. White with a dark edge on both sides, the same for both sides of the table, and the word itself:
+   the amber outline is a Base that can answer or that paid. Over the table and its Bases (2), under the question's line (6), the plates and every sheet. */
+#s20nRings{position:fixed;inset:0;z-index:3;pointer-events:none}
+#s20nRings>div{position:absolute;box-sizing:border-box;pointer-events:none;outline:2px solid #f4f7f7;outline-offset:1px;box-shadow:0 0 0 1px #0b1012,0 0 0 4px #0b1012}#s20nRings>div[hidden]{display:none}
+/* the word stands on the edge that faces the middle of the table: between two rows, on no name and no number, and never under the question's line */
+#s20nRings i{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:0 5px;background:#f4f7f7;color:#0b1012;font:700 10px/9px Rajdhani,Barlow,sans-serif;font-style:normal;letter-spacing:.06em;white-space:nowrap}#s20nRings .foe i{bottom:auto;top:100%}
+/* a Base's stands on its model, beside its plate */
+#s20nRings .base i{left:19%;top:auto;bottom:0}#s20nRings .base.foe i{left:81%}
+@media (min-width:900px) and (min-height:600px){#s20nRings>div{outline-width:3px;outline-offset:2px;box-shadow:0 0 0 2px #0b1012,0 0 0 6px #0b1012}#s20nRings i{font-size:14px;line-height:12px;padding:0 8px}#s20nRings .base i{line-height:16px}}

@@ -1,0 +1,16 @@
+/* Sprint 15, package 3: the roadmap behind the bell (number 99). Composition only; colours and type from the page's tokens. */
+#notices details.rm99 .rm99st { margin: 12px 0 0; }
+#notices details.rm99 .rm99h { margin: 0 0 4px; font: 700 calc(16px * var(--ts, 1))/1.3 var(--ss-type-telemetry-family, var(--f-title)); letter-spacing: .1em; color: var(--ss-action, var(--amber)); }
+#notices details.rm99 .rm99l { margin: 0; padding: 0 0 0 26px; list-style: none; }
+#notices details.rm99 .rm99l li { position: relative; margin: 0 0 4px; font-size: calc(18px * var(--ts, 1)); line-height: 1.45; }
+#notices details.rm99 .rm99l li::before { content: "·" / ""; position: absolute; left: -24px; width: 18px; text-align: center; color: var(--ss-muted, #9aa6a8); }
+#notices details.rm99 .rm99in .rm99l li::before { content: "✓" / ""; color: var(--ss-action, var(--amber)); font-weight: 700; }
+#notices details.rm99 .rm99last { margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid rgba(181, 193, 194, .2); font-size: calc(18px * var(--ts, 1)); line-height: 1.45; }
+#notices details.rm99 button.rm99go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; margin: 0 2px; padding: 0 10px; vertical-align: middle;
+  font: inherit; font-weight: 700; letter-spacing: .04em; color: var(--ss-action, var(--amber)); text-decoration: underline; text-underline-offset: 3px; background: none; border: 1px solid rgba(181, 193, 194, .35); }
+#notices details.rm99 button.rm99go:focus-visible { outline: 2px solid var(--ss-focus, #fff); outline-offset: 2px; }
+/* package 4c, Y-3: WHAT'S NEW, ROADMAP and WELCOME whole on a 390-wide phone: a narrower spacing only; the text size stays, 44 px stays */
+@media (max-width: 410px) {
+  #notices.w91 .w91tabs { padding: 0 4px; }
+  #notices.w91 .w91tabs button.k88-tab { padding: 0 6px; letter-spacing: 1.2px; min-width: 44px; }
+}

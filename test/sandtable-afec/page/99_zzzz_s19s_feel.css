@@ -1,0 +1,138 @@
+/* Sprint 19, package L2 (99_zzzz_s19s): the new table after the lead's first play. Everything here acts only under html.s19s.s19q (the new
+   look is on); --q-u is the table's own measure (1 at 1440 by 900), so a piece keeps its share of a very wide screen. */
+#s19sFx,#s19sPc,.s19sBack,#s19sSlot,#s19sNote,#s19sGame,.s19sNone{display:none}
+
+/* 1. what happens stands over the tiles, the track and the plates; the preview, the reader and the menus over it */
+html.s19s.s19q:not(#q1):not(#q2) #s19sFx{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:8;pointer-events:none}
+html.s19s.s19q:not(#q1):not(#q2) #ssmFx{z-index:8}
+html.s19s.s19q:not(#q1):not(#q2) .call{z-index:8;font-size:max(13px,calc(var(--q-u)*18px))}
+html.s19s.s19q:not(#q1):not(#q2) .dmg{z-index:9;font-size:max(30px,calc(var(--q-u)*42px))}html.s19s.s19q:not(#q1):not(#q2) .dmg.sup{font-size:max(17px,calc(var(--q-u)*24px))}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #tplates span{font-size:max(11px,calc(var(--q-u)*14px));padding:1px calc(var(--q-u)*7px)}
+@keyframes s19sHit{0%{transform:none}20%{transform:translate(calc(var(--q-u)*7px),calc(var(--q-u)*-3px))}45%{transform:translate(calc(var(--q-u)*-5px),calc(var(--q-u)*2px))}70%{transform:translate(calc(var(--q-u)*3px),0)}100%{transform:none}}
+html.s19s.s19q:not(#q1):not(#q2) .qB.s19sHit{animation:s19sHit .34s ease-out}
+/* the attack's preview stands at the right, so the target it speaks of is in sight */
+html.s19s.s19q:not(#q1):not(#q2).s19qD #preview{--ts:var(--q-ts,1);left:auto!important;right:calc(var(--q-r) - var(--q-px,0px))!important;transform:none!important;bottom:var(--q-b)!important;width:max(400px,calc(var(--q-u)*400px))!important;max-height:calc(100vh - var(--q-b) - var(--q-t) - var(--q-u)*150px)!important}
+
+/* 2. the three controls: one size, one plate, one row; the open menu in the place of the plates under it, on a dimmed table */
+html.s19s.s19q:not(#q1):not(#q2).s19qD #tools>:is(#bMenu,#bWin),html.s19s.s19q:not(#q1):not(#q2).s19qD #s19qLog{width:max(44px,calc(var(--q-u)*46px))!important;height:max(44px,calc(var(--q-u)*46px))!important;min-width:0!important;min-height:0!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #tools>:is(#bMenu,#bWin)::before{left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #tools>#bWin{font:700 max(18px,calc(var(--q-u)*24px))/1 Rajdhani,sans-serif!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #tools>#bWin svg{width:calc(var(--q-u)*22px)!important;height:calc(var(--q-u)*22px)!important}
+html.s19s.s19q:not(#q1):not(#q2).s19sMenu body::after{content:"";position:fixed;inset:0;z-index:11;background:rgba(4,8,9,.62);pointer-events:none}
+html.s19s.s19q:not(#q1):not(#q2).s19sMenu #tools{z-index:12!important}
+html.s19s.s19q:not(#q1):not(#q2).s19sMenu.s19qD :is(#bMenu,#bWin,#s19qLog,#s19qMn,#s19qPhase,#mtrack){visibility:hidden}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #menu:not([hidden]){position:fixed!important;left:var(--q-l)!important;top:var(--q-t)!important;right:auto!important;bottom:auto!important;margin:0!important;z-index:12!important;width:400px!important;max-width:none!important;zoom:var(--q-u1,1);max-height:calc((100vh - var(--q-t) - 20px)/var(--q-u1,1))!important;overflow-y:auto}
+#menu #s19sGame{display:none}
+html.s19s.s19q:not(#q1):not(#q2) #menu #s19sGame{display:none;grid-column:1/-1;grid-template-columns:auto 1fr;gap:4px 14px;margin:2px 0 4px;padding:8px 12px;background:rgba(24,36,40,.75);border-left:3px solid var(--act,#d8b66a);font:500 16px/1.25 Barlow,system-ui,sans-serif;color:#eef4f3}
+html.s19s.s19q:not(#q1):not(#q2) #menu[data-s99tab="game"] #s19sGame{display:grid}
+html.s19s.s19q:not(#q1):not(#q2) #menu #s19sGame dt{color:#b9c7c9;font-size:14px;text-transform:uppercase;letter-spacing:.04em}html.s19s.s19q:not(#q1):not(#q2) #menu #s19sGame dd{margin:0;font-weight:600}
+
+/* 4. what is in the hand: it rises, leans with its travel (the script), casts a shadow, and is set down */
+@keyframes s19sUp{from{scale:.82;opacity:.6}to{scale:1;opacity:1}}
+html.s19s.s19q:not(#q1):not(#q2) #dragGhost{z-index:34}
+html.s19s.s19q:not(#q1):not(#q2) #dragGhost .pc{display:block;filter:drop-shadow(0 calc(var(--q-u)*16px) calc(var(--q-u)*12px) rgba(0,0,0,.62));will-change:transform}
+html.s19s.s19q:not(#q1):not(#q2) #dragGhost img.pc{width:max(96px,calc(var(--q-u)*150px))!important;height:auto!important;max-height:none!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #dragGhost img.pc{width:84px!important}
+html.s19s.s19q:not(#q1):not(#q2) #dragGhost.unit{opacity:1}html.s19s.s19q:not(#q1):not(#q2).s19qD #dragGhost .dtip{font-size:max(14px,calc(var(--q-u)*18px))!important}
+html.s19s.s19q:not(#q1):not(#q2) #dragGhost.s19sIn .pc{animation:s19sUp .13s ease-out}
+html.s19s.s19q:not(#q1):not(#q2) #s19lGhost.mk{visibility:hidden}
+html.s19s.s19q:not(#q1):not(#q2) #s19sPc{position:fixed;z-index:35;width:0;height:0;pointer-events:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19sPc .pc{position:absolute;left:calc(var(--d)/-2);top:calc(var(--d)*-.62);translate:0 calc(var(--d)*-.13);scale:1.08;transform-origin:50% 70%;filter:drop-shadow(0 calc(var(--d)*.05) calc(var(--d)*.04) rgba(0,0,0,.4));will-change:transform}
+html.s19s.s19q:not(#q1):not(#q2) #s19sPc .sh{position:absolute;left:calc(var(--d)*-.36);top:calc(var(--d)*.14);width:calc(var(--d)*.72);height:calc(var(--d)*.3);background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.4) 55%,transparent)}
+@keyframes s19sRise{from{translate:0 0;scale:1}to{translate:0 calc(var(--d)*-.13);scale:1.08}}
+html.s19s.s19q:not(#q1):not(#q2) #s19sPc.in .pc{animation:s19sRise .15s ease-out}
+html.s19s.s19q:not(#q1):not(#q2) .s19sBack{display:block;position:fixed;z-index:33;pointer-events:none;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+html.s19s.s19q:not(#q1):not(#q2) .s19sBack.home{transition:left .18s ease-in-out,top .18s ease-in-out,transform .18s,opacity .07s linear .15s;transform:translate(-50%,-50%) scale(.9);opacity:0}
+html.s19s.s19q:not(#q1):not(#q2) .s19sBack.down{transition:transform .13s ease-in,opacity .09s linear .08s,filter .13s;transform:translate(-50%,-50%) scale(.86);opacity:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+
+/* 5. one space of the Mission Track, its cards whole */
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot:not([hidden]){display:flex;position:fixed;inset:0;z-index:12;align-items:center;justify-content:center;background:rgba(4,8,9,.66);padding:0 var(--q-r) 0 var(--q-l);box-sizing:border-box}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .bx{display:flex;flex-direction:column;gap:calc(var(--q-u)*10px);box-sizing:border-box;max-width:100%;min-width:min(100%,max(420px,calc(var(--q-u)*620px)));max-height:calc(100vh - 16px);padding:max(8px,calc(var(--q-u)*14px));background:linear-gradient(180deg,rgba(18,29,33,.98),rgba(8,13,15,.99));border:1px solid rgba(170,205,218,.75);border-top:3px solid var(--act);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot h3{margin:0;font:700 max(16px,calc(var(--q-u)*24px))/1.1 Rajdhani,sans-serif;letter-spacing:.05em;color:#fff}html.s19s.s19q:not(#q1):not(#q2) #s19sSlot h3 em{font-style:normal;color:var(--act);margin-left:.6em}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot button{font-family:Rajdhani,sans-serif;color:var(--ink);cursor:pointer;margin:0;border-radius:0;clip-path:none;text-transform:none;letter-spacing:0;box-shadow:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .x{width:max(44px,calc(var(--q-u)*48px));height:max(44px,calc(var(--q-u)*48px));flex:none;padding:0;background:rgba(34,50,55,.95);border:1px solid var(--edge);font-size:max(18px,calc(var(--q-u)*22px));font-weight:700}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .cs{display:flex;gap:calc(var(--q-u)*14px);overflow:auto hidden;min-height:0;flex:1 1 auto;justify-content:safe center;touch-action:pan-x!important;overscroll-behavior:contain}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .cd{flex:0 0 auto;display:flex;padding:0;background:rgba(24,36,40,.8);border:1px solid rgba(150,175,185,.5);text-align:left;min-height:0}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .cd:is(:hover,:focus-visible){border-color:var(--act)}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .cd img{display:block;height:min(calc(100vh - 210px),calc(var(--q-u)*520px));width:auto}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .cd .tx{display:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .no{margin:auto;padding:calc(var(--q-u)*50px) 20px;font:500 max(16px,calc(var(--q-u)*20px))/1.3 Barlow,sans-serif;color:var(--ink2)}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .ft{display:flex;gap:calc(var(--q-u)*28px);justify-content:space-between;flex:none}html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw{display:flex;align-items:center;gap:6px;--e:var(--foeg)}html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw.own{--e:var(--youg)}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw>b{font:700 max(12px,calc(var(--q-u)*15px))/1 Rajdhani,sans-serif;letter-spacing:.05em;color:var(--e);margin-right:4px}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw button{position:relative;width:max(44px,calc(var(--q-u)*50px));height:max(44px,calc(var(--q-u)*46px));padding:0;background:rgba(8,14,16,.8);border:1px solid rgba(150,175,185,.42);font-size:max(16px,calc(var(--q-u)*20px));font-weight:700;color:var(--ink2)}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw button.has{border:2px solid var(--e);color:#fff}html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw button.me{background:var(--act);color:#14110a;border-color:var(--act)}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSlot .rw button i{position:absolute;right:2px;top:2px;min-width:15px;font:700 11px/15px Rajdhani,sans-serif;font-style:normal;text-align:center;background:var(--e);color:#0c1215}
+/* on a phone each card is its picture and its printed words beside it, at 14 px */
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .bx{width:100%;min-width:0;height:calc(100vh - 12px);max-height:none;gap:5px;padding:5px 8px}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cs{justify-content:flex-start;gap:10px}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cs.one{justify-content:center}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cd{width:calc(50% - 5px);min-width:300px;box-sizing:border-box;height:100%;overflow:hidden auto;touch-action:pan-x pan-y!important;align-items:flex-start}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cs.one .cd{width:min(100%,520px)}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cd img{height:calc(100vh - 124px);position:sticky;top:0}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cd .tx{display:block;flex:1;padding:6px 10px;font:500 14px/1.35 Barlow,system-ui,sans-serif;white-space:normal}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cd .tx b{display:block;font:700 16px/1.1 Rajdhani,sans-serif;color:#fff;margin-bottom:4px}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sSlot .cd .tx span{display:block;margin-bottom:6px}
+
+/* 6. what can act: a card you can play has a wide lit edge and stands higher than one you cannot; a unit has its corners, a full edge and the same arrow */
+html.s19s.s19q:not(#q1):not(#q2).s19qD:not(.s19cUp) #s19cHand .s19eRow .r:not(.ok):not(:hover){margin-top:calc(var(--q-u)*16px)!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD:not(.s19cUp) #s19cHand .s19eRow .r.ok::after{border-width:calc(var(--q-u)*3.5px);border-color:#ffd27a;box-shadow:0 0 calc(var(--q-u)*24px) calc(var(--q-u)*3px) rgba(255,196,92,.85)}
+@keyframes s19sGo{0%,100%{opacity:.55}50%{opacity:1}}
+html.s19s.s19q:not(#q1):not(#q2) #s19dCues .s19dC.act::before{content:"";position:absolute;inset:-1px;border:max(1.5px,calc(var(--q-u)*2.2px)) solid #c8f0ff;box-shadow:0 0 max(8px,calc(var(--q-u)*18px)) max(1px,calc(var(--q-u)*2px)) rgba(111,195,242,.9);animation:s19sGo 1.8s ease-in-out infinite;pointer-events:none}
+html.s19s.s19q:not(#q1):not(#q2) #s19dCues .s19dC.act::after{content:"";position:absolute;left:50%;top:max(-8px,calc(var(--q-u)*-12px));width:max(14px,calc(var(--q-u)*22px));height:max(7px,calc(var(--q-u)*11px));margin-left:min(-7px,calc(var(--q-u)*-11px));background:#e8f9ff;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 1px 2px #000)}
+
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19dCues .s19dC.act::before{box-shadow:0 0 7px 1px rgba(111,195,242,.75)}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19dCues .s19dC.act::after{top:-9px;width:12px;height:6px;margin-left:-6px}html.s19s.s19q:not(#q1):not(#q2).s19qD #s19dCues .s19dC.act::after{top:calc(var(--q-u)*-15px)}
+
+#s19sSel{display:none}html.s19s.s19q:not(#q1):not(#q2) #s19sSel:not([hidden]){display:block;position:fixed;z-index:3;box-sizing:border-box;pointer-events:none;border:max(2px,calc(var(--q-u)*3px)) solid #ffd27a;outline:max(1px,calc(var(--q-u)*1.5px)) solid #0c1215;box-shadow:0 0 0 max(3px,calc(var(--q-u)*4px)) #ffd27a}
+html.s19s.s19q:not(#q1):not(#q2) #s19sSel b{position:absolute;right:calc(var(--q-u)*5px);top:calc(var(--q-nm)*1.25 + max(4px,var(--q-u)*10px));padding:2px 4px;background:#ffd27a;color:#14110a;font:700 max(10px,calc(var(--q-lab)*.9))/1 Rajdhani,sans-serif;letter-spacing:.05em}
+
+/* 7. the question's column takes the empty edge of a very wide window */
+html.s19s.s19q:not(#q1):not(#q2).s19qD #prompt{width:calc(var(--q-u)*236px + var(--q-px,0px))!important;right:calc(var(--q-r) - var(--q-px,0px))!important}
+
+/* 8. the Bases: the studio's own pictures; smoke over a damaged one, smoke and fire over a destroyed one */
+html.s19s.s19q:not(#q1):not(#q2) .qB .pic{position:absolute;left:0;top:52%;width:min(52%,var(--bw,99px));aspect-ratio:384/336;transform:translateY(-50%);pointer-events:none;z-index:0}
+html.s19s.s19q:not(#q1):not(#q2) .qB.foe .pic{left:auto;right:0}html.s19s.s19q:not(#q1):not(#q2) .qB .p{position:relative;z-index:1}
+html.s19s.s19q:not(#q1):not(#q2) .qB .pic img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--q-u)*5px) calc(var(--q-u)*6px) rgba(0,0,0,.6))}
+@keyframes s19sSm{0%{transform:translate(-50%,0) scale(.35);opacity:0}18%{opacity:.75}100%{transform:translate(-20%,-190%) scale(1.5);opacity:0}}
+@keyframes s19sFl{0%,100%{opacity:.5;scale:.9}35%{opacity:.95;scale:1.08}65%{opacity:.62;scale:1}}
+html.s19s.s19q:not(#q1):not(#q2) .qB .sm{position:absolute;left:52%;top:34%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(52,48,45,.95),rgba(40,37,35,.55) 55%,transparent);animation:s19sSm 3.6s linear infinite}
+html.s19s.s19q:not(#q1):not(#q2) .qB .sm.b{animation-delay:-1.8s;left:44%}html.s19s.s19q:not(#q1):not(#q2) .qB .sm.c{animation-delay:-.9s;left:36%;width:44%}html.s19s.s19q:not(#q1):not(#q2) .qB .sm.d{animation-delay:-2.7s;left:62%;width:44%}
+html.s19s.s19q:not(#q1):not(#q2) .qB .fl{position:absolute;left:34%;top:34%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,72,.85),rgba(255,110,30,.4) 50%,transparent);mix-blend-mode:screen;animation:s19sFl 1.3s ease-in-out infinite}
+html.s19s.s19q:not(#q1):not(#q2) .qB .damaged .fl{width:22%;left:42%}
+
+/* 9. nothing left to do */
+html.s19s.s19q:not(#q1):not(#q2) #prompt .s19sNone{display:block;margin:0 0 8px;padding:6px 10px;border-left:3px solid #ffd27a;background:rgba(92,70,28,.75);color:#ffeec7;font:600 max(16px,calc(var(--q-u)*19px))/1.3 Barlow,system-ui,sans-serif}
+@keyframes s19sPass{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,223,154,.5)}50%{box-shadow:inset 0 0 0 3px #ffdf9a}}
+html.s19s.s19q:not(#q1):not(#q2).s19sDone #prompt .pfoot .btns button.s19cAct{--g1:#c0903a;--g2:#7d5a20;color:#fff6df!important;animation:s19sPass 1.4s ease-in-out infinite;box-shadow:inset 0 0 0 2px #ffdf9a!important}
+html.s19s.s19q:not(#q1):not(#q2) #s19sNote:not([hidden]){display:block;position:fixed;left:50%;top:max(60px,calc(var(--q-u)*150px));transform:translateX(-50%);z-index:10;max-width:80vw;padding:max(8px,calc(var(--q-u)*10px)) max(14px,calc(var(--q-u)*20px));background:rgba(10,17,20,.97);border:1px solid var(--edge);border-left:3px solid var(--act);color:#fff;font:600 max(16px,calc(var(--q-u)*20px))/1.3 Barlow,system-ui,sans-serif;pointer-events:none}
+
+html.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns button.s19cAct.s19sQuiet{--e1:var(--edge);--e2:rgba(120,150,160,.3);--g1:rgba(34,50,55,.95);--g2:rgba(11,18,20,.93);color:#e6eeec!important;text-shadow:none}
+html.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns button.s19cAct.s19sQuiet:hover{--g1:rgba(56,80,88,.96)}
+
+/* 12. who plays what: the deck's name on each side's plate */
+html.s19s.s19q:not(#q1):not(#q2) .who{font:700 max(11px,calc(var(--q-ctl)*.86))/1 Rajdhani,sans-serif;letter-spacing:.07em;white-space:nowrap;text-transform:uppercase;grid-column:1/-1}
+html.s19s.s19q:not(#q1):not(#q2) #foe .who{color:#ffb3a2}html.s19s.s19q:not(#q1):not(#q2) #you .who{color:#bfe6fb}
+html.s19s.s19q:not(#q1):not(#q2).s19qP :is(#foe,#you .s19bC){--p:1px;display:grid!important;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-columns:none;grid-template-rows:11px 17px;gap:2px 8px;align-content:center;align-items:center}
+html.s19s.s19q:not(#q1):not(#q2).s19qP .who{grid-row:1;justify-self:start}html.s19s.s19q:not(#q1):not(#q2).s19qP :is(#foe,#you .s19bC) .c{grid-row:2;grid-column:auto!important}
+
+/* 13. a phone's bottom row when another answer stands in it: the hand keeps its words and drops its small pictures */
+/* a narrow place in the bottom row: the cards still show there, to be pressed or dragged, with the count under them */
+html.s19s.s19q:not(#q1):not(#q2).s19qP.s19qSlim:not(.s19cUp) #s19cHand{flex-direction:column;gap:2px;min-width:0!important;padding:0 3px!important}html.s19s.s19q:not(#q1):not(#q2).s19qP.s19qSlim:not(.s19cUp) #s19cHand .hd{min-width:0;overflow:visible}html.s19s.s19q:not(#q1):not(#q2).s19qP.s19qSlim:not(.s19cUp) #s19cHand .hd b{font-size:10px!important;letter-spacing:0!important;white-space:nowrap!important;line-height:1!important}html.s19s.s19q:not(#q1):not(#q2).s19qP.s19qSlim:not(.s19cUp) #s19cHand .hd b span{display:none}
+
+@media (prefers-reduced-motion:reduce){html.s19s.s19q:not(#q1):not(#q2) :is(.qB .sm,.qB .fl,#s19dCues .s19dC.act::before,.s19sDone #prompt button){animation:none!important}}
+html.s19s.s19q.s19sCalm:not(#q1):not(#q2) :is(.qB .sm,.qB .fl,.qB.s19sHit){animation:none!important}html.s19s.s19q.s19sCalm:not(#q1):not(#q2) #s19dCues .s19dC.act::before,html.s19s.s19q.s19sCalm.s19sDone:not(#q1):not(#q2) #prompt .pfoot .btns button.s19cAct{animation:none!important}
+html.s19s.s19q.s19sCalm:not(#q1):not(#q2) .qB .sm{opacity:.6;transform:translate(-40%,-70%)}html.s19s.s19q.s19sCalm:not(#q1):not(#q2) .qB .sm:is(.b,.d){transform:translate(-30%,-130%) scale(1.2);opacity:.4}
+
+/* the first-time tip is never cut short: every line of it is shown, its button beside the first line */
+html.s19s.s19q:not(#q1):not(#q2).s19qD #prompt .ftip p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}
+
+/* Ready and Repair on a phone: the whole list, asked for */
+#s19sList{display:none}html.s19s.s19q:not(#q1):not(#q2).s19qP #s19sList:not([hidden]){display:block;position:fixed;z-index:7;box-sizing:border-box;padding:0;background:linear-gradient(180deg,rgba(40,58,64,.97),rgba(13,21,24,.97));border:1px solid var(--edge);color:var(--ink);font:700 13px/1 Rajdhani,sans-serif;letter-spacing:.04em;cursor:pointer}
+html.s19s.s19q:not(#q1):not(#q2).s19cUp #s19sList:not([hidden]){display:none}
+/* where another row stands close above, the arrow would lie on its numbers: the corners and the edge say it there */
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19dCues .s19dC.act.s19sIn::after{display:none}
+html.s19s.s19q:not(#q1):not(#q2).s19qP #s19dCues .s19dC.sup b{padding:0 3px}
+/* on a phone the line of what the finger holds stands above it, not over the card it is held on */
+html.s19s.s19q:not(#q1):not(#q2).s19qP #dragGhost:not(.s19sLow) .dtip{top:auto;bottom:100%;margin:0 0 6px}
+/* a laptop and larger: the card's words beside it at a size that reads, as on the phone */
+html.s19s.s19q:not(#q1):not(#q2).s19qD #s19sSlot .cd{overflow:hidden auto;align-items:flex-start;touch-action:pan-x pan-y!important}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #s19sSlot .cd .tx{display:block;box-sizing:border-box;width:max(210px,calc(var(--q-u)*250px));padding:calc(var(--q-u)*12px) calc(var(--q-u)*14px);font:500 max(15px,calc(var(--q-u)*17px))/1.38 Barlow,system-ui,sans-serif;white-space:normal}html.s19s.s19q:not(#q1):not(#q2).s19qD #s19sSlot .cd .tx b{display:block;font:700 max(17px,calc(var(--q-u)*20px))/1.1 Rajdhani,sans-serif;color:#fff;margin-bottom:8px}html.s19s.s19q:not(#q1):not(#q2).s19qD #s19sSlot .cd .tx span{display:block;margin-bottom:8px}
+html.s19s.s19q:not(#q1):not(#q2).s19qD #menu.s99tm .s99tm-tabs button.k88-tab{font-size:min(18px,calc(17px*var(--ts,1)));letter-spacing:.05em}
+html.s19s.s19q:not(#q1):not(#q2).s19qP.s19qPick:not(.s19cUp) :is(#s19cHand,#s19cHand *,#you .s19bC){visibility:hidden!important}
+@media (max-width:880px){html.s19s.s19q:not(#q1):not(#q2).s19qP :is(#foe,#you .s19bC){column-gap:5px;padding:0 7px}}

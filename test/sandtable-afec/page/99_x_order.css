@@ -1,0 +1,74 @@
+/* Sprint 16, package 6a, the mission's order (page/99_x_order.js). Composition only; colours and type from tokens.css and the kit.
+   Body text 18 px, secondary 16 px; every target 44 px or more; a cyan focus ring outside every control. */
+
+/* ---- the ORDER tab: the words scroll, START MISSION stays at the foot ---- */
+#s7ops .s89order.s99x { display: flex; flex-direction: column; overflow: hidden; }
+#s7ops .s89order.s99x > .s7in { flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+#s7ops .s99xfoot { flex: none; padding: 8px 0 4px; background: transparent; }
+#s7ops .s99xfoot button.s99xgo { display: block; width: 100%; max-width: 900px; min-height: 48px; margin: 0; letter-spacing: .12em; }
+
+/* ---- the head: one line for the operation and the mission; the place, forces, TERRAIN and RULES as today, close together ---- */
+#s7ops .s99xin .s7oh { margin-bottom: 8px; padding-bottom: 6px; }
+#s7ops .s99xin .s7oh p { margin: 0 0 4px; }
+#s7ops .s99xin .s7oh p.s99xk { font: 600 calc(15px * var(--tsz, 1))/1.25 var(--ss-type-telemetry-family); letter-spacing: .08em; text-transform: uppercase; color: var(--ss-color-action, #D8B66A); }
+#s7ops .s99xin .s7oh .s7f { margin: 0 0 4px; }
+#s7ops .s99xin .s7oh .s80g { margin: 0 0 2px; font-size: calc(16px * var(--tsz, 1)); line-height: 1.3; }
+/* the terrain's picture (the lead: "keep the image of the terrain"), drawn larger than today's, by the height of the screen */
+#s7ops .s99xin .s7pic { margin: 6px 0 10px; height: clamp(150px, 33vh, 250px); }
+
+/* ---- how to read, with READ ALL beside it ---- */
+#s7ops .s99xhow { display: flex; align-items: center; gap: 10px; margin: 4px 0 4px; }
+#s7ops .s99xhow p { flex: 1 1 auto; min-width: 0; margin: 0; font-size: calc(16px * var(--tsz, 1)); line-height: 1.3; color: var(--ss-color-text-secondary, #B5C1C2); }
+#s7ops .s99xin button.s99xall { flex: none; min-height: 44px; min-width: 44px; margin: 0; padding: 0 12px; white-space: nowrap; clip-path: none;
+  border: 1px solid var(--ss-color-control-boundary, #75858D); background: rgba(17, 29, 31, .94); color: var(--ss-color-action, #D8B66A);
+  font: 700 calc(15px * var(--tsz, 1))/1 var(--ss-type-control-family); letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---- the five rows ---- */
+#s7ops ol.s99xo { list-style: none; margin: 0; padding: 0; }
+#s7ops ol.s99xo > li.s99xr { margin: 0 0 8px; padding: 0 12px 8px; border: 1px solid var(--ss-color-control-boundary, #75858D); background: rgba(17, 29, 31, .6); }
+#s7ops ol.s99xo > li.s99xr > h3 { margin: 0; padding: 0; font-size: inherit; }
+#s7ops .s99xin button.s99xt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 0; clip-path: none;
+  border: 0; background: none; color: var(--ss-color-text-primary, #E8EDE8); text-align: left; text-transform: uppercase; }
+#s7ops .s99xt .s99xh { min-width: 0; font: 700 calc(18px * var(--tsz, 1))/1.2 var(--ss-type-control-family); letter-spacing: .1em; overflow-wrap: normal; }
+#s7ops .s99xt .s99xm { flex: none; font: 700 calc(14px * var(--tsz, 1))/1 var(--ss-type-control-family); letter-spacing: .12em; color: var(--ss-color-action, #D8B66A); white-space: nowrap; }
+#s7ops .s99xb p { margin: 0 0 8px; font-size: calc(18px * var(--tsz, 1)); line-height: 1.4; }
+#s7ops .s99xb > :last-child, #s7ops .s99xb > :last-child p:last-child { margin-bottom: 0; }
+#s7ops ol.s99xo .s7int { margin: 2px 0 10px; }
+/* a folded row: its heading and the first line of its first paragraph; everything else is in the page, one tap away */
+#s7ops li.s99xshut { cursor: pointer; }
+#s7ops li.s99xshut .s99xb > :not(.s99xhasf) { display: none; }
+#s7ops li.s99xshut .s99xhasf:not(.s99xf) > :not(.s99xf) { display: none; }
+#s7ops li.s99xshut .s99xhasf.s7int { margin: 0; padding: 0; border: 0; background: none; }
+#s7ops li.s99xshut .s99xf { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; margin: 0; font-size: calc(16px * var(--tsz, 1)); line-height: 1.35; color: var(--ss-color-text-secondary, #B5C1C2); }
+
+#s7ops .s99xin button.s99xt:focus-visible, #s7ops .s99xin button.s99xall:focus-visible, #s7ops .s99xfoot button:focus-visible { outline: 3px solid var(--ss-color-focus, #4FD1E8) !important; outline-offset: 3px !important; }
+
+/* the order in play (page/92_shelves.js dresses it; every line there is 18 px or more): the same rows, no smaller text */
+#s7ops .s99xplay li.s99xshut .s99xf, #s7ops .s99xplay .s99xhow p { font-size: calc(18px * var(--tsz, 1)); }
+#s7ops .s99xplay .s99xt .s99xm, #s7ops .s99xplay button.s99xall { font-size: calc(18px * var(--tsz, 1)); letter-spacing: .08em; }
+
+/* ---- package 18: a wide and tall screen (a tablet held wide, a computer). The BRIEF tab's own switch (page/89_brief.css), so the two
+   tabs never disagree; below it nothing here applies. The BRIEF tab's frame, columns and gap: on the left the terrain's picture alone,
+   in BRIEF's own box; on the right, where BRIEF has its words, the head (with its forces, TERRAIN and RULES, as BRIEF has them there)
+   over the order's five paragraphs, all open (page/99_x_order.js opens them), which alone scroll; START MISSION at the foot of the right
+   column, where BRIEF has it. ---- */
+@media (min-width: 900px) and (min-height: 640px) {
+  #s7ops .s89order.s99x { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "pic head" "pic note" "pic order" "pic go"; column-gap: 40px; overflow: visible; }
+  #s7ops .s89order.s99x > .s7in { display: contents; }
+  #s7ops .s89order .s99xin .s7oh { grid-area: head; min-width: 0; margin: 0 0 14px; padding-bottom: 10px; }
+  #s7ops .s89order .s99xin .s7oh p.s99xk { font-size: calc(16px * var(--tsz, 1)); }
+  #s7ops .s89order .s99xin .s7hc { grid-area: note; margin: 0 0 14px; }
+  #s7ops .s89order .s99xin .s7pic { grid-area: pic; align-self: start; width: 100%; height: auto; aspect-ratio: 11 / 8; max-height: 100%; min-height: 280px; margin: 0; }   /* BRIEF's own box: the whole left column, from its top */
+  #s7ops .s89order .s99xin ol.s99xo { grid-area: order; min-width: 0; min-height: 0; margin: 0; padding: 6px 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+  #s7ops .s89order .s99xin ol.s99xo > li.s99xr { margin-bottom: 12px; padding: 2px 16px 12px; }
+  #s7ops .s89order .s99xin ol.s99xo > li.s99xr:last-child { margin-bottom: 0; }
+  #s7ops .s89order .s99xt .s99xm { font-size: calc(16px * var(--tsz, 1)); }
+  #s7ops .s89order .s99xb p { margin-bottom: 10px; line-height: 1.5; }
+  #s7ops .s89order .s99xhow { display: none; }   /* every row is open here: the line on how to read and READ ALL have nothing to do */
+  #s7ops .s89order .s99xfoot { grid-area: go; padding: 0; border-top: 0; background: transparent; }
+  #s7ops .s89order .s99xfoot button.s99xgo { max-width: none; min-height: 60px; margin: 12px 0 0; }   /* BRIEF's START MISSION: the same box */
+}
+
+/* a short screen: the picture smaller, as page/40_brief.css draws it there */
+@media (max-height: 520px) { #s7ops .s99xfoot { padding-top: 4px; } #s7ops .s99xfoot button.s99xgo { min-height: 46px; } }

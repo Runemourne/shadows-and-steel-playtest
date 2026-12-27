@@ -1,0 +1,48 @@
+/* Sprint 19 S1 (page/99_zzzz_s19a_frame.js): the sideways frame. Composition only (the style guide's tokens give the colours and type).
+   Every rule here is under html.s19s, which only the frame sets (the switch on, held sideways); with the switch off none applies.
+   The safe areas are read through these four, so a proof can give them a phone's values. */
+#s19aProbe { position: fixed; left: 0; top: 0; width: 0; height: 100svh; visibility: hidden; pointer-events: none;
+  padding: var(--s19a-safe-t, env(safe-area-inset-top, 0px)) var(--s19a-safe-r, env(safe-area-inset-right, 0px)) var(--s19a-safe-b, env(safe-area-inset-bottom, 0px)) var(--s19a-safe-l, env(safe-area-inset-left, 0px)); box-sizing: content-box; }
+#s19aBack, #s19aStrip { display: none; }
+
+/* the backing: dark around the field, the columns as panels, the field's edge */
+html.s19s #s19aBack { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+html.s19s .s19aB { position: absolute; background: var(--bg, #0c1215); }
+html.s19s .s19aB.t { left: 0; right: 0; top: 0; height: var(--s19a-ft); }
+html.s19s .s19aB.b { left: 0; right: 0; bottom: 0; height: var(--s19a-fb); }
+html.s19s .s19aB.l { left: 0; top: 0; bottom: 0; width: var(--s19a-fl); }
+html.s19s .s19aB.r { right: 0; top: 0; bottom: 0; width: var(--s19a-fr); }
+html.s19s .s19aField { position: absolute; left: var(--s19a-fl); top: var(--s19a-ft); width: var(--s19a-fw); height: var(--s19a-fh); box-sizing: border-box; border: 1px solid var(--line, rgba(181,193,194,.38)); }
+
+/* the strip: the current instruction, one line, body type */
+html.s19s #s19aStrip { display: block; position: fixed; z-index: 4; left: var(--s19a-sl); right: var(--s19a-sr); top: var(--s19a-st); height: var(--s19a-sh);
+  line-height: var(--s19a-sh); font-size: 18px; color: var(--ink, #E8EDE8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+
+/* the left column: the menu and flag, the round and step, the newest event, your counts, the Mission Track */
+html.s19s #tools { left: var(--s19a-ll) !important; right: auto !important; top: var(--s19a-toolsT) !important; flex-direction: row !important; z-index: 6; }
+html.s19s #top { position: fixed; left: var(--s19a-ll) !important; top: var(--s19a-turnT) !important; width: var(--s19a-lw) !important; right: auto !important; padding: 0 !important; background: none !important; min-height: 0 !important; z-index: 2; box-sizing: border-box; }
+/* the newest event: one line, as on a phone today (a tap opens the battle log, where every line is whole) */
+html.s19s #feed { left: var(--s19a-ll) !important; top: var(--s19a-feedT) !important; width: var(--s19a-lw); max-width: var(--s19a-lw) !important; height: var(--s19a-feedH); max-height: var(--s19a-feedH); overflow: hidden; z-index: 2; }
+html.s19s #feed > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* #bot is position:fixed, so it is a layer of its own: it must sit above the backing for its pieces (#me, #prompt, #hand) to show */
+html.s19s #me { position: fixed !important; left: var(--s19a-ll) !important; top: var(--s19a-meT) !important; width: var(--s19a-lw) !important; max-width: var(--s19a-lw) !important; height: var(--s19a-meH) !important; min-height: 0 !important; max-height: var(--s19a-meH) !important; margin: 0 !important; overflow-y: auto; pointer-events: auto; z-index: 3; box-sizing: border-box; }
+/* the Mission Track laid across the column: its name, the enemy's spaces, the H-Hour line, yours */
+html.s19s #mtrack { left: var(--s19a-ll) !important; top: var(--s19a-mtT) !important; transform: none !important; flex-direction: row !important; flex-wrap: wrap; align-items: center; width: var(--s19a-lw); max-width: var(--s19a-lw); z-index: 3; }
+html.s19s #mtrack em { writing-mode: horizontal-tb !important; transform: none !important; position: static !important; width: 100%; margin: 0 !important; white-space: nowrap; }
+html.s19s #mtrack hr { width: 100%; margin: 1px 0 !important; }
+html.s19s #mtrack { column-gap: 0 !important; row-gap: 2px !important; }
+html.s19s #mtrack .ms { flex: 0 0 25% !important; box-sizing: border-box; }
+/* the question's buttons in the narrow column: More as a full row of its own at the top (44 px), then the buttons, wrapping */
+html.s19s #prompt .pmore { order: -1; align-self: stretch !important; min-height: 44px !important; height: auto !important; margin: 0 0 4px !important; position: static !important; }
+html.s19s #prompt .pfoot { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; max-height: none !important; }
+html.s19s #prompt .pfoot > button { flex: 1 1 auto; min-width: 44px; min-height: 44px; }
+
+/* the right column: the enemy's counts, the route, the question and its buttons, your hand */
+html.s19s #foe { position: fixed !important; left: var(--s19a-rl) !important; top: var(--s19a-foeT) !important; width: var(--s19a-rw) !important; max-width: var(--s19a-rw) !important; max-height: var(--s19a-foeH); overflow-y: auto; pointer-events: auto; z-index: 3; box-sizing: border-box; }
+html.s19s #route { left: var(--s19a-rl) !important; right: auto !important; top: var(--s19a-routeT) !important; transform: none !important; flex-direction: row !important; max-width: var(--s19a-rw); z-index: 2; }
+html.s19s #bot { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 0 !important; padding: 0 !important; background: none !important; z-index: 3 !important; }
+html.s19s #prompt { position: fixed !important; left: var(--s19a-rl) !important; right: auto !important; top: var(--s19a-promptT) !important; bottom: auto !important; width: var(--s19a-rw) !important; max-width: var(--s19a-rw) !important;
+  height: var(--s19a-promptH) !important; max-height: var(--s19a-promptH) !important; min-height: 0 !important; transform: none !important; z-index: 3; }
+/* the hand: its cards stay inside the column; more than fit scroll sideways */
+html.s19s #hand { position: fixed !important; left: var(--s19a-rl) !important; top: var(--s19a-handT) !important; width: var(--s19a-rw) !important; height: var(--s19a-handH) !important; z-index: 3;
+  overflow-x: auto !important; overflow-y: hidden !important; justify-content: flex-start !important; pointer-events: auto; }

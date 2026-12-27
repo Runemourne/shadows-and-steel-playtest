@@ -1,0 +1,11 @@
+/* Sprint 20, package M0-88d (ui-frontend, number 99_zzzz_s20v, part d): the choices on the table. Where they stand. Every rule here waits for a game of the
+   redesign (html.s45g); colours from the lights' one list (99_zzzz_s20ask_light.css). */
+
+/* the GUARD question on a phone: one row, as wide as the room beside the CONTEST count (guardLine measures its words against that room) */
+@media (max-height:519px){html.s45g.s20vGd.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qSay{white-space:nowrap!important;max-width:calc(100vw - 40px)!important}}
+
+/* the halves of an "or" line are buttons of the question, whole, as printed */
+html.s45g #prompt .pfoot .btns button.s20vHalf{text-transform:none!important}
+html.s45g #prompt .pfoot .btns button.s20vHalf span{font:700 14px/1.08 Rajdhani,sans-serif;letter-spacing:0;white-space:normal;text-align:center;text-wrap:balance}
+@media (min-height:520px){html.s45g #prompt .pfoot .btns button.s20vHalf span{font:700 max(15px,calc(var(--q-u,1)*18px))/1.2 Rajdhani,sans-serif;padding:2px 6px}
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s20vHalf{min-height:max(50px,calc(var(--q-u,1)*60px))!important}}

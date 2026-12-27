@@ -1,0 +1,100 @@
+/* Sprint 16, package 8: the Field Manual's screen (page/99_x_manual.js). Composition only; colours, type and chamfers from the kit (88_kit.css)
+   and the game's tokens. Body text 18 px (style guide 11), targets 44 px or more, text sizes follow Settings > Text size (var(--ts)).
+   The panel is the page's own #fm; with the class xm99 it holds one column: the head (the way back, Contents), the view that scrolls, and the
+   previous and next entries at the foot. Nothing scrolls sideways but a table, inside its own frame. */
+#fm.xm99 { padding: 0; overflow: hidden; background: linear-gradient(180deg, rgb(12, 18, 21), rgb(17, 29, 31)); }
+#fm.xm99 *, #fm.xm99 *::before, #fm.xm99 *::after { box-sizing: border-box; }
+#fm .xm { position: absolute; inset: 0; display: flex; flex-direction: column; color: var(--ss-text); font-family: var(--ss-type-body-family, Barlow, system-ui, sans-serif); }
+#fm .xm-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--k88-line); background: rgba(12, 18, 21, .96); }
+#fm .xm-sp { flex: 1 1 auto; }
+#fm .xm-head button { flex: none; white-space: nowrap; }
+#fm .xm-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 20px 16px 28px; }
+#fm .xm-scroll > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+/* ---- an entry ---- */
+#fm .xm-entry.fmb { padding: 0; }
+#fm .xm p.xm-kick { margin: 0 0 14px; font: 600 calc(15px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .12em; text-transform: uppercase; color: var(--ss-action); }
+#fm .xm-th { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+#fm .xm-title { margin: 0; font: 700 calc(28px * var(--ts, 1))/1.15 var(--ss-type-display-family); letter-spacing: .02em; color: var(--ss-text); outline: none; }
+#fm .xm-chip { display: inline-block; padding: 3px 9px; border: 1px solid var(--ss-action); color: var(--ss-action); white-space: nowrap;
+  font: 600 calc(14px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .06em; text-transform: uppercase; }
+#fm .xm p.xm-lead { margin: 12px 0 34px; font-size: calc(20px * var(--ts, 1)); line-height: 1.45; font-weight: 600; color: var(--ss-text); }
+#fm .xm-body { font-size: calc(18px * var(--ts, 1)); line-height: 1.7; }
+#fm .xm-part { margin: 0 0 14px; }
+#fm .xm .xm-pt p { margin: 0 0 10px; font-size: inherit; line-height: inherit; }
+#fm .xm-pt ul, #fm .xm-pt ol { margin: 0 0 10px; padding-left: 1.4em; }
+#fm .xm-pt li { margin: 0 0 6px; }
+#fm .xm-pt li > ul, #fm .xm-pt li > ol { margin: 6px 0 0; }
+#fm .xm-pt b { color: var(--ss-text); font-weight: 700; }
+#fm .xm-lab { display: inline-block; margin: 0 0 4px; padding: 1px 7px; border: 1px solid var(--ss-muted); color: var(--ss-muted);
+  font: 600 calc(13px * var(--ts, 1))/1.3 var(--ss-type-control-family); letter-spacing: .08em; text-transform: uppercase; }
+#fm .xm-part.xm-pr { padding-left: 12px; border-left: 2px dashed var(--ss-muted); }
+/* a quotation box (DOCTRINE IN PRACTICE), set apart */
+#fm .xm-quote { margin: 4px 0 10px; padding: 12px 14px; border: 1px solid var(--k88-line); border-left: 4px solid var(--ss-action); background: rgba(31, 51, 55, .55); font-size: inherit; line-height: 1.5; }
+/* a table, read whole: it scrolls inside its own frame when it must, never the page */
+#fm .xm-tbl { max-width: 100%; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; border: 1px solid var(--k88-line); margin: 4px 0 10px; }
+#fm .xm-tbl:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+#fm .xm-tbl table { border-collapse: collapse; min-width: 100%; font-size: calc(17px * var(--ts, 1)); line-height: 1.4; }
+#fm .xm-tbl th, #fm .xm-tbl td { padding: 7px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--k88-line); min-width: 6.5em; }
+#fm .xm-tbl th { background: rgba(31, 51, 55, .8); color: var(--ss-action); font-weight: 700; }
+#fm .xm-fig { margin: 4px 0 10px; padding: 8px 12px; border: 1px dashed var(--k88-line); }
+#fm .xm-fig figcaption { font-style: italic; color: var(--ss-muted); }
+/* a proposed wording, the book's block one tap below it (F-7) */
+#fm .xm-prop { margin: 0 0 14px; }
+#fm .xm-prop > .xm-part { margin-bottom: 4px; }
+#fm button.xm-fold { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ss-muted); cursor: pointer;
+  font: 600 calc(15px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+#fm .xm-was { margin-top: 6px; }
+#fm .xm-was[hidden] { display: none; }
+/* where it is taught (F-8), see also (F-9), the key to the labels (F-5) */
+#fm .xm-tags, #fm .xm-see { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--k88-line); }
+#fm .xm-tags h3, #fm .xm-see h3 { margin: 0 0 10px; font: 600 calc(16px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .12em; text-transform: uppercase; color: var(--ss-action); }
+#fm button.xm-tag { display: block; width: 100%; margin: 0 0 8px; padding: 10px 16px; text-align: left; text-transform: none; letter-spacing: .02em; line-height: 1.3; font-size: calc(18px * var(--ts, 1)); }
+#fm .xm p.xm-tagl { margin: 0 0 6px; font-size: calc(18px * var(--ts, 1)); color: var(--ss-muted); }
+#fm .xm-see { display: flex; flex-wrap: wrap; gap: 8px; }
+#fm .xm-see h3 { flex: 0 0 100%; }
+#fm button.xm-link { min-height: 44px; padding: 6px 12px; border: 1px solid var(--k88-line); background: rgba(17, 29, 31, .8); color: var(--ss-text); text-align: left;
+  font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-body-family, Barlow, sans-serif); text-decoration: underline; text-decoration-color: var(--ss-action); text-underline-offset: 4px; cursor: pointer; }
+#fm .xm p.xm-key { margin: 22px 0 0; font-size: calc(15px * var(--ts, 1)); line-height: 1.4; color: var(--ss-muted); }
+
+/* ---- the foot: the previous and next entries by title ---- */
+#fm .xm-foot { flex: none; display: flex; gap: 8px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--k88-line); background: rgba(12, 18, 21, .96); }
+#fm .xm-foot.fmb { max-width: none; margin: 0; }   /* .fmb keeps page/96_words.js off the titles; not its page width */
+#fm .xm-foot[hidden] { display: none; }
+#fm button.xm-nav { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 10px;
+  border: 1px solid var(--k88-line); background: rgba(17, 29, 31, .85); color: var(--ss-text); cursor: pointer; text-align: left; }
+#fm button.xm-nav[hidden] { visibility: hidden; display: flex; }
+#fm button.xm-next { text-align: right; align-items: flex-end; }
+#fm .xm-nav small { font: 600 calc(13px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .1em; text-transform: uppercase; color: var(--ss-action); }
+#fm .xm-nav span { font: 600 calc(16px * var(--ts, 1))/1.25 var(--ss-type-body-family, Barlow, sans-serif); }
+
+/* ---- the contents ---- */
+#fm .xm-toc input[type=search] { display: block; width: 100%; min-height: 48px; margin: 0 0 12px; padding: 8px 12px; font: inherit; font-size: calc(18px * var(--ts, 1));
+  color: var(--ss-text); background: rgba(12, 18, 21, .9); border: 1px solid var(--k88-line); }
+#fm .xm-toc input[type=search]:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+#fm .xm-toc ol { list-style: none; margin: 0; padding: 0; }
+#fm .xm-toc [hidden] { display: none !important; }
+#fm button.xm-sh { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; margin: 0 0 4px; padding: 6px 14px;
+  border: 1px solid var(--k88-line); background: rgba(17, 29, 31, .85); color: var(--ss-text); text-align: left; cursor: pointer;
+  font: 600 calc(18px * var(--ts, 1))/1.2 var(--ss-type-control-family); letter-spacing: .08em; text-transform: uppercase; }
+#fm button.xm-sh i::before { content: "▸"; font-style: normal; color: var(--ss-action); }
+#fm button.xm-sh[aria-expanded="true"] { border-color: var(--ss-action); }
+#fm button.xm-sh[aria-expanded="true"] i::before { content: "▾"; }
+#fm .xm-ents { margin: 0 0 8px !important; padding-left: 12px !important; }
+#fm button.xm-eb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-left: 2px solid var(--k88-line);
+  background: none; color: var(--ss-text); text-align: left; cursor: pointer; font: 500 calc(18px * var(--ts, 1))/1.25 var(--ss-type-body-family, Barlow, sans-serif); }
+#fm button.xm-eb.xm-cur { border-left: 4px solid var(--ss-action); color: var(--ss-action); font-weight: 700; }
+#fm button.xm-eb small { flex: 0 0 100%; font-size: calc(15px * var(--ts, 1)); color: var(--ss-muted); }
+#fm .xm p.xm-none { margin: 8px 0; font-size: calc(18px * var(--ts, 1)); color: var(--ss-muted); }
+#fm button.xm-sh:focus-visible, #fm button.xm-eb:focus-visible, #fm button.xm-nav:focus-visible, #fm button.xm-link:focus-visible, #fm button.xm-fold:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: -3px; }
+
+/* titles read as titles, not as the page's upper-case buttons */
+#fm button.xm-eb, #fm button.xm-link, #fm .xm-nav span { text-transform: none; letter-spacing: normal; }
+
+@media (max-width: 400px) {
+  #fm .xm-head { padding: 8px 12px; }
+  #fm .xm-scroll { padding: 12px 12px 24px; }
+  #fm .xm-foot { padding-left: 12px; padding-right: 12px; }
+  #fm .xm-title { font-size: calc(24px * var(--ts, 1)); }
+}
+@media (prefers-reduced-motion: reduce) { #fm .xm-scroll { scroll-behavior: auto; } }

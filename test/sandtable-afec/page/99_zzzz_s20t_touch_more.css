@@ -1,0 +1,25 @@
+/* Sprint 20, package M0-78a (ui-frontend): what the hand's mends need beside 99_zzzz_s20t_touch.css, which another lane owns and which loads
+   before this file by its name. Colours from the lights' one list (99_zzzz_s20ask_light.css). */
+
+/* the signs stand where lay() puts them (99_zzzz_s20t_touch.js): by their own corner, in a box of the measured size */
+#s20tSigns span.at{transform:none;box-sizing:border-box;align-content:center;padding:1px 0}
+#s20tSigns span.at b{line-height:1}
+@media (min-height:520px){#s20tSigns span.at b{line-height:1.2}}
+
+/* the Supporters are asked for: the older edges of every card that can act go out, and the lights stand on the cards that can join */
+html.s20tSets #s19dCues,html.s20tSets #tplates{visibility:hidden!important}
+html.s20tSets #tplates *,html.s20tSets #s19dCues *{visibility:hidden!important}
+
+/* a card that can only go Hidden: FACE UP is dimmed, HIDDEN is the part to press. Not filled: nothing is chosen yet */
+#s20tUp .s20tSw button.cant{opacity:.62;border-style:dashed}
+#s20tUp .s20tSw button.offer,#dragGhost .s20tSw .offer{border-color:var(--s20-ink);box-shadow:inset 0 0 0 1px var(--s20-ink)}
+#dragGhost .s20tSw .cant{opacity:.7}
+
+/* what an Action does, under its price */
+#s20tPlates small{display:block;font:600 var(--tw)/1.2 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;color:var(--s20-ink);margin-top:2px}
+#s20tPlates b{font:inherit}
+#s20tPlates button:has(small){max-width:min(440px,72vw)}
+#s20tPlates.bare small{display:none}
+
+/* the closed hand of a phone: a card that can answer rises a little, with the edge of a choice of his own */
+@media (max-height:519px){html.s45g #s19cHand .r.s20tAns{transform:translateY(-6px)!important;outline:2px solid #6fdcf2;outline-offset:-1px}}
