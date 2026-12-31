@@ -22,13 +22,13 @@
    "decks": "SS_Merged_Decks_v0.17.3.csv"
   }
  ],
- "built": "31 Dec 2026, 10:54 AM EST",
+ "built": "31 Dec 2026, 4:03 PM EST",
  "engine": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py @ af0c2a0a",
  "sha256": {
   "SS_Merged_Cards_v0.17.3.csv": "1c9ebef15f9b8a1ebaffbebb3e5005e34f94e0eb3f3b99a2d0ac89c00307e205",
   "SS_Merged_Decks_v0.17.3.csv": "14cf2673123ecae909af1dc10fd67b8e33db2be4515fec5eaa55f2e054431a1b",
   "basic_training.json": "ff24d7b26b2336b3711fc40b1fabe43a5ff9904629ecafd21c97e3875bf61fc4",
-  "browser_play.py": "f7a9f05cd2e44cf478c9f2f4e207f054a6dfc224c50dcfe987ec52e91d879dc0",
+  "browser_play.py": "5842867bf5c3ad914f104e4fd19bbcce998516deb6d0baad7a4529cdcf10c859",
   "merged_engine.py": "b0dc9f80ec0d782f1e19d4f3af7e3ba49f4921944224f6382fa1da6295c2af84",
   "SS_Merged_Cards_v0.17.2_TEST_s10_trial_v0.12.csv": "ec7617d3a8633cbe8864700eeaae4cfcc9bda3df42d156a525aada537884849f",
   "SS_Merged_Decks_v0.17.2_TEST_s10_trial_v0.12.csv": "3daa3c71dff780df988dfbc3c872c2877036233e7896062e8c9fa961574354c7"
@@ -90,7 +90,7 @@
    "path": "03. Beta 3.5 (Current Development)/L. Merged Baseline (3.5 + Gemini)/merged_engine.py",
    "sha256": "b0dc9f80ec0d782f1e19d4f3af7e3ba49f4921944224f6382fa1da6295c2af84",
    "commit": "af0c2a0a",
-   "branch_head": "56ba1e7f"
+   "branch_head": "0a3ebc4f"
   },
   "cards": "SS_Merged_Cards_v0.17.3.csv",
   "decks": "SS_Merged_Decks_v0.17.3.csv",
@@ -162,7 +162,8 @@
     "patches_99_zzzz_s20v_d.py",
     "patches_99_zzzz_s20v_g.py",
     "patches_99_zzzz_s20w_pace.py",
-    "patches_99_zzzz_s20x_look.py"
+    "patches_99_zzzz_s20x_look.py",
+    "patches_99_zzzz_s20y_pieces.py"
    ],
    "session": [
     "00_slice.py",
@@ -279,7 +280,8 @@
     "99_zzzz_s20w_pace.js",
     "99_zzzz_s20w_place.js",
     "99_zzzz_s20x_look.js",
-    "99_zzzz_s20x_pc.js"
+    "99_zzzz_s20x_pc.js",
+    "99_zzzz_s20y_pieces.js"
    ],
    "page_css": [
     "10_table.css",
@@ -364,6 +366,7 @@
     "99_zzzz_s20w_pace.css",
     "99_zzzz_s20x_look.css",
     "99_zzzz_s20x_pc.css",
+    "99_zzzz_s20y_pieces.css",
     "99_zzzz_s20y_rows.css"
    ]
   },

@@ -235,7 +235,7 @@ function sync(v, text) {
     var was = o.u, wasType = o.type; o.type = e.type; o.side = e.side; o.tx = e.x; o.tz = e.z; o.ts = e.s;
     if (!fresh && was) { var d = (e.u.dmg || 0) - (was.dmg || 0); if (d > 0) { dmgNum(o, "−" + d); o.jolt = 1; if (!G.skip) { SFX.thud(); if (e.side === "own") vox("hit", { delay: .3 }); } }
       if (e.type === "base") { var ds = (was.sup || 0) - (e.u.sup || 0); if (ds > 0) dmgNum(o, "−" + ds + " Supply", "sup", d > 0 ? 34 : 0); } }   // v0.20 (Patch 15, 60/40 payment): each Base shows its share as it pays
-    if (!fresh && wasType === "contact" && e.type === "card" && !G.skip) { SFX.ping(); vox(e.side === "foe" ? "spotted" : "detected", { delay: .2 }); sensorSweep({ x: e.x, z: e.z > 0 ? e.z - 4 : e.z + 4 }, { x: e.x, z: e.z }, .45); o.flip = 1; if (!(window.S45C && S45C.on())) callout(o.grp.position, "IDENTIFIED: " + e.u.name, "#7fe0c8"); }
+    if (!fresh && wasType === "contact" && e.type === "card" && !G.skip) { SFX.ping(); vox(e.side === "foe" ? "spotted" : "detected", { delay: .2 }); sensorSweep({ x: e.x, z: e.z > 0 ? e.z - 4 : e.z + 4 }, { x: e.x, z: e.z }, .45); o.flip = window.S20Y && S20Y.turns() ? 0 : 1; if (!(window.S45C && S45C.on())) callout(o.grp.position, "IDENTIFIED: " + e.u.name, "#7fe0c8"); }
     u94Shape(o, e); setFace(o, e); o.u = e.u; s19bDepth(o, e);   /* Sprint 14 U1: a token's shape and texture (patches_94_units.py) */
     if (fresh) { o.grp.scale.setScalar(e.s); if (!G.skip && G.started) { var air = /AIRBORNE/.test(String((G.faces[e.u.name] || {}).tags || "")) && factIs(text ? G.fxNow : null, "deploy", text, /deploy/); o.grp.position.y = air ? 7 : 2.4; o.drop = air ? 2 : 1; if (air) callout(new THREE.Vector3(e.x, .5, e.z), "AIRDROP", "#7fe0c8"); } }
   });
@@ -3099,13 +3099,13 @@ function frame(now) {
   var M = (G.pend && !G.playing) ? maps() : null, fxs = G.playing && G.caption && G.view ? null : null, lerp = Math.min(1, raw * 9);
   Object.keys(O).forEach(function (uid) {
     var o = O[uid], g = o.grp, on = 0, col = 0x7fe0c8, ring = 0;
-    if (M) { if (M.src[uid]) on = .5 + Math.sin(T * 4 + o.tx) * .25; if (G.sel === uid || G.listHi === uid) { on = 1; col = 0xffffff; } if (M.sups[uid]) { on = .9; col = 0x6aa8ff; } if (M.dsts[uid]) { ring = 1; if (G.pvDst === uid) { on = 1; col = 0xff8a66; } } if (G.multi && G.multi.picked.some(function (x) { return x.id === uid; })) { on = 1; col = 0xffd27a; } }
+    if (M) { if (M.src[uid] && !(window.S20Y && S20Y.quiet(o))) on = .5 + Math.sin(T * 4 + o.tx) * .25;   /* M0-79 */ if (G.sel === uid || G.listHi === uid) { on = 1; col = 0xffffff; } if (M.sups[uid]) { on = .9; col = 0x6aa8ff; } if (M.dsts[uid]) { ring = 1; if (G.pvDst === uid) { on = 1; col = 0xff8a66; } } if (G.multi && G.multi.picked.some(function (x) { return x.id === uid; })) { on = 1; col = 0xffd27a; } }
     o.glow.material.color.set(col); o.glow.material.opacity += (on - o.glow.material.opacity) * .2; o.ring.material.opacity += (ring - o.ring.material.opacity) * .25; if (ring) { o.ring.rotation.z += raw * .9; }
     g.position.x += (o.tx - g.position.x) * lerp; g.position.z += (o.tz - g.position.z) * lerp;
     var ty = .42 + (o.type === "contact" ? Math.sin(T * 2 + o.tx) * .04 : 0) + (G.sel === uid ? .25 : 0);
     if (o.lift) { o.lift = Math.max(0, o.lift - raw * 1.6); ty += Math.sin(o.lift * Math.PI) * .5; }
     if (o.drop) { var sp = o.drop === 2 ? 1.6 : 2.6 + (o.dv = (o.dv || 0) + raw * 30); g.position.y = Math.max(ty, g.position.y - raw * sp); if (g.position.y <= ty + .001) { var hard = o.drop === 1; o.drop = 0; o.dv = 0; if (!G.skip) { groundFlash(o.tx, o.tz, hard ? 3.6 : 2.4, 0xd8c8a0, .35); if (hard) { shake = Math.max(shake, .1); SFX.thud(); } for (var q = 0; q < (hard ? 6 : 3); q++) { var an = Math.random() * 6.28; spawn({ p: new THREE.Vector3(o.tx, .5, o.tz), v: new THREE.Vector3(Math.cos(an) * 1.6, .5 + Math.random(), Math.sin(an) * 1.6), life: .9, s0: .3, s1: 1.6, a: .35, color: 0xb8a888, drag: 2.5 }); } } } } else g.position.y += (ty - g.position.y) * lerp;
-    var sc = g.scale.x + (o.ts - g.scale.x) * lerp, sx = sc;
+    var sc = g.scale.x + (o.ts - g.scale.x) * lerp, sx = sc; if (o.y79) S20Y.step(o, raw);   /* M0-79 */
     if (o.flip) { o.flip = Math.max(0, o.flip - raw * 2.4); sx = sc * Math.max(.04, Math.abs(Math.cos(o.flip * Math.PI))); }
     g.scale.set(sx, sc, sc);
     if (o.jolt) { o.jolt = Math.max(0, o.jolt - raw * 2.5); g.rotation.z = Math.sin(o.jolt * 30) * .05 * o.jolt; }
@@ -3113,7 +3113,7 @@ function frame(now) {
   });
   camStep(raw); aimUpdate(raw); if (G.dirCam) try { G.dirCam(raw, camBase, camTarget, camera); } catch (e) { G.dirCam = null; }
   if (G.calm) shake = 0; shake *= Math.pow(.004, raw); camera.position.set(camBase.x + (Math.random() - .5) * shake, camBase.y + (Math.random() - .5) * shake, camBase.z + (Math.random() - .5) * shake * .6); camera.lookAt(camTarget);
-  if (!(window.S19S && S19S.still(tweens.length || parts.length || shake > .002))) { if ((window.S19S && window.S19Q && S19Q.chosen())) S19S.draw(renderer, scene, camera); else renderer.render(scene, camera); }   /* Sprint 19 L2 */
+  if (!(window.S19S && S19S.still(tweens.length || parts.length || shake > .002 || (window.S20Y && S20Y.moving())))) { if ((window.S19S && window.S19Q && S19Q.chosen())) S19S.draw(renderer, scene, camera); else renderer.render(scene, camera); }   /* Sprint 19 L2 */
 }
 
 /* ================= start ================= */

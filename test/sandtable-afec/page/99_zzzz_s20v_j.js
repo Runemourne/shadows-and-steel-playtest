@@ -58,6 +58,6 @@
   J.baseClass = function (b) { return J.on() ? (b.attached ? " tuck" : "") + (b.ex ? " spent" : "") : ""; };
   J.baseSays = function (b) { return J.on() ? (b.ex ? ", Exhausted" : "") + (b.attached ? ", a card attached" : "") : ""; };
   /* its picture; an Exhausted one's wears the sign of an Exhausted card (99_zzzz_s20f_faces.js, exhaustedSign): a card, and the same card turned on its side */
-  var TIRED = '<svg class="tired" viewBox="0 0 19.5 13" aria-hidden="true"><path style="fill:#060a0c;stroke:none" d="M0 0h19.5v13H0z"/><path style="fill:none;stroke:#ffd98a;stroke-width:1.1" d="M1.8 1.8H9V12H1.8z"/><path style="fill:#060a0c;stroke:none" d="M6.4 3.2h12v8.4h-12z"/><path style="fill:#ffd98a;stroke:none" d="M7.5 4.3h10.9v7.3H7.5z"/></svg>';   // its colors stand in the marks themselves: the plate's own rule draws a line round every sign
+  var TIRED = '<i class="tired" aria-hidden="true"></i>';   // the amber light of an Exhausted card (lamp, 99_zzzz_s20f_faces.js)
   J.basePic = function (b, side) { var h = window.S19S ? S19S.basePic(b, side) : ""; return J.on() && b.ex ? h.replace(/<\/\w+>\s*$/, function (end) { return TIRED + end; }) : h; };
 })();

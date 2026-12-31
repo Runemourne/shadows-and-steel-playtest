@@ -58,6 +58,12 @@
     var py = 1 + nameH, pb = h - 1 - segH - numH, band = (t.states && t.states.length) ? Math.min(13, pb - py) : 0;
     return { py: py, pb: pb, band: band, chip: t.dmg ? { w: 8 + 7 * String(t.dmg).length + 6, h: 15 } : null };
   }
+  /* M0-79: on the redesign's table a card that can act has one thin bright line round it, its two cut corners followed, and the small pointer above it. t: how the piece was
+     drawn; x, y: where the piece begins in its box; w, h: its size on the screen */
+  function edge(t, x, y, w, h) {
+    var Z = window.S19Q.sizes(), d = Z.phone ? 1.2 : 1.8, c = (Z.phone ? 6 : 10 * Z.u) * w / t.w - d * .4, f = function (n) { return n.toFixed(2); };
+    return '<svg class="s20yE" style="left:' + f(x) + "px;top:" + f(y) + "px;width:" + f(w) + "px;height:" + f(h) + 'px" viewBox="0 0 ' + f(w) + " " + f(h) + '"><path d="M' + f(-d) + " " + f(-d) + "H" + f(w - c) + "L" + f(w + d) + " " + f(c) + "V" + f(h + d) + "H" + f(c) + "L" + f(-d) + " " + f(h - c) + 'Z"/></svg>';
+  }
   function draw() {
     var g = G(), p = g.pend && !g.over && !g.playing ? g.pend : null, v = g.view, st = p ? states(p, v) : null, el = document.getElementById("s19dCues");
     if (!on() || !st) { if (el && el.innerHTML) { el.innerHTML = ""; el.dataset.k = ""; KEY = ""; var s0 = document.getElementById("s19dCuesSay"); if (s0) s0.textContent = ""; } return; }
@@ -70,7 +76,7 @@
     info.forEach(function (o) {
       var s = st[o.uid], r = o.r, w = r.r - r.l, ht = r.b - r.t; n[s] += 1;
       var L = Math.floor(r.l), T = Math.floor(r.t), box = "left:" + L + "px;top:" + T + "px;width:" + (Math.ceil(r.r) - L) + "px;height:" + (Math.ceil(r.b) - T) + "px";   // the whole token inside the box, so a mark outside the box is outside the token
-      if (s === "act") h += '<div class="s19dC act' + (window.S19S && S19S.tight && window.S19Q && S19Q.on() && S19S.tight(o) ? " s19sIn" : "") + '" data-uid="' + o.uid + '" style="' + box + '"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>';
+      if (s === "act") h += '<div class="s19dC act' + (window.S19S && S19S.tight && window.S19Q && S19Q.on() && S19S.tight(o) ? " s19sIn" : "") + '" data-uid="' + o.uid + '" style="' + box + '">' + (o.t && o.t.f45 ? edge(o.t, r.l - L, r.t - T, w, ht) : '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>') + "</div>";
       else if (s === "support") {
         var t0 = o.t || { w: w, h: ht }, k0 = ht / (t0.h || ht), q0 = parts(t0, byUid[o.uid]);
         h += '<div class="s19dC sup" data-uid="' + o.uid + '" style="' + box + '"><b style="top:' + Math.round(q0.py * k0 + 2) + 'px">SUPPORT</b></div>';

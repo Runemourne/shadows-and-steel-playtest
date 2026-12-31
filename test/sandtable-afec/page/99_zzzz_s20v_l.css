@@ -9,6 +9,9 @@ html.s45g #prompt .pfoot .s20lBar b{display:block;height:100%;background:#ffd27a
 @keyframes s20lFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){html.s45g #prompt .pfoot .s20lBar b{animation:none;opacity:.55}}
 
+/* PLAY AGAIN on the result sheet lies where RESULT stood: it is dim, and deaf, for its first 900 ms (S.end, 99_zzzz_s19r_setup.js) */
+#s45 button.go[data-s="again"]{animation:s20lWake .9s linear}@keyframes s20lWake{0%,90%{opacity:.4}100%{opacity:1}}
+
 /* the halves of an "or" on a large screen: over Undo, which keeps its place; nothing stands where PASS and ALL CHOICES stand */
 html.s45g.s20lUp.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot{max-height:none!important}
 html.s45g.s20lUp.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns{padding-bottom:calc(max(48px,var(--q-u)*64px) + max(44px,var(--q-u)*48px) + var(--q-u)*14px)!important}

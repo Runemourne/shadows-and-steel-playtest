@@ -29,8 +29,8 @@ html.s45g:not(#q1):not(#q2):not(#q3) #s20tRead{z-index:70}
 /* 3. a Base's plate. On a phone a card attached beneath it is the gold edge a unit's card has, in place of a number beside the Lift */
 html.s45g.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.tuck .p::before{content:"";position:absolute;left:6px;right:-4px;top:-2px;bottom:5px;border:solid #f2cd78;border-width:2px 3px 0 0;pointer-events:none}
 html.s45g.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.foe.tuck .p::before{right:-7px}
-/* an Exhausted Base: its picture and its edge are gray, and the picture wears the sign of an Exhausted card */
+/* an Exhausted Base: its picture and its edge are gray, and the picture wears the one amber light of an Exhausted card (lamp, 99_zzzz_s20f_faces.js) */
 html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB.spent .pic img{filter:grayscale(1) brightness(.78) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
 html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB.spent .p{border-left-color:#8d9a9e;border-right-color:#8d9a9e}
-html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB .pic .tired{position:absolute;z-index:2;left:50%;top:50%;width:max(19.5px,21%);height:auto;aspect-ratio:3/2;transform:translate(-50%,-50%)}
+html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB .pic .tired{position:absolute;z-index:2;left:50%;top:50%;width:max(8px,7%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 36% 36%,#fff3cf 0,#ffc04a 45%,#c9770d 100%);box-shadow:0 0 0 1px #8a6a2f,0 0 0 2.5px #05080a,0 0 9px 5px rgba(255,176,60,.5)}
 html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half.spent .p{filter:grayscale(1) brightness(.85)}

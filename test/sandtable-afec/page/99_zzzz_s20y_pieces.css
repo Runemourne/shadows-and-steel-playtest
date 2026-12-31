@@ -1,0 +1,9 @@
+/* Sprint 20, package M0-79 (ui-frontend, number 99_zzzz_s20y): the pieces on the redesign's table. Everything stands behind html.s45g, a game of the redesign on the table.
+   A card that can act: one thin bright line round the piece (drawn by 99_zzzz_s19d_cues.js, edge) and the small white pointer that was there before. The old marks, four corners
+   and a glowing rectangle that did not follow the piece's cut corners, are not drawn here. */
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #s19dCues .s19dC.act::before{content:none}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #s19dCues .s20yE{position:absolute;overflow:visible;pointer-events:none}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #s19dCues .s20yE path{fill:none;stroke:#7fe9ff;stroke-width:2.4px;stroke-linejoin:miter}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3).s19qP #s19dCues .s20yE path{stroke-width:1.8px}
+/* the opened card: the piece's small sign before the word that says the same */
+html.s45g .s20yS{display:inline;height:1.25em;width:auto;margin:0 4px 0 0;vertical-align:-.3em}

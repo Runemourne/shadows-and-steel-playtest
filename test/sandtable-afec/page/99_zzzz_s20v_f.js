@@ -20,7 +20,8 @@
   var SIDES = { sF: '<svg class="s20vSd sF" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .3 11.700 6 6 11.700 .3 6z"/></svg>', sO: '<svg class="s20vSd sO" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg>' };
   F.side = function (c) { var m = /\bs[FO]\b/.exec(c || ""); return m ? SIDES[m[0]] : ""; };
   function ways(rows) { var out = [[rows, 0]], now = rows; SHORT.forEach(function (q, i) { var n = now.map(function (r) { return [r[0].replace(q[0], q[1]), r[1]]; }); if (JSON.stringify(n) !== JSON.stringify(now)) out.push([now = n, 8 * (i + 1)]); }); return out; }
-  /* one sign over the painting of its own piece: its rows one under the other, each as wide as the numbers beside it allow (a piece's damage stands in
+  /* a piece's own small signs (soft) stay clear, or are covered whole: half covered, "+1" was read as "1". On a phone the shape that says whose piece it is goes first, for the rows wear it too.
+     One sign over the painting of its own piece: its rows one under the other, each as wide as the numbers beside it allow (a piece's damage stands in
      the way of one row only). Words may be drawn up to a tenth narrower, as the names on the pieces are, never lower. null: no room */
   function fit(rows, k, K) {
     var A = k.art, best = null, mark = rows.some(function (r) { return r[1] === "g" && K.phone; }), say = mark ? rows.filter(function (r) { return r[1] !== "g" || r[0] !== "CAN GUARD"; }) : rows, room = K.phone ? .5 : 3;
@@ -31,7 +32,7 @@
           var end = R.map(function (r, i) { var t = y + i * K.lh; return k.no.reduce(function (e, n) { return n.t < t + K.lh - .7 && n.t + n.h > t + .7 && n.l > A.l + 8 ? Math.min(e, n.l) : e; }, A.l + A.w); });
           var need = wide.map(function (w, i) { return w + (i === m ? K.shield : 0); }), all = Math.max.apply(null, need), least = Math.min.apply(null, end) - A.l, W = need.map(function (w, i) { return Math.min(end[i] - A.l, Math.max(w, Math.min(all, least))); }), squeeze = need.map(function (w, i) { return Math.min(1, W[i] / w); });
           if (squeeze.some(function (q) { return q < .89; })) return; var span = Math.max.apply(null, W), last = Math.min.apply(null, end.map(function (e, i) { return e - W[i]; })), c0 = v[1] + b * 7 * (R.length - v[0].length) + late * 4 + squeeze.reduce(function (n, q) { return n + (1 - q) * 120; }, 0) + (A.t + A.h - H - y) * .05;
-          [last, (A.l + last) / 2, A.l].forEach(function (x, j) { var c = c0 + j * .4 + (k.soft || []).reduce(function (n, s) { return n + R.reduce(function (z, r, i) { return z + lap({ l: x, t: y + i * K.lh, w: W[i], h: K.lh }, s); }, 0) / (s.w * s.h) * 6; }, 0); if (!best || c < best.c - .01) best = { c: c, a: { l: x, t: y, w: span, h: H }, R: R.map(function (r, i) { return { t: r[0], c: r[1], w: W[i], k: squeeze[i], sh: i === m }; }) }; });
+          [last, (A.l + last) / 2, A.l].forEach(function (x, j) { var c = c0 + j * .4 + (k.soft || []).reduce(function (n, s) { var z = R.reduce(function (z, r, i) { return z + lap({ l: x, t: y + i * K.lh, w: W[i], h: K.lh }, s); }, 0) / (s.w * s.h); return n + z * (K.phone && s.is === "side" ? 3 : 6) + (z > .03 && z < .85 ? 4 : 0); }, 0); if (!best || c < best.c - .01) best = { c: c, a: { l: x, t: y, w: span, h: H }, R: R.map(function (r, i) { return { t: r[0], c: r[1], w: W[i], k: squeeze[i], sh: i === m }; }) }; });
         });
       });
     });

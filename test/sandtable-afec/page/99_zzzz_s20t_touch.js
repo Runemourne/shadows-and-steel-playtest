@@ -302,7 +302,7 @@
     var three = ph && l.some(function (i) { var u = (meta(i).sup || []).map(supWord); return wide((u.length ? u.join(" + ") : "ALONE") + dot + costOf(i).replace(/ SUPPLY\b/g, " SUP"), F) > room; });
     return '<p class="tgh"></p><div class="btns">' + l.map(function (i) {
       var s = signOf(i), un = facts(i).unknown, who = (meta(i).sup || []).map(supWord), cost = costOf(i); who = who.length ? who.join(" + ") : "ALONE";
-      var full = (many ? "" : who === "ALONE" ? "ATTACK " : "ATTACK WITH ") + who; if (!ph) return way(i, esc(full) + "<br>" + esc([s[0][0], un ? "RESULT UNKNOWN" : s[1][0], cost].join(dot)));
+      var full = (many ? "" : who === "ALONE" ? "ATTACK " : "ATTACK WITH ") + who; if (!ph) return way(i, esc(full + dot) + "<i>" + esc(cost) + "</i><br>" + (un ? esc(s[0][0] + dot + "RESULT UNKNOWN") : [s[0], s[1]].map(function (r) { return '<i class="' + r[1] + '">' + S45VF.side(r[1]) + esc(r[0]) + "</i>"; }).join("")));   // who and the price, then the battle: as on a phone
       /* a phone's button: who and the price over the two shapes, in the longest words that fit */
       var sup = cost.replace(/ SUPPLY\b/g, " SUP"), one = [full + dot + cost, full + dot + sup, who + dot + cost, who + dot + sup].filter(function (w, k) { return k === 3 || wide(w, F) <= room; })[0], two = un ? [["ATK " + facts(i).atk, ""], ["UNKNOWN", ""]] : [s[0], s[1]].map(function (r) { return short ? [r[0].replace("DESTROYED", "LOST").replace("ASH HEAP", "ASH"), r[1]] : r; });
       return way(i, (three ? line(who) + "<br>" + line(wide(cost, F) <= room ? cost : sup) : esc(one)) + '<br><em class="s20kR" style="transform:scaleX(' + Math.max(.89, Math.min(1, room / need(two))).toFixed(3) + ')">' + two.map(function (r) { return '<i class="' + r[1] + '">' + S45VF.side(r[1]) + esc(r[0]) + "</i>"; }).join("") + "</em>", three);
@@ -429,9 +429,8 @@
   /* on each card of his that can GUARD, before he touches it: what it would take as the defender, and what the attacker would. The engine's own reckoning
      of that answer (page_45r.py, guard_result), in the same signs as an attack's target; seen from his own card, so the other side is the ENEMY */
   function guardRows(i) {
-    var x = facts(i), gone = ": DESTROYED"; if (!x.hits) return null;
-    if (small()) return [T.side(false, x.destroyed ? "DESTROYED" : "", x.hits.join("+")), T.side(true, x.own_lost ? "DESTROYED" : "", x.back)];   // the card it stands on first, here his own
-    return [["TAKES " + x.hits.join("+") + (x.destroyed ? gone : ""), x.destroyed ? "x" : ""], ["ENEMY " + x.back + (x.own_lost ? gone : ""), x.own_lost ? "x" : ""]];
+    var x = facts(i); if (!x.hits) return null;
+    return [T.side(false, x.destroyed ? "DESTROYED" : "", x.hits.join("+")), T.side(true, x.own_lost ? "DESTROYED" : "", x.back)];   // the card it stands on first, here his own
   }
   /* on a large screen the strip comes up over the hand: a second press made before he could have seen it is for the card that lies there */
   function second() {
@@ -649,11 +648,10 @@
     var hd = held(), help = (x.support || []).map(function (h) { return up(tileWord(h.name)); }).join(" + "), last = [[r, ""]];   // who supports it, by the word on its piece
     if (help) last = hd && onePrice(hd) ? [[help + " EXHAUSTED", ""], [r, ""]] : [[r + " \u2022 " + help + " EXHAUSTED", ""]];   // T.draw leaves the last row out where one price holds for every target
     if (x.unknown) return [["ATK " + x.atk, ""], ["UNKNOWN", ""]].concat(last);
-    var gone = ": DESTROYED", ash = !x.own_lost && T.spent(meta(i).src) && S45VH.spent();
-    if (small()) return [T.side(true, x.destroyed ? x.degrades ? "DEGRADED" : "DESTROYED" : "", x.hits.join("+")), T.side(false, x.own_lost ? "DESTROYED" : ash ? "ASH HEAP" : "", x.spared ? 0 : x.back)].concat(last);
-    return [["TAKES " + x.hits.join("+") + (x.destroyed ? x.degrades ? ": DEGRADED" : gone : ""), x.destroyed ? "x" : ""], [ash || (x.spared ? "YOURS 0" : "YOURS " + x.back + (x.own_lost ? gone : "")), x.own_lost || ash ? "x" : ""]].concat(last);
+    var ash = !x.own_lost && T.spent(meta(i).src);
+    return [T.side(true, x.destroyed ? x.degrades ? "DEGRADED" : "DESTROYED" : "", x.hits.join("+")), T.side(false, x.own_lost ? "DESTROYED" : ash ? "ASH HEAP" : "", x.spared ? 0 : x.back)].concat(last);
   }
-  /* one row of a battle as a phone's card wears it (M0-94), the same on every card: its side's own shape (the enemy's diamond, his square: S45VF.side draws it by the
+  /* one row of a battle as a card wears it (M0-94; since M0-79 on a large screen too), the same on every card: its side's own shape (the enemy's diamond, his square: S45VF.side draws it by the
      class), then TAKES [n], or what becomes of that card: DESTROYED, DEGRADED (a Base), ASH HEAP (its own text sends it there) */
   T.side = function (foe, end, n) { return [end || "TAKES " + n, (foe ? "sF" : "sO") + (end ? " x" : "")]; };
   /* the Lift that a line which deploys prints for itself: for the whole line, or for one half of an "or" line */
@@ -694,6 +692,7 @@
     k = r.w / o.t.w; out.push({ l: r.l + f.pw * k, t: r.t, w: r.w - f.pw * k, h: r.h }); var nm = f.foot ? { l: r.l, t: r.t + r.h - f.foot * k, w: f.pw * k, h: f.foot * k } : null; if (nm) out.push(nm);
     if (o.t.chip) out.push({ l: r.l + o.t.chip.x * k, t: r.t + o.t.chip.y * k, w: o.t.chip.w * k, h: o.t.chip.h * k });
     /* what a sign leaves clear where it can: whose piece it is, and its states */
+    if (f.signs) return { r: r, no: out, name: nm, art: { l: r.l + 1, t: r.t + 1, w: f.pw * k - 1.5, h: r.h - f.foot * k - 1 }, soft: f.signs.map(function (s) { return { is: s.is, l: r.l + s.x * k, t: r.t + s.y * k, w: s.w * k, h: s.h * k }; }) };   /* M0-79 */
     var U = small() ? 9 : 14 * (S19Q.sizes().u || 1), ex = (o.t.states || []).indexOf("EXHAUSTED") >= 0, soft = [{ l: r.l, t: r.t, w: U + 4, h: U + 4 }]; if (small() && ex) soft.push({ l: r.l, t: r.t + 14, w: 21, h: 15 }); if (!small() && f.head) soft.push({ l: r.l + U + 4, t: r.t, w: f.pw * k - U - 4, h: f.head * k });
     return { r: r, no: out, name: nm, art: { l: r.l + 1, t: r.t + 1, w: f.pw * k - 1.5, h: r.h - f.foot * k - 1 }, soft: soft };
   }
@@ -734,7 +733,7 @@
   T.says = function (w) { no(w); };
   /* every Action of the card would find nothing to do (S45VH, M0-89): the line says why, in place of "Tap the Action to use it." */
   function noAction(uid) { var l = answers(uid).filter(function (i) { return meta(i).t === "ab"; }), w = {}; l.forEach(function (i) { if (S45VH.shut(i)) w[S45VH.why(i)] = 1; }); w = Object.keys(w); return l.length && l.every(S45VH.shut) ? w.join(". ") + "." : ""; }
-  /* what the two shapes of a phone's signs are, said once in the line where it has room (oneRow lets it go first) */
+  /* what the two shapes of the signs are, said once in the line where it has room (oneRow lets it go first) */
   var SHAPES = "\u25c6 enemy, \u25a0 yours.";
   /* while he says who supports: on a phone the line asks it, on a large screen the plate does (asksWho). What a Supporter gives by its own card stands beside it where the numbers do not show it */
   function waysLine(h) {
@@ -750,7 +749,7 @@
   }
   function lineOf(h) {
     if (WHY && Date.now() - WHY.at < 4000) return WHY.t; if (!h) return ""; if (SETS) return waysLine(h);
-    if (h.uid) { if (!attacker(h)) return S.nameOf(h.uid) + ": " + (G().pend.kind === "arrange" ? S20P.on() ? "tap a lit slot." : "tap the other row." : leaves(h.uid) || noAction(h.uid) || (answers(h.uid).some(function (i) { return meta(i).t === "ab"; }) ? "Tap the Action to use it." : "Tap a choice, or tap it again to put it down.")); return (small() ? "" : S.nameOf(h.uid) + ". ") + (onePrice(h) ? (/^(No cost|Free;)/.test(onePrice(h)) ? "" : "Costs ") + onePrice(h) + ". " : "") + (small() && S45VH.any(now(h.key)) ? "Shield: can GUARD. " : "") + "Tap a lit target." + (small() ? " " + SHAPES : "") + (T.afterwards(h.uid) ? " " + T.afterwards(h.uid) : "") + canChange(h.uid, h.n); }
+    if (h.uid) { if (!attacker(h)) return S.nameOf(h.uid) + ": " + (G().pend.kind === "arrange" ? S20P.on() ? "tap a lit slot." : "tap the other row." : leaves(h.uid) || noAction(h.uid) || (answers(h.uid).some(function (i) { return meta(i).t === "ab"; }) ? "Tap the Action to use it." : "Tap a choice, or tap it again to put it down.")); return (small() ? "" : S.nameOf(h.uid) + ". ") + (onePrice(h) ? (/^(No cost|Free;)/.test(onePrice(h)) ? "" : "Costs ") + onePrice(h) + ". " : "") + (small() && S45VH.any(now(h.key)) ? "Shield: can GUARD. " : "") + "Tap a lit target." + " " + SHAPES + (T.afterwards(h.uid) ? " " + T.afterwards(h.uid) : "") + canChange(h.uid, h.n); }
     var l = now(h.id), nm = small() ? "" : nameOf(h) + ". ", one = l.filter(function (i) { return !meta(i).dst; }), aims = l.filter(function (i) { return meta(i).dst; }); if (!l.length) return nm + whyCard(h.id) + (canTurn(h.id) ? HIDE : "");
     if (one.length && meta(one[0]).t === "effect") return nm + effectLine(one[0]) + (face(h.id).timer ? " Tap the Mission Track or the table." : " Tap the table.");
     return nm + (one.length ? (meta(one[0]).row !== "Base" && S20P.on() ? "Tap a lit slot: " : one.length > 1 ? "Tap a lit row: " : meta(one[0]).row === "Base" ? "Tap the table: " : "Tap your " + rowName(meta(one[0]).row) + ": ") + putLine(one[0], true) : "") + (aims.length ? (one.length ? " Or tap a lit card." : "Tap a lit card: " + price(aims[0]).is + "." + price(aims[0]).keep) : "");

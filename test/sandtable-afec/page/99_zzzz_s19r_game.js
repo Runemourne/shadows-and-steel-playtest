@@ -322,10 +322,14 @@
     var own = /^Yours/.test(caption || ""), v = G().view, l = v ? (own ? v.you : v.bot).track.filter(function (t) { return t.id === u.id; }) : [], n = /(\d+) rounds? to H-Hour/.exec(caption || ""), t = l.filter(function (t) { return t.space === (n ? +n[1] : 0); })[0] || l[0]; if (!t) return "";   // two copies may stand there for two lines: the one that was pressed
     return '<p class="nt">' + (own ? "On your Mission Track" : "On the enemy\u2019s Mission Track") + " \u00b7 " + (t.condition ? S.works(t) : esc(t.space > 0 ? plural(t.space, "space") + " to H-Hour" : "H-Hour")) + "</p>" + (t.half ? '<p class="nt">Chosen: \u201c' + esc(t.half) + ".\u201d</p>" : "") + ((t.support || []).length ? '<p class="nt">Supported by ' + esc(S.short(t.support.join(" and "))) + ".</p>" : "");
   }
+  /* M0-79: the small sign a piece wears on the table stands before the word that says the same, so that the opened card teaches the sign. h: the words, safe for the page */
+  function signed(h, u) {
+    var q = window.S20Y && S20Y.sign; if (!q) return h; if (u.ex && u.temporary == null) h = h.replace("Exhausted", function (w) { return q("lamp") + w; }); if (u.hidden) h = h.replace("Hidden: ", function (w) { return q("eye") + w; }); return h;
+  }
   function stateOf(u) {
     var out = [], o = u.uid && IN().O()[u.uid]; if (!u.uid) return ""; out.push((o && o.side === "foe" ? "The enemy\u2019s" : "Yours")); if (u.temporary != null) out.push(u.kind);
     if (u.ex) out.push("Exhausted"); else if (u.temporary == null) out.push("Ready"); if (u.hidden) out.push("Hidden: face down, the enemy does not see what it is"); if (u.dmg) out.push(u.dmg + " damage"); if (u.dev) out.push("Degraded");
-    (u.boosts || []).forEach(function (b) { out.push("+" + b[1] + " " + String(b[0]).toUpperCase() + (b[2] ? " (" + b[2] + ")" : "")); }); return '<p class="nt">' + esc(out.join(" \u00b7 ")) + "</p>";
+    (u.boosts || []).forEach(function (b) { out.push("+" + b[1] + " " + String(b[0]).toUpperCase() + (b[2] ? " (" + b[2] + ")" : "")); }); return '<p class="nt">' + signed(esc(out.join(" \u00b7 ")), u) + "</p>";
   }
   /* the counts open the numbers and both sides' public piles; the released sheet's words are the released rules' */
   S.piles = function (keep) {
@@ -344,7 +348,7 @@
   /* what the reader shows of a card: its title, and its whole printed text with how it stands now */
   S.whole = function (u, o) {
     o = o || {}; var by = u.id && S.data.printed[u.id] ? u.id : (S.data.faces[u.name] || {}).id, c = S.data.printed[by];
-    if (!c) { var K = S.data.keywords.HIDDEN, H = u.uid ? u : o.act && o.act.uid && IN().unit(o.act.uid) || {}; return { title: "A Hidden enemy card", html: '<p class="tx">A face-down card. You see what it is when it is turned up.</p>' + (H.dmg ? '<p class="nt">' + H.dmg + " damage</p>" : "") + (K ? '<p class="kw"><b>HIDDEN</b> <em>' + esc(K[0]) + "</em> " + esc(K[1]) + "</p>" : "") }; }
+    if (!c) { var K = S.data.keywords.HIDDEN, H = u.uid ? u : o.act && o.act.uid && IN().unit(o.act.uid) || {}; return { title: "A Hidden enemy card", html: '<p class="tx">A face-down card. You see what it is when it is turned up.</p>' + (H.dmg || H.ex ? '<p class="nt">' + signed(esc([H.ex ? "Exhausted" : "", H.dmg ? H.dmg + " damage" : ""].filter(Boolean).join(" \u00b7 ")), { ex: H.ex }) + "</p>" : "") + (K ? '<p class="kw"><b>HIDDEN</b> <em>' + esc(K[0]) + "</em> " + esc(K[1]) + "</p>" : "") }; }
     var pic = ""; try { pic = Face45.draw(Object.assign({}, c, { inv: c.inv }), { mark: false }).svg; } catch (e) { if (window.console) console.error(e); }
     var kind = [c.type, c.cls, c.domain].concat(c.tags).filter(Boolean).join(" \u00b7 ") + " \u00b7 Generation " + c.gen;
     var h = '<div class="cd"><div class="pc">' + pic + '</div><div class="wd"><p class="kd">' + esc(kind) + "</p>" + (waiting(u, o) ? onTheTrack(u, o.caption) : stateOf(u)) + (o.away ? '<p class="nt s45why">' + AWAY + "</p>" : o.look || o.back || o.from ? "" : whyNot(u, c)) + numbers(c, u) +

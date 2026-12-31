@@ -35,9 +35,8 @@
      named, only those that can GUARD that target; else every one that can GUARD some target of his. add(uid, rows) puts the rows on the piece */
   var PT = { x: -1, y: -1 };
   ["pointermove", "pointerdown"].forEach(function (k) { addEventListener(k, function (e) { PT = { x: e.clientX, y: e.clientY }; }, true); });
-  /* what a sign says of an attacker that its own text sends to the Ash Heap after the attack */
-  H.spent = function () { return "YOURS: ASH HEAP"; };   // it is not lost in the fight, and costs no Homefront
-  function trade(g, ash) { var gone = ": DESTROYED"; if (innerHeight < 520) return [S45T.side(true, g.destroyed ? "DESTROYED" : "", g.hits.join("+")), S45T.side(false, g.own_lost ? "DESTROYED" : ash ? "ASH HEAP" : "", g.spared ? 0 : g.back)]; return [["TAKES " + g.hits.join("+") + (g.destroyed ? gone : ""), g.destroyed ? "x" : ""], [ash && !g.own_lost ? H.spent() : g.spared ? "YOURS 0" : "YOURS " + g.back + (g.own_lost ? gone : ""), g.own_lost || ash ? "x" : ""]]; }
+  function trade(g, ash) { return [S45T.side(true, g.destroyed ? "DESTROYED" : "", g.hits.join("+")), S45T.side(false, g.own_lost ? "DESTROYED" : ash ? "ASH HEAP" : "", g.spared ? 0 : g.back)]; }   // ASH HEAP: its own text sends the attacker there after the attack; it is not lost in the fight, and costs no Homefront
+  function by2(r) { return innerHeight < 520 ? "g" : "g " + r[1].slice(0, 2); }   // a large screen has room for the shape in a guard's own trade too
   H.guards = function (idx, box, signs, add) {
     var p = G().pend, first = {}, over = null, by = {}, named = {};
     idx.forEach(function (i) { var m = p.meta[i], r; if (m.t !== "attack" || !p.x[i].guards) return; named[m.dst] = 1; if (first[m.dst] == null) first[m.dst] = i; r = box(m.dst); if (r && PT.x >= r.l && PT.x <= r.l + r.w && PT.y >= r.t && PT.y <= r.t + r.h) over = m.dst; });
@@ -47,7 +46,7 @@
       /* a unit he cannot name, only be stopped by, is never taken for a target: its sign begins with CAN GUARD and says what that costs him, no more.
          On a target the trade is told once, as it stands there; the mark itself is then its last row (a drawn shield on a phone: F.lay) */
       if (!s) return add(u, [["CAN GUARD", "gh"]].concat(t.k ? [t.rows[1]] : []));
-      s[1] = s[1].concat(!t.k || JSON.stringify(s[1].slice(0, 2)) === t.k ? [] : [["GUARD: " + t.rows[0][0], "g"], [t.rows[1][0], "g"]], [["CAN GUARD", "g"]]);
+      s[1] = s[1].concat(!t.k || JSON.stringify(s[1].slice(0, 2)) === t.k ? [] : [["GUARD: " + t.rows[0][0], by2(t.rows[0])], [t.rows[1][0], by2(t.rows[1])]], [["CAN GUARD", "g"]]);
     });
   };
   /* a target of his that can GUARD another one: only there a phone draws the shield, and says what it stands for */
