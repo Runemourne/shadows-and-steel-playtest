@@ -15,7 +15,9 @@
   /* what its button is given: a class and the state a screen reader tells; and the reason, under its words */
   H.cls = function (i) { return H.shut(i) ? " s20vIdle" : ""; };
   H.aria = function (i) { return H.shut(i) ? ' aria-disabled="true"' : ""; };
-  H.reason = function (i) { var w = H.why(i); return w ? '<em class="s20vWhy">' + esc(w) + "</em>" : ""; };
+  H.reason = function (i) { var w = H.why(i); return (aimedAt(i) ? '<em class="s20vTg">TARGET</em>' : "") + (w ? '<em class="s20vWhy">' + esc(w) + "</em>" : ""); };
+  /* M0-99: in the list of a Response's question, the card that is aimed at has the word its frame has on the table */
+  function aimedAt(i) { var p = G().pend, a = p && p.answers, m = p && (p.meta || [])[i]; return !!(a && a.by && m && a.targets.some(function (t) { return t.uid === m.src || t.uid === m.dst; })); }
   function answerOf(b) { var d = b.dataset, m = /^go\|(\d+)\|/.exec(d.s45t || "") || /^pick\|(\d+)$/.exec(d.s || ""); return m ? +m[1] : d.i != null ? +d.i : null; }
   addEventListener("click", function (e) {
     var b = H.on() && e.target.closest && e.target.closest('#prompt [data-i],[data-s^="pick|"]'); if (b && H.stops(b)) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -50,7 +52,20 @@
   };
   /* a target of his that can GUARD another one: only there a phone draws the shield, and says what it stands for */
   H.any = function (idx) { var p = G().pend, l = idx.filter(function (i) { return p.meta[i].t === "attack"; }); return l.some(function (i) { return (p.x[i].guards || []).some(function (g) { return l.some(function (k) { return p.meta[k].dst === g.uid; }); }); }); };
-  H.guardWords = function (x, short) { return (x.guards || []).map(function (g) { return S45.short(g.name) + " can GUARD: " + short(g); }).join(" \u00b7 "); };
+  /* who can GUARD, a name each; of two units of one name, the slots, and one line where the trade is the same (M0-99) */
+  H.guardWords = function (x, short) {
+    var l = [], times = {};
+    (x.guards || []).forEach(function (g) {
+      var n = S45.short(g.name), w = short(g), r = l.filter(function (r) { return r.n === n && r.w === w; })[0];
+      times[n] = (times[n] || 0) + 1; if (r) r.at.push(g.uid); else l.push({ n: n, w: w, at: [g.uid] });
+    });
+    return l.map(function (r) { var at = times[r.n] > 1 ? slots(r.at) : ""; return r.n + (at ? " (" + at + ")" : "") + " can GUARD: " + (/^deals/.test(r.w) ? "yours then " : "") + r.w; }).join(" \u00b7 ");
+  };
+  function slots(uids) {
+    var rows = {}; if (!window.S20P || !S20P.on()) return "";
+    uids.forEach(function (u) { var m = /^(.*), slot (\d+)$/.exec(S20P.where(u) || ""); if (m) (rows[m[1]] = rows[m[1]] || []).push(+m[2]); });
+    return Object.keys(rows).map(function (k) { var n = rows[k].sort(), z = n.pop(); return k + (n.length ? ", slots " + n.join(", ") + " and " + z : ", slot " + z); }).join("; ");
+  }
   function aloud(w) {
     var e = document.getElementById("s20vAloud"); if (!e) { e = document.createElement("div"); e.id = "s20vAloud"; e.setAttribute("role", "status"); document.body.appendChild(e); }
     e.textContent = ""; setTimeout(function () { e.textContent = w; }, 60);

@@ -13,3 +13,5 @@ html.s45g #prompt .pfoot .btns button.s20vHalf .s20vWhy{font:700 14px/1.08 Rajdh
 .rw .an.s20vSaid .s20vWhy{animation:s20vSaid 1.1s ease-out}
 @keyframes s20vSaid{0%,45%{background:#ffd27a;color:#10181f}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.rw .an.s20vSaid .s20vWhy{animation:none;text-decoration:underline}}
+/* M0-99: TARGET in the list of a Response's question, drawn as it is on the frame on the table */
+.rw .s20vTg{display:inline-block;margin:0 0 0 9px;padding:0 7px;background:#f4f7f7;color:#0b1012;font:700 max(14px,.85em)/1.35 Rajdhani,Barlow,sans-serif;font-style:normal;letter-spacing:.06em}

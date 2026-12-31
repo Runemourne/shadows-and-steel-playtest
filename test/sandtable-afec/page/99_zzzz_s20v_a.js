@@ -40,9 +40,9 @@
   A.forced = function (p) { return !!p && p.kind === "discard" && A.fromHand(p); };
   /* what asks, in the words of the table's own line, and how many cards it still takes: the rules ask for them one by one */
   A.asks = function (p) {
-    if (p.m88) return p.m88; var g = S45_IN.G, v = g.view || {}, i = g.info || {}, many = /^Congestion\b/.test(p.prompt) && /each player discards (\d+) cards/.exec(v.rule || "");
-    var k = many && ASKED && ASKED.many && ASKED.round === v.round && ASKED.n === p.n - 1 ? ASKED.k + 1 : 1, name = (v.terrain || i.terrain) + (/^T\d/.test(i.terrain_key || "") ? " (" + i.terrain_key + ")" : "");
-    ASKED = p.m88 = { n: p.n, many: !!many, round: v.round, k: k, left: many ? Math.max(1, Math.min(many[1] - k + 1, hand().length)) : 1, line: many ? name + ": each player discards " + many[1] + " cards." : p.prompt };
+    if (p.m88) return p.m88; var g = S45_IN.G, v = g.view || {}, i = g.info || {}, same = ASKED && ASKED.n === p.n && ASKED.round === v.round && ASKED.seed === i.seed ? ASKED : null, many = /^Congestion\b/.test(p.prompt) && /each player discards (\d+) cards/.exec(v.rule || "");
+    var k = many && ASKED && ASKED.many && ASKED.round === v.round && ASKED.n === p.n - 1 ? ASKED.k + 1 : same ? same.k : 1, name = (v.terrain || i.terrain) + (/^T\d/.test(i.terrain_key || "") ? " (" + i.terrain_key + ")" : "");
+    ASKED = p.m88 = { n: p.n, seed: i.seed, many: !!many, round: v.round, k: k, left: many ? Math.max(1, Math.min(many[1] - k + 1, hand().length)) : 1, line: many ? name + ": each player discards " + many[1] + " cards." : p.prompt };
     if (many) p.prompt = name + ": discard which card?"; return ASKED;   // the list of all choices names the rule as the table does
   };
   /* the foot of such a question. On a phone CHOOSE raises his hand; no list opens unless he asks for it */
@@ -73,14 +73,16 @@
   A.spoken = function (ix, on) { var g = S45_IN.G; return A.on() && g.pend && g.pend.kind === "discard" && !g.playing ? on ? ". Marked. Tap to keep it" : ". Tap to mark it" : ""; };
   A.speak = function (marks) { Array.prototype.forEach.call(document.querySelectorAll("#hand img[data-ix]"), function (e) { var ix = +e.dataset.ix, w = A.spoken(ix, marks.indexOf(ix) >= 0); if (w) e.setAttribute("aria-label", e.alt + w); }); };
 
-  // ---------------------------------------------------------------- the row's buttons: a press counts when he can have read what it is on (K2)
+  // ---------------------------------------------------------------- the row's buttons: a press counts, or is seen not to (K2; M0-98)
   /* END COMMAND, DONE ARRANGING, HALT, PASS, KEEP ALL and KEEP THEM HIDDEN stand in one place one after another. A button that gives an answer is
-     deaf for READ ms after its words came to stand there, and for AGAIN ms after a press on that spot. A press refused so does nothing and is not
-     kept. It lengthens the wait only where it follows a press that was taken (a burst of taps on PASS answers one question, not two), and never past
+     deaf for READ ms after its words came to stand where another question's answer had stood (LAST), and for AGAIN ms after a press on that spot. Where
+     no answer had stood it counts at once: nobody can have meant another one (31 Dec: the first half of an "or" was deaf there, and nothing showed it).
+     A press refused so does nothing, is not kept, and shows on the button: a line along its foot fills until it counts (99_zzzz_s20v_l.css).
+     A half of an "or" that has to lie where PASS stands (T.fitHalves, 99_zzzz_s20t_touch.js) is deaf for LATE ms, and wears that line from the start. It lengthens the wait only where it follows a press that was taken (a burst of taps on PASS answers one question, not two), and never past
      MOST ms from the moment the words stood there: who goes on tapping has read them. A press that only came too early costs him nothing: the next
      one counts. The two that open something (the list of all choices, his hand) have the second half of it: a
      second press on PASS never opens what stands there next. Undo is no answer: he may press it as quickly as he likes */
-  var READ = 400, AGAIN = 900, MOST = 1300, STOOD = [], HIT = null, KEY = -1e5, DEAF = null, WAKE = 0;
+  var READ = 400, AGAIN = 900, MOST = 1300, LATE = 1000, ENDS = 2500, STOOD = [], LAST = [], HIT = null, KEY = -1e5, DEAF = null, WAKE = 0;
   function clock() { return performance.now(); }
   function gives(b) { return !!b && b.id !== "pUndo" && !!(window.S45W && S45W.what) && S45W.what(b, 0, 0) === "send"; }
   function opens(b) { return !!b && /^(ask|hand)$/.test(b.dataset.s45 || ""); }
@@ -88,31 +90,43 @@
   function within(r, q, m) { return q.x >= r.l - m && q.x <= r.r + m && q.y >= r.t - m && q.y <= r.b + m; }
   /* what stands in the row now, and since when. The same words in the same place have stood on. So has a button whose words changed by his own
      marking while one question stands: he knows what he did */
+  A.word = function (b) { var s = b.querySelector(".s20lLeft"); return (s ? b.firstChild.textContent : b.textContent).trim(); };   // the Lift that is left is no part of the button's word: it goes down with each card, and the button is the same
   function stand() {
-    var g = S45_IN.G, n = g.pend ? g.pend.n : null, t = clock(), was = STOOD;
+    var g = S45_IN.G, n = g.pend ? g.pend.n : null, t = clock(), was = STOOD; if (window.S45T && S45T.fitHalves) S45T.fitHalves(); if (was.length && was[0].n !== n) LAST = was;
     STOOD = Array.prototype.filter.call(document.querySelectorAll("#prompt button"), function (b) { return b.getClientRects().length && (gives(b) || opens(b)); }).map(function (b) {
-      var q = b.getBoundingClientRect(), r = { b: b, o: opens(b), n: n, w: b.textContent.trim(), l: q.left, t: q.top, r: q.right, b1: q.bottom, at: t }, c = { x: (q.left + q.right) / 2, y: (q.top + q.bottom) / 2 };
-      var old = was.filter(function (o) { return (o.w === r.w || o.n === n && n != null) && within({ l: o.l, r: o.r, t: o.t, b: o.b1 }, c, 0); })[0]; if (old) r.at = old.at; return r;
+      var q = b.getBoundingClientRect(), r = { b: b, o: opens(b), n: n, w: A.word(b), l: q.left, t: q.top, r: q.right, b1: q.bottom, at: t }, c = { x: (q.left + q.right) / 2, y: (q.top + q.bottom) / 2 };
+      var old = was.filter(function (o) { return (o.w === r.w || o.n === n && n != null) && within({ l: o.l, r: o.r, t: o.t, b: o.b1 }, c, 0); })[0]; r.no = old && old.n === n ? old.no : 0;
+      if (old) { r.at = old.at; r.ms = old.ms; } else r.ms = LAST.some(function (o) { return !o.o && shares(o, r); }) ? READ : 0; if (b.classList.contains("s20lLate")) r.ms = LATE; return r;
     });
   }
+  /* the two lie on one place: a quarter of the one that stood before, or more */
+  function shares(o, r) { return Math.max(0, Math.min(o.r, r.r) - Math.max(o.l, r.l)) * Math.max(0, Math.min(o.b1, r.b1) - Math.max(o.t, r.t)) * 4 >= (o.r - o.l) * (o.b1 - o.t); }
   function there(q, p) { return !!p && within({ l: q.l, r: q.r, t: q.t, b: q.b1 }, p, 10); }
   /* how long this button is still deaf. hit: the press before this one; hit.no: that one was refused, and hit.ok is when the last press on this spot was taken (0: none) */
+  /* the button that ends Command with Lift left (s20lEnds) comes where KEEP ALL or DRAW was pressed: a second press there, up to two and a half seconds later, was meant for that one */
+  function again(q) { return q.b.classList.contains("s20lEnds") ? ENDS : AGAIN; }
   function wait(q, t, hit) {
-    var w = q.o ? 0 : q.at + READ - t; if (there(q, hit)) w = Math.max(w, (!hit.no ? hit.t + AGAIN : hit.ok ? Math.max(hit.ok + AGAIN, Math.min(hit.t + AGAIN, q.at + MOST)) : 0) - t);
+    var w = q.o ? 0 : Math.max(q.at + q.ms, q.no || 0) - t; if (there(q, hit)) w = Math.max(w, (!hit.no ? hit.t + again(q) : hit.ok ? Math.max(hit.ok + again(q), Math.min(hit.t + AGAIN, q.at + MOST)) : 0) - t);
     return Math.max(w, 0);
   }
-  /* it looks as it is: not yet ready, until it is */
+  /* it looks as it is: not yet ready, until it is. The line at its foot runs for a press that was refused, and for a half that is deaf longer than the other */
   function show() {
-    if (!A.on()) { STOOD = []; return; } stand(); var t = clock(), next = 1e9; STOOD.forEach(function (q) { var w = wait(q, t, HIT); q.b.classList.toggle("s20vWait", w > 0); if (w > 0) next = Math.min(next, w); });
+    if (!A.on()) { STOOD = []; LAST = []; return; } stand(); var t = clock(), next = 1e9; STOOD.forEach(function (q) { var w = wait(q, t, HIT); q.b.classList.toggle("s20vWait", w > 0); line(q, w); if (w > 0) next = Math.min(next, w); });
     clearTimeout(WAKE); if (next < 1e9) WAKE = setTimeout(show, next + 4);
   }
+  function line(q, w) {
+    var e = q.b.querySelector(".s20lBar"), on = w > 0 && (q.no || q.b.classList.contains("s20lLate") && clock() < q.at + q.ms); if (!on) { if (e) e.remove(); return; }
+    var end = clock() + w; if (e && Math.abs(e.end - end) < 60) return; if (!e) { e = document.createElement("i"); e.className = "s20lBar"; e.setAttribute("aria-hidden", "true"); q.b.appendChild(e); }
+    e.end = end; e.style.setProperty("--w", Math.round(w) + "ms"); e.innerHTML = "<b></b>";   // a new piece, so that the line starts again when a second early press puts the end off
+  }
+  function refuse(q, t) { A.refused = (A.refused || 0) + 1; q.no = Math.max(q.no || 0, t + 200); show(); }   // seen for a fifth of a second at the least
   function halt(e) { e.stopImmediatePropagation(); if (e.cancelable && e.type !== "touchstart") e.preventDefault(); }
   addEventListener("pointerdown", function (e) {
     if (!e.isTrusted || !e.isPrimary || e.pointerType === "mouse" && e.button || !A.on()) return; DEAF = null;
     var g = S45_IN.G, b = rowOf(e.target), t = e.timeStamp || clock(), was = HIT, sends = gives(b), q; HIT = { x: e.clientX, y: e.clientY, t: t, sent: false }; if (!sends && !opens(b)) return;
     stand(); q = STOOD.filter(function (o) { return o.b === b; })[0]; if (!q) return;
     var twice = was && was.sent && g.busy && !g.playing && there(q, was);   // the rules still think about his press on this very spot
-    if (twice || wait(q, t, was) > 0) { HIT.sent = !!(was && was.sent); HIT.no = true; HIT.ok = there(q, was) ? was.no ? was.ok : was.t : 0; DEAF = { id: e.pointerId, up: 0 }; A.refused = (A.refused || 0) + 1; show(); return halt(e); }
+    if (twice || wait(q, t, was) > 0) { HIT.sent = !!(was && was.sent); HIT.no = true; HIT.ok = there(q, was) ? was.no ? was.ok : was.t : 0; DEAF = { id: e.pointerId, up: 0 }; refuse(q, clock()); return halt(e); }
     HIT.sent = sends; show();
   }, true);
   ["pointerup", "mousedown", "mouseup", "click", "dblclick"].forEach(function (k) { addEventListener(k, function (e) {
@@ -133,7 +147,7 @@
   /* the same by keyboard, where the focus stays on the row from one question to the next */
   addEventListener("keydown", function (e) {
     if (!e.isTrusted || !/^(Enter| )$/.test(e.key) || !A.on()) return; var b = rowOf(document.activeElement); if (!gives(b)) return; stand(); var t = clock(), was = KEY, q = STOOD.filter(function (o) { return o.b === b; })[0]; KEY = t;
-    if (e.repeat || t - was < AGAIN || q && t < q.at + READ) { A.refused = (A.refused || 0) + 1; halt(e); }
+    if (e.repeat || t - was < (q ? again(q) : AGAIN) || q && t < q.at + q.ms) { if (q && !e.repeat) refuse(q, t); else A.refused = (A.refused || 0) + 1; halt(e); }
   }, true);
   /* seen before the browser draws a row that was just written; what changes without being written is caught a moment later */
   function watch() { var p = document.getElementById("prompt"); if (!p) return setTimeout(watch, 200); new MutationObserver(show).observe(p, { childList: true, subtree: true, characterData: true }); setInterval(show, 120); }

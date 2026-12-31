@@ -46,10 +46,13 @@
   }
   /* a question has come: is it the card's own? */
   function asked(p) {
-    if (undone) { undone = false; return set(at[p.n] || null); }
+    if (undone) { undone = false; return set(at[p.n] || standing(p)); }
     if (named && (/^(action|arrange|deploy|maneuver|ready)$/.test(p.kind) || p.kind === "reaction" && !p.play)) set(null);
+    if (!named && standing(p)) set(standing(p));
     at[p.n] = named;
   }
+  /* M0-99: a question of a Response in use carries the cards that are aimed at. Their frames stand by it where no line of the play was heard: in a match opened at that question */
+  function standing(p) { var a = p.answers; return a && a.by && a.targets.length ? { card: a.card, seat: a.seat, uids: a.targets.map(function (t) { return t.uid; }) } : null; }
 
   // ---------------------------------------------------------------- the rings, drawn over the table and under every plate and sheet
   function box(uid) {

@@ -333,6 +333,7 @@
       rect(-G.BLEED, -G.BLEED, G.W + 2 * G.BLEED, G.H + 2 * G.BLEED, "", 'fill="url(#f45-plate)"');
     const picture = (root.FACE45_PICTURES || {})[c.key];   // the card's own painting, where one is filed; its top square lies over the whole width of the card
     if (picture) s += `<image data-part="picture" href="${esc(picture)}" x="0" y="0" width="${G.W}" height="${r1(top + 22)}" preserveAspectRatio="xMidYMin slice"/>`;
+    else if (root.FACE45_PLAIN) s += '<g data-part="plain" opacity=".2">' + icon(String(c.domain || "").toUpperCase(), 245, 300, 150, "#F4F8FA") + "</g>";   // the page's choice (99_zzzz_s20v_c.js); a print sheet names the missing painting
     else s += disp("ART PLATE", 370, 400, 20, { role: "plate" }).replace("<text ", '<text opacity=".7" ');
 
     // 2. The metal frame round the art window.
@@ -414,7 +415,7 @@
 
     // 8. The credit's place (p2, p5): the photographer of a painting made from a photograph, narrowed where the panel leaves less than the guide's room; with no painting the name stands empty in brackets.
     const photo = picture && (root.FACE45_CREDITS || {})[c.key], credit = c.credit || "PHOTO: " + (photo || "[NAME] • DVIDS").toUpperCase(), cc = 16.5, cy = top - 14;
-    if (!picture || c.credit || photo) s += disp(credit, 670, cy, cc, { turn: true, anchor: "start", role: "credit", squeeze: Math.min(0.72, (cy - G.CREDIT_TOP - 3) / width("d", 600, cc / DISPLAY.cap, credit)), box: [650, G.CREDIT_TOP, 25, cy - G.CREDIT_TOP] });
+    if (!picture && !root.FACE45_PLAIN || c.credit || photo) s += disp(credit, 670, cy, cc, { turn: true, anchor: "start", role: "credit", squeeze: Math.min(0.72, (cy - G.CREDIT_TOP - 3) / width("d", 600, cc / DISPLAY.cap, credit)), box: [650, G.CREDIT_TOP, 25, cy - G.CREDIT_TOP] });
     rep.creditRoom = cy - G.CREDIT_TOP;
 
     // 9. Title and tag row.

@@ -263,7 +263,7 @@
       put(p, { position: "fixed", left: "0px", top: "0px", width: "0px", height: "0px", "max-height": "none", "min-height": "0", display: "block", padding: "0", margin: "0", transform: "none", "z-index": "7" }, seen); put(wrap, { position: "static", display: "block", height: "auto", "min-height": "0", "max-height": "none", margin: "0", padding: "0", overflow: "visible", transform: "none" }, seen);
       if (foot) put(foot, { position: "static", display: "block", margin: "0", padding: "0", height: "auto", "max-height": "none", overflow: "visible", visibility: "visible", transform: "none" }, seen); if (row) put(row, { position: "static", display: "block", margin: "0", padding: "0", transform: "none" }, seen);
       if (hint) put(hint, { display: "none" }, seen);
-      if (main) { var ml = main.textContent.trim().length, mw = ml > 22 ? 184 : ml > 15 ? 164 : ml > 12 ? 136 : 108; x -= mw; put(main, at(x, by, mw, 44), seen); x -= g; }
+      if (main) { var ml = (window.S45V && S45V.word ? S45V.word(main) : main.textContent.trim()).length, mw = ml > 22 ? 184 : ml > 15 ? 164 : ml > 12 ? 136 : 108; x -= mw; put(main, at(x, by, mw, 44), seen); x -= g; }
       if (undo && shown(undo) && !equal) { if ((window.S45W && S45W.on())) x = Math.min(x, r - 164 - g); x -= 58; put(undo, at(x, by, 58, 44), seen); x -= g; }
       var ml2 = me ? me.getBoundingClientRect().right + g : l + 200, uw = 0; if (undo && shown(undo) && equal) { put(undo, at(ml2, by, 58, 44), seen); uw = 58 + g; ml2 += uw; }   /* equal answers: Undo stands before them, never in the ending answer's place */
       var room = x - ml2, canPlay = false; try { canPlay = window.S19C.info().playable.length > 0 && !(window.S45T && S45T.ways && S45T.ways()); } catch (e) { }

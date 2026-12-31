@@ -1,0 +1,22 @@
+/* Sprint 20, package M0-98 (ui-frontend, number 99_zzzz_s20v, part l): a press counts, or is seen not to. Every rule here waits for a game of the redesign
+   (html.s45g). What sets these classes: 99_zzzz_s20v_a.js (the guard), 99_zzzz_s20t_touch.js (halfFoot, fitHalves). Colours: the one list of 99_zzzz_s20ask_light.css */
+
+/* a press that was refused: the button does not go in, and a line along its foot fills until it counts. With reduced motion the line stands still and goes when it counts */
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s20vWait:active{transform:none!important}
+html.s45g #prompt .pfoot button.s20vWait:has(.s20lBar){opacity:.72}
+html.s45g #prompt .pfoot .s20lBar{position:absolute!important;left:10px;right:10px;bottom:3px;height:4px;margin:0;background:rgba(8,13,15,.9);pointer-events:none;overflow:hidden;z-index:2}
+html.s45g #prompt .pfoot .s20lBar b{display:block;height:100%;background:#ffd27a;transform-origin:0 50%;animation:s20lFill var(--w,400ms) linear both}
+@keyframes s20lFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){html.s45g #prompt .pfoot .s20lBar b{animation:none;opacity:.55}}
+
+/* the halves of an "or" on a large screen: over Undo, which keeps its place; nothing stands where PASS and ALL CHOICES stand */
+html.s45g.s20lUp.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot{max-height:none!important}
+html.s45g.s20lUp.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns{padding-bottom:calc(max(48px,var(--q-u)*64px) + max(44px,var(--q-u)*48px) + var(--q-u)*14px)!important}
+html.s45g.s20lUp.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot #pUndo{order:4!important}
+
+/* a phone: three rows of a half's words in a button 8 px higher (T.tall) */
+html.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s20lTall{--p:0px;padding:0 4px!important}
+
+/* the button that ends Command: under its word, the Lift that would go unspent */
+html.s45g #prompt .pfoot button.s20lEnds{flex-direction:column;gap:1px!important;line-height:1!important}
+html.s45g #prompt .pfoot button .s20lLeft{display:block;margin:0;font:600 max(14px,calc(var(--q-u,1)*14px))/1 Rajdhani,Barlow,sans-serif;letter-spacing:.05em}

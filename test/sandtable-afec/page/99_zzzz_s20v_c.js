@@ -116,10 +116,11 @@
   var LINE = { reaction_played: /Response/, reacted: /Response/, cover: /GUARD/ };
   /* the rules tell a GUARD by the unit that steps in. On a phone the top line and the shield on the card tell it (99_zzzz_s20v_j.js), and the table stays whole */
   function guardOf(f, k) { var b = (f.view || {}).bot || {}, u = (b.front || []).concat(b.rear || []).filter(function (x) { return x.uid === k.unit; })[0]; return u && innerHeight >= 520 ? u.id : ""; }
+  window.FACE45_PLAIN = true;   // M0-99: a card with no painting shows a plain plate here; the print file keeps its own form (face45.js)
   C.card = function (f) {
     var k = factOf(f), id = k.card || (k.kind === "cover" ? guardOf(f, k) : ""), c = k.seat === 1 && LABEL[k.kind] && k.how !== "named" && !k.bonus && S45.data && S45.data.printed[id]; if (!C.on() || !c) return null;
     var all = c.abilities || [], own = all.filter(function (a) { return !a.attached; }), one = (LINE[k.kind] ? all.filter(function (a) { return LINE[k.kind].test(a.timing || "") || LINE[k.kind].test(a.text.split(" \u2014 ")[0]); }) : own)[0] || (LINE[k.kind] ? null : all[0]);
-    return { kind: /reac|cover/.test(k.kind) ? "reaction" : "effect", name: c.name, owner: "The enemy", verb: "plays", ability: "", label45: LABEL[k.kind], line45: one ? one.text : f.text, id45: id, unit45: k.unit };
+    return { kind: /reac|cover/.test(k.kind) ? "reaction" : "effect", name: c.name, owner: "The enemy", verb: "plays", ability: "", label45: LABEL[k.kind], line45: k.half ? k.half + "." : one ? one.text : f.text, id45: id, unit45: k.unit };
   };
 
   // ---------------------------------------------------------------- 7. a Homefront lost: in the first row of the plate whose count goes down, beside its name (M0-97)
