@@ -42,19 +42,25 @@
   };
 
   // ---------------------------------------------------------------- short words
+  /* a title with a bar ("ACR | Armored Cavalry Regiment") in a sentence, a question or on a plate: its acronym (the project lead, drafts entry FN). The session sends that short form with
+     each face and writes it in its own sentences (page_45r.py, short_titles); the reader and the lists have the title whole */
+  S.short = function (words) {
+    var F = (S.data || {}).faces || {}, w = String(words == null ? "" : words); if (w.indexOf(" | ") < 0) return w;
+    Object.keys(F).forEach(function (n) { if (F[n].short && F[n].short !== n) w = w.split(n).join(F[n].short).split(n.toUpperCase()).join(F[n].short.toUpperCase()); }); return w;
+  };
   /* a long printed name on a small tile: the short form printed in its brackets, else without its size word; the reader has it whole */
   S.shortName = function (name, u) {
-    var n = String(name || ""), m = /\(([^)]+)\)/.exec(n), most = innerHeight >= 520 ? 22 : u && (u.ex || u.hidden || u.attached) ? 16 : 25, w; if (n.length <= Math.min(most, 24)) return n; if (m && m[1].length <= 12 && !/^T-/.test(m[1])) return m[1];
+    var n = S.short(name), m = /\(([^)]+)\)/.exec(n), most = innerHeight >= 520 ? 22 : u && (u.ex || u.hidden || u.attached) ? 16 : 25, w; if (n.length <= Math.min(most, 24)) return n; if (m && m[1].length <= 12 && !/^T-/.test(m[1])) return m[1];
     w = n.replace(/\s*\([^)]*\)/, "").replace(/^(U\.S\.|Donovian|Arianan|Australian|Allied) /, "").replace(/ (Battalion|Brigade|Squadron|Regiment|Company|Detachment|Battery|Division|Element|Force)$/, "").split(" ");
     while (w.length > 1 && w.join(" ").length > most) w.pop(); return w.join(" ").replace(/ (&|of|and|the)$/, "");
   };
   S.baseKind = function (b) { return b.dev ? "DEGRADED" : b.temporary ? "Temporary" : "Permanent"; };
   /* a card with another tucked beneath it: ATTACHED on its plate, or +1 after its state */
   S.states = function (u, st) { if (u.attached) { if (st.length) st[st.length - 1] += " +1"; else st.push("ATTACHED"); } };
-  /* a Base's plate: a short name of two words at most, then its Lift on the same line; a Temporary Base says so */
-  var PHONE = { Cluster: "Cluster", Railhead: "Railhead", Complex: "EW Relay", Node: "Node", Hub: "Cell Hub", Depot: "Depot" };
+  /* a Base's plate: its acronym, or a short name of two words at most, then its Lift on the same line; a Temporary Base says so */
+  var PHONE = { Cluster: "Cluster", Railhead: "Railhead", Node: "Node", Hub: "Cell Hub", Depot: "Depot" };
   S.basePlate = function (b) {
-    var n = String(b.name), m = /\((\w+)\)$/.exec(n), s = m ? m[1] : /Theater Sustainment Base$/.test(n) ? "TSB" : /^Forward Arming/.test(n) ? "FARP" : /Forward Operating Base$/.test(n) ? "FOB" : /National Sustainment/.test(n) ? "TSB" : n.replace(/^(Dispersed|Mobile|Forward|Littoral|Hidden) /, "").replace(/^(\S+(?: &)? \S+).*$/, "$1");
+    var n = S.short(b.name), s = n !== String(b.name) ? n : n.replace(/^(Dispersed|Mobile|Forward|Littoral|Hidden) /, "").replace(/^(\S+(?: &)? \S+).*$/, "$1");
     if (innerHeight < 520) { var one = PHONE[n.split(" ").pop()]; if (b.temporary && one) s = one; }   /* one word of its title on a phone, whole at 14 px; TEMP or DEGRADED has a line of its own with the Lift */
     return esc(s) + ' <small class="s45lift' + (innerHeight < 520 && (b.temporary || b.dev) ? " two" : "") + '">' + (innerHeight >= 520 ? "" : b.temporary ? "TEMP \u00b7 " : b.dev ? "DEGRADED \u00b7 " : "") + "LIFT " + esc(b.lift) + (b.attached && innerHeight >= 520 ? " \u00b7 ATTACHED" : "") + "</small>";   // on a phone the plate's gold edge says it (99_zzzz_s20v_j.css): never a number beside the Lift
   };
@@ -66,9 +72,9 @@
   var KIND = { action: "CHOOSE AN ACTION", deploy: "SPEND YOUR LIFT", arrange: "ARRANGE YOUR ROWS", maneuver: "MOVE FORCE MARKER", pay: "CHOOSE THE BASES", ready: "READY OR REPAIR", reaction: "DO YOU RESPOND?",
     effect_choice: "CHOOSE ONE", target: "CHOOSE A CARD", discard: "DISCARD" };
   /* a question of one kind that is about something else than most of its kind; last, shorter words for a phone's plate */
-  var ASKED = [["action", /attack at once/, "ATTACK AT ONCE?"], ["deploy", /^Turn up or discard/, "TURN UP A HIDDEN CARD?", "TURN UP A CARD?"], ["reaction", /GUARD with which card/, "USE GUARD?"], ["ready", /^ON STATION/, "KEEP IT ON STATION?", "KEEP ON STATION?"]];
+  var ASKED = [["action", /attack at once/, "ATTACK AT ONCE?"], ["deploy", /^Turn up or discard/, "TURN UP A HIDDEN CARD?", "TURN UP A CARD?"], ["reaction", /GUARD with which card/, "USE GUARD?"], ["ready", /: ready it or discard it\?$/, "READY IT OR DISCARD IT?", "READY OR DISCARD?"]];
   /* the questions the engine asks at one place only are known by a mark sent with them (page_45r.py, about), never by their words */
-  var ABOUT = { pursuit: ["PURSUE?"], toss: ["WHO GOES FIRST?"], name_target: ["NAME THE TARGET"], too_many: ["FRONTLINE OVER ITS LIMIT", "OVER THE LIMIT"], make_room: ["MAKE ROOM"], change_places: ["WHICH CHANGES PLACES?", "CHANGE PLACES"] };
+  var ABOUT = { support: ["WHO SUPPORTS IT?"], pursuit: ["PURSUE?"], toss: ["WHO GOES FIRST?"], name_target: ["NAME THE TARGET"], too_many: ["FRONTLINE OVER ITS LIMIT", "OVER THE LIMIT"], make_room: ["MAKE ROOM"], change_places: ["WHICH CHANGES PLACES?", "CHANGE PLACES"] };
   S.kindWord = function (p) { var w = ABOUT[p.about]; if (w) return innerHeight < 520 && w[1] || w[0]; var a = ASKED.filter(function (a) { return a[0] === p.kind && a[1].test(p.prompt); })[0]; return a ? innerHeight < 520 && a[3] || a[2] : KIND[p.kind]; };
   /* a question as he reads it, where the rules' own line asks it in a word of theirs */
   S.asked = function (p) { var m = /^Spend 1 Lift \((\d+) left\)\?$/.exec(p.prompt); return m ? "Deploy, hide, attach, upgrade or withdraw a card: 1 Lift each, " + m[1] + " left" : p.prompt.replace(/: which\?$/, ": choose one."); };
@@ -110,7 +116,7 @@
   // ---------------------------------------------------------------- the question on the table: the panel's few buttons
   /* no question opens a sheet by itself (M0-30q): each waits in the panel's line, with the cards that answer it lit; the list opens on a press of ALL CHOICES, CHOOSE or Hint */
   var asked = null;   // the question this file last showed
-  function ending(p) { var last = -1; (p.meta || []).forEach(function (m, i) { if (!m.t && !m.mix && !m.sup && p.kind !== "effect_choice" && !/^Keep .* on station/.test(p.options[i]) && !/^Discard it/.test(p.options[i])) last = i; }); return last; }
+  function ending(p) { var last = -1; (p.meta || []).forEach(function (m, i) { if (!m.t && !m.mix && !m.sup && p.kind !== "effect_choice" && !/^Ready .* for \d+ Supply$/.test(p.options[i]) && !/^Discard it/.test(p.options[i])) last = i; }); return last; }
 
   /* a choice of two or three short answers that no card on the table gives: they stand at the foot themselves, as the Force Marker's do */
   function atFoot(p) { return p.kind === "maneuver" || p.about === "pursuit" || p.about === "toss" || p.kind === "effect_choice" && p.options.length < 4 && p.options.every(function (o) { return o.length < 27; }); }
@@ -132,7 +138,7 @@
     var own = window.S20FAN && S20FAN.foot(p, undoButton() + handButton()) || S45T.on() && S45T.foot(p, undoButton() + handButton());   // M0-51: marked discards, a marked guard, a lifted card
     if (own) h = own;
     else if (g.sel) h = '<p class="tgh" role="status">Choose the target for <b>' + esc(selName()) + "</b>: press a ringed card.</p>" + '<div class="btns"><button class="ghost" id="pCancel">Cancel</button><button data-s45="ask" class="ghost">TARGET LIST</button></div>';
-    else if (atFoot(p)) h = '<p class="instr">' + esc(S.asked(p) + advanceHits(p)) + "</p>" + '<div class="btns">' + undoButton() + handButton() + (p.kind === "effect_choice" && !p.about ? '<button data-s45="ask" class="ghost">READ THE CARD</button>' : "") + p.options.map(function (o, k) { return '<button data-i="' + k + '" class="' + (p.kind === "maneuver" ? "ghost s45move" : "") + (o.length > 32 ? " s45long" : "") + '">' + esc(o) + "</button>"; }).join("") + "</div>";
+    else if (atFoot(p)) h = '<p class="instr">' + esc(advanceAsked(p)) + "</p>" + '<div class="btns">' + undoButton() + handButton() + (p.kind === "effect_choice" && !p.about ? '<button data-s45="ask" class="ghost">READ THE CARD</button>' : "") + p.options.map(function (o, k) { return '<button data-i="' + k + '" class="' + (p.kind === "maneuver" ? "ghost s45move" : "") + (o.length > 32 ? " s45long" : "") + '">' + esc(o) + "</button>"; }).join("") + "</div>";
     else h = '<p class="instr">' + esc(S45T.on() && S45T.respondLine(p) || S.asked(p)) + '</p><div class="btns">' + undoButton() + handButton() + (p.rate && p.rate.length ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "") +
       (rows(p).length ? '<button data-s45="ask" class="ghost">' + (i < 0 ? "CHOOSE" : "ALL CHOICES") + " \u00b7 " + rows(p).length + "</button>" : "") + (i < 0 ? "" : '<button data-i="' + i + '" class="ghost">' + esc(endWord(p, i)) + "</button>") + "</div>";
     h = sayWhy(p, h);
@@ -210,7 +216,7 @@
   }
   /* both come with the tag "wd": a card still face down goes back to the hand, a face-up card to the Discard Pile */
   function decoy(m) { return !!(IN().unit(m.src) || {}).hidden; }
-  function nameOf(uid) { var u = IN().unit(uid); return !u ? "a card" : u.hidden && !u.cls ? "the Hidden card" : u.name; }
+  function nameOf(uid) { var u = IN().unit(uid); return !u ? "a card" : u.hidden && !u.cls ? "the Hidden card" : S.short(u.name); }
   function rowWords(p, r) {
     if (!r.words) { var a = IN().unit(r.m.src) || {}; return (a.hidden ? "Ambush: " : "") + nameOf(r.m.src) + " attacks " + nameOf(r.m.dst) + ((r.m.sup || []).length ? " with " + r.m.sup.map(nameOf).join(" and ") : ""); }
     return r.words;
@@ -218,21 +224,22 @@
   function rowMore(p, r) {
     var out = [], w; if (r.m.t === "attack") { out.push(cost(r.x)); out.push(short(r.x)); out.push(S45VH.guardWords(r.x, short)); out.push(S45T.afterwards(r.m.src)); }
     if (r.m.t === "effect" && r.x.supply != null && !/Supply|ISR/.test(r.words)) out.push(cost(r.x));
-    if (r.x.ends) out.push("works at once, " + r.x.ends + (r.x.sooner ? ", or a round sooner with " + r.x.sooner.name : "")); if (r.x.late) out.push(lateWords(r.x));
+    if (r.x.joined) out.push("a Supporter may join it");
+    if (r.x.ends) out.push("works at once, " + r.x.ends + (r.x.sooner ? ", or a round sooner with " + S.short(r.x.sooner.name) : "")); if (r.x.late) out.push(lateWords(r.x));
     w = [r.m.src, r.m.dst].map(function (u) { return u ? whereIs(u) : ""; }).filter(Boolean); if (w.length) out.push(w.join("; "));
     return out.filter(Boolean).join(" \u00b7 ");
   }
   /* which of two cards of one name: the row, the place from the left and its damage; and what state one of yours is in */
   function whereIs(uid) { var u = IN().unit(uid), w = IN().where(uid); if (w) w = w.replace(/^.*?: /, ""); if (u && window.S20P && S20P.on() && S20P.where(uid)) w = S20P.where(uid);   /* M0-04: the slot, counted from his left */ if (u && u.dmg && !/damage/.test(w || "")) w = (w ? w + ", " : "") + u.dmg + " damage"; return w || ""; }
   function cost(x) { var c = [x.supply ? x.supply + " Supply" : "", x.isr ? x.isr + " ISR" : ""].filter(Boolean); return c.length ? "Costs " + c.join(" and ") : "Costs no Supply or ISR"; }
-  function lateWords(x) { return "enters Exhausted: the enemy\u2019s " + x.late; }
+  function lateWords(x) { return "enters Exhausted: the enemy\u2019s " + S.short(x.late); }
   function short(x) {
-    if (x.unknown) return "ATK " + x.atk + (x.atk_on_a_capability !== x.atk ? ", or " + x.atk_on_a_capability + " if it is a Capability" : "") + "; a face-down card: its numbers are not known"; if (!x.hits) return "";
+    if (x.unknown) return "ATK " + x.atk + "; a face-down card: its numbers are not known"; if (!x.hits) return "";
     return "deals " + x.hits.join(" and ") + (x.destroyed ? (x.degrades ? " (degrades it)" : " (destroys it)") : "") + ", takes " + x.back + (x.own_lost ? " (loses your card)" : "");
   }
   S.ask = function () {
     var g = G(), p = g.pend; if (!p || !IN().live()) return; if (p.fan && window.S20FAN) return S20FAN.open(); if (p.kind === "pay") return pay(p);
-    var rs = rows(p), end = ending(p), best = g.hint && g.hint.n === p.n && p.rate && p.rate.length ? Math.max.apply(0, p.rate) : null, last = null, h = battle(p), card = cardAsked(p), first = /^The enemy /.test(p.prompt); if (first) h += card; if (p.meta.some(function (m) { return m.sup; })) h += SUPPORT; h += purse(p);
+    var rs = rows(p), end = ending(p), best = g.hint && g.hint.n === p.n && p.rate && p.rate.length ? Math.max.apply(0, p.rate) : null, last = null, h = battle(p), card = cardAsked(p), first = /^The enemy /.test(p.prompt); if (first) h += card; if (p.about === "support") h += JOIN; else if (p.meta.some(function (m) { return m.sup; })) h += SUPPORT; h += purse(p);
     if (best != null) h += '<p class="nt">Marked HINT: what the bot would choose in your place. A suggestion only.</p>';
     h += '<div class="ls">'; rs.forEach(function (r) {
       if (r.group !== last) { last = r.group; if (r.group) h += "<h3>" + esc(r.group) + "</h3>"; }
@@ -244,26 +251,26 @@
       acts: { pick: function (i) { if (G().pend === p) send(+i); }, read: function (id) { S.read(S.byId[id], { from: "ask" }); } } });
   };
   var SUPPORT = '<p class="nt">Each Supporter must differ in Class from the attacker and from every other Supporter.</p>';
+  var JOIN = '<p class="nt">Each Supporter must differ in Class from every other Supporter. It becomes Exhausted.</p>';   // an Effect: its own Class bars nobody (FH, questions 11 to 15)
   function cardOf(m) { if (m.card) return m.card; var u = m.src && IN().unit(m.src), t = m.dst && IN().unit(m.dst); if (m.t === "attack") return t && t.id; return (u && u.id) || ""; }
-  /* said in the question's line before the press: an enemy Condition will hit an Advance. The engine names the card and what it hits */
-  function advanceHits(p) {
-    var a = (p.x || []).map(function (x) { return x && x.ambushed; }).filter(Boolean)[0]; if (!a) return "";
-    return " The enemy\u2019s " + a.name + " hits your Frontline as you advance.";
+  /* said in the question's line before the press: an enemy Condition will hit an Advance. The engine names the card and what it hits. Beside three
+     enemy Bases the wide screen's line holds one sentence, and its heading asks for the move */
+  function advanceAsked(p) {
+    var a = (p.x || []).map(function (x) { return x && x.ambushed; }).filter(Boolean)[0]; if (!a) return S.asked(p); a = S.short(a.name) + " hits your Frontline as you advance.";
+    return document.documentElement.classList.contains("s19qD") ? a : S.asked(p) + " The enemy\u2019s " + a;
   }
   function send(i) { S.hide(); IN().choose(i, true); }
   /* what the question is about: the battle with its numbers, what the player can pay with, and the card named in the question, whole */
   function battle(p) { return p.whom ? '<p class="nt">' + esc(battleWords(p.whom)) + "</p>" : ""; }
   function purse(p) { var y = G().view.you; return '<p class="hv">You have ' + y.sup + " Supply, " + y.isr + " ISR" + (spendsLift(p) ? ", " + y.lift + " Lift" : "") + ".</p>"; }
   function cardAsked(p) {
-    var c = p.play ? S.byId[p.play.card] : !p.whom && (p.kind === "reaction" || p.kind === "effect_choice" || /at once|ON STATION/.test(p.prompt)) ? named(p.prompt) : null;
+    var c = p.play ? S.byId[p.play.card] : !p.whom && (p.kind === "reaction" || p.kind === "effect_choice" || p.about === "support" || /at once|: ready it or discard it\?$/.test(p.prompt)) ? S.byId[p.card] : null;   // p.card: the session names the card a question is about
     return c ? '<div class="qc"><b>' + esc(c.name) + "</b>" + textOf(c.id) + "</div>" : "";
   }
   function battleWords(w) {
-    var a = (w.mine ? "Your " : "The enemy\u2019s ") + w.attacker, t = w.target === "a Hidden card" ? "a Hidden card" : (w.mine ? "the enemy\u2019s " : "your ") + w.target; if (!w.hits) return a + " attacks " + t + ".";
-    return a + " attacks " + t + ". As it stands: it deals " + w.hits.join(" and ") + " to " + w.target + ", which has " + w.left + " Durability left" + (w.destroyed ? (w.degrades ? " and is Degraded" : " and is destroyed") : "") + ", and takes " + w.back + (w.own_lost ? ", which destroys it" : "") + "." + (w.prevented ? " The damage a Response prevents is already taken off." : "");
+    var a = (w.mine ? "Your " : "The enemy\u2019s ") + S.short(w.attacker), t = w.target === "a Hidden card" ? "a Hidden card" : (w.mine ? "the enemy\u2019s " : "your ") + S.short(w.target); if (!w.hits) return a + " attacks " + t + ".";
+    return a + " attacks " + t + ". As it stands: it deals " + w.hits.join(" and ") + " to " + S.short(w.target) + ", which has " + w.left + " Durability left" + (w.destroyed ? (w.degrades ? " and is Degraded" : " and is destroyed") : "") + ", and takes " + w.back + (w.own_lost ? ", which destroys it" : "") + "." + (w.prevented ? " The damage a Response prevents is already taken off." : "");
   }
-  function named(words) { var best = null; Object.keys(S.data.faces).forEach(function (n) { if (words.indexOf(n) >= 0 && (!best || n.length > best.length)) best = n; }); return best ? S.data.faces[best] : null; }
-
   // ---------------------------------------------------------------- the released page's own press of an answer comes here first
   S.choose = function (i) {
     var p = G().pend; if (!p) return;
@@ -277,7 +284,7 @@
     var draw = function (keep) {
       var sum = mix.reduce(function (a, b) { return a + b; }, 0), i = p.meta.findIndex(function (m) { return String(m.mix) === String(mix); }), first = String(mix) === String(usual);
       var h = '<p class="nt">Filled in for you. A Base can\u2019t hold more than its Stock, so we take Supply first where most of the next Restock would be lost. You choose: change it with \u2212 and +.</p><div class="py">' + bases.map(function (b, k) {
-        return '<div class="bs"><span><b>' + esc(b.name) + "</b><small>" + esc(b.kind) + ": has " + b.sup + " of " + b.stock + ", restocks " + b.restock + '</small></span><button type="button" data-s="less|' + k + '"' + (mix[k] ? "" : " disabled") + ' aria-label="One less from ' + esc(b.name) + '">\u2212</button><output>' + mix[k] + '</output><button type="button" data-s="more|' + k + '"' + (mix[k] < b.sup && sum < need ? "" : " disabled") + ' aria-label="One more from ' + esc(b.name) + '">+</button></div>'; }).join("") + "</div>";
+        return '<div class="bs"><span><b>' + esc(S.short(b.name)) + "</b><small>" + esc(b.kind) + ": has " + b.sup + " of " + b.stock + ", restocks " + b.restock + '</small></span><button type="button" data-s="less|' + k + '"' + (mix[k] ? "" : " disabled") + ' aria-label="One less from ' + esc(b.name) + '">\u2212</button><output>' + mix[k] + '</output><button type="button" data-s="more|' + k + '"' + (mix[k] < b.sup && sum < need ? "" : " disabled") + ' aria-label="One more from ' + esc(b.name) + '">+</button></div>'; }).join("") + "</div>";
       S.show({ kind: "pay", keep: keep, title: p.prompt, html: h, shut: function () { }, foot: (first ? "" : '<button type="button" class="gh" data-s="usual">AS FILLED IN</button>') + '<button type="button" class="go" data-s="go"' + (i < 0 ? " disabled" : "") + ">" + (i < 0 ? sum + " OF " + need + " CHOSEN" : "PAY " + need) + "</button>",
         acts: { less: function (k) { mix[k]--; draw(true); }, more: function (k) { mix[k]++; draw(true); }, usual: function () { mix = usual.slice(); draw(true); }, go: function () { send(i); } } });
     };
@@ -304,7 +311,7 @@
   S.works = function (t) { return '<strong class="s45now">WORKS NOW</strong> ' + esc(t.ends.charAt(0).toUpperCase() + t.ends.slice(1)); };
   function onTheTrack(u, caption) {
     var own = /^Yours/.test(caption || ""), v = G().view, t = v && (own ? v.you : v.bot).track.filter(function (t) { return t.id === u.id; })[0]; if (!t) return "";
-    return '<p class="nt">' + (own ? "On your Mission Track" : "On the enemy\u2019s Mission Track") + " \u00b7 " + (t.condition ? S.works(t) : esc(t.space > 0 ? plural(t.space, "space") + " to H-Hour" : "H-Hour")) + "</p>";
+    return '<p class="nt">' + (own ? "On your Mission Track" : "On the enemy\u2019s Mission Track") + " \u00b7 " + (t.condition ? S.works(t) : esc(t.space > 0 ? plural(t.space, "space") + " to H-Hour" : "H-Hour")) + "</p>" + ((t.support || []).length ? '<p class="nt">Supported by ' + esc(S.short(t.support.join(" and "))) + ".</p>" : "");
   }
   function stateOf(u) {
     var out = [], o = u.uid && IN().O()[u.uid]; if (!u.uid) return ""; out.push((o && o.side === "foe" ? "The enemy\u2019s" : "Yours")); if (u.temporary != null) out.push(u.kind);
@@ -338,11 +345,10 @@
     return { title: c.name, id: by, html: h };
   };
   var AWAY = "Away on its mission. Its token holds this Frontline slot. The card comes home Exhausted: to the Rear Area, or to this slot if the Rear Area is full.";
-  /* why something is not offered: a full row or the Terrain Card (S45F.closed), while the card is in the hand at Deploy; the reason the engine sends with the question, for a Base of the enemy's */
+  /* why something is not offered: a full row or the Terrain Card (S45F.closed), while the card is in the hand at Deploy */
   function whyNot(u, c) {
     var g = G(), p = IN().live() && g.pend, v = g.view, out = []; if (!p) return "";
     if (!u.uid && p.kind === "deploy" && handCard(u.id)) out = S45F.closed(c, function (row) { return S.rowTaken(v.you, row); });
-    if (u.uid && v.bot.bases.some(function (b) { return b.uid === u.uid; })) (p.notes || []).forEach(function (n) { if (n.indexOf(u.name + ": ") === 0) out.push(n.slice(u.name.length + 2)); });
     return out.map(function (w) { return '<p class="nt s45why">' + esc(w) + "</p>"; }).join("");
   }
   function optionsFor(p, id) { var out = []; p.meta.forEach(function (m, i) { if (m.card === id && !m.src) out.push(i); }); return out; }

@@ -28,15 +28,17 @@
     US01: "inf", US02: "recon", US03: "uas+strike", US04: "arty+track", US05: "ad+shorad", US06: "armor", US07: "rocket", US08: "multi", US09: "uas", US11: "maint", US12: "pwr", US21: "inf+track", US22: "ad+beam", US23: "mi", US24: "uas", US25: "missile" };
   var WORD = {
     ARI01: "MILITIA", ARI02: "DECOY", ARI03: "SHAHED", ARI04: "RAIDERS", ARI05: "SIGINT", ARI06: "ROCKETS", ARI07: "CYBER", ARI08: "CELL-HQ", ARI09: "JAMMER", ARI11: "TUNNEL", ARI12: "PSYOP", ARI21: "DRONES", ARI22: "HIJACK", ARI23: "SLEEPER", ARI24: "INJECT",
-    AUS01: "LT-INF", AUS02: "VECTOR", AUS03: "SAPPERS", AUS04: "BOXER", AUS05: "AS9", AUS06: "NASAMS", AUS07: "M1A2", AUS08: "BDE-HQ", AUS10: "EW-CUAS", AUS11: "SURGERY", AUS21: "GHOST", AUS22: "BEAM", AUS23: "NSM", AUS24: "UGV", AUS25: "D-FAB", AUS26: "PNT",
-    DON01: "RIFLES", DON02: "ORLAN-10", DON03: "FPV", DON04: "T-90M", DON05: "MSTA-S", DON06: "PANTSIR", DON07: "T-14", DON08: "ARMY-HQ", DON10: "EW-AERO", DON11: "RECON", DON12: "UPFIT", DON21: "LANCET", DON22: "URAN-9", DON23: "LAB", DON24: "TOS-2",
-    US01: "INFANTRY", US02: "CAVALRY", US03: "SWARM", US04: "PALADIN", US05: "SHORAD", US06: "ABCT", US07: "HIMARS", US08: "MDTF", US09: "P550", US11: "EDGE-FAB", US12: "GRID", US21: "OMRV", US22: "LEONIDAS", US23: "AI-C2", US24: "WING", US25: "PRSM" };
-  /* the wide screen's name, on one line or two: it keeps the word that says what the card is */
+    AUS01: "LT-INF", AUS02: "VECTOR", AUS03: "SAPPERS", AUS04: "CRV", AUS05: "AS9", AUS06: "NASAMS", AUS07: "ACR", AUS08: "BDE-HQ", AUS10: "EW-CUAS", AUS11: "SURGERY", AUS21: "GHOST", AUS22: "BEAM", AUS23: "NSM", AUS24: "UGV", AUS25: "D-FAB", AUS26: "PNT",
+    DON01: "RIFLES", DON02: "ORLAN-10", DON03: "FPV", DON04: "T-90M", DON05: "MSTA-S", DON06: "PANTSIR", DON07: "T-14", DON08: "ARMY-HQ", DON10: "EW", DON11: "RECON", DON12: "UPFIT", DON21: "LANCET", DON22: "URAN-9", DON23: "LAB", DON24: "TOS-2",
+    US01: "INFANTRY", US02: "CAVALRY", US03: "SWARM", US04: "PALADIN", US05: "M-SHORAD", US06: "ABCT", US07: "HIMARS", US08: "MDTF", US09: "LRR", US11: "EDGE-FAB", US12: "GRID", US21: "RCV", US22: "HPM", US23: "AI-C2", US24: "WING", US25: "PRSM" };
+  /* the wide screen's name, on one line or two: it keeps the word that says what the card is, and the acronym of a title that has one, which the log and the
+     questions say for it. The first line: cards that come to the table only Hidden, or as a Base with a plate of its own */
   var NAME = {
-    ARI01: "PARAMILITARY MILITIA", ARI02: "GHOST ARMY DECOY", ARI03: "SHAHED-STYLE DRONE SWARM", ARI04: "PROXY RAIDERS", ARI05: "MOBILE SIGINT", ARI06: "ROCKET ARTILLERY", ARI07: "CYBER-PROXY TASK FORCE", ARI08: "SHADOW-CELL HQ", ARI09: "JAMMING DETACHMENT", ARI11: "TUNNEL ELEMENT", ARI12: "PSYOP DETACHMENT", ARI21: "AI DRONE SWARM", ARI22: "DRONE-HIJACK", ARI23: "SABOTAGE CELL", ARI24: "DEEPFAKE DETACHMENT",
-    AUS01: "LIGHT INFANTRY", AUS02: "VECTOR AI UAV", AUS03: "COMBAT ENGINEERS", AUS04: "BOXER RECON", AUS05: "AS9 ARTILLERY", AUS06: "NASAMS AIR DEFENSE", AUS07: "M1A2 ARMORED CAVALRY", AUS08: "BRIGADE MAVEN HQ", AUS10: "BUSHMASTER EW", AUS11: "FORWARD SURGICAL", AUS21: "GHOST BAT WINGMAN", AUS22: "DIRECTED ENERGY", AUS23: "STRIKEMASTER NSM", AUS24: "AUTONOMOUS GUARD UGV", AUS25: "SOVEREIGN DRONE-FAB", AUS26: "QUANTUM PNT",
-    DON01: "MOTORIZED RIFLE", DON02: "ORLAN-10 UAV", DON03: "FPV STRIKE SWARM", DON04: "T-90M TANK", DON05: "MSTA-S ARTILLERY", DON06: "PANTSIR-S1 AIR DEFENSE", DON07: "T-14 BREAKTHROUGH", DON08: "ARMY TACTICAL HQ", DON10: "SHIPOVNIK EW", DON11: "DEEP RECON", DON12: "ARMOR-UPFIT", DON21: "LANCET-3M STRIKE", DON22: "URAN-9 ASSAULT", DON23: "OPFOR THREAT LAB", DON24: "TOS-2 THERMOBARIC",
-    US01: "INFANTRY BATTALION", US02: "CAVALRY RECON", US03: "CLASS V DRONE SWARM", US04: "PALADIN FIRES", US05: "M-SHORAD AIR DEFENSE", US06: "ARMORED BRIGADE", US07: "HIMARS FIRES", US08: "MULTI-DOMAIN TASK FORCE", US09: "P550 UAS", US11: "EDGE FABRICATION", US12: "HYBRID MICROGRID", US21: "OMRV ASSAULT", US22: "LEONIDAS AIR DEFENSE", US23: "PREDICTIVE AI C2", US24: "SWARM WING", US25: "PRSM FIRES" };
+    US10: "TACP", US13: "EMCON DRILL", US17: "SEAD", US19: "FARP", DON13: "RF TRIANGULATION", DON20: "EW RELAY", AUS19: "FOB", ARI10: "ATGM AMBUSH CELL",
+    ARI01: "PARAMILITARY MILITIA", ARI02: "GHOST ARMY DECOY", ARI03: "SHAHED-STYLE OWA SWARM", ARI04: "PROXY RAIDERS", ARI05: "SIGINT & SPOOFING", ARI06: "ROCKET ARTILLERY", ARI07: "CYBER-PROXY TASK FORCE", ARI08: "SHADOW-CELL HQ", ARI09: "JAMMING DETACHMENT", ARI11: "TUNNEL ELEMENT", ARI12: "PSYOP DETACHMENT", ARI21: "AI DRONE SWARM", ARI22: "DRONE-HIJACK", ARI23: "SABOTAGE CELL", ARI24: "DEEPFAKE DETACHMENT",
+    AUS01: "LIGHT INFANTRY", AUS02: "VECTOR AI UAV", AUS03: "COMBAT ENGINEERS", AUS04: "CRV BRIGADE", AUS05: "AS9 ARTILLERY", AUS06: "NASAMS AIR DEFENSE", AUS07: "ACR ARMORED CAVALRY", AUS08: "BRIGADE MAVEN C2 HQ", AUS10: "BUSHMASTER EW", AUS11: "FORWARD SURGICAL", AUS21: "GHOST BAT WINGMAN", AUS22: "DIRECTED ENERGY", AUS23: "NSM BRIGADE", AUS24: "UGV BATTALION", AUS25: "SOVEREIGN DRONE-FAB", AUS26: "QUANTUM PNT",
+    DON01: "MOTORIZED RIFLE", DON02: "ORLAN-10 UAV", DON03: "FIBER-OPTIC FPV SWARM", DON04: "T-90M TANK", DON05: "MSTA-S ARTILLERY", DON06: "PANTSIR-S1 AIR DEFENSE", DON07: "T-14 BREAKTHROUGH", DON08: "COMBINED ARMS ARMY HQ", DON10: "EW COMPANY", DON11: "DEEP RECON", DON12: "ARMOR-UPFIT", DON21: "LANCET-3M STRIKE", DON22: "URAN-9 ASSAULT", DON23: "OPFOR THREAT LAB", DON24: "TOS-2 THERMOBARIC",
+    US01: "INFANTRY BRIGADE", US02: "CAVALRY RECON", US03: "OWA DRONE SWARM", US04: "PALADIN FIRES", US05: "M-SHORAD AIR DEFENSE", US06: "ABCT ARMORED BRIGADE", US07: "HIMARS FIRES", US08: "MDTF TASK FORCE", US09: "LRR UAS", US11: "EDGE FABRICATION", US12: "HYBRID MICROGRID", US21: "RCV BRIGADE", US22: "HPM BATTALION", US23: "PREDICTIVE AI C2", US24: "SWARM WING", US25: "PRSM BRIGADE" };
   var OWN = "#8AB9D1", FOE = "#E89A8C", INK = "#0C1215", RJ = "700 %px Rajdhani, sans-serif", UP = "#8ff2a6", DOWN = "#ff9a86";
   var MARK = { atk: "M4 20 19 5M11 4h9v9", dur: "M2 5h20v14H2zM5 12h4l2-4 3 8 2-4h3", conc: "M3 12c4-6 14-6 18 0-4 6-14 6-18 0zM4 20 20 4" };
   var NUM = { atk: ["#74410f", "#ffb868"], dur: ["#0c1518", "#d9e0dc"], conc: ["#134a34", "#92e2ba"] };
@@ -45,9 +47,9 @@
   /* M0-88f: an Effect or a Temporary Base has no measured window. When one of his lies Hidden (a decoy) it shows the middle of its painting, and on a phone one word of
      its title, "" where none that fits says which card it is; a wide screen has the whole title. AUS17 and ARI27 are on hold and keep their plain tile. The enemy's
      Hidden cards never come this way (draw() leaves a contact alone) */
-  var HID = { US10: "JTAC", US13: "EMCON", US14: "RADAR", US15: "CORRIDOR", US16: "SATELLITE", US17: "SEAD", US18: "DOMAIN", US19: "ARMING", US20: "CLUSTER", US26: "UAS", US27: "CONVOY", USC01: "KILL BOX",
+  var HID = { US10: "TACP", US13: "EMCON", US14: "RADAR", US15: "CORRIDOR", US16: "SATELLITE", US17: "SEAD", US18: "DOMAIN", US19: "FARP", US20: "CLUSTER", US26: "UAS", US27: "CONVOY", USC01: "KILL BOX",
     DON09: "ENGINEER", DON13: "RF", DON14: "SMOKE", DON15: "", DON16: "JAMMING", DON17: "BM-30", DON18: "ISKANDER", DON19: "RAILHEAD", DON20: "EW RELAY", DON25: "GLIDE", DON26: "GPS", DON27: "", DONC01: "AXIS",
-    AUS09: "OBSTACLE", AUS12: "SOF", AUS13: "HARD-KILL", AUS14: "", AUS15: "PUNCH", AUS16: "RESUPPLY", AUS18: "OFFENSIVE", AUS19: "FORTIFIED", AUS20: "NODE", AUS27: "SURGE", AUSC01: "POSITION",
+    AUS09: "OBSTACLE", AUS12: "SOF", AUS13: "HARD-KILL", AUS14: "", AUS15: "PUNCH", AUS16: "RESUPPLY", AUS18: "OFFENSIVE", AUS19: "FOB", AUS20: "NODE", AUS27: "SURGE", AUSC01: "POSITION",
     ARI10: "ATGM", ARI13: "SPOOFED", ARI14: "URBAN", ARI15: "GRID", ARI16: "PIPELINE", ARI17: "NARRATIVE", ARI18: "BALLISTIC", ARI19: "CELL HUB", ARI20: "DEPOT", ARI25: "ZERO-DAY", ARI26: "MINE", ARIC01: "BLACKOUT" };
   Object.keys(HID).forEach(function (k) { if (!BOX[k]) BOX[k] = [14, 26, 86, 74]; if (HID[k] && !WORD[k]) WORD[k] = HID[k]; });
 
@@ -200,7 +202,7 @@
   var SAID = "";
   function say() {
     if (!(window.S45 && S45.on && S45.on()) || !window.S19Q_IN) return; var v = window.S19Q_IN.G().view; if (!v || !v.you) return; var h = "";
-    [["you", false], ["bot", true]].forEach(function (s) { ["front", "rear"].forEach(function (r) { (v[s[0]] && v[s[0]][r] || []).forEach(function (u) { if (u && (u.name || u.hidden)) h += "<li>" + String(sentence(u, s[1], r)).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</li>"; }); }); });
+    [["you", false], ["bot", true]].forEach(function (s) { ["front", "rear"].forEach(function (r) { (v[s[0]] && v[s[0]][r] || []).forEach(function (u) { if (u && (u.name || u.hidden)) h += "<li>" + String(S45.short(sentence(u, s[1], r))).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</li>"; }); }); });
     if (h === SAID) return; SAID = h; var e = document.getElementById("s20fSay"); if (!e) { e = document.createElement("ul"); e.id = "s20fSay"; e.setAttribute("aria-label", "Cards on the table"); e.style.cssText = "position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"; document.body.appendChild(e); } e.innerHTML = h;
   }
   if (window.S45 && S45.wanted) setInterval(say, 600);

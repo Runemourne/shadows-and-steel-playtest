@@ -50,7 +50,7 @@
   };
   /* a target of his that can GUARD another one: only there a phone draws the shield, and says what it stands for */
   H.any = function (idx) { var p = G().pend, l = idx.filter(function (i) { return p.meta[i].t === "attack"; }); return l.some(function (i) { return (p.x[i].guards || []).some(function (g) { return l.some(function (k) { return p.meta[k].dst === g.uid; }); }); }); };
-  H.guardWords = function (x, short) { return (x.guards || []).map(function (g) { return g.name + " can GUARD: " + short(g); }).join(" \u00b7 "); };
+  H.guardWords = function (x, short) { return (x.guards || []).map(function (g) { return S45.short(g.name) + " can GUARD: " + short(g); }).join(" \u00b7 "); };
   function aloud(w) {
     var e = document.getElementById("s20vAloud"); if (!e) { e = document.createElement("div"); e.id = "s20vAloud"; e.setAttribute("role", "status"); document.body.appendChild(e); }
     e.textContent = ""; setTimeout(function () { e.textContent = w; }, 60);

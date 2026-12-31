@@ -42,14 +42,6 @@
   const DISPLAY = { cap: 0.70, squeeze: 0.80 };
   const MONO = { squeeze: 0.92 };
 
-  // p5 Teaching Title Lockup, for names whose short form is not written in the name itself:
-  // each of these is printed in the guide (p5) or on the rulebook's own card pictures (p7, p8).
-  const LOCKUPS = {
-    "Forward Arming & Refueling Point": ["FARP", "Forward Arming & Refueling Point"],
-    "Theater Sustainment Base": ["TSB", "Theater Sustainment Base"],
-    "Intermediate Staging Base": ["ISB", "Intermediate Staging Base"]
-  };
-
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const r1 = n => Math.round(n * 10) / 10;
 
@@ -264,12 +256,14 @@
     const t = c.abilities.map(a => a.timing).join(" | ");
     if (/pulse/i.test(t) || (c.keywords || []).some(k => /pulse/i.test(k))) return "PULSE";
     if (/mission track/i.test(t) || (c.timer && !/^H$/i.test(c.timer))) return "MISSION";
-    const r = t.search(/response/i), a = t.search(/action/i);
+    const r = t.search(/response/i), a = t.search(/action|order/i);   // the half printed first names the card
+    if (r < 0 && a < 0) return /^response/i.test(c.subtype || "") ? "RESPONSE" : "ORDER";
     return r >= 0 && (a < 0 || r < a) ? "RESPONSE" : "ORDER";
   }
-  function lockup(name) {                     // p5 ACRONYM | FULL NAME
-    if (LOCKUPS[name]) return LOCKUPS[name];
-    let m = /^(.*\S)\s+\(([A-Z][A-Z0-9-]*)\)$/.exec(name);
+  function lockup(name) {                     // p5 ACRONYM | FULL NAME; the bar of the title is drawn, never written
+    let m = /^(.+?) \| (.+)$/.exec(name);
+    if (m) return [m[1], m[2]];
+    m = /^(.*\S)\s+\(([A-Z][A-Z0-9-]*)\)$/.exec(name);
     if (m) {
       const initials = m[1].split(/[\s-]+/).map(w => w[0]).join("").toUpperCase();
       if (initials.indexOf(m[2]) === 0) return [m[2], m[1]];
@@ -308,7 +302,7 @@
       const m = /^Stock (\d+) \/ Restock (\d+) \/ Lift (\d+)(?: \((Starts at \d+ Supply)\))?\.\s*/.exec(a.text);
       if (m) { stores = { stock: m[1], restock: m[2], lift: m[3], start: m[4] }; a.text = a.text.slice(m[0].length); }
     });
-    if (c.stock) stores = { stock: c.stock, restock: c.restock, lift: c.lift, control: c.control };
+    if (c.stock) stores = { stock: c.stock, restock: c.restock, lift: c.lift, control: c.control, start: c.start == null ? null : "Starts at " + c.start + " Supply" };
     const upper = abilities.filter(a => !a.attached), lower = abilities.filter(a => a.attached);
 
     // A keyword the row prints and no ability says opens the rules box, as the rulebook's card anatomy has
@@ -427,12 +421,15 @@
     const lk = lockup(c.name), nameY = top + 66;
     if (lk[0]) {
       const a = lk[0].toUpperCase(), n = lk[1].toUpperCase();
-      let ac = 47, nc = 35; const whole = () => dispW(a, ac) + dispW(n, nc) + 2 * G.PIPE_GAP + 4;
-      while (whole() > w && nc > 24) { ac -= 0.5; nc -= 0.4; }
-      let x = x0; s += disp(a, x, nameY, ac, { anchor: "start", role: "title", box: [x0, top, w, 80] });
-      x += dispW(a, ac) + G.PIPE_GAP; s += rect(x, nameY - ac - 3, 4, ac + 9, "gd", 'data-part="pipe"'); x += 4 + G.PIPE_GAP;
-      s += disp(n, x, nameY - (ac - nc) / 2, nc, { anchor: "start", role: "title", box: [x0, top, w, 80] });
-      rep.titleCap = nc; if (whole() > w + 1) flag("title", "the title does not fit on one line");
+      // both grow smaller together to the name's least size, then the acronym alone; the longest titles are then set narrower, never under .70
+      let ac = 47, nc = 35, sq = DISPLAY.squeeze; const wide = (t, cap) => dispW(t, cap) * sq / DISPLAY.squeeze, whole = () => wide(a, ac) + wide(n, nc) + 2 * G.PIPE_GAP + 4;
+      while (whole() > w && nc > 24) { ac -= 0.5; nc = Math.max(24, nc - 0.4); }
+      while (whole() > w && ac > 28) ac -= 0.5;
+      while (whole() > w && sq > 0.70) sq -= 0.005;
+      let x = x0; s += disp(a, x, nameY, ac, { anchor: "start", role: "title", squeeze: sq, box: [x0, top, w, 80] });
+      x += wide(a, ac) + G.PIPE_GAP; s += rect(x, nameY - ac - 3, 4, ac + 9, "gd", 'data-part="pipe"'); x += 4 + G.PIPE_GAP;
+      s += disp(n, x, nameY - (ac - nc) / 2, nc, { anchor: "start", role: "title", squeeze: sq, box: [x0, top, w, 80] });
+      rep.titleCap = nc; rep.titleSqueeze = sq; if (whole() > w + 1) flag("title", "the title does not fit on one line");
     } else {
       const n = c.name.toUpperCase(), nc = fitCap(n, 42, w, 24); rep.titleCap = nc;
       s += disp(n, x0, nameY - (42 - nc) / 2, nc, { anchor: "start", role: "title", box: [x0, top, w, 80] });
@@ -527,7 +524,7 @@
     if (rep.flags.length && o.mark !== false) s += `<g data-part="mark">` + poly([[560, 74], [676, 74], [676, 108], [560, 108]], "flag") +
       disp("TOO LONG", 618, 100, 18, { cls: "flag-ink", role: "mark" }) + "</g>";
 
-    const say = `${c.name}, ${c.type}, ${c.cls}. ` + c.abilities.map(a => a.timing + ": " + a.text).join(" ");
+    const say = `${c.name.replace(" | ", ", ")}, ${c.type}, ${c.cls}. ` + c.abilities.map(a => a.timing + ": " + a.text).join(" ");
     const view = o.bleed ? "-30 -30 760 1260" : "0 0 700 1200";
     const svg = `<svg class="f45 c-${esc(cls)}" data-kind="${kind}" data-id="${esc(c.id)}" viewBox="${view}" role="img" aria-label="${esc(say)}" xmlns="http://www.w3.org/2000/svg">` +
       (o.bleed ? s : `<g clip-path="url(#f45-trim)">${s}</g>`) + "</svg>";
