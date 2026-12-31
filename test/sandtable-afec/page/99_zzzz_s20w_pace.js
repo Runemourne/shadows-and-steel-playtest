@@ -46,7 +46,7 @@
     if (WROTE === f) least = Math.max(least, factOf(f).kind === "passed" ? 450 : 350);   // whatever is written in the question's line is there to be read, however late the telling is
     if (W.firm && W.firm(f)) { due = t + ms; least = ms; }   // the end of his own attack before the enemy acts, a Hidden card of his that is gone: these stand their whole time
     var under = WROTE === f && window.S20FAN && S20FAN.leaving ? S20FAN.leaving() : 0;   // a line written beneath the closing cards has its time when they are gone
-    line = { go: go, left: ms ? under + Math.max(least, Math.min(ms, due - t)) : 0, id: 0, t: 0 }; if (G().paused) return true; if (FIGHT[factOf(f).kind]) fast = now() + 650; if (line.left < 1) { next(); return true; } if (!document.hidden) runLine(); return true;
+    line = { go: go, left: ms ? under + Math.max(least, Math.min(ms, due - t)) : 0, id: 0, t: 0 }; if (G().paused) return true; if (FIGHT[factOf(f).kind]) fast = now() + 650 + (factOf(f).kind === "cover" ? line.left : 0);   /* the blow comes when the GUARD has been told, as quick as any other */ if (line.left < 1) { next(); return true; } if (!document.hidden) runLine(); return true;
   };
   /* an attack is drawn quicker than the page draws it by itself, so that the blow and its numbers come together */
   var fast = 0, FIGHT = { attacked: 1, cover: 1, damaged: 1, base_damaged: 1, canceled: 1, reaction_played: 1, no_damage: 1 }; W.haste = function () { return now() < fast ? 3.2 : 1; };
@@ -185,7 +185,7 @@
   function lossStands(f) { var q = G().queue || [], n = long(f), i; for (i = 0; i < q.length; i++) { if (heavy(factOf(q[i])) || (long(q[i]) >= .25 && !result(q[i]))) break; n += long(q[i]); } return n >= .3; }
   function say(f, k) {
     var was = corner, t = (f.text || "").replace(/^--- | ---$/g, ""), big = heavy(k); if (k.kind === "attacked" || !result(f)) loss = ""; if (big) loss = t; blow = k.kind === "attacked" || blow && result(f);
-    if (G().paused) corner = t; else if (k.kind === "paid" && blow) return; else if (long(f) >= .25) corner = !big && loss ? loss : t; else if (big && lossStands(f)) corner = t;
+    if (G().paused || k.kind === "attacked" || W.tells && W.tells(f)) corner = t; else if (k.kind === "paid" && blow) return; else if (long(f) >= .25) corner = !big && loss ? loss : t; else if (big && lossStands(f)) corner = t;
     if (corner !== was) WROTE = f;
   }
   W.sayLine = function (live) { return !on() ? null : laying ? "" : !live && G().playing ? corner : null; };

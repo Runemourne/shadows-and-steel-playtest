@@ -1,0 +1,27 @@
+/* Sprint 20, package M0-94 (page/99_zzzz_s20v_k.js, 99_zzzz_s20t_touch.js, 99_zzzz_s20v_f.js): one grammar for a phone's attack, the ways to attack, the hand that comes back.
+   The two side colours are the ones the pieces wear (sideSign, 99_zzzz_s20f_faces.js); the rest are the lights' own. */
+.s20vSd{flex:none;display:inline-block;width:.7em;height:.7em;margin-right:.14em;stroke:#05080a;stroke-width:.8;vertical-align:-.02em}
+.s20vSd.sF{fill:#ff8a70}.s20vSd.sO{fill:#8fd3f8}
+#s20tSigns b.x.sF,.s20kWay i.x.sF{color:#ff8a70}#s20tSigns b.x.sO,.s20kWay i.x.sO{color:#8fd3f8}
+/* the ways to attack: who and the price over the two shapes. None of them is the row's gold one */
+.s20kWay i{font-style:normal;white-space:nowrap}
+.s20kWay i+i{margin-left:.35em}.s20kR{display:inline-block;font-style:normal;white-space:nowrap;margin:0 -12px}
+/* the sign of the chosen target stands where the light's round sight would: the frame and its word stay, the sight goes */
+html.s20tSets #s20light .m[data-is="target"]>svg>path:nth-of-type(n+3){display:none}
+/* the words of an Action take the width that S20VK.stand() found ground for */
+#s20tPlates.s20kApart{inset:0;width:auto;max-width:none;display:block;pointer-events:none}#s20tPlates.s20kApart button{position:absolute;pointer-events:auto;width:max-content}
+#s20tPlates.s20kApart button.bare small{display:none}
+/* the signs of the table's cards go while the raised hand lies over them */
+html.s19cUp #s20tSigns{visibility:hidden}
+.s20kL{white-space:nowrap}.s20kL .s20vSd{margin-right:.22em}
+@media (max-height:519px){html.s45g.s20tSets #prompt .pfoot .btns button{padding-left:3px!important;padding-right:3px!important}html.s45g #prompt .pfoot .btns :is(.s20kTwo,html.s20tSets #pCancel) .s20t14{white-space:normal;font-size:14px;line-height:1.05}}
+/* a phone's foot while a card of his on the table is taken up: the i, each Action whole, PUT IT BACK and TARGET LIST on two rows of words */
+html.s45g #prompt .pfoot .btns button.s20kTwo{padding-left:3px!important;padding-right:3px!important}
+html.s45g #prompt .pfoot .btns button.s20kSide{padding-left:4px!important;padding-right:4px!important}html.s45g #prompt .pfoot .btns .s20kSide .s20t14{white-space:normal;line-height:1;font-size:min(calc(14px*var(--ts,1)),19px)}
+html.s45g #prompt .pfoot .btns button.s20kRead{display:flex!important;align-items:center;justify-content:center;gap:8px;padding:0 6px!important;text-transform:none!important}
+.s20kRead b{flex:none;box-sizing:border-box;width:24px;height:24px;border:2px solid currentColor;border-radius:50%;font:700 17px/20px Rajdhani,sans-serif;letter-spacing:0;text-align:center}
+.s20kRead .s20t14{min-width:0;white-space:normal;text-align:left;letter-spacing:0;line-height:1.08}
+html.s45g #prompt .pfoot .btns button.s20kAct{padding:0 7px!important;white-space:normal!important;overflow:hidden}
+html.s45g #prompt .pfoot .btns button.s20kAct span.w{display:block;font-family:Barlow,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:0;text-align:left;text-wrap:pretty}
+html.s45g #prompt .pfoot .btns button.s20kAct span.w b{font:700 1em/1 Rajdhani,sans-serif}
+html.s45g #prompt .pfoot .btns button.s20kAct span.w .s20vWhy{font:inherit;font-style:normal}

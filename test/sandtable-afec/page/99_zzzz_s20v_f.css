@@ -1,11 +1,16 @@
 /* Sprint 20, package M0-88f (page/99_zzzz_s20v_f.js): the small signs, each at its measured place. Composition only: the colours are the lights' own. */
 html.s45g.s19q #s19qPhase{pointer-events:auto!important;cursor:pointer}
 html.s45g.s19s.s19q:not(#q1):not(#q2).s19qP #s81end.full{left:8px!important;right:auto!important;top:44px!important;bottom:auto!important;width:min(560px,calc(100vw - 16px))!important;max-height:calc(100vh - 100px);overflow:auto;box-sizing:border-box}
-#s20tSigns span.at.one,#s20vSigns span.at.one{grid-auto-flow:column;column-gap:7px;justify-content:center;align-items:center}
-/* a large screen: the touch file's own rule for these letters lost a space (M0-88b, "700calc") and fell back to another face, wider than the measured one */
+/* a sign over the painting of its own piece (M0-92): no plate of its own, each row a dark band as wide as its words, so a piece's damage stays in sight beside a row */
 @media (min-height:520px){#s20tSigns b{font:700 calc(max(15px,var(--q-u,1)*17px)*var(--sf,1))/1.2 Rajdhani,sans-serif;letter-spacing:0}}
-#s20vSigns span.at{transform:none!important;box-sizing:border-box;display:grid;justify-items:center;align-content:center;padding:1px 0!important}
-#s20vSigns span.at b{font:700 calc(14px*var(--sf,1))/1 Rajdhani,sans-serif;letter-spacing:-.02em}
-@media (min-height:520px){#s20vSigns span.at b{font:700 calc(max(15px,var(--q-u,1)*17px)*var(--sf,1))/1.2 Rajdhani,sans-serif;letter-spacing:0}}
+:is(#s20tSigns,#s20vSigns) span.at.own{transform:none!important;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-end;padding:0!important;background:none!important;box-shadow:none!important}
+:is(#s20tSigns,#s20vSigns) span.at.own b{display:flex;justify-content:center;align-items:center;box-sizing:border-box;background:rgba(7,11,13,.93);white-space:nowrap;font:700 calc(14px*var(--sf,1))/1 Rajdhani,sans-serif;letter-spacing:-.02em}
+:is(#s20tSigns,#s20vSigns) span.at.own u{flex:none;display:flex;align-items:center;text-decoration:none}
+@media (min-height:520px){:is(#s20tSigns,#s20vSigns) span.at.own b{font:700 calc(max(15px,var(--q-u,1)*17px)*var(--sf,1))/1 Rajdhani,sans-serif;letter-spacing:0}}
+:is(#s20tSigns,#s20vSigns) :is(b.g,b.gh){color:var(--s20-cyan)}
+:is(#s20tSigns,#s20vSigns) span.at.own b.gh{box-shadow:inset 0 2px 0 var(--s20-cyan)}
+/* who can GUARD, drawn: on the piece, and before its words in the line */
+.s20vSh{flex:none;width:.74em;height:.86em;margin-left:.16em;fill:var(--s20-cyan);stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
+#s20tSay .s20vSh{width:.8em;height:.94em;margin:0 .2em 0 0;vertical-align:-.1em}
 /* while he says who supports, the question's panel has nothing to say on a large screen: no empty bar stands over the ways */
 html.s45g.s20tSets #prompt .pbody{visibility:hidden!important}

@@ -22,6 +22,7 @@
   var F = null, asked = [], undone = false;   // asked: at each question, by its number, what stood then (an Undo goes back to one of them)
   var OTHER = { passed: 1, round_begins: 1, contest: 1, contest_held: 1, moved: 1, h_hour: 1, track_put: 1, game_over: 1, deployed: 1 };
   function fighter(uid) { return !!F && uid != null && (uid === F.src || uid === F.dst); }
+  S.at = function () { return F ? { src: F.src, dst: F.dst } : null; };   // the two cards of the fight, for the box that must stand on neither (99_zzzz_s20f_cards.js)
   function nameOf(uid) { var u = S45_IN.unit(uid); return u ? u.name : null; }
   /* a line of damage, or of none, between the two that fight */
   function blow(f) {
@@ -149,13 +150,12 @@
   };
 
   // ---------------------------------------------------------------- which cards can be hit
-  /* the word TARGET stands under its card where that is free ground; where it would lie on a tile, a Base or the foot (always on a phone), each card
-     that can be hit wears a frame in the word's own color instead, and the ring that lies on it stays */
+  /* a card that can be hit wears a frame in the word TARGET's own color, on every screen: under the enemy's Frontline lies the Zone track, so the word has no free
+     ground there (M0-92). The ring that lies on the card stays, and the word stays for a reader */
   S.targets = function (P, L) {
     var all = Array.prototype.slice.call(document.querySelectorAll("#tplates span")), T = tiles(); if (!all.length || !P) return;
     var pairs = all.map(function (s) { var x = parseFloat(s.style.left), y = parseFloat(s.style.top), near = null; if (s._s20s) return [s, T.filter(function (q) { return q.uid === s._s20s; })[0] || null]; T.forEach(function (q) { var far = Math.abs(q.l + q.w / 2 - x) + Math.abs(q.t + q.h + 2 - y); if (!near || far < near[0]) near = [far, q]; }); s._s20s = near && near[1].uid; return [s, near && near[1]]; });
-    var frame = L.phone || pairs.some(function (p) { if (p[0].classList.contains("s20sT")) return true; var r = p[0].getBoundingClientRect(), box = { l: r.left, t: r.top, w: r.width, h: r.height }; return T.some(function (q) { return over(box, q) > 0; }); });
-    pairs.forEach(function (p) { var s = p[0], q = p[1]; if (!q) return; s.classList.toggle("s20sT", frame); if (!frame) return; var css = [["left", q.l + "px"], ["top", q.t + "px"], ["--w", q.w + "px"], ["--h", q.h + "px"], ["transform", "none"]]; css.forEach(function (c) { if (s.style.getPropertyValue(c[0]) !== c[1]) s.style.setProperty(c[0], c[1]); }); });
+    pairs.forEach(function (p) { var s = p[0], q = p[1]; if (!q) return; s.classList.add("s20sT"); var css = [["left", q.l + "px"], ["top", q.t + "px"], ["--w", q.w + "px"], ["--h", q.h + "px"], ["transform", "none"]]; css.forEach(function (c) { if (s.style.getPropertyValue(c[0]) !== c[1]) s.style.setProperty(c[0], c[1]); }); });
   };
 
   // ---------------------------------------------------------------- words

@@ -6,6 +6,7 @@
 #s20t button:focus-visible,#s20tRead button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 #s20t button.i{width:44px;padding:0;font-size:calc(20px*min(var(--ts,1),1.6));text-transform:none}
 /* Hidden: only rows take it, so the rings of the cards it could go on when face up are put out */
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) body.dragging .qB.foe .p{box-shadow:none}
 html.s20tDown #tplates,html.s20tDown #s19qBases .qB::after{visibility:hidden!important}html.s20tDown #s19qBases .qB{outline:0!important}
 html.s45g.s19s.s19cUp #hand .strip .rdy{font-size:14px!important}
 html.s45g.s19s.s19q:not(#q1):not(#q2) #prompt .pfoot .btns #pCancel{--e1:var(--edge);--e2:rgba(120,150,160,.3);--g1:rgba(34,50,55,.95);--g2:rgba(11,18,20,.93);color:#e6eeec!important;text-shadow:none;animation:none!important}

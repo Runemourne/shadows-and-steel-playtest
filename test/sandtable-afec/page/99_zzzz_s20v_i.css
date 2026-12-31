@@ -1,0 +1,6 @@
+/* Sprint 20, M0-93 (page/99_zzzz_s20v_i.js): the line on a side's plate while its Homefront is 0, in the place of the deck's name. */
+.who.s20vWas{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+.s20vZero{display:block;grid-column:1/-1;flex:0 0 100%;white-space:nowrap;font:700 calc(14px*var(--ts,1))/1.15 Rajdhani,sans-serif;letter-spacing:0;color:#ffd9a0;text-align:left}
+@media (min-height:520px){.s20vZero{font-size:calc(17px*var(--ts,1))}}
+/* a phone's plates have neighbours: the deck's name keeps its room, unseen, and the line lies over it, so the plate keeps its width */
+@media (max-height:519px){.who.s20vWas{position:static!important;width:auto!important;height:auto!important;clip-path:none;visibility:hidden}.s20vZero{position:absolute;flex:none}}

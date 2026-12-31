@@ -1,0 +1,16 @@
+{
+  "id": "/shadows-and-steel-redesign",
+  "name": "Shadows & Steel",
+  "short_name": "Shadows & Steel",
+  "start_url": "../index.html?sideways=1&newlook=1&rules=45r",
+  "scope": "../",
+  "display": "standalone",
+  "display_override": ["fullscreen"],
+  "background_color": "#0c1215",
+  "theme_color": "#0c1215",
+  "icons": [
+    { "src": "99_zzzz_s20h_icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "99_zzzz_s20h_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "99_zzzz_s20h_icon_maskable_1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}

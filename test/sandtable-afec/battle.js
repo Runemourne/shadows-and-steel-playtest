@@ -235,7 +235,7 @@ function sync(v, text) {
     var was = o.u, wasType = o.type; o.type = e.type; o.side = e.side; o.tx = e.x; o.tz = e.z; o.ts = e.s;
     if (!fresh && was) { var d = (e.u.dmg || 0) - (was.dmg || 0); if (d > 0) { dmgNum(o, "−" + d); o.jolt = 1; if (!G.skip) { SFX.thud(); if (e.side === "own") vox("hit", { delay: .3 }); } }
       if (e.type === "base") { var ds = (was.sup || 0) - (e.u.sup || 0); if (ds > 0) dmgNum(o, "−" + ds + " Supply", "sup", d > 0 ? 34 : 0); } }   // v0.20 (Patch 15, 60/40 payment): each Base shows its share as it pays
-    if (!fresh && wasType === "contact" && e.type === "card" && !G.skip) { SFX.ping(); vox(e.side === "foe" ? "spotted" : "detected", { delay: .2 }); sensorSweep({ x: e.x, z: e.z > 0 ? e.z - 4 : e.z + 4 }, { x: e.x, z: e.z }, .45); o.flip = 1; callout(o.grp.position, "IDENTIFIED: " + e.u.name, "#7fe0c8"); }
+    if (!fresh && wasType === "contact" && e.type === "card" && !G.skip) { SFX.ping(); vox(e.side === "foe" ? "spotted" : "detected", { delay: .2 }); sensorSweep({ x: e.x, z: e.z > 0 ? e.z - 4 : e.z + 4 }, { x: e.x, z: e.z }, .45); o.flip = 1; if (!(window.S45C && S45C.on())) callout(o.grp.position, "IDENTIFIED: " + e.u.name, "#7fe0c8"); }
     u94Shape(o, e); setFace(o, e); o.u = e.u; s19bDepth(o, e);   /* Sprint 14 U1: a token's shape and texture (patches_94_units.py) */
     if (fresh) { o.grp.scale.setScalar(e.s); if (!G.skip && G.started) { var air = /AIRBORNE/.test(String((G.faces[e.u.name] || {}).tags || "")) && factIs(text ? G.fxNow : null, "deploy", text, /deploy/); o.grp.position.y = air ? 7 : 2.4; o.drop = air ? 2 : 1; if (air) callout(new THREE.Vector3(e.x, .5, e.z), "AIRDROP", "#7fe0c8"); } }
   });
@@ -940,7 +940,7 @@ function s19gFit(b) {
 }
 function s19gPanel(bs, a) {
   bs.forEach(function (b) {
-    if (b === a || b.id === "pHint") { b.classList.remove("s19gAns", "s19gWide"); return; }
+    if (b === a || b.id === "pHint" || b.classList.contains("s20kAct")) { b.classList.remove("s19gAns", "s19gWide"); return; }
     var key = b.textContent + "|" + innerWidth + "|" + (b.closest("#prompt").className.indexOf("s19cExtra") >= 0 ? 1 : 0);
     if (b.dataset.s19g === key && b.style.fontSize && b.scrollWidth <= b.clientWidth + .5 && b.scrollHeight <= b.clientHeight + .5) return;   // fitted, and still whole (a fit made before the panel was laid out is made again)
     b.classList.add("s19gAns"); b.classList.remove("s19gWide", "s19gTight");
@@ -2363,7 +2363,7 @@ function playNext() {
     else if (factIs(fx, "devastated", text, /devastated/)) { SFX.down(); shake = .5; if (/^Your /.test(text)) vox("base", { delay: .6 }); }
     else if (factIs(fx, "passes", text, /passes/)) wait = .7;
     if (prev && f.view.you.hand && prev.you.hand && f.view.you.hand.length > prev.you.hand.length && !G.info.spectate) SFX.draw(f.view.you.hand.length - prev.you.hand.length);
-    if (prev) ["you", "bot"].forEach(function (k) { if (f.view[k].hf < prev[k].hf) { var d = document.createElement("div"); d.className = "dmg"; d.style.fontSize = "24px"; d.textContent = "Homefront −" + (prev[k].hf - f.view[k].hf); d.style.left = "50%"; d.style.top = (k === "you" ? H - 60 : 70) + "px"; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1400); } });
+    if (prev) ["you", "bot"].forEach(function (k) { if (f.view[k].hf < prev[k].hf) { var d = document.createElement("div"); d.className = "dmg"; d.style.fontSize = "24px"; d.textContent = "Homefront −" + (prev[k].hf - f.view[k].hf); d.style.left = "50%"; d.style.top = (k === "you" ? H - 60 : 70) + "px"; document.body.appendChild(d); if ((window.S45C && S45C.on())) S45C.lost(d, k, prev[k].hf - f.view[k].hf); setTimeout(function () { d.remove(); }, 1400); } });
     $("vig").className = G.stand ? "fx stand" : "fx"; render();
   } catch (e) { console.error(e); }
   if (fx.kind === "step") wait = .05; else if (fx.kind === "step_account" && G.stepQuiet) wait = .05;   /* a step heading holds no beat; an account holds one beat only when the table changed */

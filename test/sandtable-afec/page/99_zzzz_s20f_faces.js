@@ -18,7 +18,7 @@
     DON24: [14, 22, 90, 67], US01: [26, 46, 82, 82], US02: [2, 48, 84, 89], US03: [1, 38, 95, 77], US04: [10, 33, 82, 70], US05: [22, 19, 90, 64], US08: [44, 37, 86, 76], US09: [4, 38, 86, 68],
     US11: [60, 50, 92, 75], US12: [4, 27, 98, 70], US21: [7, 31, 80, 75], US23: [20, 57, 84, 93], US24: [2, 27, 98, 72],
     ARI03: [10, 28, 94, 76], ARI04: [31, 40, 97, 82], ARI05: [30, 34, 92, 86], ARI06: [22, 8, 84, 82], ARI07: [28, 34, 88, 90], ARI09: [20, 18, 88, 88], ARI11: [30, 26, 90, 84],
-    ARI12: [22, 34, 88, 88], ARI23: [14, 40, 76, 84], AUS03: [6, 50, 60, 93], AUS07: [12, 40, 84, 86], AUS22: [8, 38, 68, 86], AUS24: [4, 42, 98, 80], DON03: [14, 40, 72, 72],
+    ARI12: [22, 34, 88, 88], ARI23: [14, 40, 76, 84], AUS03: [8, 61, 44, 80], AUS07: [12, 40, 84, 86], AUS22: [8, 38, 68, 86], AUS24: [4, 42, 98, 80], DON03: [14, 40, 72, 72],
     DON05: [16, 26, 80, 94], DON06: [16, 40, 82, 94], DON08: [28, 52, 72, 82], DON10: [22, 22, 80, 88], DON12: [4, 44, 90, 98],
     ARI24: [21, 41, 80, 73], AUS06: [20, 20, 82, 61], US06: [9, 26, 90, 70], US07: [18, 23, 84, 65], US22: [14, 46, 47, 75], US25: [34, 39, 71, 70] };
   var SYMBOL = {
@@ -144,7 +144,7 @@
     var nx = ph ? 5 : 9 * U, av = pw - nx - 2, full = NAME[id] || String(u.name || "").toUpperCase(), nm = ph ? WORD[id] || "" : full, T = nm ? lines(g, nm, ph ? av * 1.1 : av, ph ? 14 : L.nm * 1.12, ph ? 14 : Math.min(14, L.nm), ph ? 1 : 2) : null;
     if (!T && !ph) T = lines(g, full, av, 14, 11, 3); var z = T ? T[1] : small, nh = T ? T[0].length * z * .96 + (ph ? 3 : 7 * U) : 0;
     // the window: the painting, or the symbol on its plain ground; its clear part is above the name, and under the state words of a wide screen
-    var st = []; if (ex) st.push("EXHAUSTED"); if (hid) st.push("FACE DOWN"); if (u.attached) st.push("ATTACHED");
+    var st = []; if (ex) st.push("EXHAUSTED"); if (hid) st.push("HIDDEN"); if (u.attached) st.push("ATTACHED");
     var bh = L.lab * 1.3, ss = ph ? 9 : 14 * U, sx = ph ? 3 : 6 * U, head = ph ? 0 : st.length ? bh + 5 * U : 0, cl = { x: 0, y: head, w: pw, h: h - nh - head }, wordPx = 0;
     var EXH = 13; if (ph && ex && art) { cl.x = 1.5 + EXH * 1.5 + 1; cl.w = pw - cl.x; }   // an Exhausted unit's subject stands clear of its sign
     if (hid) g.globalAlpha = .72;
@@ -172,13 +172,15 @@
     if (chip) { font(g, ph ? 14 : Math.max(14, 19 * U)); g.fillStyle = "#a5261a"; g.fillRect(chip.x, chip.y, chip.w, chip.h); g.strokeStyle = "#ff9a86"; g.lineWidth = 1; g.strokeRect(chip.x + .5, chip.y + .5, chip.w - 1, chip.h - 1); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(chip.t, chip.x + chip.w / 2, chip.y + chip.h / 2 + .5); }
     // whose it is, by shape; then its states: signs on the phone, words on a wide screen
     var band = null, x2 = sx + ss + (ph ? 4 : 7 * U); if (art) sideSign(g, foe, sx + ss / 2, sx + ss / 2, ss, ex); else x2 = sx;   // a symbol's own frame tells the side
-    if (ph) { if (ex) { if (art) exhaustedSign(g, 1.5, sx + ss + 3, EXH); else exhaustedSign(g, x2, 1.5, 13); } }   // under the side's sign, so the two stand in one column and the picture has the rest
+    if (ph) { if (ex) { if (art) exhaustedSign(g, 1.5, sx + ss + 3, EXH); else exhaustedSign(g, x2, 1.5, 13); }   // under the side's sign, so the two stand in one column and the picture has the rest
+      if (hid) { font(g, 14); var hw = g.measureText("HIDDEN").width, hx = x2 + hw + 4 > pw ? 1 : x2, hy = ex && !art ? 15.5 : 1, hidden; hw = Math.min(hw, pw - hx - 4.5); g.fillStyle = "#d8b66a"; g.fillRect(hx, hy, hw + 4, 14); g.fillStyle = "#1a1408"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("HIDDEN", hx + 2, hy + 7.5, hw); hidden = { x: hx, y: hy, w: hw + 4, h: 14, px: 14 }; } }   // the wide screen's word, in the top line: over no number and clear of the name (M0-96). On a narrow piece it takes the side sign's place too: an enemy's Hidden card never shows its face
     else if (st.length) { var room = pw - x2 - 2 * U, zs = L.lab, wide; font(g, zs); wide = function (a) { return a.reduce(function (n, t) { return n + g.measureText(t).width + 8 * U + 2; }, 0); }; var rows = wide(st) <= room ? [st] : st.map(function (t) { return [t]; }); g.textAlign = "left"; g.textBaseline = "middle";
-      if (ex) { exhaustedSign(g, x2, 3 * U, bh); }
-      rows.forEach(function (row, n) { var x = x2 + (ex && !n ? bh * 1.5 + 2 : 0), y = 3 * U + n * (bh + 1); row.forEach(function (t) { var tw = g.measureText(t).width + 8 * U; g.fillStyle = "#d8b66a"; g.fillRect(x, y, tw, bh); g.fillStyle = "#1a1408"; g.fillText(t, x + 4 * U, y + bh / 2 + .5); if (!band) band = { x: x, y: y, w: tw, h: bh, px: zs, room: room }; x += tw + 2; }); }); }
+      var low = ex && wide(rows[0]) + bh * 1.5 + 2 > room + 2 * U && window.S20P && S20P.on(), xl = low ? sx : x2, yl = low ? sx + ss + 3 * U : 3 * U;   // a narrow piece: the words stand under the side's sign, clear of the numbers (M0-04)
+      if (ex) { exhaustedSign(g, x2, 3 * U, low ? ss : bh); }
+      rows.forEach(function (row, n) { var x = xl + (ex && !n && !low ? bh * 1.5 + 2 : 0), y = yl + n * (bh + 1); row.forEach(function (t) { var tw = g.measureText(t).width + 8 * U; g.fillStyle = "#d8b66a"; g.fillRect(x, y, tw, bh); g.fillStyle = "#1a1408"; g.fillText(t, x + 4 * U, y + bh / 2 + .5); if (!band) band = { x: x, y: y, w: tw, h: bh, px: zs, room: room }; x += tw + 2; }); }); }
     g.restore(); path(.7 * U); g.strokeStyle = ex ? "#8d9a9e" : foe ? "#ff8a70" : "#8fd3f8"; g.lineWidth = ph ? 1.5 : 2.4 * U; g.stroke();
     return { chip: chip, bandText: band, nameH: -1, picH: Math.max(8, h - nh), numY: 0, w: w, h: h, name: T ? T[0].join(" ") : "", nameFits: true, namePx: z, fields: ["atk", "dur", "conc"], values: vals, numPx: nz, states: st, dmg: dmg, left: left, dur: dur, atk: has, form: "s19b", q: 1,
-      f45: { key: id, art: art, code: code, word: T ? nm : "", px: T ? z : 0, symbolPx: wordPx, pw: pw, clear: cl, head: head, foot: nh } };
+      f45: { key: id, art: art, code: code, word: T ? nm : "", px: T ? z : 0, symbolPx: wordPx, pw: pw, clear: cl, head: head, foot: nh, hid: hidden || null } };
   }
 
   /* the price to ready or repair, on the piece: over the middle of the window, never on a number or the name (on two lines on a narrow piece) */
@@ -190,7 +192,7 @@
   /* the pieces in words, for a page that is read aloud: the pieces are painted, so each has a line here with its full name, its numbers and its
      states. An enemy's Hidden card says only that it is one. */
   function sentence(u, foe, row) {
-    var a = [foe ? "Enemy" : "Your"], where = row === "front" ? "Frontline" : "Rear Area", d = +u.dmg || 0, of = +u.dur || 0;
+    var a = [foe ? "Enemy" : "Your"], where = window.S20P && S20P.on() && S20P.where(u.uid) || (row === "front" ? "Frontline" : "Rear Area"), d = +u.dmg || 0, of = +u.dur || 0;
     if (foe && u.hidden) return "Enemy Hidden card, " + where + ".";
     a = (foe ? "Enemy " : "Your ") + u.name + ", " + where + ". " + (window.S19Q_IN.hasAtk(u) ? "ATK " + u.atkn : "No attack") + ", Durability " + Math.max(0, of - d) + " of " + of + ", Concealment " + (u.conc == null ? "none" : u.conc) + ".";
     if (d) a += " Damaged, " + d + "."; a += u.ex ? " Exhausted." : " Ready."; if (u.hidden) a += " Hidden."; if (u.attached) a += " Attached: " + (u.attached.name || "a card") + "."; return a;
@@ -210,6 +212,7 @@
   function rows(P, L) {
     if (!L.phone) return; var el = document.getElementById("s19bField"), key = el.dataset.h + P.rows.map(function (r) { return r.strip ? "" : Math.round(r.l); }).join(), c = el.querySelector(".ct"), b = window.S20VB, big = b ? Math.min(20, Math.round(14 * b.ts())) : 14; key += "|" + big; if (key === ROWS && el.dataset.s20y) return; ROWS = key; el.dataset.s20y = "1";
     P.rows.forEach(function (r) {
+      if (r.places) return;   /* M0-04: a row of the ten slots has room for its name, always the same */
       var e = !r.strip && r.cards.length && !r.more && el.querySelector(".row." + r.side + r.where + ":not(.band) em"); if (!e) return; e.classList.remove("s20yT"); e.style.left = ""; var room = r.l - r.x0 - 3, at, z = big; do { e.style.fontSize = z > 14 ? z + "px" : ""; z -= 1; } while (z >= 14 && (e.offsetWidth > room || e.offsetHeight > r.h)); at = e.offsetLeft;   /* the Text size setting, as far as the row leaves room (M0-88b) */
       if (at + e.offsetWidth <= room) return; if (e.offsetWidth > room) e.classList.add("s20yT"); e.style.left = Math.max(0, Math.floor(room - e.offsetWidth)) + "px"; });
     if (c) { if (b) b.contest(c); atEnd(c, L); }

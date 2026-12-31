@@ -18,6 +18,8 @@
     actMore: .4,        // the third plain act in a row, and each one after it
     named: 1.2,         // a named card: played, revealed, used, put on the Mission Track, a Response
     struck: 1.2,        // a Hidden card of his that the enemy's act turned up or took: stands whole, however late the telling is
+    why: 1.2,           // a loss that no attack on the table explains: the second hit of BREAKTHROUGH, the Homefront that shuffling the Main Force again costs
+    guard: 1.2,         // a GUARD, the enemy's or his own: its line and its shield stand whole before the blow lands (M0-96)
     pass: .45,
     paid: 0,            // told with what it paid for
     book: .15,          // bookkeeping: a draw, a Restock, ISR, a ready line, a discard
@@ -52,9 +54,15 @@
 
   var HOLD = {}, inFight = null, plain = 0, news = 0;   // HOLD: the seconds for each line, by its number; inFight: the side whose attack is being told
   var FIRM = {}; W.firm = function (f) { return !!FIRM[f.n]; };   // a line whose time is not cut short when the telling is behind
+  /* a line that must be read, for nothing else on the table says why */
+  /* the enemy's Response in a fight: its card is told whole before what it does to his own */
+  function answers(f) { var k = fact(f); return k.kind === "reaction_played" && k.seat === 1; }
+  function why(k) { return k.keyword === "BREAKTHROUGH" || k.kind === "homefront_lost" && k.reason === "reshuffle"; }
+  W.tells = function (f) { return why(fact(f)); };
   /* one line outside an attack. who: the side whose act it comes from, whoever it is about */
   function one(f, who) {
-    var k = fact(f), foe = k.seat === 1; if (isStep(f)) { plain = news = 0; return T.step; } if (k.kind === "paid") return T.paid; if (k.kind === "toss") return T.toss;
+    var k = fact(f), foe = k.seat === 1; if (isStep(f)) { plain = news = 0; return T.step; } if (k.kind === "paid") return T.paid; if (k.kind === "toss") return T.toss; if (k.kind === "cover") { plain = 0; FIRM[f.n] = 1; return T.guard; }
+    if (why(k)) { plain = 0; FIRM[f.n] = 1; return T.why; }
     if (who === 0 && foe) return BOOK[k.kind] ? T.book : news++ ? T.ownMore : T.ownNews;   // what his own act did to the enemy
     if (who === 1 && k.seat === 0 && (k.kind === "decoy" || k.kind === "revealed")) { FIRM[f.n] = 1; return T.struck; }
     if (k.seat === 0) return NEWS[k.kind] && k.kind !== "drew" ? T.ownNews : k.kind === "h_hour" ? T.named : k.kind === "homefront_lost" || k.kind === "round_begins" ? T.book : PLAIN[k.kind] && who === 1 ? T.act : T.own;
@@ -73,16 +81,19 @@
       var f = q[i], k = fact(f), start = k.kind === "attacked", goesOn = i === 0 && inFight != null && RESULT[k.kind] && !opens(q, 0, inFight);
       if (start || goesOn) {   // an attack, or what is left of one that waited for an answer
         var side = start ? k.seat : inFight, j = i + 1, sum = 0, named = false; while (j < n && RESULT[fact(q[j]).kind] && !isStep(q[j]) && !opens(q, j, side)) j++; while (j < n && j - 1 > i && fact(q[j - 1]).kind === "paid" && fact(q[j - 1]).seat === 1 - side) j--; inFight = side; for (var h = i + 1; h < j - 1; h++) QUICK[q[h].n] = 1;
-        for (var m = i; m < j; m++) { var x = fact(q[m]).kind; if (x === "base_devastated") fell = true; if (m > i && NAMED[x] && !fact(q[m]).bonus) named = true; secs[m] = x === "paid" || x === "discarded" ? 0 : m === i && start ? T.blow : T.result; }
+        for (var m = i; m < j; m++) { var x = fact(q[m]).kind; if (x === "base_devastated") fell = true; if (m > i && NAMED[x] && !fact(q[m]).bonus && !answers(q[m])) named = true; secs[m] = x === "paid" || x === "discarded" || x === "cover" ? 0 : m === i && start ? T.blow : T.result; }
         var most = T.fightDone; for (m = i; m < j - 1; m++) sum += secs[m]; if (sum > most) for (m = i; m < j - 1; m++) secs[m] *= most / sum; sum = Math.min(sum, most);   // the blow, the numbers and the losses are always up within a second
         var whole = side === 1 ? (fell ? T.fightBase : T.fight) : fell ? T.fightBase : 0; if (named) whole = Math.max(whole, T.named + .2);
-        secs[j - 1] = side === 0 && j >= n && !named ? T.fightOwn : Math.max(whole - sum, side === 0 ? T.fightOwnThen : .3); if (side === 0 && j < n) FIRM[q[j - 1].n] = 1; if (j < n) inFight = null; i = j; plain = news = 0; continue;
+        secs[j - 1] = side === 0 && j >= n && !named ? T.fightOwn : Math.max(whole - sum, side === 0 ? T.fightOwnThen : .3); if (side === 0 && j < n) FIRM[q[j - 1].n] = 1;
+        for (m = i; m < j; m++) if (fact(q[m]).kind === "cover" || answers(q[m])) { secs[m] = answers(q[m]) ? T.named : T.guard; FIRM[q[m].n] = 1; delete QUICK[q[m].n]; }   // a GUARD and the enemy's Response are no result of the blow: each is told whole, and before it
+        for (m = i; m < j; m++) if (why(fact(q[m]))) { secs[m] = T.why; FIRM[q[m].n] = 1; delete QUICK[q[m].n]; }
+        if (j < n) inFight = null; i = j; plain = news = 0; continue;
       }
       inFight = null; if (whos[i] !== 0) news = 0; secs[i] = one(f, whos[i]); i++;
     }
-    if (n && !books(q[n - 1]) && inFight == null && fact(q[n - 1]).seat === 0 && whos[n - 1] === 0) secs[n - 1] = Math.min(secs[n - 1], T.ownNews);
+    if (n && !books(q[n - 1]) && !why(fact(q[n - 1])) && inFight == null && fact(q[n - 1]).seat === 0 && whos[n - 1] === 0) secs[n - 1] = Math.min(secs[n - 1], T.ownNews);
     // a round's end and the next one's start: each stretch of bookkeeping is drawn quicker when it is too long
-    var s = 0, e, tot; while (s < n) { if (!books(q[s]) && fact(q[s]).seat !== 0) { s++; continue; } e = s; tot = 0; while (e < n && (books(q[e]) || secs[e] === 0)) tot += secs[e++]; if (e === s) { s++; continue; } if (tot > T.roundTurn) for (m = s; m < e; m++) secs[m] *= T.roundTurn / tot; s = e; }
+    var s = 0, e, tot; while (s < n) { if (!books(q[s]) && fact(q[s]).seat !== 0) { s++; continue; } e = s; tot = 0; while (e < n && (books(q[e]) || secs[e] === 0)) tot += secs[e++]; if (e === s) { s++; continue; } if (tot > T.roundTurn) for (m = s; m < e; m++) if (!why(fact(q[m]))) secs[m] *= T.roundTurn / tot; s = e; }
     tot = secs.reduce(function (p, x) { return p + x; }, 0); if (tot > T.run) secs = secs.map(function (x) { return x * T.run / tot; });
     q.forEach(function (f, i) { HOLD[f.n] = secs[i]; }); W.planned = Math.min(tot, T.run);
   };

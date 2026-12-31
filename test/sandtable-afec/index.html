@@ -3,10 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<script>window.SS_TEST_NAME = "sandtable 2026-12-27";</script>
+<script>window.SS_TEST_NAME = "sandtable 2026-12-31";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Shadows &amp; Steel: Test (sandtable)</title>
 <link rel="icon" href="data:,">
+<link rel="manifest" href="page/99_zzzz_s20h_app.webmanifest" data-s20h>
+<meta name="apple-mobile-web-app-capable" content="yes" data-s20h>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-s20h>
+<link rel="apple-touch-icon" href="page/99_zzzz_s20h_icon_180.png" data-s20h>
+<script>(function () { /* M0-76: the redesign's Home Screen icon (patches_99_zzzz_s20h_home.py) */
+  var D = document, is = function (m) { try { return matchMedia("(display-mode: " + m + ")").matches; } catch (e) { return false; } };
+  if (!/[?&]rules=45r(?:&|$)/.test(location.search)) { Array.prototype.forEach.call(D.querySelectorAll("[data-s20h]"), function (e) { e.parentNode.removeChild(e); }); return; }
+  window.S20H_APP = function () { return navigator.standalone === true || is("standalone") || is("fullscreen") && !D.fullscreenElement; };
+  if (!S20H_APP()) return; D.documentElement.classList.add("s20hApp");
+  var v = D.querySelector('meta[name="viewport"]'); if (v && !/viewport-fit/.test(v.content)) v.content += ", viewport-fit=cover";
+})();</script>
 <link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BlackOpsOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css">
@@ -641,8 +652,10 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <link rel="stylesheet" href="page/99_zzzz_s19t_kit.css">
 <link rel="stylesheet" href="page/99_zzzz_s19t_main.css">
 <link rel="stylesheet" href="page/99_zzzz_s19u_second.css">
+<link rel="stylesheet" href="page/99_zzzz_s20_places.css">
 <link rel="stylesheet" href="page/99_zzzz_s20ask_light.css">
 <link rel="stylesheet" href="page/99_zzzz_s20f_way.css">
+<link rel="stylesheet" href="page/99_zzzz_s20h_home.css">
 <link rel="stylesheet" href="page/99_zzzz_s20n_fan.css">
 <link rel="stylesheet" href="page/99_zzzz_s20n_named.css">
 <link rel="stylesheet" href="page/99_zzzz_s20s_fight.css">
@@ -654,8 +667,13 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <link rel="stylesheet" href="page/99_zzzz_s20v_d.css">
 <link rel="stylesheet" href="page/99_zzzz_s20v_e.css">
 <link rel="stylesheet" href="page/99_zzzz_s20v_f.css">
+<link rel="stylesheet" href="page/99_zzzz_s20v_h.css">
+<link rel="stylesheet" href="page/99_zzzz_s20v_i.css">
+<link rel="stylesheet" href="page/99_zzzz_s20v_j.css">
+<link rel="stylesheet" href="page/99_zzzz_s20v_k.css">
 <link rel="stylesheet" href="page/99_zzzz_s20w_pace.css">
 <link rel="stylesheet" href="page/99_zzzz_s20x_look.css">
+<link rel="stylesheet" href="page/99_zzzz_s20x_pc.css">
 <link rel="stylesheet" href="page/99_zzzz_s20y_rows.css">
 </head>
 <body>
@@ -784,9 +802,11 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="page/99_zzzz_s19t_kit.js"></script>
 <script src="page/99_zzzz_s19t_main.js"></script>
 <script src="page/99_zzzz_s19u_second.js"></script>
+<script src="page/99_zzzz_s20_places.js"></script>
 <script src="page/99_zzzz_s20ask_light.js"></script>
 <script src="page/99_zzzz_s20f_cards.js"></script>
 <script src="page/99_zzzz_s20f_faces.js"></script>
+<script src="page/99_zzzz_s20h_home.js"></script>
 <script src="page/99_zzzz_s20n_fan.js"></script>
 <script src="page/99_zzzz_s20n_named.js"></script>
 <script src="page/99_zzzz_s20p_pictures.js"></script>
@@ -797,10 +817,15 @@ img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select
 <script src="page/99_zzzz_s20v_c.js"></script>
 <script src="page/99_zzzz_s20v_e.js"></script>
 <script src="page/99_zzzz_s20v_f.js"></script>
+<script src="page/99_zzzz_s20v_h.js"></script>
+<script src="page/99_zzzz_s20v_i.js"></script>
+<script src="page/99_zzzz_s20v_j.js"></script>
+<script src="page/99_zzzz_s20v_k.js"></script>
 <script src="page/99_zzzz_s20w_lengths.js"></script>
 <script src="page/99_zzzz_s20w_pace.js"></script>
 <script src="page/99_zzzz_s20w_place.js"></script>
 <script src="page/99_zzzz_s20x_look.js"></script>
+<script src="page/99_zzzz_s20x_pc.js"></script>
 <script src="test_recorder.js"></script>
 <script type="module">
 const msg = t => { const m = document.getElementById("lmsg"); if (m) m.textContent = t; };

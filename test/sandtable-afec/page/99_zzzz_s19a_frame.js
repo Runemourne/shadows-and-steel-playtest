@@ -54,6 +54,10 @@
   function truly() { return chosen() && innerWidth >= 600 && landscape() && !standsAside(); }
 
   // ---- measures
+  // M0-76: the page was opened from an icon, as an app (the script in the head asks it once, before the first drawing: patches_99_zzzz_s20h_home.py)
+  function app() { return document.documentElement.classList.contains("s20hApp"); }
+  // M0-76: true when the phone's edges are no longer those the table was laid out by. They come late, and with no new size (99_zzzz_s20h_home.js asks)
+  function stale() { if (!LAST || !BANDS) return false; var m = measures(), s = BANDS.safe; return m.l !== s.l || m.r !== s.r || m.t !== s.t || m.b !== s.b; }
   var probe = null;
   function measures() {
     if (!probe) { probe = document.createElement("div"); probe.id = "s19aProbe"; probe.setAttribute("aria-hidden", "true"); document.body.appendChild(probe); }
@@ -61,7 +65,8 @@
     return { l: px("padding-left"), r: px("padding-right"), t: px("padding-top"), b: px("padding-bottom"), svh: probe.getBoundingClientRect().height || innerHeight };
   }
   function bands() {
-    var m = measures(), W = innerWidth, H = Math.min(innerHeight, Math.round(m.svh));
+    // opened from an icon (M0-76) the page's own height is the whole screen, and the small one reads 59 short on an iPhone until it is turned; in a tab, as before
+    var m = measures(), W = innerWidth, H = app() ? innerHeight : Math.min(innerHeight, Math.round(m.svh));
     var k = Math.max(1, Math.min(1.7, H / 368, W / 805));
     var L = Math.max(m.l, 20), R = W - Math.max(m.r, 20), B = H - Math.max(m.b, 20);
     var stripT = Math.round(m.t), stripH = Math.round(28 * k), T = stripT + stripH + 2;
@@ -128,7 +133,7 @@
   // dock(): the question's fixed height for this size and text size; true when it was set anew (as capDock() answers)
   function dock() {
     act(); if (!BANDS) BANDS = bands();
-    var p = S().PREF || {}, key = BANDS.W + "x" + BANDS.H + "@" + (p.text || 1) + "|" + (G().pgen || 0), pr = $("prompt");
+    var p = S().PREF || {}, e = BANDS.safe, key = BANDS.W + "x" + BANDS.H + "/" + [e.l, e.r, e.t, e.b] + "@" + (p.text || 1) + "|" + (G().pgen || 0), pr = $("prompt");
     var ph = slots(BANDS);
     if (pr) { pr.style.height = ph + "px"; pr.style.maxHeight = ph + "px"; pr.dataset.cap = String(ph); pr.dataset.grown = ""; }
     if (key === DKEY) return false;
@@ -156,5 +161,5 @@
   function oriCheck() { var o = landscape(); if (o === lastOri) return; lastOri = o; flip(); }
   try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", oriCheck); } catch (e) { }
 
-  window.S19A = { on: on, chosen: chosen, sync: sync, frame: frame, dock: dock, bands: function () { return bands(); }, strip: strip, landscape: landscape, standsAside: standsAside };
+  window.S19A = { on: on, chosen: chosen, sync: sync, frame: frame, dock: dock, bands: function () { return bands(); }, strip: strip, landscape: landscape, standsAside: standsAside, stale: stale };
 })();

@@ -74,7 +74,7 @@
       else if (s === "support") {
         var t0 = o.t || { w: w, h: ht }, k0 = ht / (t0.h || ht), q0 = parts(t0, byUid[o.uid]);
         h += '<div class="s19dC sup" data-uid="' + o.uid + '" style="' + box + '"><b style="top:' + Math.round(q0.py * k0 + 2) + 'px">SUPPORT</b></div>';
-      } else if (s === "idle" && o.t) {
+      } else if (s === "idle" && o.t && !(window.S45 && S45.on && S45.on())) {   // the redesign: a Ready card with nothing to do keeps its full color, and only an Exhausted one is gray (M0-96)
         var t = o.t, q = parts(t, byUid[o.uid]), W = t.w, top = q.py + .5, bot = q.pb - q.band - .5;
         var exact = "left:" + r.l.toFixed(2) + "px;top:" + r.t.toFixed(2) + "px;width:" + w.toFixed(2) + "px;height:" + ht.toFixed(2) + "px";   // the token's own box, unrounded
         if (bot - top < 2) return;

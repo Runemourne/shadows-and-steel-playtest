@@ -47,7 +47,7 @@
   function price(i) {
     var l = liftIn(i), s = supplyIn(i), r = facts(i).isr || 0, y = view().you, out = [], keep = [];
     if (l) { out.push(l + " Lift"); keep.push(y.lift - l + givesLift(i) + " Lift"); } if (s) { out.push(s + " Supply"); keep.push(y.sup - s + " Supply"); } if (r) { out.push(r + " ISR"); keep.push(y.isr - r + " ISR"); }
-    return { is: out.join(", ") || "No price", keep: keep.length ? " You keep " + keep.join(", ") + "." : "", s: s, l: l, r: r };
+    return { is: out.join(", ") || "No cost", keep: keep.length ? " You keep " + keep.join(", ") + "." : "", s: s, l: l, r: r };
   }
   /* who supports this way to attack (x.support): short, for the line at the finger; whole, for the choice between ways, with what the card's own Support line gives */
   function gives(id) { var w = ""; ((S.data.printed[id] || {}).abilities || []).forEach(function (a) { if (!w && !a.attached && /Support/.test(a.timing || "")) w = a.text.split(" \u2014 ").pop(); }); return w; }
@@ -64,6 +64,8 @@
     var u = IN().unit(uid), c = u && S.data.printed[u.id], m = null; if (!c) return "";
     c.abilities.concat(u.attached && S.data.printed[u.attached.id] ? S.data.printed[u.attached.id].abilities : []).forEach(function (a) { m = m || /After (?:attacking|this Capability attacks)[^.]*\./.exec(a.text); }); return m ? m[0] : "";
   };
+  /* true where its own text takes the attacker off the table after the attack, whatever the fight did to it */
+  T.spent = function (uid) { return / to the Ash Heap/.test(T.afterwards(uid)); };
   /* once in a match, at the first question he takes up an attacker in: by a tap or in a drag */
   function canChange(uid, n) { var g = G().info && G().info.seed; if (TOLD === null || TOLD.g !== g) TOLD = { g: g, uid: uid, n: n }; return TOLD.n === n ? " A GUARD or a Response can change these numbers." : ""; }
   function attackLine(i, how) {
@@ -79,7 +81,7 @@
   function text0(id) { var a = (S.data.printed[id] || {}).abilities || []; return a.length ? a[0].text : ""; }
   function effectLine(i, onto) {
     var x = facts(i), c = price(i), b = x.exhausts || [], hf = /[Pp]ay (\d+) Homefront .*, or pay (\d+) Homefront/.exec(text0(meta(i).card));
-    return (face(meta(i).card).timer ? "Mission Track: " : "Play it: ") + (hf ? (c.is === "No price" ? "" : c.is + ", ") + hf[1] + " Homefront or " + hf[2] + " Homefront, by the half you choose" : c.is) + "." + (/^SALVAGE \d+ to /.test(text0(meta(i).card)) ? " And " + /^SALVAGE \d+/.exec(text0(meta(i).card))[0] + "." : "") + (b.length ? " It exhausts " + (b.length > 1 ? "one Base: " : "") + b.join(" or ") + "." : "") + (x.ends ? " It works at once and " + x.ends + "." : "") + (x.names ? NEXT : x.names == null && onto && !/^Condition/.test((S.data.printed[meta(i).card] || {}).type || "") ? " Paid first. If it names a target, you name it next." : "") + c.keep;
+    return (x.idle ? x.idle + ". " : "") + (face(meta(i).card).timer ? "Mission Track: " : "Play it: ") + (hf ? (c.is === "No cost" ? "" : c.is + ", ") + hf[1] + " Homefront or " + hf[2] + " Homefront, by the half you choose" : c.is) + "." + (/^SALVAGE \d+ to /.test(text0(meta(i).card)) ? " And " + /^SALVAGE \d+/.exec(text0(meta(i).card))[0] + "." : "") + (b.length ? " It exhausts " + (b.length > 1 ? "one Base: " : "") + b.join(" or ") + "." : "") + (x.ends ? " It works at once and " + x.ends + "." : "") + (x.names ? NEXT : x.names == null && onto && !/^Condition/.test((S.data.printed[meta(i).card] || {}).type || "") ? " Paid first. If it names a target, you name it next." : "") + c.keep;
   }
   function rowName(r) { return r === "F" ? "Frontline" : r === "R" ? "Rear Area" : "Your Bases"; }
   function putLine(i, bare) {
@@ -101,15 +103,15 @@
     });
     /* what a card costs from the hand is no part of the price of its line beneath another card */
     var hand = attached ? "" : [c.supply ? c.supply + " Supply" : "", c.isr ? c.isr + " ISR" : ""].filter(Boolean).join(", "), l = out.filter(Boolean)[0];
-    return [hand, l].filter(Boolean).join(", ") || (hand === "" && !attached && c.supply != null ? "No price" : "Price on the card");
+    return [hand, l].filter(Boolean).join(", ") || (hand === "" && !attached && c.supply != null ? "No cost" : "Price on the card");
   }
   var NEXT = " Paid first, then you name its target.";
   /* where the page is not told what a Response really costs, its price is known only as printed: an enemy card can raise it */
   function asPrinted(w, tail) { return w === "Price on the card" ? w : w + tail; }
   /* told (x.pays): the Supply and the ISR that will be taken, and after them what else its line prints as its price */
   function paid(i, id) {
-    var y = facts(i).pays, w = printed(id, false, /Response/), more = w === "No price" || w === "Price on the card" ? "" : w.replace(/\b(?:and )?(?:Pay )?\d+ (?:Supply|ISR)\b/gi, "").replace(/(?:^|,)\s*(?=,|$)/g, "").replace(/^\s*,\s*|\s*,\s*$/g, "").trim();
-    return [y.supply ? y.supply + " Supply" : "", y.isr ? y.isr + " ISR" : "", more].filter(Boolean).join(", ") || (w === "Price on the card" ? w : "No price");
+    var y = facts(i).pays, w = printed(id, false, /Response/), more = w === "No cost" || w === "Price on the card" ? "" : w.replace(/\b(?:and )?(?:Pay )?\d+ (?:Supply|ISR)\b/gi, "").replace(/(?:^|,)\s*(?=,|$)/g, "").replace(/^\s*,\s*|\s*,\s*$/g, "").trim();
+    return [y.supply ? y.supply + " Supply" : "", y.isr ? y.isr + " ISR" : "", more].filter(Boolean).join(", ") || (w === "Price on the card" ? w : "No cost");
   }
   /* what an enemy card adds to it, from the two numbers: what is taken and what is printed */
   function raisedBy(i, id) {
@@ -165,8 +167,19 @@
   function stays() { var u = $("s20tUp"); if (!u || u.hidden || !u.innerHTML || !window.MutationObserver || !$("pCancel")) return; if (LEAVE) leave(); LEAVE = { o: new MutationObserver(function () { if (!$("pCancel")) leave(); }), t: setTimeout(leave, 700) }; LEAVE.o.observe($("prompt"), { childList: true, subtree: true }); u.classList.add("s20tLeaves"); }
   function leave() { var u = $("s20tUp"); if (!LEAVE) return; clearTimeout(LEAVE.t); LEAVE.o.disconnect(); LEAVE = null; u.classList.remove("s20tLeaves"); stripGone(); u.innerHTML = ""; u._h = ""; u.hidden = true; }
   function put() { DONE = AT; HELD = null; SETS = null; WHY = null; var g = G(); g.sel = null; g.selT = null; IN().render(); T.draw(); }   // put it down: nothing is played
+  /* a Supporter whose own line only lowers the ISR an attack costs, beside an attack that costs no less with him, would become Exhausted for nothing: that way is not asked about.
+     Every way stays in TARGET LIST and in ALL CHOICES */
+  function worth(idx) {
+    var only = function (u) { return /targeting ISR cost by \d+\.?$/.test(gives((IN().unit(u) || {}).id)); };
+    return idx.filter(function (i) {
+      var with1 = meta(i).sup || [], c = price(i); return !with1.length || !idx.some(function (j) {
+        var less = meta(j).sup || [], d = price(j); if (less.length >= with1.length || meta(j).src !== meta(i).src || meta(j).dst !== meta(i).dst || d.r > c.r || d.s > c.s || less.some(function (u) { return with1.indexOf(u) < 0; })) return false;
+        return with1.every(function (u) { return less.indexOf(u) >= 0 || only(u); });
+      });
+    });
+  }
   /* one answer: send it. Several ways to attack one target: the sets of Supporters stand at the foot */
-  function go(idx) { var n = G().pend.n; if (idx.length === 1) return send(idx[0], n); SETS = { idx: idx, n: n }; if (!held()) { var m = meta(idx[0]); lift(m.src || m.card, !!m.src); } S.prompt(); T.draw(); }
+  function go(idx) { var n = G().pend.n; if (idx.length > 1) idx = worth(idx); if (idx.length === 1) return send(idx[0], n); SETS = { idx: idx, n: n }; if (!held()) { var m = meta(idx[0]); lift(m.src || m.card, !!m.src); } S.prompt(); T.draw(); }
   S.confirm = function (idx) { go([].concat(idx)); };
   var LAY = [];   // where the cards of an open hand lay as one of them was lifted: the hand makes way for the strip
   function lift(key, unit) { var g = G(); if (!small() && !unit && !HELD) LAY = Array.prototype.map.call(document.querySelectorAll("#s19cHand .r[data-s19c]"), function (e, i) { var r = e.getBoundingClientRect(); return { id: e.dataset.s19c, ix: i, l: r.left, t: r.top, r: r.right, b: r.bottom }; }); if (!HELD || HELD.key !== key || HELD.n !== g.pend.n) HELD = { key: key, uid: unit ? key : null, id: unit ? null : key, n: g.pend.n, down: !unit && onlyHidden(key) }; DONE = AT; g.sel = key; g.selT = null; WHY = null; if (S19C.up) { UP = AT; IN().raise(false); } IN().render(); T.draw(); }
@@ -227,11 +240,12 @@
   function run() {
     var r = RUN, p = G().pend; if (!r) return; if (!live()) return; if (p.n === r.n) return;
     if (r.kind === "discard") {
+      if (r.n) S45V.joined(p.n);   // one press gave them all
       if (!drawFirst(p) || p.prompt !== r.prompt) { RUN = null; return; } r.n = p.n; if (!r.ids.length) { RUN = null; return send(S.ending(p), p.n); }
       var id = r.ids.shift(), i = S.optionsFor(p, id)[0]; if (i == null) { RUN = null; return; } return send(i, p.n);
     }
     var a = p.about === "name_target" ? IN().maps().src[r.uid] : null;
-    if (a) { RUN = null; if (a.length === 1) send(a[0], p.n); return; }
+    if (a) { RUN = null; if (a.length === 1) { S45V.joined(p.n); send(a[0], p.n); } return; }
     if (p.kind === "effect_choice" || p.kind === "target" && p.about !== "name_target" && /exhaust which Base/.test(p.prompt)) { r.n = p.n; return; }   // a half of an "or" line, or the Base that pays, is his to say first
     RUN = null;
   }
@@ -245,7 +259,9 @@
   T.foot = function (p, more) {
     var h = held(), end = S.ending(p), n;
     if (h && SETS) return setsFoot();   // a tap elsewhere takes it back
-    if (h) return '<p class="tgh" role="status">' + esc(nameOf(h)) + '</p><div class="btns">' + b('id="pCancel"', "PUT IT BACK", "ghost") + (p.meta.some(function (m) { return m.dst && (m.src === h.key || m.card === h.key); }) ? b('data-s45="ask"', "TARGET LIST", "ghost") : "") + "</div>";
+    if (h) { var own1 = h.uid && small(), acts = own1 ? choices(h) : [], aims = p.meta.some(function (m) { return m.dst && (m.src === h.key || m.card === h.key); }), two = acts.length ? "ghost s20kTwo" : own1 ? "ghost s20kSide" : "ghost";
+      if (aims && short(acts, true) && !short(acts, false)) aims = false;   // the targets are lit, and ALL CHOICES holds the same list: an Action's words come first
+      return '<p class="tgh" role="status">' + esc(nameOf(h)) + '</p><div class="btns">' + (own1 ? ownFoot(h, acts, aims) : "") + b('id="pCancel"', "PUT IT BACK", two) + (aims ? b('data-s45="ask"', "TARGET LIST", two) : "") + "</div>"; }
     if (S45V.fromHand(p)) { var own = S45V.foot(p, more, marked().length, b); if (own) return own; }   // M0-88a
     if (drawFirst(p)) { n = marked().length; var to = drawTo(p), draw = to == null ? null : Math.max(0, to - view().you.hand.length + n);
       return '<p class="instr">' + esc(p.prompt) + " Tap a card to mark it.</p>" + '<div class="btns">' + more + b('data-s45="ask"', "ALL CHOICES \u00b7 " + (p.options.length - 1), "ghost") + (n ? b('data-s45t="discard"', "DISCARD " + n + (draw == null ? "" : " \u2192 DRAW " + draw), "ghost") : b('data-i="' + end + '"', "KEEP ALL" + (draw ? " \u2192 DRAW " + draw : ""), "ghost")) + "</div>"; }
@@ -267,26 +283,61 @@
     by = Object.keys(by); return by.length === 1 ? by[0] : "";
   }
   function setsFoot() {
-    var l = SETS.idx, many = l.length > 2, says = l.map(function (i) { var s = signOf(i); return [s[0][0], s[1][0], up(price(i).is)]; });
-    return '<p class="tgh"></p><div class="btns">' + l.map(function (i, k) {
-      var who = (meta(i).sup || []).map(supWord), more = says[k].filter(function (w, j) { return says.some(function (q) { return q[j] !== w; }); }); if (who.length && !many) more.push(who.join(" + ") + " EXHAUSTED");
-      return '<button type="button" data-s45t="go|' + i + "|" + SETS.n + '" class="ghost s20vHalf"><span>' + esc((many ? "" : "ATTACK ") + (who.length ? (many ? "" : "WITH ") + who.join(" + ") : "ALONE")) + (more.length ? "<br>" + esc(more.join(" \u2022 ")) : "") + "</span></button>"; }).join("") + "</div>";
+    /* each way whole (M0-94): who, its price, and the battle in the words of the signs, so that a Supporter that adds nothing says so by its numbers. PUT IT BACK stands with them */
+    var l = SETS.idx, many = l.length > 2, ph = small(), F = "700 14px Rajdhani, sans-serif", room = ph ? wayWide(l.length) - 10 : 0, dot = " \u2022 ", need = function (r) { return wide(r[0][0] + r[1][0], F) + 30; };
+    var short = ph && l.some(function (i) { return !facts(i).unknown && need(signOf(i)) * .89 > room; });   // a phone's row of many ways: LOST and ASH, on every one of them or on none; else drawn up to a tenth narrower, as a sign is
+    return '<p class="tgh"></p><div class="btns">' + l.map(function (i) {
+      var s = signOf(i), un = facts(i).unknown, who = (meta(i).sup || []).map(supWord), cost = up(price(i).is); if (cost === "NO COST") cost = "0 ISR"; who = who.length ? who.join(" + ") : "ALONE";
+      var full = (many ? "" : who === "ALONE" ? "ATTACK " : "ATTACK WITH ") + who; if (!ph) return way(i, esc(full) + "<br>" + esc([s[0][0], un ? "RESULT UNKNOWN" : s[1][0], cost].join(dot)));
+      /* a phone's button: who and the price over the two shapes, in the longest words that fit */
+      var sup = cost.replace(/ SUPPLY\b/g, " SUP"), one = [full + dot + cost, full + dot + sup, who + dot + cost, who + dot + sup].filter(function (w, k) { return k === 3 || wide(w, F) <= room; })[0], two = un ? [["ATK " + facts(i).atk, ""], ["UNKNOWN", ""]] : [s[0], s[1]].map(function (r) { return short ? [r[0].replace("DESTROYED", "LOST").replace("ASH HEAP", "ASH"), r[1]] : r; });
+      return way(i, esc(one) + '<br><em class="s20kR" style="transform:scaleX(' + Math.max(.89, Math.min(1, room / need(two))).toFixed(3) + ')">' + two.map(function (r) { return '<i class="' + r[1] + '">' + S45VF.side(r[1]) + esc(r[0]) + "</i>"; }).join("") + "</em>");
+    }).join("") + '<button type="button" id="pCancel" data-s45t="back" class="ghost"><span class="s20t14">PUT IT BACK</span></button></div>';
   }
+  function way(i, h) { return '<button type="button" data-s45t="go|' + i + "|" + SETS.n + '" class="ghost s20vHalf s20kWay"><span>' + h + "</span></button>"; }
+  /* the width of one way in a phone's bottom row: PUT IT BACK is as wide as its words on two rows */
+  var BACK = 64, EYE = 44;
+  function footRoom() { var L = S19Q.sizes() || {}, me = document.querySelector("#you .s19bC"); return (L.r || innerWidth - 20) - (me ? me.getBoundingClientRect().right + 8 : (L.l || 0) + 200); }
+  function wayWide(n) { return (footRoom() - BACK - n * 8) / n; }
+  /* a phone, while a card of his on the table is taken up: what it can do stands in the foot's row, always in the same place and over nothing of the table (beside its card the box stood in a new
+     place each time, and on a full table the i lay on PUT IT BACK: the Studio Lead's own match, 30 Dec 2026). First the i, which reads the card, and with no Action to use now says its whole
+     name; then each Action, its price and its words; then PUT IT BACK and TARGET LIST */
+  function ownFoot(h, l, aims) {
+    var name = S.nameOf(h.uid), w = actWide(l, aims);
+    return '<button type="button" class="ghost s20kRead" data-s45t="read|u|' + esc(h.uid) + '" aria-label="Read ' + esc(name) + '"><b>i</b>' + (l.length ? "" : '<span class="s20t14">' + esc(name) + "</span>") + "</button>" + l.map(function (c) {
+      var q = saysIn(c, w), z = q.z; return plate(c, h, "ghost s20vHalf s20kAct", "<span" + (z ? ' class="w" style="font-size:' + z + 'px"' : "") + "><b>" + esc(c.t) + "</b>" + (z ? " " + (q.why ? S45VH.reason(c.i) : esc(q.more)) : "") + "</span>"); }).join("");
+  }
+  function actWide(l, aims) { return (footRoom() - EYE - 8 - (aims ? 2 : 1) * (BACK + 8) - (l.length - 1) * 8) / Math.max(1, l.length) - 20; }   // the words' own room in each Action's button
+  /* what an Action's button says after its price, and in what size: why it cannot be used, or what it does, without the sentence on when its target is named where only that is too much */
+  function saysIn(c, w) { var why = S45VH.why(c.i), more = why || c.more, z = more ? fits(c.t, more, w) : 0; if (more && !z && more.indexOf(NEXT) > 0) { more = more.replace(NEXT, ""); z = fits(c.t, more, w); } return { z: z, more: more, why: why }; }
+  function short(l, aims) { var w = actWide(l, aims); return l.some(function (c) { var q = saysIn(c, w); return q.more && !q.z; }); }
+  /* the largest size, from his text setting down to 14, at which these words stand whole in an Action's button (52 high). 0: they do not; its price stands alone, and the i reads the card */
+  function fits(price, words, w) {
+    for (var z = Math.round(Math.min(21, 14 * Math.max(1, parseFloat(getComputedStyle(DE).getPropertyValue("--ts")) || 1))); z >= 14; z--) {
+      var rows = 1, x = 0, gap = 0, put = function (t, font) { t.split(" ").forEach(function (one) { var n = wide(one, font); if (x && x + gap + n > w) { rows++; x = n; } else x += (x ? gap : 0) + n; gap = wide(" ", font); }); };
+      put(price, "700 " + z + "px Rajdhani, sans-serif"); put(words, "600 " + z + "px Barlow, system-ui, sans-serif"); if (rows * z * 1.12 <= 47.5) return z;
+    }
+    return 0;
+  }
+  T.fits = fits;
   /* the halves of an "or" line, whole, are the buttons of the question themselves (M0-88d): in the bottom row, so no card, number or Base lies under
      them. One press each, one weight. On a phone they stand on two rows of words at most, and HAND stands before them while they still do */
   function halves(p) { return !!p && !held() && p.kind === "effect_choice" && p.options.length < 4 && (!p.about || !S.atFoot(p)); }
   function halfWords(p, o) { var l = halfLift(p, o); return o + (l ? " \u2022 " + l + " Lift" : ""); }
   function halfFoot(p, more) {
     var L = S19Q.sizes() || {}, me = document.querySelector("#you .s19bC"), n = p.options.length, room = (L.r || innerWidth - 20) - (me ? me.getBoundingClientRect().right + 8 : (L.l || 0) + 200) - (/id="pUndo"/.test(more) ? 66 : 0);
-    var two = p.options.every(function (o) { return broken([[halfWords(p, o), ""]], (room - 84 - (n - 1) * 8) / n - 18, "700 14px Rajdhani, sans-serif").length < 3; });
+    var two = p.options.every(function (o, i) { return broken([[halfWords(p, o), ""]], (room - 84 - (n - 1) * 8) / n - 18, "700 14px Rajdhani, sans-serif").length < 3; });
     if (small() && !two) more = more.replace(/<button data-s45="hand"[^>]*>[^<]*<\/button>/, "");
-    return '<p class="instr">' + esc(p.prompt) + '</p><div class="btns">' + more + p.options.map(function (o, i) { return '<button type="button" data-i="' + i + '" class="ghost s20vHalf"><span>' + esc(halfWords(p, o)) + "</span></button>"; }).join("") + "</div>";
+    var no = small() ? p.options.map(function (o, i) { return S45VH.shut(i) ? " " + S45VH.why(i) + "." : ""; }).join("") : "";   // a phone's button has no room for its reason: the question says it
+    return '<p class="instr">' + esc(S.asked(p) + no) + '</p><div class="btns">' + more + p.options.map(function (o, i) { return '<button type="button" data-i="' + i + '" class="ghost s20vHalf' + S45VH.cls(i) + '"' + S45VH.aria(i) + "><span>" + esc(halfWords(p, o)) + (small() ? "" : S45VH.reason(i)) + "</span></button>"; }).join("") + "</div>";
   }
-  /* true while he says who supports an attack: the bottom row is then for the ways alone, and the hand gives up its place (99_zzzz_s19q_table.js) */
-  T.ways = function () { return !!(T.on() && live() && held() && SETS); };
+  /* true while he says who supports an attack and, on a phone, while a card of his on the table is taken up: the bottom row is then for its choices alone, and the hand gives up its place (99_zzzz_s19q_table.js) */
+  T.ways = function () { var h = T.on() && live() && held(); return !!h && (!!SETS || small() && !!h.uid); };
+  T.tall = function (b) { return b.classList.contains("s20kAct") ? 4 : 0; };   // three rows of an Action's words: 4 px more, above and below
   /* the parts of the phone's bottom row, asked for by the table (patches_99_zzzz_s20v_d.py): a small HAND, the halves alike. null: equal parts */
   T.widths = function (ans, room, g) {
-    if (T.ways()) return ans.map(function () { return (room - (ans.length - 1) * g) / ans.length; });
+    if (T.ways() && SETS) return ans.map(function (b) { return b.id === "pCancel" ? BACK : (room - BACK - (ans.length - 1) * g) / (ans.length - 1); });
+    if (T.ways()) { var is = function (b, c) { return b.classList.contains(c); }, acts = ans.filter(function (b) { return is(b, "s20kAct"); }).length, side = acts ? BACK : 108, left = room - (ans.length - 1) * g - (ans.length - acts - 1) * side; return ans.map(function (b) { return is(b, "s20kAct") ? (left - EYE) / acts : is(b, "s20kRead") ? acts ? EYE : left : side; }); }
     if (!T.on() || !live() || !halves(G().pend) || !ans[0] || ans[0].dataset.s45 !== "hand") return null; var w = (room - 76 - (ans.length - 1) * g) / (ans.length - 1); return ans.map(function (b, i) { return i ? w : 76; });
   };
   /* the half that deploys takes the Lift its card prints for it: the answer's own words name only the Supply */
@@ -306,13 +357,22 @@
     var a = tileWord(w.attacker), b = w.target === "a Hidden card" ? "your Hidden card" : baseWord(w) || tileWord(w.target), all = [say(w.attacker, w.target, 0), say(a, b, 0), say(a, b, 1), say(a, b, 2)];
     return all.filter(function (q) { return wide(q, "600 14px Barlow, system-ui, sans-serif") <= room; })[0] || all[3];
   }
+  /* a Response asked for in a battle: the question, and what comes of the battle without one, in the words of the GUARD question. On a phone in one row or not at all */
+  T.respondLine = function (p) {
+    var w = p.whom; if (p.kind !== "reaction" || !w || !w.hits || guards(p) || p.play) return ""; if (!small()) return p.prompt + " " + fight(w);
+    var lost = function (x, d) { return x ? d ? ", Degraded" : ", destroyed" : ""; }, a = tileWord(w.attacker), b = baseWord(w) || tileWord(w.target);
+    var q = p.prompt + " Without it: " + b + " takes " + w.hits.join(" and ") + lost(w.destroyed, w.degrades) + "; " + a + " takes " + w.back + lost(w.own_lost) + ".";
+    return wide(q, "600 14px Barlow, system-ui, sans-serif") <= topRoom((S19Q.sizes() || {}).l || 20) ? q : "";
+  };
+  T.tileWord = tileWord;
   /* how long one row of words may be over the enemy's cards, from x on: up to the CONTEST count on a phone, else up to the enemy's plate */
   function topRoom(x) { var e = document.querySelector(small() ? "#s19bField .ct" : "#foe"), r = e && e.getBoundingClientRect(); return (r && r.width && r.left > innerWidth / 2 ? r.left : innerWidth - 40) - x - 14; }
   /* the line while he aims is one row: a second one lies on the enemy's numbers. What does not fit goes at a full stop, the last sentence first; what becomes
      of his own card after its attack goes last of all. A first sentence too long for one row stands whole */
   function oneRow(t, x) {
     var fs = parseFloat(getComputedStyle($("s20tSay")).fontSize) || 14, room = topRoom(x), s = [], k; t.split(". ").forEach(function (q, i, a) { q += i < a.length - 1 ? "." : ""; if (s.length && /\bU\.S\.$/.test(s[s.length - 1])) s[s.length - 1] += " " + q; else s.push(q); });
-    while (s.length > 1 && wide(s.join(" "), "600 " + fs + "px Barlow, system-ui, sans-serif") > room) { for (k = s.length - 1; k > 0 && /^After /.test(s[k]);) k--; s.splice(k, 1); }
+    var long = function () { var w = s.join(" "); return wide(w, "600 " + fs + "px Barlow, system-ui, sans-serif") + (/Shield: can/.test(w) ? fs : 0) + (w.indexOf(SHAPES) >= 0 ? fs * .6 : 0); };   // with the drawn shield and the two shapes
+    while (s.length > 1 && long() > room) { for (k = s.length - 1; k > 0 && /^After /.test(s[k]);) k--; s.splice(k, 1); }
     return s.join(" ");
   }
   /* the short name that a Base of his wears on its plate; "": the card under attack is no Base */
@@ -320,7 +380,8 @@
   /* on each card of his that can GUARD, before he touches it: what it would take as the defender, and what the attacker would. The engine's own reckoning
      of that answer (page_45r.py, guard_result), in the same signs as an attack's target; seen from his own card, so the other side is the ENEMY */
   function guardRows(i) {
-    var x = facts(i), gone = small() ? " LOST" : ": DESTROYED"; if (!x.hits) return null;
+    var x = facts(i), gone = ": DESTROYED"; if (!x.hits) return null;
+    if (small()) return [T.side(false, x.destroyed ? "DESTROYED" : "", x.hits.join("+")), T.side(true, x.own_lost ? "DESTROYED" : "", x.back)];   // the card it stands on first, here his own
     return [["TAKES " + x.hits.join("+") + (x.destroyed ? gone : ""), x.destroyed ? "x" : ""], ["ENEMY " + x.back + (x.own_lost ? gone : ""), x.own_lost ? "x" : ""]];
   }
   /* on a large screen the strip comes up over the hand: a second press made before he could have seen it is for the card that lies there */
@@ -331,7 +392,7 @@
   }
   document.addEventListener("click", function (e) {
     if (T.on() && e.target.closest && e.target.closest("#s20tUp") && (LEAVE || second())) { e.stopImmediatePropagation(); e.preventDefault(); return; }
-    var q = e.target.closest && e.target.closest("[data-s45t]"); if (!q || q.disabled || !T.on()) return; e.stopImmediatePropagation(); e.preventDefault(); var a = q.dataset.s45t.split("|"), p = G().pend;
+    var q = e.target.closest && e.target.closest("[data-s45t]"); if (!q || q.disabled || !T.on()) return; e.stopImmediatePropagation(); e.preventDefault(); if (S45VH.stops(q)) return; var a = q.dataset.s45t.split("|"), p = G().pend;
     if (a[0] === "shut") return shutRead(); if (a[0] === "read") return read(a[1] === "u" ? IN().unit(a[2]) : handOf(a[2]) || face(a[2]), a[1] === "u" ? a[2] : null);
     if (!live()) return;
     if (a[0] === "discard") return discard(); if (a[0] === "guard") { if (GUARD && GUARD.n === p.n) { var i = answers(GUARD.uid)[0]; GUARD = null; send(i, p.n); } return; }
@@ -368,7 +429,10 @@
   /* what letting go here would do: {idx, t}, or {t} alone: why it does nothing */
   /* a card he pulls past his own rows goes to the row he pulled it over: above the Frontline is the Frontline, below the Rear Area the Rear Area */
   function past(x, y) { var f = S19Q.rowRect && S19Q.rowRect("front"), r = S19Q.rowRect && S19Q.rowRect("rear"); return f && r && x >= f.l && x <= f.r ? y < f.t ? "front" : y > r.b ? "rear" : null : null; }
-  function landing(d, x, y) {
+  T.why = no;   // the line at the finger, for a tap on a closed place (M0-04)
+  /* where a card would land; the place his finger is over is marked (the ten slots, 99_zzzz_s20_places.js, M0-04) */
+  function landing(d, x, y) { var l = landing0(d, x, y); if (S20P.on()) S20P.aim(l.place || null); return l; }
+  function landing0(d, x, y) {
     var p = G().pend, M = IN().maps(), key = d.kind === "card" ? d.c.id : d.uid, l = now(key), o = IN().targetAt(x, y, M.dsts), uid = o && o.uid, row = IN().rowAt(x, y), on;
     /* a card to be deployed passes over the enemy's cards on its way down from the raised hand: they are nothing to it, nor is a Base it can't go on. Only an Effect is let go on one */
     if (d.kind === "card" && uid && (!mine(uid) || o.type === "base") && !l.some(function (i) { return meta(i).dst === uid || meta(i).t === "effect"; })) o = uid = null;
@@ -377,12 +441,14 @@
     if (d.kind === "card" && (drawFirst(p) || S45V.forced(p))) return y < d.y - 30 ? { mark: d.ix, t: marked().indexOf(d.ix) >= 0 ? "Let go: keep it" : "Let go: mark it to discard" } : { t: "Flick it up to mark it" };
     if (IN().dropOff(x, y, d)) return { t: d.kind === "card" ? "Let go: back to your hand" : "Let go: nothing happens" };
     on = uid ? l.filter(function (i) { return meta(i).dst === uid; }) : [];
-    if (S45V.home(d, x, y, on.length > 0)) return { t: "Let go: back to your hand" }; if (d.kind === "card" && !row && !on.length) row = S45V.rowBeside(x, y) || (past(x, y) === "rear" ? "rear" : null);   // M0-88a; a little below the Rear Area is the Rear Area, whatever card lies near
+    if (S45V.home(d, x, y, on.length > 0, d.kind === "card" && !!row && places(l, row).some(function (i) { return /^[FR]$/.test(meta(i).row || ""); }))) return { t: "Let go: back to your hand" }; if (d.kind === "card" && !row && !on.length) row = S45V.rowBeside(x, y) || (past(x, y) === "rear" ? "rear" : null);   // M0-88a; a little below the Rear Area is the Rear Area, whatever card lies near
     if (d.kind === "unit" && p.kind === "arrange" && !row && (!uid || mine(uid))) row = past(x, y);
+    if (on.length && meta(on[0]).t === "attack") on = worth(on);
     if (on.length && meta(on[0]).t === "attack") return { idx: on, foe: uid, t: targetName(uid) + attackLine(on[0], on.length === 1 ? "" : (meta(on[0]).sup || []).length ? "With " + meta(on[0]).sup.map(S.nameOf).join(" and ") + ": " : "Alone: ") + (on.length > 1 ? " Let go, then choose who supports." : "") + canChange(d.uid, p.n) };
     if (on.length) return { idx: on.slice(0, 1), t: putLine(on[0]) };
     if (d.kind === "unit") {
       if (guards(p)) return p.whom && uid && (uid === p.whom.src || uid === p.whom.dst) && l.length ? { idx: l, t: "GUARD with " + S.nameOf(d.uid) + "." } : { t: l.length ? "Let go on the attacker to guard." : "It can\u2019t guard." };
+      var ten = p.kind === "arrange" && !/over its limit/.test(p.prompt) && p.about !== "change_places" && S20P.on() ? S20P.over(d.uid, row, x, S.rowOpts(d.uid), S.rowOpts, S.nameOf) : null; if (ten) return ten;
       var ro = S.rowOpts(d.uid), k = ro[row], with1 = ro.swap && uid && uid !== d.uid && o.type !== "base" && mine(uid) ? uid : null;   // let go on a card of his in a full row: he has shown which one changes places (M0-88a)
       if (k != null) return { idx: [k], with1: with1, t: rowName(row === "front" ? "F" : "R") + (with1 ? ", in place of " + S.nameOf(with1) : ro.swap || "") + "." };
       /* that row is full and the other is not: the card he lets it go on goes back first, then this one takes its place (one drag; both rows full is the case above) */
@@ -390,7 +456,9 @@
       if (back != null) return { idx: [back], then: d.uid, to: row, t: rowName(row === "front" ? "F" : "R") + ", in place of " + S.nameOf(uid) + "." };
       return { t: whyUnit(d.uid, o && !mine(uid) ? uid : null, row) };
     }
-    var here = places(l, row); if (here.length) return { idx: here.slice(0, 1), onto: meta(here[0]).t === "effect" && facts(here[0]).names !== false && uid || null, t: meta(here[0]).t === "effect" ? effectLine(here[0], uid) : putLine(here[0]) };
+    var here = places(l, row), to = here.length && row && /^[FR]$/.test(meta(here[0]).row || "") && S20P.on() ? S20P.from(row, x) : null;
+    if (to) return to.shut ? { t: to.shut } : { idx: here.slice(0, 1), place: to.place, t: putLine(here[0]).replace(/^(Frontline|Rear Area)/, S20P.slot(row, to.place.n)) };
+    if (here.length) return { idx: here.slice(0, 1), onto: meta(here[0]).t === "effect" && facts(here[0]).names !== false && uid || null, t: meta(here[0]).t === "effect" ? effectLine(here[0], uid) : putLine(here[0]) };
     var why = whyCard(key, row, !!o && !row); if (!down() && onlyHidden(key)) return { t: why + " Let go, press HIDDEN, then tap a row.", stay: true, why: why + HIDE };
     return { t: why };
   }
@@ -430,8 +498,10 @@
   T.drop = function (d, x, y) {
     DRAG = null; if (d.kind === "marker") return IN().render(); var p = G().pend, l; if (!p || d.n !== p.n) return put(); held(); l = landing(d, x, y);
     if (l.mark != null) { HELD = null; G().sel = null; return mark(l.mark); }
-    if (!l.idx) { if (l.stay) { IN().render(); return no(l.why); } var own = IN().objAt(x, y); put(); if (l.t && !(own && own.uid && own.uid === d.uid) && !/^(Let go|Flick|It stands)/.test(l.t)) no(l.t); return; }   // the reason stays in the question's line for a few seconds: a quick flick would show it for a blink
-    if (l.onto) RUN = { kind: "name", uid: l.onto, n: p.n }; if (l.with1) S45V.swap(p, l.with1); if (l.then) S45V.swap(p, l.then, l.to); if (l.idx.length === 1) land(d, x, y, l.idx[0], l.then ? l.to : null); go(l.idx);
+    if (S20P.on()) S20P.aim(null); if (l.within) { put(); return S20P.arrange(d.uid, l.place.n); }   // within a row nothing is asked of the rules (M0-04)
+    if (!l.idx) { if (l.stay) { IN().render(); return no(l.why); } var own = IN().objAt(x, y); put(); if (d.kind === "card") S20VK.refused(); if (d.kind === "card") l.t = (l.t || "").replace(/^Let go (in one of your rows|on one of the lit cards)/, "It goes $1"); if (l.t && !(own && own.uid && own.uid === d.uid) && !/^(Let go|Flick|It stands)/.test(l.t)) no(l.t); return; }   // the reason stays in the question's line for a few seconds: a quick flick would show it for a blink
+    if (l.both) S20P.trade(l.both); else if (l.place) S20P.wish(d.kind === "unit" ? d.uid : null, l.place);   // M0-04
+    if (l.onto) RUN = { kind: "name", uid: l.onto, n: p.n }; if (l.with1) S45V.swap(p, l.with1); if (l.then) S45V.swap(p, l.then, l.to); if (l.idx.length === 1) land(d, x, y, l.idx[0], l.then && !l.first ? l.to : null); go(l.idx);
   };
   /* the card stays where he let it go until the table has drawn it there: no going home first, no gap, no second one */
   function land(d, x, y, i, to) {
@@ -520,7 +590,7 @@
   function layer() { if (LAYER) return LAYER; LAYER = document.createElement("div"); LAYER.id = "s20t"; LAYER.innerHTML = '<div id="s20tSay" role="status" aria-live="polite"></div><div id="s20tSigns" aria-hidden="true"></div><div id="s20tPlates"></div><div id="s20tFoot"></div><div id="s20tUp"></div>'; document.body.appendChild(LAYER); ["pointerdown", "pointerup"].forEach(function (t) { ["s20tPlates", "s20tFoot"].forEach(function (i) { $(i).addEventListener(t, function (e) { e.stopPropagation(); }); }); }); return LAYER; }
   var SHUT = 0, OVER = null;   // OVER: where the press was that took the strip away
   function stripGone() { var e = $("s20tUp"); if (!e || e.hidden || !e.innerHTML) return; var r = e.getBoundingClientRect(); SHUT = Date.now(); OVER = AT.x >= r.left && AT.x <= r.right && AT.y >= r.top && AT.y <= r.bottom ? AT : null; if (!OVER) return; DE.classList.add("s20tShut"); setTimeout(function () { if (Date.now() - SHUT >= 990) DE.classList.remove("s20tShut"); }, 1000); }
-  function clean(off) { HAD = ""; if (!LEAVE) stripGone(); if (LAYER) ["s20tSay", "s20tSigns", "s20tPlates", "s20tFoot", "s20tUp"].forEach(function (i) { var e = $(i); if (LEAVE && i === "s20tUp") return; e.innerHTML = ""; e._h = ""; if (i === "s20tUp") e.hidden = true; }); DE.classList.remove("s20tHeld", "s20tSaid", "s20tDown", "s20tQ", "s20tSets", "s20vGd"); lights([]); if (off) shutRead(); }
+  function clean(off) { HAD = ""; if (!LEAVE) stripGone(); if (LAYER) ["s20tSay", "s20tSigns", "s20tPlates", "s20tFoot", "s20tUp"].forEach(function (i) { var e = $(i); if (LEAVE && i === "s20tUp") return; e.innerHTML = ""; e._h = ""; if (i === "s20tUp") e.hidden = true; }); DE.classList.remove("s20tHeld", "s20tSaid", "s20tDown", "s20tQ", "s20tSets", "s20vGd"); if (LAYER) namesClear(); lights([]); if (off) shutRead(); }
   function lights(m) { if (window.S20LIGHT) { if (m.length) S20LIGHT.show("touch", m); else S20LIGHT.clear("touch"); } }
   function box(uid) { return window.S45N ? S45N.box(uid) : null; }
   function up(s) { return String(s).toUpperCase(); }
@@ -530,9 +600,13 @@
     var hd = held(), help = (x.support || []).map(function (h) { return up(tileWord(h.name)); }).join(" + "), last = [[r, ""]];   // who supports it, by the word on its piece
     if (help) last = hd && onePrice(hd) ? [[help + " EXHAUSTED", ""], [r, ""]] : [[r + " \u2022 " + help + " EXHAUSTED", ""]];   // T.draw leaves the last row out where one price holds for every target
     if (x.unknown) return [["ATK " + x.atk + (x.atk_on_a_capability !== x.atk ? " (" + x.atk_on_a_capability + ")" : ""), ""], ["UNKNOWN", ""]].concat(last);
-    var gone = small() ? " LOST" : ": DESTROYED";   // a phone's tile has no room for the longer word
-    return [["TAKES " + x.hits.join("+") + (x.destroyed ? x.degrades ? " DEGRADED" : gone : ""), x.destroyed ? "x" : ""], [x.spared ? "YOURS 0" : "YOURS " + x.back + (x.own_lost ? gone : ""), x.own_lost ? "x" : ""]].concat(last);
+    var gone = ": DESTROYED", ash = !x.own_lost && T.spent(meta(i).src) && S45VH.spent();
+    if (small()) return [T.side(true, x.destroyed ? x.degrades ? "DEGRADED" : "DESTROYED" : "", x.hits.join("+")), T.side(false, x.own_lost ? "DESTROYED" : ash ? "ASH HEAP" : "", x.spared ? 0 : x.back)].concat(last);
+    return [["TAKES " + x.hits.join("+") + (x.destroyed ? x.degrades ? ": DEGRADED" : gone : ""), x.destroyed ? "x" : ""], [ash || (x.spared ? "YOURS 0" : "YOURS " + x.back + (x.own_lost ? gone : "")), x.own_lost || ash ? "x" : ""]].concat(last);
   }
+  /* one row of a battle as a phone's card wears it (M0-94), the same on every card: its side's own shape (the enemy's diamond, his square: S45VF.side draws it by the
+     class), then TAKES [n], or what becomes of that card: DESTROYED, DEGRADED (a Base), ASH HEAP (its own text sends it there) */
+  T.side = function (foe, end, n) { return [end || "TAKES " + n, (foe ? "sF" : "sO") + (end ? " x" : "")]; };
   /* the Lift that a line which deploys prints for itself: for the whole line, or for one half of an "or" line */
   function liftOf(line) { var a = /^Exhaust[^\u2014]*\u2014 Deploy [^.]*?(\d+) Lift\b/.exec(line), o = /\bor deploy [^.]*? for (\d+) Lift\b/.exec(line); return a && +a[1] ? " \u2022 " + a[1] + " Lift" : o && +o[1] ? " \u2022 " + o[1] + " Lift if you deploy" : ""; }
   function abWords(i) {
@@ -544,11 +618,13 @@
     var m = meta(i), line = words(i).replace(/^Use .*?: /, ""), t = /^(?:Exhaust|Pay|SALVAGE|Discard)[^.]*?(?: \u2014 |: )(.+)$/.exec(line); if (m.t !== "ab" || !t) return facts(i).names ? NEXT.trim() : "";
     return t[1] + (facts(i).names ? NEXT : "");
   }
-  function plates(h) {
+  function choices(h) {
     return answers(h.key).filter(function (i) { return !meta(i).dst && !(G().pend.kind === "arrange"); }).map(function (i) {
       var m = meta(i), w = words(i), c = price(i), more = does(i), t = m.t === "ab" ? abWords(i) : m.t === "wd" ? S.decoy(m) ? "TAKE BACK \u2022 1 LIFT" : "WITHDRAW \u2022 1 LIFT" : m.use ? up(m.use) + " \u2022 " + up(c.is) : up(w.replace(/ for \d+ Supply$/, "").replace(S.nameOf(m.src), "").replace(/\s+/g, " ").trim()) + (c.s ? " \u2022 " + up(c.is) : "");
-      return '<button type="button" data-s45t="go|' + i + "|" + h.n + '" aria-label="' + esc(t + (m.t === "ab" ? ". " + w : "") + (facts(i).names ? "." + NEXT : "")) + '">' + (more ? "<b>" + esc(t) + "</b><small>" + esc(more) + "</small>" : esc(t)) + "</button>"; });
+      return { i: i, t: t, more: more, say: t + (m.t === "ab" ? ". " + w : "") + (facts(i).names ? "." + NEXT : "") + (S45VH.why(i) ? ". " + S45VH.why(i) + "." : "") }; });
   }
+  function plate(c, h, cls, html) { return '<button type="button" data-s45t="go|' + c.i + "|" + h.n + '" aria-label="' + esc(c.say) + '"' + S45VH.aria(c.i) + ' class="' + (cls + S45VH.cls(c.i)).trim() + '">' + html + "</button>"; }
+  function plates(h) { return choices(h).map(function (c) { return plate(c, h, "", S45VH.why(c.i) ? "<b>" + esc(c.t) + "</b>" + S45VH.reason(c.i) : c.more ? "<b>" + esc(c.t) + "</b><small>" + esc(c.more) + "</small>" : esc(c.t)); }); }
   /* the prices of one card of his at the question that makes cards ready: every one, FREE too. Two answers: which is which */
   function readyRows(l) {
     var two = l.length > 1; return l.map(function (i) { var s = supplyIn(i), w = meta(i).use === "repair" ? "REPAIR" : "READY"; if (small()) return [s ? w + " " + s + " SUP" : two ? w + " FREE" : "FREE", ""]; return [(two || w === "REPAIR" ? w + " " : "") + (s ? s + " SUPPLY" : "FREE"), ""]; });
@@ -558,20 +634,32 @@
   /* what a tile's own words and numbers cover, from the measures the pieces were drawn with (99_zzzz_s20f_faces.js); a Base's, from its label */
   function kept(uid) {
     var r = box(uid), o = { t: (IN().O()[uid] || {}).tokInfo }, f = o.t && o.t.f45, k, out = []; if (!r) return null;
-    if (r.base) { Array.prototype.forEach.call(document.querySelectorAll('#s19qBases [data-s19base="' + uid + '"] *'), function (e) { if (e.children.length || !e.textContent.trim()) return; var q = e.getBoundingClientRect(); if (q.width) out.push({ l: q.left, t: q.top, w: q.width, h: q.height }); }); return { r: r, no: out, art: null }; }
-    if (!f) { out.push({ l: r.l, t: r.t, w: r.w, h: r.h * (small() ? .34 : .2) }, { l: r.l, t: r.t + r.h * (small() ? .64 : .8), w: r.w, h: r.h * (small() ? .36 : .2) }); return { r: r, no: out, art: { l: r.l, t: r.t, w: r.w, foot: r.h * (small() ? .36 : .2) } }; }
-    k = r.w / o.t.w; out.push({ l: r.l + f.pw * k, t: r.t, w: r.w - f.pw * k, h: r.h }); if (f.foot) out.push({ l: r.l, t: r.t + r.h - f.foot * k, w: f.pw * k, h: f.foot * k });
+    if (r.base) {   // its picture, from its plate to a little past the picture's outer edge
+      var e = document.querySelector('#s19qBases [data-s19base="' + uid + '"]'), c = e.querySelector(".pic"), p = e.querySelector(".p"); c = c && c.getBoundingClientRect(); p = p && p.getBoundingClientRect(); if (!c || !p || !c.width) return { r: r, no: [], art: null };
+      if (e.classList.contains("up")) { var y0 = Math.max(e.getBoundingClientRect().top, c.top); return { r: r, no: [{ l: p.left, t: p.top, w: p.width, h: p.height }], art: { l: c.left, t: y0, w: c.width, h: p.top - y0 - 1 } }; }   // on a PC the plate stands under the picture (M0-91)
+      var left = c.left < p.left, x0 = left ? Math.max(3, c.left - 17) : p.right, x1 = left ? p.left : Math.min(innerWidth - 3, c.right + 17);
+      return { r: r, no: [{ l: p.left, t: p.top, w: p.width, h: p.height }], art: { l: x0, t: c.top, w: x1 - x0, h: c.height } };
+    }
+    if (!f) { out.push({ l: r.l, t: r.t, w: r.w, h: r.h * (small() ? .34 : .2) }, { l: r.l, t: r.t + r.h * (small() ? .64 : .8), w: r.w, h: r.h * (small() ? .36 : .2) }); return { r: r, no: out, down: true, art: { l: r.l, t: r.t + r.h * (small() ? .34 : .2), w: r.w, h: r.h * (small() ? .3 : .6) } }; }
+    k = r.w / o.t.w; out.push({ l: r.l + f.pw * k, t: r.t, w: r.w - f.pw * k, h: r.h }); var nm = f.foot ? { l: r.l, t: r.t + r.h - f.foot * k, w: f.pw * k, h: f.foot * k } : null; if (nm) out.push(nm);
     if (o.t.chip) out.push({ l: r.l + o.t.chip.x * k, t: r.t + o.t.chip.y * k, w: o.t.chip.w * k, h: o.t.chip.h * k });
-    return { r: r, no: out, art: { l: r.l, t: r.t, w: f.pw * k, foot: f.foot * k }, top: { l: r.l, t: r.t, w: f.pw * k, h: small() ? 16 : f.head * k } };
+    /* what a sign leaves clear where it can: whose piece it is, and its states */
+    var U = small() ? 9 : 14 * (S19Q.sizes().u || 1), ex = (o.t.states || []).indexOf("EXHAUSTED") >= 0, soft = [{ l: r.l, t: r.t, w: U + 4, h: U + 4 }]; if (small() && ex) soft.push({ l: r.l, t: r.t + 14, w: 21, h: 15 }); if (!small() && f.head) soft.push({ l: r.l + U + 4, t: r.t, w: f.pw * k - U - 4, h: f.head * k });
+    return { r: r, no: out, name: nm, art: { l: r.l + 1, t: r.t + 1, w: f.pw * k - 1.5, h: r.h - f.foot * k - 1 }, soft: soft };
+  }
+  /* a row's name does not look out half from under a plate beside the card he holds */
+  function namesClear() {
+    var l = Array.prototype.map.call($("s20tPlates").children, function (b) { return b.getBoundingClientRect(); });
+    Array.prototype.forEach.call(document.querySelectorAll("#s19bField .s20pR em"), function (e) { var r = e.getBoundingClientRect(); e.style.visibility = l.some(function (b) { return b.width && b.left < r.right - 1 && b.right > r.left + 1 && b.top < r.bottom - 1 && b.bottom > r.top + 1; }) ? "hidden" : ""; });
   }
   /* a row broken at its spaces so that it is no wider than w */
-  function broken(rows, w, font) { var out = []; rows.forEach(function (q) { var line = ""; q[0].split(" ").forEach(function (x) { if (line && wide(line + " " + x, font) > w) { out.push([line, q[1]]); line = x; } else line = line ? line + " " + x : x; }); out.push([line, q[1]]); }); return out; }
+  function broken(rows, w, font) { var out = []; rows.forEach(function (q) { var line = ""; q[0].replace(/(\d) (SUPPLY|ISR|LIFT)\b/g, "$1\u00a0$2").split(" ").forEach(function (x) { if (line && wide(line + " " + x, font) > w) { out.push([line, q[1]]); line = x; } else line = line ? line + " " + x : x; }); out.push([line, q[1]]); }); return out; }
   /* the signs, each with its place on free ground by its card: 99_zzzz_s20v_f.js (M0-88f). They grow with the text setting as far as they stand clear */
   function lay(signs) {
     var P = S19Q.plan() || { units: [], bases: [] }, all = {}; P.units.map(function (q) { return q.un.uid; }).concat(P.bases.map(function (q) { return q.b.uid; })).forEach(function (u) { var k = kept(u); if (k) all[u] = k; });
     return S45VF.lay(signs, all, { phone: small(), wide: wide, broken: broken, ts: parseFloat(getComputedStyle($("s20tSay")).fontSize) || 14 });
   }
-  T.lay = lay;
+  T.lay = lay; T.kept = kept; T.clearNames = namesClear;
   function signsHtml(signs) { var q = signs.length ? lay(signs) : { f: 1, out: [] }; $("s20tSigns").style.setProperty("--sf", q.f.toFixed(2)); LAID = q.out.map(function (e) { return { uid: e.s.uid || null, at: e.a || null, own: !!e.own, bad: !!e.bad }; }); return q.out.map(function (e) { return S45VF.html(e, esc); }).join(""); }
   var LAID = [];
   /* what Withdraw and Take back give back, said before the plate is pressed */
@@ -580,65 +668,79 @@
     return S.decoy(meta(w)) ? "it goes back to your hand. No Supply comes back." : "it goes to your Discard Pile. Half its Deploy cost, rounded down, goes back to one Base." + (u.attached ? " The card attached to it goes too." : "");
   }
   /* two Supporters of one name are told apart by where they stand */
-  function whereIs(uid) { var v = view().you, n = v.front.concat(v.rear), i = v.front.map(function (u) { return u.uid; }).indexOf(uid); return i >= 0 ? "Frontline " + (i + 1) : "Rear Area " + (v.rear.map(function (u) { return u.uid; }).indexOf(uid) + 1); }
+  function whereIs(uid) { if (S20P.on() && S20P.where(uid)) return S20P.where(uid); var v = view().you, n = v.front.concat(v.rear), i = v.front.map(function (u) { return u.uid; }).indexOf(uid); return i >= 0 ? "Frontline " + (i + 1) : "Rear Area " + (v.rear.map(function (u) { return u.uid; }).indexOf(uid) + 1); }
   /* the GUARD question, and the halves of an "or" line: answers of one weight, so their buttons are drawn equal, with Undo before them */
   T.even = function () { return T.on() && live() && (guards(G().pend) || halves(G().pend) || !!(held() && SETS)); };
   /* one price for every target of a lifted unit stands in the line, not on each of them */
   /* a target's sign shows the first way to attack it; a second price on one or two targets is told by their names: the signs then have two rows */
   function onePrice(h) {
-    var seen = {}, by = {}, l = []; now(h.key).forEach(function (i) { var m = meta(i), w; if (m.t !== "attack" || seen[m.dst]) return; seen[m.dst] = 1; w = price(i).is; if (!by[w]) l.push(by[w] = { is: w, who: [] }); by[w].who.push(S.nameOf(m.dst)); });
+    var seen = {}, by = {}, l = []; now(h.key).forEach(function (i) { var m = meta(i), w; if (m.t !== "attack" || seen[m.dst]) return; seen[m.dst] = 1; w = price(i).is + (small() && (m.sup || []).length ? ", " + "exhausts " + m.sup.map(S.nameOf).map(tileWord).join(" and ") : ""); if (!by[w]) l.push(by[w] = { is: w, who: [] }); by[w].who.push(S.nameOf(m.dst)); });
+    /* a phone's sign has two rows (M0-92): every price is told here, by the words on the pieces */
+    var said = function (w) { return w === "No cost" ? "Free" : w; }, each = function () { return small() ? l.map(function (q) { return said(q.is) + ": " + q.who.map(tileWord).filter(function (n, k, a) { return a.indexOf(n) === k; }).join(", "); }).join("; ") : ""; }; if (l.length > 2) return each();
     if (l.length !== 2) return l.length === 1 ? l[0].is : ""; l.sort(function (a, b) { return b.who.length - a.who.length; });
-    var odd = l[1].who; if (odd.length > 2 || odd.some(function (n) { return l[0].who.indexOf(n) >= 0; }) || odd.length === 2 && odd[0] === odd[1]) return ""; return l[0].is + "; " + odd.map(function (n) { return small() ? tileWord(n) : n; }).join(", ") + ": " + l[1].is;
+    var odd = l[1].who; if (odd.length > 2 || odd.some(function (n) { return l[0].who.indexOf(n) >= 0; }) || odd.length === 2 && odd[0] === odd[1]) return each(); return said(l[0].is) + "; " + odd.map(function (n) { return small() ? tileWord(n) : n; }).join(", ") + ": " + said(l[1].is);
   }
   function attacker(h) { return h.uid && G().pend.kind === "action" && answers(h.uid).some(function (i) { return meta(i).t === "attack"; }); }
+  T.says = function (w) { no(w); };
+  /* every Action of the card would find nothing to do (S45VH, M0-89): the line says why, in place of "Tap the Action to use it." */
+  function noAction(uid) { var l = answers(uid).filter(function (i) { return meta(i).t === "ab"; }), w = {}; l.forEach(function (i) { if (S45VH.shut(i)) w[S45VH.why(i)] = 1; }); w = Object.keys(w); return l.length && l.every(S45VH.shut) ? w.join(". ") + "." : ""; }
+  /* what the two shapes of a phone's signs are, said once in the line where it has room (oneRow lets it go first) */
+  var SHAPES = "\u25c6 enemy, \u25a0 yours.";
+  /* while he says who supports: on a phone the line asks it, on a large screen the plate does (asksWho). What a Supporter gives by its own card stands beside it where the numbers do not show it */
+  function waysLine(h) {
+    var w = gain() || "Each Supporter becomes Exhausted.", ask = "Who supports it? "; if (!small()) return S.nameOf(h.uid) + " attacks " + S.nameOf(meta(SETS.idx[0]).dst) + ". " + w;
+    var room = topRoom((S19Q.sizes() || {}).l || 20), fs = parseFloat(getComputedStyle($("s20tSay")).fontSize) || 14; return [ask + w, ask + w.replace(" becomes Exhausted:", ", Exhausted:")].filter(function (t) { return wide(t, "600 " + fs + "px Barlow, system-ui, sans-serif") <= room; })[0] || w;
+  }
+  /* the plate of a large screen asks what stands open: who supports the attack, and no longer for the target he has named. The table's own line writes that plate (99_zzzz_s19q_table.js, closed to
+     M0-94): the question is set again after it, before the browser draws */
+  var PLATE = null;
+  function asksWho() {
+    var e = $("s19qPhase"), f = e && e.lastChild; if (!f) return; if (PLATE !== e && window.MutationObserver) { PLATE = e; new MutationObserver(asksWho).observe(e, { childList: true, characterData: true, subtree: true }); }
+    if (small() || !T.ways() || !/CHOOSE ITS TARGET$/.test(f.textContent)) return; f.textContent = f.textContent.replace(/CHOOSE ITS TARGET$/, "WHO SUPPORTS IT?"); if (window.S19U && S19U.fit) S19U.fit(e);
+  }
   function lineOf(h) {
-    if (WHY && Date.now() - WHY.at < 4000) return WHY.t; if (!h) return ""; if (SETS) return small() && gain() || (small() ? "" : S.nameOf(h.uid) + " attacks " + S.nameOf(meta(SETS.idx[0]).dst) + ". " + (gain() ? gain() + " " : "")) + "Choose who supports" + (SETS.idx.length > 2 ? ": it becomes Exhausted. Tap elsewhere to cancel." : ", or tap elsewhere to take it back.");
-    if (h.uid) { if (!attacker(h)) return S.nameOf(h.uid) + ": " + (G().pend.kind === "arrange" ? "tap the other row." : leaves(h.uid) || (answers(h.uid).some(function (i) { return meta(i).t === "ab"; }) ? "Tap the Action to use it." : "Tap a choice, or tap it again to put it down.")); return (small() ? "" : S.nameOf(h.uid) + ". ") + (onePrice(h) ? onePrice(h) + ". " : "") + "Tap a lit target." + (T.afterwards(h.uid) ? " " + T.afterwards(h.uid) : "") + canChange(h.uid, h.n); }
+    if (WHY && Date.now() - WHY.at < 4000) return WHY.t; if (!h) return ""; if (SETS) return waysLine(h);
+    if (h.uid) { if (!attacker(h)) return S.nameOf(h.uid) + ": " + (G().pend.kind === "arrange" ? S20P.on() ? "tap a lit slot." : "tap the other row." : leaves(h.uid) || noAction(h.uid) || (answers(h.uid).some(function (i) { return meta(i).t === "ab"; }) ? "Tap the Action to use it." : "Tap a choice, or tap it again to put it down.")); return (small() ? "" : S.nameOf(h.uid) + ". ") + (onePrice(h) ? (/^(No cost|Free;)/.test(onePrice(h)) ? "" : "Costs ") + onePrice(h) + ". " : "") + (small() && S45VH.any(now(h.key)) ? "Shield: can GUARD. " : "") + "Tap a lit target." + (small() ? " " + SHAPES : "") + (T.afterwards(h.uid) ? " " + T.afterwards(h.uid) : "") + canChange(h.uid, h.n); }
     var l = now(h.id), nm = small() ? "" : nameOf(h) + ". ", one = l.filter(function (i) { return !meta(i).dst; }), aims = l.filter(function (i) { return meta(i).dst; }); if (!l.length) return nm + whyCard(h.id) + (canTurn(h.id) ? HIDE : "");
     if (one.length && meta(one[0]).t === "effect") return nm + effectLine(one[0]) + (face(h.id).timer ? " Tap the Mission Track or the table." : " Tap the table.");
-    return nm + (one.length ? (one.length > 1 ? "Tap a lit row: " : meta(one[0]).row === "Base" ? "Tap the table: " : "Tap your " + rowName(meta(one[0]).row) + ": ") + putLine(one[0], true) : "") + (aims.length ? (one.length ? " Or tap a lit card." : "Tap a lit card: " + price(aims[0]).is + "." + price(aims[0]).keep) : "");
+    return nm + (one.length ? (meta(one[0]).row !== "Base" && S20P.on() ? "Tap a lit slot: " : one.length > 1 ? "Tap a lit row: " : meta(one[0]).row === "Base" ? "Tap the table: " : "Tap your " + rowName(meta(one[0]).row) + ": ") + putLine(one[0], true) : "") + (aims.length ? (one.length ? " Or tap a lit card." : "Tap a lit card: " + price(aims[0]).is + "." + price(aims[0]).keep) : "");
   }
   T.draw = function () {
     if (!T.on()) return; var p = G().pend, ok = live(), h = ok ? held() : null; if (!ok) { if (HAD) clean(); if (!live() && G().sel == null) HELD = null; return; }
     if (LEAVE) leave(); layer(); var L = S19Q.sizes() || {}, ph = !small() && $("s19qPhase") && $("s19qPhase").getBoundingClientRect(), sx = Math.round(ph ? ph.right + 12 : L.l || 20), drag = !!DRAG, line = drag ? "" : oneRow(lineOf(h), sx), signs = [], lamp = [], add = function (uid, rows) { var r = box(uid), s = [r, rows]; s.uid = uid; if (r) signs.push(s); };
-    if (h && !SETS) now(h.key).forEach(function (i) { var m = meta(i); if (!m.dst || signs.some(function (s) { return s.uid === m.dst; })) return; var r = box(m.dst); if (r) { var s = [r, m.t === "attack" ? signOf(i).slice(0, onePrice(h) ? -1 : 3) : [[up(price(i).is), ""]]]; s.uid = m.dst; signs.push(s); } });
+    if (h && !SETS) now(h.key).forEach(function (i) { var m = meta(i); if (!m.dst || signs.some(function (s) { return s.uid === m.dst; })) return; var r = box(m.dst); if (r) { var s = [r, m.t === "attack" ? signOf(i).slice(0, small() ? facts(i).unknown ? 1 : 2 : onePrice(h) ? -1 : 3) : [[up(price(i).is), ""]]]; s.uid = m.dst; signs.push(s); } });
+    /* the places of a row that he may let the card go on, each lit by itself (M0-04) */
+    var lampOn = function (w, h1, l) { l.forEach(function (q) { lamp.push({ is: h1.down ? "hidden" : "may-press", id: "row" + w + q.n, on: q.uid ? "card" : "place", side: "own", swell: true, at: q.uid ? { l: q.l, t: q.t, w: q.w, h: q.h } : { l: q.l + 2, t: q.t + 2, w: q.w - 4, h: q.h - 4 } }); }); };
+    /* while he says who supports, the target he has named keeps its sign: the attack alone (M0-94) */
+    if (h && SETS) { var al = SETS.idx.filter(function (i) { return !(meta(i).sup || []).length; })[0]; if (al == null) al = SETS.idx[0]; add(meta(al).dst, signOf(al).slice(0, small() && facts(al).unknown ? 1 : 2)); asksWho(); }
+    if (h && h.uid) S45VH.guards(SETS ? SETS.idx : now(h.key), box, signs, add);   // M0-89: who can GUARD it
     /* the Supporters: only the cards that can join are lit, and the target they would join against */
-    if (h && SETS) { var who = {}; SETS.idx.forEach(function (i) { (meta(i).sup || []).forEach(function (u) { who[u] = 1; }); }); Object.keys(who).forEach(function (u) { var r = box(u); if (r) lamp.push({ is: "may-press", id: u, on: "card", side: "own", at: r }); }); var aim = box(meta(SETS.idx[0]).dst); if (aim && !aim.base) lamp.push({ is: "target", id: meta(SETS.idx[0]).dst, on: "card", side: "foe", at: aim }); } DE.classList.toggle("s20tSets", !!(h && SETS));
+    if (h && SETS) { var who = {}; SETS.idx.forEach(function (i) { (meta(i).sup || []).forEach(function (u) { who[u] = 1; }); }); Object.keys(who).forEach(function (u) { var r = box(u); if (r) lamp.push({ is: "may-press", id: u, on: "card", side: "own", at: r }); }); var aim = box(meta(SETS.idx[0]).dst); if (aim && !aim.base) lamp.push({ is: "target", id: meta(SETS.idx[0]).dst, on: "card", side: "foe", at: aim, print: S20VK.keep(meta(SETS.idx[0]).dst) }); } DE.classList.toggle("s20tSets", !!(h && SETS));
     if (!h) { var M = IN().maps(); Object.keys(M.src).forEach(function (uid) { var l = M.src[uid]; if (!mine(uid)) return; if (guards(p)) { var g2 = guardRows(l[0]); if (g2) add(uid, g2); return; } if (p.kind === "ready") return add(uid, readyRows(l)); if (l.length !== 1) return; var i = l[0], c = price(i); if (p.kind === "reaction") add(uid, [[T.answerPrice(IN().unit(uid).id, i), ""]]); else if (/^Discard your Hidden /.test(words(i))) add(uid, [["DISCARD", ""]]); else if (c.s) add(uid, [[up(c.is), ""]]); }); }   // a decoy's one answer throws it away: the card says so before the tap
     /* the open hand of a large screen: a Response there is sent by one click, so its price stands on the card first, as on the tab of a phone's raised hand */
     if (!h && p.kind === "reaction" && !guards(p) && !S19C.up && !small()) Array.prototype.forEach.call(document.querySelectorAll("#s19cHand .r[data-s19c]"), function (e) { var id = e.dataset.s19c, r = e.getBoundingClientRect(); if (!r.width || !answers(id).some(function (i) { return meta(i).t === "card"; })) return; var s = [{ l: r.left, t: r.top + 10, w: r.width, h: 0 }, [["RESPOND \u2022", ""], [T.answerPrice(id), ""]]]; s.tab = true; signs.push(s); });
-    if (h && !h.uid && !SETS) now(h.id).filter(function (i) { return /^[FR]$/.test(meta(i).row || ""); }).forEach(function (i) { var r = S19Q.rowRect(meta(i).row === "F" ? "front" : "rear"); if (r) lamp.push({ is: h.down ? "hidden" : "may-press", id: "row" + meta(i).row, on: "place", side: "own", at: { l: r.l + 2, t: r.t + 2, w: r.r - r.l - 4, h: r.b - r.t - 4 } }); });
-    if (h && h.uid && p.kind === "arrange") { var ro = S.rowOpts(h.uid); ["front", "rear"].forEach(function (k) { var r = ro[k] != null && S19Q.rowRect(k); if (r) lamp.push({ is: "may-press", id: "row" + k, on: "place", side: "own", at: { l: r.l + 2, t: r.t + 2, w: r.r - r.l - 4, h: r.b - r.t - 4 } }); }); }
+    if (h && !h.uid && !SETS) now(h.id).filter(function (i) { return /^[FR]$/.test(meta(i).row || ""); }).forEach(function (i) { var w = meta(i).row === "F" ? "front" : "rear", r = S20P.on() ? null : S19Q.rowRect(w); if (S20P.on()) lampOn(w, h, S20P.open(w)); if (r) lamp.push({ is: h.down ? "hidden" : "may-press", id: "row" + meta(i).row, on: "place", side: "own", at: { l: r.l + 2, t: r.t + 2, w: r.r - r.l - 4, h: r.b - r.t - 4 } }); });
+    if (h && h.uid && p.kind === "arrange") { var ro = S.rowOpts(h.uid); ["front", "rear"].forEach(function (k) { var own = S20P.on(), r = !own && ro[k] != null && S19Q.rowRect(k); if (own) lampOn(k, h, S20P.open(k, h.uid, ro, S.rowOpts)); if (r) lamp.push({ is: "may-press", id: "row" + k, on: "place", side: "own", at: { l: r.l + 2, t: r.t + 2, w: r.r - r.l - 4, h: r.b - r.t - 4 } }); }); }
     marked().forEach(function (k) { var e = S19C.up ? document.querySelector('#hand img[data-ix="' + k + '"]') : document.querySelectorAll("#s19cHand .r[data-s19c]")[k], r = e && e.getBoundingClientRect(); if (r && r.width) lamp.push({ is: "discard", id: "h" + k, on: "hand", at: { l: r.left, t: r.top, w: r.width, h: r.height } }); });
     /* the closed hand: a card that can answer the question rises a little */
     if (small()) Array.prototype.forEach.call(document.querySelectorAll("#s19cHand .r[data-s19c]"), function (e) { e.classList.toggle("s20tAns", !h && p.kind === "reaction" && !S19C.up && answers(e.dataset.s19c).some(function (i) { return meta(i).t === "card"; })); });
     var key = JSON.stringify([p.n, line, signs, lamp, h, SETS && SETS.idx, drag, innerWidth, DE.className.indexOf("s19cUp"), getComputedStyle(DE).getPropertyValue("--ts")]); if (key === HAD) return; HAD = key; lights(lamp);
-    set("s20tSay", esc(line)); DE.classList.toggle("s20tSaid", !!line || drag); DE.classList.toggle("s20tDown", !!(h && h.down)); DE.classList.toggle("s20tQ", guards(p) || drawFirst(p)); DE.classList.toggle("s20vGd", guards(p)); DE.classList.toggle("s20tHeld", !!h && !drag); var sy = $("s20tSay"); sy.style.cssText = "left:" + sx + "px;top:" + Math.round(ph ? ph.top : (L.t || 0) + 41) + "px;max-width:" + Math.round(topRoom(sx) + 12) + "px";
+    set("s20tSay", esc(line).replace("Shield: can GUARD.", S45VF.shield + "$&").replace(SHAPES, '<span class="s20kL" aria-hidden="true">' + S45VF.side("sF") + "enemy, " + S45VF.side("sO") + "yours.</span>")); DE.classList.toggle("s20tSaid", !!line || drag); DE.classList.toggle("s20tDown", !!(h && h.down)); DE.classList.toggle("s20tQ", guards(p) || drawFirst(p)); DE.classList.toggle("s20vGd", guards(p)); DE.classList.toggle("s20tHeld", !!h && !drag); var sy = $("s20tSay"); sy.style.cssText = "left:" + sx + "px;top:" + Math.round(ph ? ph.top : (L.t || 0) + 41) + "px;max-width:" + Math.round(topRoom(sx) + 12) + "px";
     set("s20tSigns", signsHtml(signs));
-    var pl = h && h.uid && !SETS && !drag ? plates(h) : [], pe = $("s20tPlates"), hb = h && h.uid && box(h.uid); if (h && h.uid && !SETS && !drag) pl.push('<button type="button" class="i" data-s45t="read|u|' + esc(h.uid) + '" aria-label="Read ' + esc(S.nameOf(h.uid)) + '">i</button>');
-    /* an Action's words stand under its price where they find room beside the targets and their losses; else none of them (the i reads the card) */
-    set("s20tPlates", pl.join("")); pe.classList.remove("bare"); if (pl.length === 1 && hb) beside(pe, hb, h.uid); else if (pl.length && hb) { var aims = signs.filter(function (s) { return s.uid; }).map(function (s) { return s[0]; }), n = stand(pe, hb, aims); if (pe.querySelector("small") && (n > 0 || small() && pe.offsetHeight > 96)) { pe.classList.add("bare"); stand(pe, hb, aims); } } sayClear(hb);
+    var by = h && h.uid && !SETS && !drag && !small(), pl = by ? plates(h) : [], pe = $("s20tPlates"), hb = h && h.uid && box(h.uid); if (by) pl.push('<button type="button" class="i" data-s45t="read|u|' + esc(h.uid) + '" aria-label="Read ' + esc(S.nameOf(h.uid)) + '">i</button>');
+    /* on a large screen the choices of the lifted card, an Action's words under its price, stand on open ground: 99_zzzz_s20v_k.js (M0-94). On a phone they stand in the foot's row: ownFoot() */
+    set("s20tPlates", pl.join("")); pe.classList.remove("s20kApart"); if (pl.length === 1 && hb) beside(pe, hb, h.uid); else if (pl.length && hb) S20VK.stand(pe, hb, h.uid, signs.filter(function (s) { return s.uid; }).map(function (s) { return s[0]; })); sayClear(hb); namesClear();
     if (SETS) S45VF.plain(); set("s20tFoot", "");   // the ways of a supported attack stand in the foot's row: setsFoot()
     /* its X stands at the strip's left end, over the hand: the right end lies over DONE and PASS */
     var card = h && !h.uid && !drag ? handOf(h.id) : null; if (!card) stripGone(); $("s20tUp").hidden = !card; if (card) { var html = (canTurn(h.id) ? '<div class="s20tSw" role="group" aria-label="Face up or Hidden">' + switchOf(h.id) + "</div>" : "") + '<div class="cd"><button type="button" class="i x" data-s45t="back" aria-label="Put it back in your hand">\u2715</button><span class="nm">' + esc(card.name) + "</span>" + '<button type="button" class="i" data-s45t="read|c|' + esc(h.id) + '" aria-label="Read ' + esc(card.name) + '">i</button></div>'; var ue = $("s20tUp"); if (ue._h !== html) { ue.innerHTML = html; ue._h = html; ue.querySelector(".cd").insertBefore(faceEl(h.id), ue.querySelector(".nm")); } } else { $("s20tUp").innerHTML = ""; $("s20tUp")._h = ""; }
     if (window.S20LIGHT && S20LIGHT.plate) Array.prototype.forEach.call(document.querySelectorAll('#s20tFoot button,#prompt [data-s45t="guard"]'), function (q) { S20LIGHT.plate(q); });
   };
   function set(id, h) { var e = $(id); if (e._h !== h) { e.innerHTML = h; e._h = h; } }
-  /* the plates stand beside their card: over it when it is in the Frontline, under it in the Rear Area, inside the screen */
-  function stand(e, r, aims) {
-    e.style.cssText = "left:0;top:0"; var w = e.offsetWidth, hh = e.offsetHeight, gap = 12, x = Math.max(6, Math.min(innerWidth - w - 6, r.l + r.w / 2 - w / 2)), mid = r.t + r.h / 2 - hh / 2, best = null;
-    /* never on the lifted card nor within a finger's slack of it, and never over a lit target or the losses that stand on it */
-    var keep = aims.concat(Array.prototype.map.call(document.querySelectorAll("#s20tSigns span"), function (s) { var q = s.getBoundingClientRect(); return { l: q.left, t: q.top, w: q.width, h: q.height }; })), above = [x, r.t - hh - gap], below = [x, r.t + r.h + gap];
-    (r.t + r.h / 2 < innerHeight * .62 ? [above, below] : [below, above]).concat([[r.l + r.w + gap, mid], [r.l - w - gap, mid]]).forEach(function (s) {
-      var out = s[0] < 5 || s[0] + w > innerWidth - 5 || s[1] < 2 || s[1] + hh > innerHeight - 4, n = (out ? 1e6 : 0) + keep.reduce(function (m, q) { return m + Math.max(0, Math.min(s[0] + w, q.l + q.w) - Math.max(s[0], q.l)) * Math.max(0, Math.min(s[1] + hh, q.t + q.h) - Math.max(s[1], q.t)); }, 0); if (!best || n < best.n) best = { n: n, s: s };
-    });
-    e.style.cssText = "left:" + Math.round(best.s[0]) + "px;top:" + Math.round(best.s[1]) + "px"; return best.n;
-  }
   /* the i alone (M0-88d): beside its card in the card's own row, else at an end of that row; on no other card, Base, loss, button or plate, and off the row's name where it can be */
   function beside(e, r, uid) {
     e.style.cssText = "left:0;top:0"; var w = e.offsetWidth, hh = e.offsetHeight, gap = 6, y = r.t + r.h / 2 - hh / 2, P = S19Q.plan() || { units: [], bases: [] }, best = null, R = function (q) { return Array.prototype.map.call(document.querySelectorAll(q), function (x) { var b = x.getBoundingClientRect(); return { l: b.left, t: b.top, w: b.width, h: b.height }; }).filter(function (b) { return b.w && b.h; }); };
     var tiles = P.units.map(function (q) { return q.un.uid; }).concat(P.bases.map(function (q) { return q.b.uid; })).filter(function (u) { return u !== uid; }).map(box).filter(Boolean), row = tiles.concat([r]).filter(function (t) { return !t.base && Math.abs(t.t - r.t) < r.h / 2; });
-    var hard = tiles.concat(R("#s20tSigns span,#prompt .btns button,#s19cHand,#you .s19bC,#foe,#mtrack")), soft = R("#s19bField .row em"), end = Math.max.apply(0, row.map(function (t) { return t.l + t.w; })), start = Math.min.apply(0, row.map(function (t) { return t.l; }));
+    var z = P.strip, hard = tiles.concat(z ? [{ l: z.x0, t: z.y0, w: z.x1 - z.x0, h: z.y1 - z.y0 }] : [], R("#s20tSigns span,#prompt .btns button,#s19cHand,#you .s19bC,#foe,#mtrack")), soft = R("#s19bField .row em"), end = Math.max.apply(0, row.map(function (t) { return t.l + t.w; })), start = Math.min.apply(0, row.map(function (t) { return t.l; }));
     [[r.l + r.w + gap, y], [r.l - w - gap, y], [end + gap, y], [start - w - gap, y], [r.l + r.w / 2 - w / 2, r.t - hh - gap], [r.l + r.w / 2 - w / 2, r.t + r.h + gap]].forEach(function (s) {
       var on = function (m, q) { return m + Math.max(0, Math.min(s[0] + w, q.l + q.w) - Math.max(s[0], q.l)) * Math.max(0, Math.min(s[1] + hh, q.t + q.h) - Math.max(s[1], q.t)); };
       var out = s[0] < 5 || s[0] + w > innerWidth - 5 || s[1] < 2 || s[1] + hh > innerHeight - 4, n = (out ? 1e6 : 0) + hard.reduce(on, 0) * 20 + soft.reduce(on, 0) + Math.abs(s[0] + w / 2 - r.l - r.w / 2) * .1; if (!best || n < best.n) best = { n: n, s: s };

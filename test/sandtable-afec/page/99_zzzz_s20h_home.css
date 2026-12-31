@@ -1,0 +1,68 @@
+/* Sprint 20, M0-76 (ui-frontend): full screen and the Home Screen. Two parts. Every rule hangs on a name that only the redesign's scripts make
+   (s20hApp, s20hMain, s20hTable, s20hHow), so today's game and its menus are not touched. */
+
+/* ================= 1. opened from an icon, as an app (html.s20hApp, set by the script in the head): nothing that is read or pressed lies under the
+   phone's edges. Backgrounds run under them; words and buttons do not. In a browser tab none of this acts. ================= */
+html.s20hApp { --hl: env(safe-area-inset-left, 0px); --hr: env(safe-area-inset-right, 0px); --ht: env(safe-area-inset-top, 0px); --hb: env(safe-area-inset-bottom, 0px); }
+/* the Main Menu and the screens it leads to */
+html.s20hApp #cover .su { padding-left: max(18px, var(--hl)) !important; padding-right: max(18px, var(--hr)) !important; }
+html.s20hApp #cover[data-screen=menu] .su { padding-top: max(10px, var(--ht)) !important; }
+html.s20hApp #cover .bell { right: max(16px, var(--hr)) !important; }
+html.s20hApp #s7ops { padding: 0 max(0px, calc(var(--hr) - 12px)) max(0px, calc(var(--hb) - 8px)) max(0px, calc(var(--hl) - 12px)); box-sizing: border-box; }
+html.s20hApp #settings { padding-left: max(16px, var(--hl)) !important; padding-right: max(16px, var(--hr)) !important; padding-bottom: max(24px, calc(var(--hb) + 8px)) !important; }
+/* the opening film, a card opened from the Library */
+html.s20hApp #opBar { right: max(12px, var(--hr)); }
+html.s20hApp #zoom { padding-left: max(3vw, var(--hl)); padding-right: max(3vw, var(--hr)); padding-bottom: var(--hb); }
+html.s20hApp #zPanel { max-width: 100%; max-height: 100%; }
+/* the menu on the table, How to win, the Battle Log, the card shelves, the box on how the game ends */
+@media (max-width: 760px), (max-height: 560px) {
+  html.s20hApp #menu.s92m:not([hidden]) { padding: max(10px, var(--ht)) max(12px, var(--hr)) calc(var(--hb) + 16px) max(12px, var(--hl)); }
+}
+html.s20hApp #wint { right: max(8px, var(--hr)); max-width: calc(100vw - var(--hl) - var(--hr)); }
+html.s20hApp.s19s #wint { max-height: calc(100% - 52px - var(--hb)) !important; }
+html.s20hApp :is(#lib, #fm, #piles, #log).s92 { --hpl: max(16px, var(--hl)); --hpr: max(16px, var(--hr)); padding-left: var(--hpl); padding-right: var(--hpr); padding-bottom: max(28px, calc(var(--hb) + 8px)); }
+html.s20hApp #xm > * { padding-left: max(16px, var(--hl)) !important; padding-right: max(16px, var(--hr)) !important; }   /* the Field Manual */
+html.s20hApp :is(#lib, #fm, #piles, #log).s92 .s92-head { margin-left: calc(-1 * var(--hpl)) !important; margin-right: calc(-1 * var(--hpr)) !important; padding-left: var(--hpl) !important; padding-right: var(--hpr) !important; }
+html.s20hApp.s45g.s19s.s19q:not(#q1):not(#q2).s19qP #s81end.full { left: max(8px, var(--hl)) !important; width: min(560px, calc(100vw - 16px - var(--hl) - var(--hr))) !important; }
+/* the fan, the choice among cards */
+html.s20hApp #s20nFan { padding-bottom: max(6px, var(--hb)); }
+html.s20hApp.s19s.s19q:not(#q1):not(#q2) #s19sSlot:not([hidden]) { padding-bottom: var(--hb) !important; }
+html.s20hApp.s19s.s19q:not(#q1):not(#q2) #s19sSlot .bx { max-height: calc(100% - 8px) !important; }
+/* a card open to read: a third of the clear width, at the side the script chose (its own numbers say which) */
+html.s20hApp #s20tRead { width: min(460px, calc((100% - var(--hl) - var(--hr)) / 3)) !important; max-height: calc(100% - 4px - max(4px, var(--hb))); left: auto !important; right: max(4px, var(--hr)) !important; }
+html.s20hApp #s20tRead[style*="left: 4px"] { left: max(4px, var(--hl)) !important; right: auto !important; }
+html.s20hApp #s20tRead:not([style*="top: 4px"]) { top: auto !important; bottom: max(4px, var(--hb)) !important; }
+/* the buttons at the foot, the lifted card's row on a large screen */
+html.s20hApp #s20tFoot { left: max(8px, var(--hl)) !important; right: max(8px, var(--hr)) !important; bottom: max(6px, var(--hb)) !important; }
+html.s20hApp #s20tUp { bottom: max(6px, var(--hb)); }
+/* the enemy's card in the small box: its place is the script's own, kept clear of the two sides */
+html.s20hApp.s45g #ssm[data-s20f] { left: clamp(var(--hl), var(--fx, 6px), calc(100% - var(--hr) - var(--fw, 262px))) !important; }
+/* the test page's own label: clear of the notch; it stays in the strip at the foot, where it covers no plate */
+html.s20hApp.s20hApp #ssTestLabel { left: max(20px, var(--hl)) !important; }
+
+/* ================= 2. the line in the two menus, and the screen it opens on an iPhone ================= */
+#s20hMain[hidden], #s20hTable[hidden], #s20hHow[hidden] { display: none !important; }
+:is(#s20hMain, #s20hTable) .s20hNo { display: block; margin-top: 2px; font: 500 calc(16px * var(--ts, 1))/1.25 var(--ss-type-body-family); letter-spacing: 0; text-transform: none; color: var(--ss-text); }
+:is(#s20hMain, #s20hTable) .s20hNo:empty { display: none; }
+/* on a short screen the line takes the free place beside the last entry, and the small links that stood over that place go just under the menu */
+@media (max-height: 560px) {
+  #cover[data-screen=menu] .su nav.mm.k88-menu.s20nav:has(#s20hMain:not([hidden])) .msec { bottom: -54px; }
+}
+#menu.s20hOpen > :not(#s20hHow) { display: none !important; }
+#menu.s20hOpen { grid-template-columns: minmax(0, 1fr) !important; }
+#s20hHow { box-sizing: border-box; color: var(--ss-text); font: 400 calc(18px * var(--ts, 1))/1.34 var(--ss-type-body-family); text-align: left; }
+#s20hHow.main { position: fixed; inset: 0; z-index: 94; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; outline: none;
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(18px, calc(50vw - 532px), env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, calc(50vw - 532px), env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgba(12, 18, 21, .9), rgba(12, 18, 21, .97)), var(--ss-bg); }
+#s20hHow header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 8px; }
+#s20hHow header .k88-back { min-height: 44px; font-size: calc(18px * var(--ts, 1)); }
+#s20hHow h2 { margin: 0; outline: 0; font: 700 calc(26px * var(--ts, 1))/1.05 var(--ss-type-screen-title-family); letter-spacing: .04em; color: var(--ss-text); }
+#s20hHow :is(button, h2):focus-visible { outline: 3px solid var(--ss-focus) !important; outline-offset: 1px !important; }
+#s20hHow .hb { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px 26px; align-items: start; }
+#s20hHow p { margin: 0 0 8px; font-size: calc(17px * var(--ts, 1)); }
+#s20hHow ol { margin: 0; padding: 0; list-style: none; counter-reset: h; }
+#s20hHow li { position: relative; margin: 0 0 6px; padding: 7px 12px 7px 46px; min-height: 40px; box-sizing: border-box; border: 1px solid var(--ss-boundary); background: rgba(12, 20, 22, .92); counter-increment: h; }
+#s20hHow li::before { content: counter(h); position: absolute; left: 0; top: 0; bottom: 0; width: 34px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--ss-boundary); font: 700 calc(20px * var(--ts, 1))/1 var(--ss-type-control-family); }
+@media (max-height: 520px) { #s20hHow header { margin-bottom: 5px; } #s20hHow p { margin-bottom: 6px; } #s20hHow li { margin-bottom: 4px; padding-top: 5px; padding-bottom: 5px; min-height: 36px; } #s20hHow li:last-child, #s20hHow p:last-child { margin-bottom: 0; } }   /* a phone on its side: every step is read without sliding */
+@media (max-width: 640px) { #s20hHow .hb { grid-template-columns: minmax(0, 1fr); } }
+#menu:not(.s92m) #s20hHow .hb, html.s19qD #menu #s20hHow .hb { grid-template-columns: minmax(0, 1fr); }

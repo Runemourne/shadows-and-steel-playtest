@@ -1,0 +1,29 @@
+/* Sprint 20, package M0-04 (ui-frontend): the ten slots: each row's name, once, beside its five places (99_zzzz_s20_places.js draws the places themselves). */
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):not(#q4) #s19bField .row.s20pR{border:0;background:none}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):not(#q4) #s19bField .row.s20pR em{position:absolute;top:50%;transform:translateY(-50%);left:auto;right:auto;font-size:max(14px,var(--q-lab));line-height:1.1;letter-spacing:-.03em;padding:2px 3px;white-space:nowrap}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):not(#q4) #s19bField .row.s20pR.atL em{right:calc(var(--q-u)*5px)}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):not(#q4) #s19bField .row.s20pR.atR em{left:calc(var(--q-u)*5px)}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3):not(#q4) #s19bField .row.s20pR.two em{left:50%;right:auto;transform:translate(-50%,-50%);line-height:1;text-align:center;padding:3px 5px}
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3):not(#q4) #s19bField .row.s20pR em{letter-spacing:0;padding:calc(var(--q-u)*2px) calc(var(--q-u)*6px)}
+
+/* a phone's fourth Base stands beside the third, each on half a plate: its name, its Lift and its numbers, without the picture */
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half .pic,html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half .seg{display:none}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half .p{width:100%;min-width:0;height:100%;padding:1px 2px;gap:0;justify-content:space-between}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half :is(.n,.s45lift,.v){font-size:14px;letter-spacing:-.05em}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half .s45lift{display:block}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half .v{gap:2px}
+html.s20vP.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half .n{letter-spacing:-.08em;word-spacing:.08em}
+html.s20vP #s19qBases.s20pH .qB:not(.half){--b-min:92px;--b-pic:34px}
+
+/* the released game's frame round a whole row ("Let go: Frontline") says less than the places do, and lights what is not open */
+html.s45g.s19s.s19q #rowband{display:none!important}
+
+/* the small white mark of a card that can act stands on every such card of a phone, the Rear Area's too: it lies between two cards of the row in front, under their names */
+html.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #s19dCues .s19dC.act.s19sIn::after{display:block;top:-8px}
+
+/* the pulse of an open place stands evenly round it: the light (99_zzzz_s20ask_light.js) sizes its band without the border, and the page's own rule counts the border in */
+html.s45g.s19s.s19q #s20light .swell{box-sizing:content-box}
+
+/* the place under his finger while a card is in the air: filled with the light's own gold, over the frame that every open place wears */
+#s20pAim{position:fixed;z-index:3;pointer-events:none;box-sizing:border-box;border:2px solid #ffe6a6;background:rgba(255,214,120,.3);box-shadow:0 0 0 1.5px rgba(20,16,10,.85)}
+#s20pAim[hidden]{display:none}

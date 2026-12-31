@@ -8,6 +8,11 @@
 html:is(.s45open,.s20nOpen) #s20vEnd,html:has(#menu:not([hidden])) #s20vEnd{visibility:hidden}
 /* the enemy's card is told in the small panel: while a fan of cards is open nothing is told over it */
 html.s45g.s20nOpen #ssm{visibility:hidden!important}
+/* a Homefront lost: beside the name in its own plate, never over the line that tells it (M0-97) */
+@keyframes s20vHF{0%{opacity:0;transform:scale(1.7)}14%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+html.s19s.s19q:not(#q1):not(#q2) .dmg.s20vHF{left:auto;transform:none;transform-origin:100% 50%;animation:s20vHF 1.4s ease-out forwards;font:700 15px/1 Rajdhani,sans-serif;color:var(--s20-crimson,#ff7a66);text-shadow:none;white-space:nowrap}
+@media (min-height:520px){html.s19s.s19q:not(#q1):not(#q2) .dmg.s20vHF{font-size:21px}}
+html.rm.s19s.s19q:not(#q1):not(#q2) .dmg.s20vHF{animation:none}
 #s20vSigns span{position:fixed;z-index:12;/* over the light of the Zones he may move to (#s20vMove, 11): what a card takes is read before he moves */pointer-events:none;transform:translate(-50%,-50%);background:var(--s20-edge,#0b1012);box-shadow:0 0 0 1px var(--s20-plate-edge,#8f9497);padding:1px 5px;white-space:nowrap}
 @media (max-height:519px){#s20vSigns span{transform:translate(-50%,-100%);padding:0 4px}}
 #s20vSigns b{display:block;text-align:center;font:700 14px/1.143 Rajdhani,sans-serif;color:var(--s20-ink,#fff)}#s20vSigns b.x{color:var(--s20-crimson,#ff7a66)}

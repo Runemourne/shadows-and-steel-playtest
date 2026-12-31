@@ -11,7 +11,7 @@
    at the end of each drawing, leave() when the sideways table is left. Nothing here moves, answers a press or adds a word. */
 (function () {
   "use strict";
-  var FILE = "page/look45/sand_table.webp", PW = 2520, PH = 1080, MID = [1259.5, 535.5], PHONE = [1867, 853], OVER = 1.04, DIM = .83;
+  var FILES = { phone: "page/look45/sand_table.webp", wide: "page/look45/sand_table_wide.webp" }, HAVE = {}, GONE = {}, busy = "", which = "", PW = 2520, PH = 1080, MID = [1259.5, 535.5], PHONE = [1867, 853], OVER = 1.04, DIM = .83;
   var OFF = /[?&]look=0(?:&|$)/.test(location.search || ""), DE = document.documentElement, T = window.THREE;
   var tex = null, paints = null, wait = 0, state = "", was = false, C = null, out = null, plate = null, bed = null, bedTex = null, cut = null, scale = null, pk = "", bk = "", ticks = 0;
   function I() { return window.S19Q_IN; }
@@ -20,14 +20,16 @@
 
   // ---- the plate is fetched as soon as the redesign's address has the sideways table up: at the menu, before START THE GAME
   function load() {
-    if (state || !table()) return; state = "loading"; var im = new Image();
+    if (!table()) return; var k = innerHeight < 500 || GONE.wide ? "phone" : "wide"; if (k === which || GONE[k] || busy) return;   // a phone's picture, or a PC's with the rails further out (M0-90); a window that changes from one to the other gets the other
+    if (HAVE[k]) return take(k); busy = k; state = state || "loading"; var im = new Image();
     im.onload = function () {
-      tex = new T.Texture(im); tex.minFilter = I().renderer.capabilities.isWebGL2 ? T.LinearMipmapLinearFilter : T.LinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = I().renderer.capabilities.isWebGL2; tex.needsUpdate = true;
-      try { I().renderer.initTexture(tex); warm(); } catch (e) { api.err = String(e); } state = "ready"; if (on()) I().sync();
+      busy = ""; var tex = HAVE[k] = new T.Texture(im); tex.minFilter = I().renderer.capabilities.isWebGL2 ? T.LinearMipmapLinearFilter : T.LinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = I().renderer.capabilities.isWebGL2; tex.needsUpdate = true;
+      take(k);
     };
-    im.onerror = function () { state = "none"; if (window.console) console.warn("The sand table's picture did not load. Today's ground is shown."); };
-    im.src = FILE;
+    im.onerror = function () { busy = ""; GONE[k] = 1; if (k === "wide") return load(); if (!which) state = "none"; if (window.console) console.warn("The sand table's picture did not load. Today's ground is shown."); };
+    im.src = FILES[k];
   }
+  function take(k) { which = k; tex = HAVE[k]; if (paints) { paints[0].map = tex; paints[0].needsUpdate = true; } pk = ""; try { I().renderer.initTexture(tex); warm(); } catch (e) { api.err = String(e); } state = "ready"; if (on()) I().sync(); }
 
   function paint() {   // the two paints, made once
     if (!paints) { bedTex = new T.CanvasTexture(document.createElement("canvas")); bedTex.generateMipmaps = false; bedTex.minFilter = bedTex.magFilter = T.LinearFilter;
@@ -61,6 +63,12 @@
   function cutFor(w, h) {
     var ar = w / h, cw, ch; if (h < 500) { cw = ar > PHONE[0] / PHONE[1] ? PHONE[1] * ar : PHONE[0]; ch = cw / ar; } else { ch = PH; cw = ch * ar; }
     var k = Math.min(1, PW / cw, PH / ch); cw *= k; ch *= k; var l = Math.max(0, Math.min(PW - cw, MID[0] - cw / 2)), t = Math.max(0, Math.min(PH - ch, MID[1] - ch / 2)); return [l, t, l + cw, t + ch];
+  }
+  /* the rails' inner edge on this screen, for the PC's layout (99_zzzz_s20x_pc.js): the picture's own px, measured by M0-90 (its rails.json, inner and
+     inner_line). L and R: where the ground begins at the left and at the right at a height y; the lip's four corners are cut */
+  function rails(w, h) {
+    var c = cutFor(w, h), k = w / (c[2] - c[0]), at = function (y) { var q = c[1] + y / k, e = 317.0 - (q - 124.7) * 0.18962, top = 379.0 - (q - 83.3) * 1.4976, foot = 177.5 + (q - 860.4) * 0.9496; return Math.max(e, top, foot); };
+    return { top: (92 - c[1]) * k, bottom: (914 - c[1]) * k, L: function (y) { return (at(y) - c[0]) * k; }, R: function (y) { return (PW - at(y) - c[0]) * k; } };
   }
   // a flat pane square to the camera, at the table's own distance, so that a point of it is a point of the screen; a hit's shake moves it with the cards
   function pane(l, t, r, b, rows) {
@@ -127,7 +135,7 @@
   function tick() { var R = I() && I().TER; if (!R || R.s45x) return; var real = R.tick; R.s45x = true; R.tick = function () { if (was) { ticks++; halo(true); return; } return real.apply(this, arguments); }; }
 
   var api = window.S45X = {
-    on: on,
+    on: on, rails: rails,
     holds: function () { return on(); },
     drawn: function (c) {   // c: the ground's own things, L: this drawing's places, zones: where each Zone stands on the screen
       C = c; if (!on()) { if (was) { restore(); c.grade(); } return; }
@@ -137,7 +145,7 @@
       if (first) Promise.resolve().then(function () { if (was) { early(); requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { if (was) I().renderer.render(I().scene, I().camera); }, 0); }); }); } });
     },
     leave: restore,
-    info: function () { return { on: was, plate: FILE, state: state, cut: cut, scale: scale, landOut: was && things().every(function (m) { return !m.visible; }), groundTicksStopped: ticks }; }
+    info: function () { return { on: was, plate: FILES[which || "phone"], state: state, cut: cut, scale: scale, landOut: was && things().every(function (m) { return !m.visible; }), groundTicksStopped: ticks }; }
   };
   if (OFF || !window.S45 || !S45.wanted) return;
   document.addEventListener("click", ahead, true);   // it only listens: the press goes on as before

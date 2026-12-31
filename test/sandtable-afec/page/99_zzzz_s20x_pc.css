@@ -1,0 +1,13 @@
+/* Sprint 20, package M0-91 (ui-frontend): a Base on a PC: its art, and its plate of numbers directly under it, one button (99_zzzz_s20x_pc.js sets the
+   places; .up is on a Base of the PC's table alone). All plates lie over all pictures, so smoke over one Base never hides another's numbers. */
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) .qB.up{display:block}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) .qB.up .pic{left:var(--pl);right:auto;top:var(--pt);width:var(--pw);transform:none}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) .qB.up .p{position:absolute;left:var(--px);top:var(--py);width:var(--pz);height:var(--ph);justify-content:space-between;gap:0;padding:calc(var(--q-u)*3px) calc(var(--q-u)*6px);border:0;border-top:calc(var(--q-u)*2.5px) solid var(--e)}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) .qB.up .n{white-space:var(--pn,normal)}
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) .qB.up .seg{margin:0}
+/* what is asked about a Base lights art and plate together */
+html.s45g.s19s.s19q:not(#q1):not(#q2):not(#q3) .qB.up:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+/* CONTEST ends where the track ends, in the gap under it */
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #s19bField .ct{transform:translateX(calc(var(--q-u)*110px - 100%));margin-top:calc(var(--q-u)*-1px)}
+/* "Ends after round" shows itself for six seconds: over the top rail, beside the phase, off the Bases' column */
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #s81end:not(.full){left:calc(var(--q-l) + var(--q-u)*244px)!important;top:6px!important;width:max(420px,calc(var(--q-u)*600px))!important;padding:3px 10px!important;line-height:1.2!important}

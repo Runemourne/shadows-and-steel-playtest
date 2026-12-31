@@ -56,7 +56,7 @@
   S.basePlate = function (b) {
     var n = String(b.name), m = /\((\w+)\)$/.exec(n), s = m ? m[1] : /Theater Sustainment Base$/.test(n) ? "TSB" : /^Forward Arming/.test(n) ? "FARP" : /Forward Operating Base$/.test(n) ? "FOB" : /National Sustainment/.test(n) ? "TSB" : n.replace(/^(Dispersed|Mobile|Forward|Littoral|Hidden) /, "").replace(/^(\S+(?: &)? \S+).*$/, "$1");
     if (innerHeight < 520) { var one = PHONE[n.split(" ").pop()]; if (b.temporary && one) s = one; }   /* one word of its title on a phone, whole at 14 px; TEMP or DEGRADED has a line of its own with the Lift */
-    return esc(s) + ' <small class="s45lift' + (innerHeight < 520 && (b.temporary || b.dev) ? " two" : "") + '">' + (innerHeight >= 520 ? "" : b.temporary ? "TEMP \u00b7 " : b.dev ? "DEGRADED \u00b7 " : "") + "LIFT " + esc(b.lift) + (b.attached ? innerHeight >= 520 ? " \u00b7 ATTACHED" : " +1" : "") + "</small>";
+    return esc(s) + ' <small class="s45lift' + (innerHeight < 520 && (b.temporary || b.dev) ? " two" : "") + '">' + (innerHeight >= 520 ? "" : b.temporary ? "TEMP \u00b7 " : b.dev ? "DEGRADED \u00b7 " : "") + "LIFT " + esc(b.lift) + (b.attached && innerHeight >= 520 ? " \u00b7 ATTACHED" : "") + "</small>";   // on a phone the plate's gold edge says it (99_zzzz_s20v_j.css): never a number beside the Lift
   };
   S.baseTip = function (b, side) {
     var row = function (k, v) { return "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>"; };
@@ -70,6 +70,8 @@
   /* the questions the engine asks at one place only are known by a mark sent with them (page_45r.py, about), never by their words */
   var ABOUT = { pursuit: ["PURSUE?"], toss: ["WHO GOES FIRST?"], name_target: ["NAME THE TARGET"], too_many: ["FRONTLINE OVER ITS LIMIT", "OVER THE LIMIT"], make_room: ["MAKE ROOM"], change_places: ["WHICH CHANGES PLACES?", "CHANGE PLACES"] };
   S.kindWord = function (p) { var w = ABOUT[p.about]; if (w) return innerHeight < 520 && w[1] || w[0]; var a = ASKED.filter(function (a) { return a[0] === p.kind && a[1].test(p.prompt); })[0]; return a ? innerHeight < 520 && a[3] || a[2] : KIND[p.kind]; };
+  /* a question as he reads it, where the rules' own line asks it in a word of theirs */
+  S.asked = function (p) { var m = /^Spend 1 Lift \((\d+) left\)\?$/.exec(p.prompt); return m ? "Deploy, hide, attach, upgrade or withdraw a card: 1 Lift each, " + m[1] + " left" : p.prompt.replace(/: which\?$/, ": choose one."); };
   function spendsLift(p) { return p.kind === "deploy" && /^Spend \d* ?Lift/.test(p.prompt); }
 
   // ---------------------------------------------------------------- one sheet over the table: a question, a card, a confirm or the set-up
@@ -130,8 +132,8 @@
     var own = window.S20FAN && S20FAN.foot(p, undoButton() + handButton()) || S45T.on() && S45T.foot(p, undoButton() + handButton());   // M0-51: marked discards, a marked guard, a lifted card
     if (own) h = own;
     else if (g.sel) h = '<p class="tgh" role="status">Choose the target for <b>' + esc(selName()) + "</b>: press a ringed card.</p>" + '<div class="btns"><button class="ghost" id="pCancel">Cancel</button><button data-s45="ask" class="ghost">TARGET LIST</button></div>';
-    else if (atFoot(p)) h = '<p class="instr">' + esc(p.prompt + advanceHits(p)) + "</p>" + '<div class="btns">' + undoButton() + handButton() + (p.kind === "effect_choice" && !p.about ? '<button data-s45="ask" class="ghost">READ THE CARD</button>' : "") + p.options.map(function (o, k) { return '<button data-i="' + k + '" class="' + (p.kind === "maneuver" ? "ghost s45move" : "") + (o.length > 32 ? " s45long" : "") + '">' + esc(o) + "</button>"; }).join("") + "</div>";
-    else h = '<p class="instr">' + esc(p.prompt) + '</p><div class="btns">' + undoButton() + handButton() + (p.rate && p.rate.length ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "") +
+    else if (atFoot(p)) h = '<p class="instr">' + esc(S.asked(p) + advanceHits(p)) + "</p>" + '<div class="btns">' + undoButton() + handButton() + (p.kind === "effect_choice" && !p.about ? '<button data-s45="ask" class="ghost">READ THE CARD</button>' : "") + p.options.map(function (o, k) { return '<button data-i="' + k + '" class="' + (p.kind === "maneuver" ? "ghost s45move" : "") + (o.length > 32 ? " s45long" : "") + '">' + esc(o) + "</button>"; }).join("") + "</div>";
+    else h = '<p class="instr">' + esc(S45T.on() && S45T.respondLine(p) || S.asked(p)) + '</p><div class="btns">' + undoButton() + handButton() + (p.rate && p.rate.length ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "") +
       (rows(p).length ? '<button data-s45="ask" class="ghost">' + (i < 0 ? "CHOOSE" : "ALL CHOICES") + " \u00b7 " + rows(p).length + "</button>" : "") + (i < 0 ? "" : '<button data-i="' + i + '" class="ghost">' + esc(endWord(p, i)) + "</button>") + "</div>";
     h = sayWhy(p, h);
     if (window.S45F && S45F.asks(p) !== p.prompt) h = h.replace(esc(p.prompt), esc(S45F.asks(p)));   // M0-30s: the Terrain Card that asks for a discard
@@ -158,10 +160,16 @@
   }
   /* the reason stands in the question's own line for a few seconds (on a wide screen, under it), then the question's words are there again */
   function unsay() { clearTimeout(tell); if (TOLD == null) return; TOLD = null; DE.classList.remove("s45why"); var e = $("s45Why"); if (e) e.remove(); var q = document.querySelector("#prompt .s45uw"); if (q) q.remove(); }
-  function sayWhy(p, h) { return TOLD === p.n && LOCK.why && innerHeight >= 520 ? h.replace("</p>", '</p><p class="s45uw" role="status">' + esc(LOCK.why) + "</p>") : h; }
+  function sayWhy(p, h) { return TOLD === p.n && SAYS && innerHeight >= 520 ? h.replace("</p>", '</p><p class="s45uw" role="status">' + esc(SAYS) + "</p>") : h; }
   function why() {
-    var p = G().pend; if (!p || !LOCK.why || LOCK.n !== p.n) return; unsay(); TOLD = p.n; tell = setTimeout(unsay, 5000); if (innerHeight >= 520) return S.prompt();
-    var s = $("s19qSay"), e = document.createElement("div"); e.id = "s45Why"; e.setAttribute("role", "status"); e.style.cssText = "left:" + (s && s.style.left || "12px") + ";top:" + (s && s.style.top || "45px") + ";max-width:" + (s && s.style.maxWidth || "60vw"); e.textContent = LOCK.why; document.body.appendChild(e); DE.classList.add("s45why");
+    say(LOCK.n === (G().pend || {}).n ? LOCK.why : "");
+  }
+  var SAYS = "";
+  /* the same place says why an answer that would find nothing to do is not sent (99_zzzz_s20v_h.js, M0-89) */
+  S.saysWhy = say;
+  function say(words) {
+    var p = G().pend; if (!p || !words) return; unsay(); TOLD = p.n; SAYS = words; tell = setTimeout(unsay, 5000); if (innerHeight >= 520) return S.prompt();
+    var s = $("s19qSay"), e = document.createElement("div"); e.id = "s45Why"; e.setAttribute("role", "status"); e.style.cssText = "left:" + (s && s.style.left || "12px") + ";top:" + (s && s.style.top || "45px") + ";max-width:" + (s && s.style.maxWidth || "60vw"); e.textContent = SAYS; document.body.appendChild(e); DE.classList.add("s45why");
   }
   addEventListener("pointerdown", function (e) { if (TOLD != null && !(e.target.closest && e.target.closest("#pUndo"))) unsay(); }, true);
   /* a fault of the rules: its words stand whole at every size, the menu stays, and nothing is asked */
@@ -180,7 +188,7 @@
     var held = (G().view && G().view.you.hand) || [], can = true; try { can = !window.S19C || S19C.info().playable.length > 0; } catch (e) { }
     return innerHeight >= 520 || can || !held.length ? "" : '<button data-s45="hand" class="ghost" aria-label="Raise your hand to read its ' + plural(held.length, "card") + '">HAND \u00b7 ' + held.length + "</button>";
   }
-  function over(el) { IN().setPrompt(el, '<p class="instr">' + esc(S.howItEnded()) + '</p><div class="btns"><button class="ghost" data-s45="log">BATTLE LOG</button><button data-s45="end">RESULT</button></div>', true); }
+  function over(el) { IN().setPrompt(el, '<p class="instr" id="pNote">' + esc(S.howItEnded()) + '</p><div class="btns"><button class="ghost" data-s45="log">BATTLE LOG</button><button data-s45="end">RESULT</button></div>', true); }
   $("prompt").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-s45]"); if (!b || !S.on()) return; e.stopImmediatePropagation(); var k = b.dataset.s45; if (k === "ask") S.ask(); else if (k === "why") why(); else if (k === "hand") $("s19cHand").click(); else if (k === "end") S.end(); else if (k === "log") IN().log(); else if (k === "new") S.setUp(); }, true);
   function selName() { var u = IN().unit(G().sel); if (u) return u.name; var c = handCard(G().sel); return c ? c.name : "this card"; }
   function handCard(id) { return ((G().view && G().view.you.hand) || []).filter(function (c) { return c.id === id; })[0]; }
@@ -208,14 +216,14 @@
     return r.words;
   }
   function rowMore(p, r) {
-    var out = [], w; if (r.m.t === "attack") { out.push(cost(r.x)); out.push(short(r.x)); out.push(S45T.afterwards(r.m.src)); }
+    var out = [], w; if (r.m.t === "attack") { out.push(cost(r.x)); out.push(short(r.x)); out.push(S45VH.guardWords(r.x, short)); out.push(S45T.afterwards(r.m.src)); }
     if (r.m.t === "effect" && r.x.supply != null && !/Supply|ISR/.test(r.words)) out.push(cost(r.x));
     if (r.x.ends) out.push("works at once, " + r.x.ends + (r.x.sooner ? ", or a round sooner with " + r.x.sooner.name : "")); if (r.x.late) out.push(lateWords(r.x));
     w = [r.m.src, r.m.dst].map(function (u) { return u ? whereIs(u) : ""; }).filter(Boolean); if (w.length) out.push(w.join("; "));
     return out.filter(Boolean).join(" \u00b7 ");
   }
   /* which of two cards of one name: the row, the place from the left and its damage; and what state one of yours is in */
-  function whereIs(uid) { var u = IN().unit(uid), w = IN().where(uid); if (w) w = w.replace(/^.*?: /, ""); if (u && u.dmg && !/damage/.test(w || "")) w = (w ? w + ", " : "") + u.dmg + " damage"; return w || ""; }
+  function whereIs(uid) { var u = IN().unit(uid), w = IN().where(uid); if (w) w = w.replace(/^.*?: /, ""); if (u && window.S20P && S20P.on() && S20P.where(uid)) w = S20P.where(uid);   /* M0-04: the slot, counted from his left */ if (u && u.dmg && !/damage/.test(w || "")) w = (w ? w + ", " : "") + u.dmg + " damage"; return w || ""; }
   function cost(x) { var c = [x.supply ? x.supply + " Supply" : "", x.isr ? x.isr + " ISR" : ""].filter(Boolean); return c.length ? "Costs " + c.join(" and ") : "Costs no Supply or ISR"; }
   function lateWords(x) { return "enters Exhausted: the enemy\u2019s " + x.late; }
   function short(x) {
@@ -229,10 +237,10 @@
     h += '<div class="ls">'; rs.forEach(function (r) {
       if (r.group !== last) { last = r.group; if (r.group) h += "<h3>" + esc(r.group) + "</h3>"; }
       var more = rowMore(p, r), id = cardOf(r.m), hot = best != null && p.rate[r.i] === best;
-      h += '<div class="rw' + (hot ? " hot" : "") + '"><button type="button" class="an" data-s="pick|' + r.i + '"><b>' + (hot ? "<i>HINT</i> " : "") + esc(rowWords(p, r)) + "</b>" + (more ? "<small>" + esc(more) + "</small>" : "") + "</button>" +
+      h += '<div class="rw' + (hot ? " hot" : "") + '"><button type="button" class="an' + S45VH.cls(r.i) + '"' + S45VH.aria(r.i) + ' data-s="pick|' + r.i + '"><b>' + (hot ? "<i>HINT</i> " : "") + esc(rowWords(p, r)) + "</b>" + S45VH.reason(r.i) + (more ? "<small>" + esc(more) + "</small>" : "") + "</button>" +
         (id ? '<button type="button" class="rd" data-s="read|' + esc(id) + '" aria-label="Read ' + esc((S.byId[id] || {}).name || "the card") + '">READ</button>' : "") + "</div>"; });
     h += "</div>" + (first ? "" : card);
-    S.show({ kind: "ask", title: p.prompt, html: h, keep: true, shut: function () { }, foot: '<button type="button" class="gh" data-s="shut">LOOK AT THE TABLE</button>' + (end < 0 || g.sel ? "" : '<button type="button" class="' + (best != null && p.rate[end] === best ? "go" : "gh") + '" data-s="pick|' + end + '">' + esc(endWord(p, end)).toUpperCase() + "</button>"),
+    S.show({ kind: "ask", title: S.asked(p), html: h, keep: true, shut: function () { }, foot: '<button type="button" class="gh" data-s="shut">LOOK AT THE TABLE</button>' + (end < 0 || g.sel ? "" : '<button type="button" class="' + (best != null && p.rate[end] === best ? "go" : "gh") + '" data-s="pick|' + end + '">' + esc(endWord(p, end)).toUpperCase() + "</button>"),
       acts: { pick: function (i) { if (G().pend === p) send(+i); }, read: function (id) { S.read(S.byId[id], { from: "ask" }); } } });
   };
   var SUPPORT = '<p class="nt">Each Supporter must differ in Class from the attacker and from every other Supporter.</p>';
@@ -390,7 +398,7 @@
   S.tokens = function (v, side) { var p = side === "own" ? v.you : v.bot; return (p.kept_slots || []).map(function (k, i) { return { uid: "away|" + side + "|" + i, away: true, id: k.id, name: k.name, space: (p.track[k.track] || {}).space, side: side }; }); };
   S.drawTokens = function (P) {
     var e = $("s45Away"), h = P.units.filter(function (q) { return q.un.away; }).map(function (q) { var u = q.un, own = u.side === "own";
-      return '<button type="button" class="' + u.side + '" data-away="' + esc(u.id) + '" style="left:' + Math.round(q.l) + "px;top:" + Math.round(q.t) + "px;width:" + q.w + "px;height:" + q.h + 'px" aria-label="' + esc(u.name + ", away on its mission. It holds a slot in " + (own ? "your" : "the enemy\u2019s") + " Frontline. Press to read.") + '"><b>' + esc(S.shortName(u.name, { attached: 1 })) + "</b><span>AWAY</span><small>" + (u.space > 0 ? esc(u.space) + " TO H-HOUR" : "AT H-HOUR") + "</small></button>"; }).join("");
+      return '<button type="button" class="' + u.side + '" data-away="' + esc(u.id) + '" style="left:' + Math.round(q.l) + "px;top:" + Math.round(q.t) + "px;width:" + q.w + "px;height:" + q.h + 'px" aria-label="' + esc(u.name + ", away on its mission. It holds a slot in " + (own ? "your" : "the enemy\u2019s") + " Frontline. Press to read.") + '"><b>' + esc(innerHeight < 520 && window.S45T && S45T.tileWord ? S45T.tileWord(u.name) : S.shortName(u.name, { attached: 1 })) + "</b><span>AWAY</span><small>" + (u.space > 0 ? esc(u.space) + " TO H-HOUR" : "AT H-HOUR") + "</small></button>"; }).join("");
     if (!e) { if (!h) return; e = document.createElement("div"); e.id = "s45Away"; document.body.appendChild(e); e.addEventListener("pointerdown", function (x) { x.stopPropagation(); });
       e.addEventListener("click", function (x) { var b = x.target.closest("[data-away]"); if (!b) return; x.stopPropagation(); S.read(S.byId[b.dataset.away], { look: true, away: true, caption: (b.className === "own" ? "Yours. " : "The enemy's. ") }); }); }
     if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; }

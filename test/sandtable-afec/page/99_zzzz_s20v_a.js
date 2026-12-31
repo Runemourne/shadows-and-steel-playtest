@@ -6,24 +6,27 @@
      a card leaves the hand when it is pulled out of it, down or up; let go again where it lay, and nothing is sent */
 (function () {
   "use strict";
-  var A = window.S45V = {}, PULL = 20, SLANT = 36, WANDER = 15, SPOT = 40;
+  var A = window.S45V = {}, PULL = 20, SLANT = 36, WANDER = 15, SPOT = 40, ASIDE = 44, LOOK = 350, SEEN = 250;
   A.on = function () { return !!(window.S45T && S45T.on()); };
 
   /* battle.js asks before it lifts a card. true: he is still going along the raised hand.
      Out of it is 20 px down or up and no more along than that; or 36 px down or up, however far along: the way to the far end of a row is
-     nearly flat, and so is a thumb's sweep over the cards. Such a slanted way is remembered until he steers 40 px back */
+     nearly flat, and so is a thumb's sweep over the cards. Such a slanted way is remembered until he steers 40 px back. A pull straight to the side is
+     one too, 44 px along and a third of a second after its first step: a sweep over the cards is quicker (30 Dec, the third checker) */
   A.along = function (d, e) {
     if (!A.on() || d.kind !== "card") return false;
     if (!S19C.up) return innerHeight < 520 && e.pointerType !== "mouse";   // on a phone the resting hand's cards are too small to choose one by: a finger that sweeps up from them raises the hand (SWEEP, below) and lifts none
-    var dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y);
-    if (dy >= PULL && dy >= dx) d.out = { slant: false }; else if (dy >= SLANT) d.out = { slant: true, way: e.clientY < d.y ? -1 : 1, far: 0 }; else return true;
+    var dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y), t = clock(); if (!d.since) d.since = t;
+    if (dy >= PULL && dy >= dx) d.out = { slant: false }; else if (dy >= SLANT || dx >= ASIDE && t - d.since >= LOOK) d.out = { slant: true, way: e.clientY < d.y ? -1 : 1, far: 0, at: t }; else return true;
     return false;
   };
   /* is this where the card lay in the hand? After a straight pull the very spot he took it from, so that the row which lies there can still be
-     aimed at beside it, and never a card it can go on (lit); after a slanted one the height of it, along the whole hand */
-  A.home = function (d, x, y, lit) {
+     aimed at beside it, and never a card it can go on (lit); after a slanted one the height of it, along the whole hand, until he has had a quarter
+     of a second to see the table: then a slot that is lit under his finger is meant (place). A card that may be let go anywhere on the table (an
+     Effect, a Response, a Base) has no such slot: at the height where it lay it goes back to the hand, however long he slid */
+  A.home = function (d, x, y, lit, place) {
     var o = d.out; if (!o) return false; var dy = Math.abs(y - d.y);
-    if (o.slant) { var v = (y - d.y) * o.way; o.far = Math.max(o.far, v); if (o.far - v >= 40) o.slant = false; }
+    if (o.slant) { var v = (y - d.y) * o.way; o.far = Math.max(o.far, v); if (o.far - v >= 40) o.slant = false; if (place && clock() - o.at >= SEEN) return false; }
     return o.slant ? dy < 2 * WANDER : !lit && dy <= WANDER && Math.abs(x - d.x) <= SPOT;
   };
   /* the column of his own Bases stands beside his rows: a card that cannot go on a Base takes the row at that height */
@@ -55,11 +58,13 @@
   A.hush = function () { var e = document.querySelector("#prompt .instr"); if (e && e.textContent) e.textContent = ""; };   // the name of the card he let go does not stand on in the line while the two pass
   /* two cards are passing each other: the question between the two moves is answered at once and is not drawn (its line stood there for two pictures) */
   A.passing = function () { var p = S45_IN.G.pend; return !!(SWAP && SWAP.row && p && p.n !== SWAP.n && p.kind === "arrange" && Date.now() - SWAP.at < 1500 && S45.rowOpts(SWAP.uid)[SWAP.row] != null); };
+  /* a question the page answers for him, as the second half of one gesture: Undo gives back the whole gesture (page_45r.py, last_decision) */
+  A.joined = function (n) { S45_IN.api("/play/joined", { n: n }); };
   function goOn() {
     var p = S45_IN.G.pend, i, l; if (!REST && !SWAP || !p || !S45_IN.live()) return;
-    if (SWAP && p.n !== SWAP.n) { l = p.about === "change_places" ? S45_IN.maps().src[SWAP.uid] || [] : []; if (SWAP.row) { i = p.kind === "arrange" ? S45.rowOpts(SWAP.uid)[SWAP.row] : null; l = i == null ? [] : [i]; } SWAP = null; if (l.length === 1) return S45.send(l[0]); S45.prompt(); }
+    if (SWAP && p.n !== SWAP.n) { l = p.about === "change_places" ? S45_IN.maps().src[SWAP.uid] || [] : []; if (SWAP.row) { i = p.kind === "arrange" ? S45.rowOpts(SWAP.uid)[SWAP.row] : null; l = i == null ? [] : [i]; } SWAP = null; if (l.length === 1) { A.joined(p.n); return S45.send(l[0]); } S45.prompt(); }
     if (!REST || p.n === REST.n) return; if (!A.forced(p) || p.n < REST.n || A.asks(p).line !== REST.line) { REST = null; return; }
-    i = S45.optionsFor(p, REST.ids.shift())[0]; REST.n = p.n; if (!REST.ids.length) REST = null; if (i != null) S45.send(i);
+    i = S45.optionsFor(p, REST.ids.shift())[0]; REST.n = p.n; if (!REST.ids.length) REST = null; if (i != null) { A.joined(p.n); S45.send(i); }
   }
   if (window.SSHooks) SSHooks.on("start", function () { REST = SWAP = ASKED = null; });
   if (window.SSHooks) SSHooks.on("pending", function () { if (SWAP) setTimeout(goOn, 0); });   // the second move of a swap follows at once, so that the table and the line do not stop between the two
@@ -70,10 +75,12 @@
 
   // ---------------------------------------------------------------- the row's buttons: a press counts when he can have read what it is on (K2)
   /* END COMMAND, DONE ARRANGING, HALT, PASS, KEEP ALL and KEEP THEM HIDDEN stand in one place one after another. A button that gives an answer is
-     deaf for READ ms after its words came to stand there, and for AGAIN ms after any press on that spot. A press refused so does nothing, is not
-     kept, and counts as a press on that spot. The two that open something (the list of all choices, his hand) have the second half of it: a
+     deaf for READ ms after its words came to stand there, and for AGAIN ms after a press on that spot. A press refused so does nothing and is not
+     kept. It lengthens the wait only where it follows a press that was taken (a burst of taps on PASS answers one question, not two), and never past
+     MOST ms from the moment the words stood there: who goes on tapping has read them. A press that only came too early costs him nothing: the next
+     one counts. The two that open something (the list of all choices, his hand) have the second half of it: a
      second press on PASS never opens what stands there next. Undo is no answer: he may press it as quickly as he likes */
-  var READ = 400, AGAIN = 700, STOOD = [], HIT = null, KEY = -1e5, DEAF = null, WAKE = 0;
+  var READ = 400, AGAIN = 900, MOST = 1300, STOOD = [], HIT = null, KEY = -1e5, DEAF = null, WAKE = 0;
   function clock() { return performance.now(); }
   function gives(b) { return !!b && b.id !== "pUndo" && !!(window.S45W && S45W.what) && S45W.what(b, 0, 0) === "send"; }
   function opens(b) { return !!b && /^(ask|hand)$/.test(b.dataset.s45 || ""); }
@@ -88,8 +95,12 @@
       var old = was.filter(function (o) { return (o.w === r.w || o.n === n && n != null) && within({ l: o.l, r: o.r, t: o.t, b: o.b1 }, c, 0); })[0]; if (old) r.at = old.at; return r;
     });
   }
-  /* how long this button is still deaf. hit: the press before this one */
-  function wait(q, t, hit) { return Math.max(q.o ? 0 : q.at + READ - t, hit && within({ l: q.l, r: q.r, t: q.t, b: q.b1 }, hit, 10) ? hit.t + AGAIN - t : 0); }
+  function there(q, p) { return !!p && within({ l: q.l, r: q.r, t: q.t, b: q.b1 }, p, 10); }
+  /* how long this button is still deaf. hit: the press before this one; hit.no: that one was refused, and hit.ok is when the last press on this spot was taken (0: none) */
+  function wait(q, t, hit) {
+    var w = q.o ? 0 : q.at + READ - t; if (there(q, hit)) w = Math.max(w, (!hit.no ? hit.t + AGAIN : hit.ok ? Math.max(hit.ok + AGAIN, Math.min(hit.t + AGAIN, q.at + MOST)) : 0) - t);
+    return Math.max(w, 0);
+  }
   /* it looks as it is: not yet ready, until it is */
   function show() {
     if (!A.on()) { STOOD = []; return; } stand(); var t = clock(), next = 1e9; STOOD.forEach(function (q) { var w = wait(q, t, HIT); q.b.classList.toggle("s20vWait", w > 0); if (w > 0) next = Math.min(next, w); });
@@ -100,8 +111,8 @@
     if (!e.isTrusted || !e.isPrimary || e.pointerType === "mouse" && e.button || !A.on()) return; DEAF = null;
     var g = S45_IN.G, b = rowOf(e.target), t = e.timeStamp || clock(), was = HIT, sends = gives(b), q; HIT = { x: e.clientX, y: e.clientY, t: t, sent: false }; if (!sends && !opens(b)) return;
     stand(); q = STOOD.filter(function (o) { return o.b === b; })[0]; if (!q) return;
-    var twice = was && was.sent && g.busy && !g.playing && within({ l: q.l, r: q.r, t: q.t, b: q.b1 }, was, 10);   // the rules still think about his press on this very spot
-    if (twice || wait(q, t, was) > 0) { HIT.sent = !!(was && was.sent); DEAF = { id: e.pointerId, up: 0 }; A.refused = (A.refused || 0) + 1; show(); return halt(e); }
+    var twice = was && was.sent && g.busy && !g.playing && there(q, was);   // the rules still think about his press on this very spot
+    if (twice || wait(q, t, was) > 0) { HIT.sent = !!(was && was.sent); HIT.no = true; HIT.ok = there(q, was) ? was.no ? was.ok : was.t : 0; DEAF = { id: e.pointerId, up: 0 }; A.refused = (A.refused || 0) + 1; show(); return halt(e); }
     HIT.sent = sends; show();
   }, true);
   ["pointerup", "mousedown", "mouseup", "click", "dblclick"].forEach(function (k) { addEventListener(k, function (e) {

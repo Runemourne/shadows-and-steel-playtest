@@ -1,6 +1,8 @@
 /* M0-34p (number 99_zzzz_s20n): a quiet ring round each card or Base that a card names, on both sides of the table, in the redesign's game only.
    99_zzzz_s19r_game.js calls S45N.prompt(el) each time it draws the question; the lines of the log come by the "frame" hook.
    A ring goes by the uid the rules send and by nothing else, so a face-down card is ringed and never named here.
+   A question that asks for a card of the enemy's (M0-97): each card that can answer is framed as an attack's targets are, and one he has already picked
+   for the same question wears the ring and its word from then on. His own cards are lit by the page, and the Bases by ringBases.
    No line of the rules says that a card is done. Its rings go at the first of these: its cancel; a line that begins something else (begins, below);
    a question that is not its own (the round's own questions, and a Response to anything but this card). A target that has fallen out loses its ring at once. */
 (function () {
@@ -8,6 +10,7 @@
   var named = null;       // { card, seat, uids }: the card at work and what it names, as the table shown has it
   var at = {};            // the same at each question shown, by the question's number: Undo goes back to one of them
   var last = 0, undone = false, reply = false, layer = null, turning = 0;
+  var may = [], was = null;   // the enemy's cards that answer the question; was: { text, uids, picked }, the question as it last stood
   function I() { return window.S45_IN; }
   function on() { return !!(window.S45 && S45.on()); }
   function set(n) { named = n; draw(); }
@@ -19,20 +22,28 @@
     return /^(played|track_put|attacked|passed|h_hour|canceled|track_canceled)$/.test(f.kind || "") || f.kind === "revealed" && /^(to_attack|in_command)$/.test(f.how || "");
   }
   if (window.SSHooks) SSHooks.on("frame", function (d) {
-    if (!on()) { if (named) set(null); return; }
+    if (!on()) { if (named || may.length) { may = []; was = null; set(null); } return; }
     var fr = d.frame || {}, fx = fr.fx || {}, f = fx.fact || {};
-    if (fr.n <= last) { at = {}; named = null; } last = fr.n;   // another game
+    if (fr.n <= last) { at = {}; named = was = null; } last = fr.n;   // another game
     if (fx.kind === "undo") { undone = true; return set(null); }
     if (f.how === "named" && f.targets) {
-      reply = false; set({ card: f.card, seat: f.seat, uids: f.targets.slice() }); var e = document.getElementById("s45Loud"); if (e && f.seat === 1) e.classList.remove("on");
+      reply = false; may = []; was = null;   // the choice is whole: the next card that asks in the same words begins anew
+      set({ card: f.card, seat: f.seat, uids: f.targets.slice() }); var e = document.getElementById("s45Loud"); if (e && f.seat === 1) e.classList.remove("on");
       if (!d.skipping && f.targets.length) d.wait(f.seat === 1 ? 2.2 : 1.4); return;
     }
     if (!named) return;
     if (f.kind === "no_target" && f.targets) { if (!d.skipping) d.wait(2.2); return set({ card: named.card, seat: named.seat, uids: named.uids.filter(function (u) { return f.targets.indexOf(u) < 0; }) }); }
-    if (begins(fx, f)) return set(null);
+    if (begins(fx, f) || f.kind === "cover") return set(null);   // the card that steps in with GUARD is the defender from now on (9.4)
     if (f.kind !== "paid") reply = /^(reaction_played|reacted)$/.test(f.kind || "");
   });
 
+  /* the enemy's cards that answer this question, and what he has picked for it: asked again in the same words, a card that could answer before and cannot now is the one he took */
+  function choosing(p) {
+    var M = p && p.kind === "target" ? I().maps() : null, v = I().G.view, foe = {}, now, old; if (!M || !v) { may = []; was = null; return; }
+    v.bot.front.concat(v.bot.rear).forEach(function (u) { foe[u.uid] = 1; }); now = Object.keys(M.src).filter(function (u) { return foe[u]; });
+    old = was && was.text === p.prompt ? was.picked.concat(was.uids).filter(function (u, i, a) { return foe[u] && now.indexOf(u) < 0 && a.indexOf(u) === i; }) : [];
+    was = { text: p.prompt, uids: now, picked: old }; may = now;
+  }
   /* a question has come: is it the card's own? */
   function asked(p) {
     if (undone) { undone = false; return set(at[p.n] || null); }
@@ -49,12 +60,13 @@
     return { l: q.l + x, t: q.t + y, w: q.r - q.l, h: q.b - q.t, side: o.side };
   }
   function draw() {
-    var uids = named && on() ? named.uids : [];
+    var uids = named && on() ? named.uids.slice() : [], rings; if (on() && was) was.picked.forEach(function (u) { if (uids.indexOf(u) < 0) uids.push(u); });
+    rings = uids.length; if (on()) may.forEach(function (u) { if (uids.indexOf(u) < 0) uids.push(u); });
     if (!layer) { if (!uids.length) return; layer = document.createElement("div"); layer.id = "s20nRings"; layer.setAttribute("aria-hidden", "true"); document.body.appendChild(layer); }
     while (layer.children.length > uids.length) layer.removeChild(layer.lastChild);
     uids.forEach(function (u, i) {
       var e = layer.children[i], b = box(u); if (!e) { e = document.createElement("div"); e.innerHTML = "<i>TARGET</i>"; layer.appendChild(e); }
-      if (e.dataset.uid !== u) e.dataset.uid = u; if (e.hidden !== !b) e.hidden = !b; if (!b) return; e.className = (b.base ? "base " : "") + b.side;
+      if (e.dataset.uid !== u) e.dataset.uid = u; if (e.hidden !== !b) e.hidden = !b; if (!b) return; e.className = (b.base ? "base " : "") + (i < rings ? "" : "may ") + b.side;
       var s = "left:" + b.l.toFixed(1) + "px;top:" + b.t.toFixed(1) + "px;width:" + b.w.toFixed(1) + "px;height:" + b.h.toFixed(1) + "px"; if (e.s20n !== s) e.style.cssText = e.s20n = s;
     });
     if (uids.length && !turning) turning = requestAnimationFrame(function () { turning = 0; draw(); });
@@ -67,7 +79,7 @@
     I().setPrompt(el, '<p class="instr" id="pNote">This game does not match this build\u2019s rules, so it can\u2019t go on. Start a new game.</p><div class="btns"><button data-s45="new">NEW GAME</button></div>', true); return true;
   }
   window.S45N = {
-    prompt: function (el) { var g = I().G, p = g.pend; if (stopped(el)) return true; if (p && !g.playing && !g.busy && !g.replay) asked(p); return false; },
-    now: function () { return named; }, box: box   // for the proofs, and for the lanes that stand the cards up
+    prompt: function (el) { var g = I().G, p = g.pend; if (stopped(el)) return true; if (p && !g.playing && !g.busy && !g.replay) { asked(p); choosing(p); draw(); } else if (may.length) { may = []; draw(); } return false; },
+    now: function () { return named; }, box: box, asks: function () { return { may: may.slice(), picked: was ? was.picked.slice() : [] }; }   // for the proofs, and for the lanes that stand the cards up
   };
 })();

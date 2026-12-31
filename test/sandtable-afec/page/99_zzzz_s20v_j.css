@@ -1,0 +1,36 @@
+/* Sprint 20, package M0-96 (ui-frontend): the looks of 99_zzzz_s20v_j.js, and the one rule for every sheet over the table. The redesign's game only. */
+
+/* 1. the card that steps in as a GUARD: a white edge, and the shield with its word on the picture */
+.s20vStep{position:fixed;z-index:11;pointer-events:none;box-sizing:border-box;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #05080a,0 0 14px 2px rgba(143,211,248,.8);font:700 var(--gz,15px)/1 Rajdhani,sans-serif;color:#fff}
+.s20vStep[hidden],.s20vStep [hidden]{display:none}
+.s20vStep p{position:absolute;left:0;top:0;right:var(--col,27px);bottom:var(--foot,17px);margin:0;display:flex;align-items:center;justify-content:flex-start}
+.s20vStep b{display:flex;align-items:center;gap:.14em;padding:.12em .22em .1em .12em;background:#060a0c;border:1px solid var(--s20-cyan,#6fc3f2);letter-spacing:0;white-space:nowrap}
+.s20vStep .s20vSh{width:.98em;height:1.14em;margin:0}
+.s20vStep .ln{position:absolute;left:50%;transform:translateX(calc(-50% + var(--dx,0px)));padding:.22em .6em .18em;background:#060a0c;border-left:3px solid var(--s20-cyan,#6fc3f2);font-size:var(--lz,20px);white-space:nowrap}
+.s20vTell{position:fixed;z-index:12;pointer-events:none;padding:.22em .6em .18em;background:#060a0c;border-left:3px solid var(--s20-red,#f0705c);font:700 20px/1 Rajdhani,sans-serif;color:#fff;white-space:nowrap}.s20vTell[hidden]{display:none}
+.s20vStep.foe .ln{top:calc(100% + 7px)}
+.s20vStep.own .ln{bottom:calc(100% + 7px)}
+
+/* 2. THE ONE RULE FOR EVERY SHEET: what he opened to read stands over everything of the table. The table's signs, tags, lines and plates end at 50,
+   and every sheet begins at 57; among themselves the sheets keep the order they had */
+html.s45g:not(#q1):not(#q2):not(#q3) #banner{z-index:50}
+html.s45g:not(#q1):not(#q2):not(#q3) #piles{z-index:57}
+html.s45g:not(#q1):not(#q2):not(#q3) :is(#zoom,#debrief){z-index:58}
+html.s45g:not(#q1):not(#q2):not(#q3) #log{z-index:59}
+html.s45g:not(#q1):not(#q2):not(#q3) #settings{z-index:60}
+html.s45g:not(#q1):not(#q2):not(#q3) #lib{z-index:61}
+html.s45g.s19sMenu:not(#q1):not(#q2):not(#q3) body::after{z-index:61}
+html.s45g.s19sMenu:not(#q1):not(#q2):not(#q3) :is(#tools,#menu){z-index:62!important}
+html.s45g:not(#q1):not(#q2):not(#q3) #s7ops{z-index:62}
+html.s45g:not(#q1):not(#q2):not(#q3) #fm{z-index:63}
+html.s45g:not(#q1):not(#q2):not(#q3) #s20nFan{z-index:66}
+html.s45g:not(#q1):not(#q2):not(#q3) #s20tRead{z-index:70}
+
+/* 3. a Base's plate. On a phone a card attached beneath it is the gold edge a unit's card has, in place of a number beside the Lift */
+html.s45g.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.tuck .p::before{content:"";position:absolute;left:6px;right:-4px;top:-2px;bottom:5px;border:solid #f2cd78;border-width:2px 3px 0 0;pointer-events:none}
+html.s45g.s19qP:not(#q1):not(#q2):not(#q3) #s19qBases .qB.foe.tuck .p::before{right:-7px}
+/* an Exhausted Base: its picture and its edge are gray, and the picture wears the sign of an Exhausted card */
+html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB.spent .pic img{filter:grayscale(1) brightness(.78) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB.spent .p{border-left-color:#8d9a9e;border-right-color:#8d9a9e}
+html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB .pic .tired{position:absolute;z-index:2;left:50%;top:50%;width:max(19.5px,21%);height:auto;aspect-ratio:3/2;transform:translate(-50%,-50%)}
+html.s45g:not(#q1):not(#q2):not(#q3) #s19qBases .qB.half.spent .p{filter:grayscale(1) brightness(.85)}
