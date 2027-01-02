@@ -1,0 +1,68 @@
+/* Sprint 20, package M0-102 (page/99_zzzz_s21c_card.js): one card's choices by its card. Composition only: the colours are the lights' and the style guide's own. */
+/* a button of a card with two effects: its title, then what it does */
+.s21cPl b,html.s45g #prompt .pfoot .btns button.s21cHalf b{display:block;font:700 1.08em/1.1 Rajdhani,sans-serif;letter-spacing:.05em;color:#ffe2a6;text-transform:uppercase}
+html.s45g #prompt .pfoot .btns button.s21cHalf>span{display:block;width:100%}
+html.s45g #prompt .pfoot .btns button.s21cHalf span.w{display:block;color:#eef4f2;padding:0!important}
+html.s45g #prompt .pfoot .btns button.s21cHalf span.s20vWhy{display:block;color:#ffd27a;padding:0!important}
+.s21cPl.s20vIdle b,html.s45g #prompt .pfoot .btns button.s21cHalf.s20vIdle b{color:#9fb0ae}.s21cPl.s20vIdle span.w,html.s45g #prompt .pfoot .btns button.s21cHalf.s20vIdle span.w{color:#9fb0ae}
+
+/* a phone's foot: the card's strip, then its two buttons, four rows of 14 px at most; they stand 6 px lower than the row's middle, off the cards above */
+html.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button:is(.s21cHalf,.s21cStrip,.s21cWay){--p:0px;padding:0 4px!important;letter-spacing:0!important}
+html.s45g.s19s.s19q.s19qP:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns:has(.s21cFour) button:is(.s21cHalf,.s21cStrip,.s21cWay){translate:0 6px}
+html.s45g.s19qP #prompt .pfoot .btns button.s21cWay>span{display:block;font:700 14px/1.06 Rajdhani,sans-serif;letter-spacing:0}
+html.s45g.s19qP #prompt .pfoot .btns button.s21cHalf>span,html.s45g.s19qP #prompt .pfoot .btns button.s21cHalf span.w,html.s45g.s19qP #prompt .pfoot .btns button.s21cHalf span.s20vWhy{font:700 14px/1.06 Rajdhani,sans-serif;text-wrap:balance}
+html.s45g.s19qP #prompt .pfoot .btns button.s21cHalf b{font-size:14.5px;line-height:1.06}
+/* two long reasons side by side: the reason runs on after the words, or all of it in one run, so that four rows hold it */
+html.s45g.s19qP #prompt .pfoot .btns button:is(.s21cRun2,.s21cRun3) :is(span.w,span.s20vWhy),html.s45g.s19qP #prompt .pfoot .btns button.s21cRun3 b{display:inline}
+html.s45g.s19qP #prompt .pfoot .btns button.s21cRun3 b{font-size:14px;letter-spacing:0}
+
+/* the strip: name over painting, as the phone's hand draws a card */
+button.s21cStrip{position:relative;overflow:hidden;padding:0!important;text-transform:none!important}
+button.s21cStrip .pt{position:absolute;left:2px;right:2px;top:20px;bottom:2px;background:#101a1e no-repeat 50% 34%/cover;pointer-events:none}
+button.s21cStrip b{position:absolute;left:2px;right:2px;top:2px;height:18px;padding:0 5px;overflow:hidden;white-space:nowrap;text-align:left;font:700 14.5px/18px Rajdhani,sans-serif;letter-spacing:.35px;color:#f4f7f5;text-shadow:0 1px 1px rgba(0,0,0,.6);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(0,0,0,.12)),var(--tint);pointer-events:none}
+button.s21cStrip.foe{box-shadow:inset 0 0 0 2px #ff6b5b}
+/* a large screen: the strip at the head of the buttons, beside Undo where the column is short; a button as tall as its words */
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button:is(.s21cHalf,.s21cWay){max-height:none!important;height:auto!important}
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cHalf{padding:4px 6px!important}
+/* four ways in one column: close together, so that they end below the enemy's third Base */
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cMany{min-height:46px!important;padding:0 4px!important}
+html.s45g.s19qD #prompt .pfoot .btns button.s21cWay.s21cMany>span{padding:0;font-size:15px;line-height:1.02}
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns:has(.s21cMany){gap:5px!important}
+html.s45g.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cStrip{order:-1;flex:1 1 110px!important;min-width:0!important;min-height:0!important;max-height:none!important;height:max(48px,calc(var(--q-u,1)*60px))!important}
+html.s45g.s20lUp.s19s.s19q.s19qD:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cStrip{flex:1 1 100%!important;height:max(48px,calc(var(--q-u,1)*50px))!important}
+html.s19qD button.s21cStrip b{height:max(22px,calc(var(--q-u,1)*25px));font:700 max(16px,calc(var(--q-u,1)*19px))/max(22px,calc(var(--q-u,1)*25px)) Rajdhani,sans-serif}
+html.s19qD button.s21cStrip .pt{top:max(24px,calc(var(--q-u,1)*27px))}
+html.s45g.s19qD #prompt .pfoot .btns button.s21cWay>span{display:block;padding:2px 0;font:700 max(15px,calc(var(--q-u,1)*18px))/1.1 Rajdhani,sans-serif;letter-spacing:0}
+
+/* a card of his is up in Maneuver: only the places it may go to are lit */
+html.s21cUp #s19dCues .s19dC.act{display:none}
+
+/* a large screen: the block beside the piece: what both take, then the two buttons */
+#s20tPlates .s21cBy{position:absolute;pointer-events:auto;width:max-content;display:flex;flex-wrap:wrap;gap:8px}
+#s20tPlates .s21cBy p{flex:1 1 100%;margin:0;padding:5px 10px;font:600 max(16px,calc(var(--ts,1)*16px))/1.25 Barlow,system-ui,sans-serif;color:#fff;background:rgba(8,13,15,.94);border-left:3px solid #8fd3f8}
+#s20tPlates.s20kApart .s21cBy button.s21cPl{position:static;flex:1 1 190px;width:auto;max-width:none;min-height:52px;padding:7px 12px;text-align:left;text-transform:none;white-space:normal;letter-spacing:0;font:700 max(16px,calc(var(--ts,1)*16px))/1.16 Rajdhani,sans-serif}
+#s20tPlates .s21cPl span{display:block;font:600 max(16px,calc(var(--ts,1)*16px))/1.2 Barlow,system-ui,sans-serif}
+#s20tPlates .s21cPl .s20vWhy{color:#ffd27a}
+#s20tPlates .s21cPl.s20vIdle{cursor:default}
+
+/* a short column (C.low in the script): the strip as high as Undo beside it, closer rows; the table's own sign under the box steps aside */
+html.s21cOver #s19bField .ownfront.atR em{visibility:hidden}
+html.s45g.s19s.s19q.s19qD.s21cLow:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cStrip{height:44px!important}
+html.s45g.s19s.s19q.s19qD.s21cLow:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns{gap:5px 8px!important}
+html.s45g.s19s.s19q.s19qD.s21cLow:not(#q1):not(#q2):not(#q3) #prompt .pbody{flex-shrink:0!important;padding-top:5px!important;padding-bottom:5px!important}
+html.s45g.s19s.s19q.s19qD.s21cLow:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cHalf{padding:2px 6px!important}
+html.s45g.s19s.s19q.s19qD.s21cLow:not(#q1):not(#q2):not(#q3) #prompt .pfoot .btns button.s21cHalf>span{padding-top:0!important;padding-bottom:0!important;line-height:1.1!important}
+
+/* lower still (three enemy Bases, and both effects say why they find nothing): a title whose word stands in the words has no line of its own, as on a phone */
+html.s19qD.s21cLeast #prompt .pfoot .btns button.s21cHalf>span>b.s21cSaid{display:none!important}
+
+/* a phone: the word of a lit slot's own light ("STRENGTH 4") has the 14 px of a phone's words, set a little closer so that its plate holds it (the lights draw it at 13) */
+html.s19qP.s21cUp #s20light text{font-size:max(14px,calc(10px*var(--ts,1)))!important;letter-spacing:-.4px}
+
+/* the table by the keyboard: a spot is seen only while it has the keyboard's place, and never takes a finger's or a mouse's press */
+#s21cKeys{position:fixed;left:0;top:0;width:0;height:0;z-index:60}
+#s21cKeys .s21cSpot{position:fixed;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;opacity:0;pointer-events:none;clip-path:none!important}
+#s21cKeys .s21cSpot:focus{opacity:1;outline:3px solid #fff!important;outline-offset:2px!important;border-radius:3px}
+
+/* a computer's box of words with too little room: the same words, a little smaller and closer (roomy() in the script) */
+html.s19s #prompt .pbody > .instr.s21cSmall:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9){font-size:max(14px,calc(14px*var(--ts,1)))!important;line-height:1.16!important;padding-top:6px!important;padding-bottom:4px!important}

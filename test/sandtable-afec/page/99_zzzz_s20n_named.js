@@ -40,7 +40,7 @@
   /* the enemy's cards that answer this question, and what he has picked for it: asked again in the same words, a card that could answer before and cannot now is the one he took */
   function choosing(p) {
     var M = p && p.kind === "target" ? I().maps() : null, v = I().G.view, foe = {}, now, old; if (!M || !v) { may = []; was = null; return; }
-    v.bot.front.concat(v.bot.rear).forEach(function (u) { foe[u.uid] = 1; }); now = Object.keys(M.src).filter(function (u) { return foe[u]; });
+    v.bot.front.concat(v.bot.rear, v.bot.bases).forEach(function (u) { foe[u.uid] = 1; }); now = Object.keys(M.src).filter(function (u) { return foe[u]; });
     old = was && was.text === p.prompt ? was.picked.concat(was.uids).filter(function (u, i, a) { return foe[u] && now.indexOf(u) < 0 && a.indexOf(u) === i; }) : [];
     was = { text: p.prompt, uids: now, picked: old }; may = now;
   }
@@ -51,25 +51,28 @@
     if (!named && standing(p)) set(standing(p));
     at[p.n] = named;
   }
-  /* M0-99: a question of a Response in use carries the cards that are aimed at. Their frames stand by it where no line of the play was heard: in a match opened at that question */
-  function standing(p) { var a = p.answers; return a && a.by && a.targets.length ? { card: a.card, seat: a.seat, uids: a.targets.map(function (t) { return t.uid; }) } : null; }
+  /* M0-99: a question of a Response in use carries the cards that are aimed at. Their frames stand by it where no line of the play was heard: in a match opened at that question.
+     M0-101: so does the question whether he responds at all */
+  function standing(p) { var a = p.answers; return a && (a.by || p.kind === "reaction") && a.targets.length ? { card: a.card, seat: a.seat, uids: a.targets.map(function (t) { return t.uid; }) } : null; }
 
   // ---------------------------------------------------------------- the rings, drawn over the table and under every plate and sheet
   function box(uid) {
-    var b = document.querySelector('#s19qBases .qB[data-s19base="' + uid + '"]'), r; if (b) { r = b.getBoundingClientRect(); return r.width ? { l: r.left, t: r.top, w: r.width, h: r.height, base: true, side: b.classList.contains("own") ? "own" : "foe" } : null; }
+    var b = document.querySelector('#s19qBases .qB[data-s19base="' + uid + '"]'), r; if (b) { r = b.getBoundingClientRect(); return r.width ? { l: r.left, t: r.top, w: r.width, h: r.height, base: true, half: b.classList.contains("half"), side: b.classList.contains("own") ? "own" : "foe" } : null; }
     var o = (I().O() || {})[uid], q = o && o.alive !== false && window.S19Q ? S19Q.rect(o) : null; if (!q) return null;
     var c = window.S19Q_IN && S19Q_IN.camera, p = o.grp && o.grp.position, x = 0, y = 0;   // q is where the card comes to rest; while it glides, how far it still is
     if (c && p && (Math.abs(p.x - o.tx) > .01 || Math.abs(p.z - o.tz) > .01)) { var now = p.clone().project(c), end = p.clone(); end.x = o.tx; end.z = o.tz; end.project(c); x = (now.x - end.x) * innerWidth / 2; y = (end.y - now.y) * innerHeight / 2; }
     return { l: q.l + x, t: q.t + y, w: q.r - q.l, h: q.b - q.t, side: o.side };
   }
   function draw() {
-    var uids = named && on() ? named.uids.slice() : [], rings; if (on() && was) was.picked.forEach(function (u) { if (uids.indexOf(u) < 0) uids.push(u); });
+    var uids = named && on() ? named.uids.slice() : [], rings, over = on() && window.S45T && S45T.aims ? S45T.aims() : null; if (over != null && uids.indexOf(over) < 0) uids.push(over); if (on() && was) was.picked.forEach(function (u) { if (uids.indexOf(u) < 0) uids.push(u); });
+    /* M0-101: in an enemy attack the card under attack has the same frame, and the attacker its own, with ATTACKS: by the question's own facts (whom), for as long as it stands */
+    var f = on() && window.S21P && I().live() ? S21P.fight(I().G.pend) : null; if (f) { uids = uids.filter(function (u) { return u !== f.src; }); if (uids.indexOf(f.dst) < 0) uids.push(f.dst); uids.push(f.src); }
     rings = uids.length; if (on()) may.forEach(function (u) { if (uids.indexOf(u) < 0) uids.push(u); });
     if (!layer) { if (!uids.length) return; layer = document.createElement("div"); layer.id = "s20nRings"; layer.setAttribute("aria-hidden", "true"); document.body.appendChild(layer); }
     while (layer.children.length > uids.length) layer.removeChild(layer.lastChild);
     uids.forEach(function (u, i) {
       var e = layer.children[i], b = box(u); if (!e) { e = document.createElement("div"); e.innerHTML = "<i>TARGET</i>"; layer.appendChild(e); }
-      if (e.dataset.uid !== u) e.dataset.uid = u; if (e.hidden !== !b) e.hidden = !b; if (!b) return; e.className = (b.base ? "base " : "") + (i < rings ? "" : "may ") + b.side;
+      if (e.dataset.uid !== u) e.dataset.uid = u; if (e.hidden !== !b) e.hidden = !b; if (!b) return; var atk = !!f && u === f.src, w = atk ? "ATTACKS" : "TARGET"; if (e.firstChild.textContent !== w) e.firstChild.textContent = w; e.className = (b.base ? "base " : "") + (b.half ? "half " : "") + (window.S21P && S21P.over(u) ? "pays " : "") + (i < rings ? atk ? "atk " : "" : "may ") + b.side;
       var s = "left:" + b.l.toFixed(1) + "px;top:" + b.t.toFixed(1) + "px;width:" + b.w.toFixed(1) + "px;height:" + b.h.toFixed(1) + "px"; if (e.s20n !== s) e.style.cssText = e.s20n = s;
     });
     if (uids.length && !turning) turning = requestAnimationFrame(function () { turning = 0; draw(); });
@@ -83,6 +86,6 @@
   }
   window.S45N = {
     prompt: function (el) { var g = I().G, p = g.pend; if (stopped(el)) return true; if (p && !g.playing && !g.busy && !g.replay) { asked(p); choosing(p); draw(); } else if (may.length) { may = []; draw(); } return false; },
-    now: function () { return named; }, box: box, asks: function () { return { may: may.slice(), picked: was ? was.picked.slice() : [] }; }   // for the proofs, and for the lanes that stand the cards up
+    now: function () { return named; }, box: box, draw: draw, asks: function () { return { may: may.slice(), picked: was ? was.picked.slice() : [] }; }   // for the proofs, and for the lanes that stand the cards up
   };
 })();

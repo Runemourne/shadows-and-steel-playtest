@@ -88,7 +88,8 @@
   function note(i) { var g = G(), p = g && g.pend; if (on() && command(p)) GO = ofHand((p.meta || [])[i]) ? { n: p.n, step: step(), t: 0 } : null; }   // an answer to a question in between (which Base pays) changes nothing
   K.refused = function () { if (on() && command(G().pend)) GO = { n: null, step: step(), t: 0, see: 1600 }; };
   function tick() {
-    var up = !!(window.S19C && S19C.up); if (up && !WAS) LOW = ""; WAS = up; if (!GO) return; var g = G(), p = g.pend, now = Date.now(), i; if (!on() || !phone() || g.over || GO.step !== step() || LOW === GO.step || S19C.up) { GO = null; return; }
+    if (window.S57 && S57.on()) { GO = null; return; }   // M0-57: the hand lies open, so nothing has to come back
+    var up =!!(window.S19C && S19C.up); if (up && !WAS) LOW = ""; WAS = up; if (!GO) return; var g = G(), p = g.pend, now = Date.now(), i; if (!on() || !phone() || g.over || GO.step !== step() || LOW === GO.step || S19C.up) { GO = null; return; }
     /* the card still goes, a line is told, another question stands, or he is at something: the hand waits */
     if (!p || p.n === GO.n || !S45_IN.live() || g.playing || (g.queue || []).length || !command(p) || DOWN) { GO.t = 0; return; }
     i = S45T.info(); if (i.held || i.land || i.read || shown("#s20wHeld,#s45Loud.on,#ssm,#s45")) { GO.t = 0; return; } if (!left(p)) { GO = null; return; }

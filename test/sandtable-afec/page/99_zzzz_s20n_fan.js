@@ -17,7 +17,7 @@
   R.sorts = function (st) { return st.rule === "forecast" || st.rule === "enemy_deck"; };
   /* as things stand: every card on top, in the order the deck has now; or nothing chosen */
   R.start = function (p) {
-    var f = p.fan, end = (p.meta || []).findIndex(function (m) { return !m.t && !m.card; }); return { rule: f.rule, step: f.step, by: f.by, n: p.n, done: f.done, left: f.most - f.done, ends: end >= 0, none: end < 0 ? "" : String((p.options || [])[end] || ""), asks: p.prompt, also: f.also || [], clock: 0,
+    var f = p.fan, end = (p.meta || []).findIndex(function (m) { return !m.t && !m.card; }); return { rule: f.rule, step: f.step, by: f.by, half: p.half || null, n: p.n, done: f.done, left: f.most - f.done, ends: end >= 0, none: end < 0 ? "" : String((p.options || [])[end] || ""), asks: p.prompt, also: f.also || [], clock: 0,
       cards: f.among.map(function (id, k) { return { k: k, id: id, top: true, on: false, rows: f.rule === "deploy" ? p.meta.filter(function (m) { return m.card === id; }).map(function (m) { return m.row; }) : null, row: null }; }) };
   };
   R.put = function (st, k, up) {
@@ -82,11 +82,12 @@
   /* printed: the number on the asking card. With 1 card in his Main Force fewer are looked at than it prints */
   R.head = function (st, name, entry, printed) {
     if (st.rule === "h_hour") return st.asks;   // no card asks this: the round does (M0-88e)
-    var who = name(st.by) + ": ", n = st.cards.length, up = st.left > 1 ? "up to " + st.left + " cards" : "1 card";
+    var half = st.half && st.half.title && window.S21C ? S21C.over(st.half) : "", who = half || name(st.by) + ": ", n = st.cards.length;   // the half he chose stands here until it is paid (M0-102)
+    var up = st.left > 1 ? "up to " + st.left + " cards" : "1 card";
     if (st.rule === "forecast" && n === 1 && !st.done && st.step !== "top" && printed !== 1) return who + "FORECAST " + (printed || n) + ". Your Main Force has 1 card left. Top or bottom is the same." + (entry ? " You draw from Initial Entry first: " + entry + " left." : "");
     if (st.rule === "forecast") return who + "FORECAST" + (st.done || st.step === "top" ? "" : " " + n) + ". " + (st.step === "top" ? "Put them in order." : "Keep on top or send to the bottom.") + (entry ? " You draw from Initial Entry first: " + entry + " left." : "");
     if (st.rule === "enemy_deck") return who + "the enemy\u2019s Main Force, top " + n + ". " + (st.step === "top" ? "Put them in order." : "Send 1 to the bottom.");
-    if (st.rule === "salvage") return who + "SALVAGE " + st.left + ". Choose " + st.left + (st.left > 1 ? " cards" : " card") + " for the Ash Heap.";
+    if (st.rule === "salvage") return who + "SALVAGE " + st.left + (half ? ": choose " : ". Choose ") + st.left + (st.left > 1 ? " cards" : " card") + " for the Ash Heap.";
     if (st.rule === "requisition") return who + "REQUISITION. Take 1 of the cards that fit, or none. Your Main Force is then shuffled.";
     if (st.rule === "deploy") return who + "deploy 1 card from your Discard Pile" + (st.ends ? ", or no more." : ".") + " Choose its row.";
     if (st.rule === "hand") return who + "the enemy\u2019s hand. Choose " + up + (st.ends ? ", or none." : ".");
@@ -178,6 +179,7 @@
   function home(c) {
     var toHand = c && c.on && /^(requisition|discard|ash)$/.test(ST.rule), foe = /^(enemy_deck|hand)$/.test(ST.rule), e = document.querySelector(toHand ? "#s19cHand" : foe ? "#bot .sbtn" : ST.rule === "h_hour" ? "#mtrack" : "#you .sbtn"), r = e && e.getBoundingClientRect();   // H-Hour: from the Mission Track, and the first one onto the table
     if (c && c.on && /^(deploy|h_hour)$/.test(ST.rule)) return { x: innerWidth / 2, y: innerHeight * .7 };
+    var end = toHand && window.S57 && S57.on() && S57.end(); if (end) return end;   // M0-57: to the end of the open hand, where the card will lie
     if (!r || !r.width) return { x: toHand ? innerWidth / 2 : foe ? innerWidth - 120 : 100, y: foe ? 24 : innerHeight - 40 }; return { x: r.left + r.width / 2, y: R.sorts(ST) && c && !c.top ? r.bottom + 30 : r.top + r.height / 2 };
   }
 

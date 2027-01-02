@@ -1,0 +1,48 @@
+/* M0-101 (page/99_zzzz_s21p_plates.js): the buttons on the pieces, their light, the arrow of an attack. Composition only: the plate is the game's own dark
+   plate, the edges are the lights' colours (99_zzzz_s20ask_light.css) and the two sides' (99_zzzz_s20v_k.css).
+   Every layer here lies at 2: over the table and the Bases, under his hand (#bot, 3), so that a raised hand card covers a button and not the other way round. */
+#s21p{position:fixed;inset:0;z-index:2;pointer-events:none;font-size:calc(16px*var(--ts,1));--s21-help:#7fe3ff;--s21-pay:#ffd240;--s21-hurt:#ffb8a6}
+#s21p .pc{position:absolute;--e:var(--s21-help)}#s21p .pc.pay{--e:var(--s21-pay)}#s21p .pc.hurt{--e:var(--s21-hurt)}
+#s21p .b{position:absolute;box-sizing:border-box;margin:0;padding:0;border:0;background:none;color:#fff;font:700 var(--z)/1 Rajdhani,sans-serif;letter-spacing:0;text-align:left;outline:none;pointer-events:none;overflow:visible}
+/* the plate: its bright edge is the outer shape, the dark plate lies one pixel inside it */
+#s21p .p{position:absolute;box-sizing:border-box;background:var(--e);clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)}
+#s21p .p::before{content:"";position:absolute;inset:1px;background:linear-gradient(180deg,#2b4049,#111b20 70%);clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)}
+#s21p .p u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.22em;text-decoration:none;white-space:nowrap}
+#s21p .stack .p u{flex-direction:column;gap:0;line-height:14px}
+#s21p b{font:inherit;display:inline-flex;align-items:center;gap:.08em}#s21p i{font-style:normal;display:inline-flex;align-items:center;white-space:nowrap;color:#ffe08a}
+#s21p em{font-style:normal;color:#c9d8dc}
+#s21p svg{width:.76em;height:.76em;margin-left:.1em;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+/* a price that stands on the painting itself: its letters keep a dark edge */
+#s21p .v{position:absolute;transform-origin:0 50%;white-space:nowrap;line-height:1;text-shadow:0 0 2px #05080a,0 0 2px #05080a,0 0 3px #05080a,0 1px 3px #05080a}
+#s21p .v i{padding:0 2px;background:rgba(5,8,10,.62)}#s21p .v svg{filter:drop-shadow(0 0 1px #05080a)}
+/* a phone's piece with two buttons: each price on its own ground, over its own verb */
+#s21p .two .v i{padding:0}#s21p .two .v svg{width:.64em;height:.64em;margin-left:.06em}
+/* a Base's light; a unit that he pays with wears the gold over its blue one. The same width round both. What is hurt has the TARGET file's frame (.may) */
+#s21p .pc.base::before,#s21p .pc.pay::before{content:"";position:absolute;inset:-2px;box-shadow:inset 0 0 0 3px var(--e),0 0 0 1px #05080a;pointer-events:none}
+html.s45g.s21pOn #s19qBases .qB[data-s19base]{outline:none!important}
+#s21p .pc.off.base::before,#s21p .pc.hurt.base::before{content:none}
+/* too little Supply: the same button, dimmed */
+#s21p .b.off .p{background:#5d6c72}#s21p .b.off .p::before{background:#141c20}#s21p .b.off{color:#a9b8bc}#s21p .b.off i{color:#b9a983}
+/* under the pointer, under the keyboard, pressed */
+#s21p .b.over .p::before,#s21p .b:focus-visible .p::before{background:linear-gradient(180deg,#3f6370,#1b2f37 70%)}#s21p .b.over .p,#s21p .b:focus-visible .p{background:#fff}
+#s21p .b:focus-visible{outline:3px solid #fff;outline-offset:1px}#s21p .b.off.over .p{background:#8d9ca1}#s21p .b.off.over .p::before{background:#1b2529}
+#s21p .b.down .p::before{background:#0b1215}#s21p .b.down{color:#9fb4ba}
+html.s19cUp #s21p,html.s19cUp #s21pArrow,html.s45open #s21p .b{visibility:hidden}
+/* what a press would leave of his Supply, in his own counts */
+#you .c.sup.s21to b::after{content:"\203A" attr(data-s21);color:#ffd240;margin-left:.15em}
+/* ALL CHOICES: the piece of the line under the pointer or the keyboard */
+#s21pLit{position:fixed;inset:0;z-index:2;pointer-events:none}#s21pLit div{position:absolute;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 2px #05080a,0 0 22px 8px rgba(127,227,255,.75),inset 0 0 0 1px #05080a}
+/* who attacks whom: one thin line in the enemy's colour, dark on both sides */
+html.s21pFight #ssmSvg line.atk{visibility:hidden}   /* the telling's own dashed line: one attack has one line, and the telling draws its own again after his answer */
+#s21pArrow{position:fixed;inset:0;z-index:2;pointer-events:none}#s21pArrow svg{position:absolute;inset:0;display:block}
+#s21pArrow path{fill:none;stroke-linejoin:round;stroke-linecap:round}#s21pArrow .k{stroke:#05080a;stroke-width:6px}#s21pArrow .l{stroke:#ff8a70;stroke-width:2.500px}#s21pArrow .h{fill:#ff8a70;stroke:#ff8a70;stroke-width:1px}
+/* TARGET and ATTACKS stand on the upper edge of their own frame, left of the number column: they reach no number and no name, their own or a neighbour's */
+html.s21pTags #s20nRings i,html.s21pTags #s20nRings .foe i{left:auto;right:37%;top:-7px;bottom:auto;transform:none;padding:0 4px;letter-spacing:0}
+html.s21pTags #s20nRings .base i,html.s21pTags #s20nRings .base.foe i{left:50%;right:auto;top:-7px;bottom:auto;transform:translateX(-50%)}
+#s20nRings>div.atk{outline-color:#ff8a70}#s20nRings>div.atk i{background:#ff8a70}
+@media (min-height:520px){#s21pArrow .k{stroke-width:8px}#s21pArrow .l{stroke-width:3.500px}#s21p .p,#s21p .p::before{clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}}
+/* a phone: TARGET and ATTACKS in letters of 14 px, on the upper edge of their frame, between the piece's signs and its numbers */
+@media (max-height:519px){html.s21pTags #s20nRings i,html.s21pTags #s20nRings .foe i{right:auto;top:-6px;bottom:auto;left:25px;transform:none;padding:0 2px;font-size:14px;line-height:12px;letter-spacing:0}
+html.s21pTags #s20nRings .foe i{top:-3px}html.s21pTags #s20nRings .pays i{top:-9px}html.s21pTags #s20nRings .base i,html.s21pTags #s20nRings .base.foe i{left:3px;right:auto;top:1px;transform:none}html.s21pTags #s20nRings .base.foe i{left:auto;right:3px}
+/* a Base half as wide: on the row of its Lift, so that its name and its numbers stay */
+html.s21pTags #s20nRings .base.half i,html.s21pTags #s20nRings .base.half.foe i{left:50%;right:auto;top:calc(50% - 7px);transform:translateX(-50%)}}

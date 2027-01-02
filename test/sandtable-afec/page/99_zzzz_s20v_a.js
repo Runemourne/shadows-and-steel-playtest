@@ -15,7 +15,7 @@
      one too, 44 px along and a third of a second after its first step: a sweep over the cards is quicker (30 Dec, the third checker) */
   A.along = function (d, e) {
     if (!A.on() || d.kind !== "card") return false;
-    if (!S19C.up) return innerHeight < 520 && e.pointerType !== "mouse";   // on a phone the resting hand's cards are too small to choose one by: a finger that sweeps up from them raises the hand (SWEEP, below) and lifts none
+    if (!S19C.up) return false;   // the open hand: on a phone its own file has told the pull from a slide before it gives the card to the page (99_zzzz_s20z_hand.js, M0-57)
     var dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y), t = clock(); if (!d.since) d.since = t;
     if (dy >= PULL && dy >= dx) d.out = { slant: false }; else if (dy >= SLANT || dx >= ASIDE && t - d.since >= LOOK) d.out = { slant: true, way: e.clientY < d.y ? -1 : 1, far: 0, at: t }; else return true;
     return false;
@@ -33,7 +33,7 @@
   A.rowBeside = function (x, y) { var f = window.S19Q && S19Q.rowRect && S19Q.rowRect("front"); return f && x < f.l && x > 3 ? S45_IN.rowAt(f.l + 1, y) : null; };
 
   // ---------------------------------------------------------------- a discard that a rule asks for: marked in his own hand, sent by one button (Q5)
-  var ASKED = null, REST = null, SWAP = null, ROSE = null;   // ASKED: the discard that stands; REST: marked cards still to be given; SWAP: the card he let another go on
+  var ASKED = null, REST = null, SWAP = null;   // ASKED: the discard that stands; REST: marked cards still to be given; SWAP: the card he let another go on
   function hand() { var v = S45_IN.G.view; return (v && v.you.hand || []).map(function (c) { return c.id; }); }
   /* every answer is a card of his hand, and he must give one */
   A.fromHand = function (p) { var h = hand(); return !!p && A.on() && !!p.meta && p.meta.length > 0 && S45.ending(p) < 0 && p.meta.every(function (m) { return m && m.card && !m.src && !m.dst && h.indexOf(m.card) >= 0; }); };
@@ -45,12 +45,12 @@
     ASKED = p.m88 = { n: p.n, seed: i.seed, many: !!many, round: v.round, k: k, left: many ? Math.max(1, Math.min(many[1] - k + 1, hand().length)) : 1, line: many ? name + ": each player discards " + many[1] + " cards." : p.prompt };
     if (many) p.prompt = name + ": discard which card?"; return ASKED;   // the list of all choices names the rule as the table does
   };
-  /* the foot of such a question. On a phone CHOOSE raises his hand; no list opens unless he asks for it */
+  /* the foot of such a question. On a phone the cards are marked where they lie (M0-57); no list opens unless he asks for it */
   A.foot = function (p, more, n, b) {
-    var rises = innerHeight < 520 && !S19C.up, hint = p.rate && p.rate.length ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "", list = b('data-s45="ask"', "ALL CHOICES \u00b7 " + p.options.length, "ghost"), choose = b('data-s45="hand"', "CHOOSE", "ghost");
-    ROSE = S19C.up; if (!A.forced(p)) return rises ? '<p class="instr">' + S45.esc(p.prompt) + '</p><div class="btns">' + more + hint + list + choose + "</div>" : null;
+    var hint = p.rate && p.rate.length ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "", list = S45.listButton(p.options.length, b);
+    if (!A.forced(p)) return null;
     var q = A.asks(p), to = Math.max(0, q.left - n);
-    return '<p class="instr">' + S45.esc(q.line + (!to ? "" : n ? " Tap " + to + " more to mark it." : q.left > 1 ? " Tap " + q.left + " cards to mark them." : " Tap a card to mark it.")) + '</p><div class="btns">' + more + hint + list + (rises && !n && !REST ? choose : b('data-s45t="discard"', "DISCARD " + q.left, "ghost", to > 0 || !!REST)) + "</div>";
+    return '<p class="instr">' + S45.esc(q.line + (!to ? "" : n ? " Tap " + to + " more to mark it." : q.left > 1 ? " Tap " + q.left + " cards to mark them." : " Tap a card to mark it.")) + '</p><div class="btns">' + more + hint + list + b('data-s45t="discard"', "DISCARD " + q.left, "ghost", to > 0 || !!REST) + "</div>";
   };
   A.follow = function (p, ids) { REST = ids.length ? { n: p.n, line: A.asks(p).line, ids: ids } : null; };
   /* both rows are full and he let one card go on another: the drop has answered the second question too. With a row named, the other card has gone back to make room, and this one now goes to that row */
@@ -68,7 +68,7 @@
   }
   if (window.SSHooks) SSHooks.on("start", function () { REST = SWAP = ASKED = null; });
   if (window.SSHooks) SSHooks.on("pending", function () { if (SWAP) setTimeout(goOn, 0); });   // the second move of a swap follows at once, so that the table and the line do not stop between the two
-  setInterval(function () { if (!A.on()) { REST = SWAP = ASKED = null; return; } goOn(); if (ROSE != null && ROSE !== S19C.up && S45_IN.live() && A.fromHand(S45_IN.G.pend)) S45.prompt(); }, 60);
+  setInterval(function () { if (!A.on()) { REST = SWAP = ASKED = null; return; } goOn(); }, 60);
   /* how a card of the raised hand is spoken: in a discard a tap marks it (Q10) */
   A.spoken = function (ix, on) { var g = S45_IN.G; return A.on() && g.pend && g.pend.kind === "discard" && !g.playing ? on ? ". Marked. Tap to keep it" : ". Tap to mark it" : ""; };
   A.speak = function (marks) { Array.prototype.forEach.call(document.querySelectorAll("#hand img[data-ix]"), function (e) { var ix = +e.dataset.ix, w = A.spoken(ix, marks.indexOf(ix) >= 0); if (w) e.setAttribute("aria-label", e.alt + w); }); };
@@ -133,17 +133,6 @@
     if (!DEAF || !e.isTrusted || k === "click" && e.detail === 0) return; if (k === "pointerup") { if (e.pointerId === DEAF.id) { DEAF.up = clock(); halt(e); } return; }
     if (DEAF.up && clock() - DEAF.up > 700) { DEAF = null; return; } halt(e); if (k === "click") DEAF = null;
   }, true); });
-  /* a finger that sweeps up from HAND raises his hand, and one that sweeps down from the raised hand's heading lowers it, as a tap there does */
-  var SWEEP = null;
-  addEventListener("pointerdown", function (e) {
-    SWEEP = null; if (!e.isTrusted || !e.isPrimary || e.pointerType === "mouse" || DEAF || !A.on() || !e.target.closest) return;
-    var up = window.S19C && S19C.up; if (e.target.closest(up ? "#s19cHand" : '#prompt [data-s45="hand"], #s19cHand')) SWEEP = { id: e.pointerId, x: e.clientX, y: e.clientY, up: up };
-  }, true);
-  addEventListener("pointerup", function (e) {
-    var s = SWEEP; if (!s || e.pointerId !== s.id) return; SWEEP = null; var dy = (e.clientY - s.y) * (s.up ? 1 : -1), h = document.getElementById("s19cHand");
-    if (h && !!S19C.up === !!s.up && dy >= 24 && Math.abs(e.clientX - s.x) < dy * 1.5) h.click();
-  }, true);
-  addEventListener("pointercancel", function () { SWEEP = null; }, true);
   /* the same by keyboard, where the focus stays on the row from one question to the next */
   addEventListener("keydown", function (e) {
     if (!e.isTrusted || !/^(Enter| )$/.test(e.key) || !A.on()) return; var b = rowOf(document.activeElement); if (!gives(b)) return; stand(); var t = clock(), was = KEY, q = STOOD.filter(function (o) { return o.b === b; })[0]; KEY = t;

@@ -7,7 +7,7 @@
 "use strict";
 var FORM = "1FAIpQLScLoaIfdtlwpAwo2e8hO7lLPttbrRoM4LbSxtEXnTW0DMSyqg";
 window.SS_SITE = {
-  build: "TEST PAGE sandtable, unlisted, 2026-12-31 · Battlefield v0.29.1 (playtest website, 2026-12-13) · Basic Training v0.3.8 · cards v0.17.3, decks v0.17.3",
+  build: "TEST PAGE sandtable, unlisted, 2027-01-02 · Battlefield v0.29.1 (playtest website, 2026-12-13) · Basic Training v0.3.8 · cards v0.17.3, decks v0.17.3",
   form: {
     action: "https://docs.google.com/forms/d/e/" + FORM + "/formResponse",
     view: "https://docs.google.com/forms/d/e/" + FORM + "/viewform",

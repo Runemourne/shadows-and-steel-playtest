@@ -1,0 +1,72 @@
+/* Sprint 20, package M0-57 (page/99_zzzz_s20z_hand.js): the phone's hand of cards. The measures, colours and spacing are those of the sketch the project lead
+   approved (docs/plans/sprint20/hand57/hand_mock.js). Every rule hangs on a name that only the new hand sets: html.s20z, .s20zH, .s20zC, .s20zSq, #s20zRead. */
+/* ---- the hand's place: the page's strip at the bottom edge; only its cards take a finger */
+html.s20z:not(#q1):not(#q2):not(#q3) #s19cHand.s20zH{display:block!important;position:fixed!important;left:0!important;right:0!important;width:auto!important;min-width:0!important;margin:0;padding:0!important;border:0!important;background:none!important;filter:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:none;overflow:visible!important;isolation:isolate;z-index:4}
+html.s20z:not(#q1):not(#q2):not(#q3) #s19cHand.s20zH::before,html.s20z:not(#q1):not(#q2):not(#q3) #s19cHand.s20zH::after{display:none!important;content:none!important}
+.s20zH .sh{position:absolute;top:11px;bottom:-10px;z-index:5;background:rgba(0,0,0,.62);filter:blur(9px);border-radius:14px 14px 0 0;transition:left .2s,width .2s,opacity .2s;pointer-events:none}
+.s20zH.sunk .sh,.s20zH.none .sh{opacity:0}
+/* ---- a card */
+html.s20z #s19cHand .r.s20zC{--c:8px;clip-path:none;position:absolute;display:block;left:0;top:0;margin:0;padding:0;border:0;background:none;box-sizing:border-box;min-width:0;min-height:0;max-width:none;border-radius:0;box-shadow:none;outline:0;transform-origin:50% 0;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;transition:transform .2s cubic-bezier(.2,.75,.3,1),opacity .16s,visibility 0s;filter:drop-shadow(0 2px 5px rgba(0,0,0,.75))}
+html.s20z #s19cHand .r.s20zC.can{filter:drop-shadow(0 0 4px rgba(110,228,255,.75)) drop-shadow(0 2px 5px rgba(0,0,0,.7))}
+html.s20z #s19cHand .r.s20zC.mk{filter:drop-shadow(0 2px 5px rgba(0,0,0,.8))}
+html.s20z #s19cHand.calm .r.s20zC,html.s20z #s19cHand.calm .sh{transition:none}
+html.s20z #s19cHand.sunk .r.s20zC{visibility:hidden;pointer-events:none;transition:transform .2s cubic-bezier(.4,0,.8,.5),visibility 0s .2s}
+html.s20z #s19cHand.sunk.calm .r.s20zC{transition:none}
+html.s20z #s19cHand .r.s20zC.out{pointer-events:none;transition:none}
+html.s20z #s19cHand .s20zC.bye{position:absolute;left:0;top:0;pointer-events:none;transition:transform .2s,opacity .2s}
+/* over a card that lies lower, where nothing of the hand is drawn, the finger takes that card: the place is the shade's, under every card */
+.s20zH .sh::before{content:"";position:absolute;inset:-12px 9px 0;pointer-events:auto;touch-action:none}.s20zH.sunk .sh::before,.s20zH.none .sh::before{display:none}
+html.s20z #s19cHand .r.s20zC>:is(.c,.n,em){display:none!important}
+.s20zC i{display:block;font-style:normal}
+.s20zC .dk,.s20zC .ed,.s20zC .in{position:absolute;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
+.s20zC .dk{inset:-1.6px;background:#05090b}.s20zC .ed{inset:0;background:#4a5d64}.s20zC.can .ed{background:#7fe9ff}.s20zC.can.soon .ed{background:#47818f}.s20zC.mk .ed{background:#fff}.s20zC.rd.no .ed{background:#b9ccd2}
+.s20zC .in{inset:1.5px;background:#0b1317;overflow:hidden}.s20zC.can .in,.s20zC.mk .in{inset:1.9px}
+.s20zC .pt{position:absolute;left:0;right:0;top:18px;bottom:0;background-repeat:no-repeat}
+.s20zC .pt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 26%)}
+.s20zC .nm{position:absolute;left:0;right:0;top:0;height:18px;color:#f4f7f5;white-space:nowrap;letter-spacing:.35px;text-shadow:0 1px 1px rgba(0,0,0,.6);border-bottom:1px solid rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(0,0,0,.12)),var(--tint)}
+.s20zC .nm b{position:absolute;left:5px;top:50%;transform:translateY(-50%);transform-origin:0 50%;font:700 14.5px/18px Rajdhani,sans-serif}
+.s20zC .pr{position:absolute;left:0;top:18px;min-height:19px;padding:0 5px 0 4px;display:flex!important;gap:6px;align-items:center;background:rgba(5,10,13,.9);color:#fff;border-radius:0 0 4px 0;font:700 16px/19px Rajdhani,sans-serif}
+.s20zC .pr.more,#s20zRead .co.now{color:#ffc14d}.s20zC .pr.less{color:#8ee6a0}   /* dearer or cheaper now than the card prints */
+.s20zC .pr span{display:flex;align-items:center;gap:3px;white-space:nowrap}.s20zH.close .pr{flex-direction:column;justify-content:center;gap:0;padding:0 3px 0 2px}.s20zH.close .pr span{gap:2px;line-height:14px}/* two rows of 14: the lower one stays on the screen on a card that lies low */
+.s20zC .pr svg,#s20zRead .co svg{width:12px;height:12px;flex:none;display:block;fill:none;stroke:#8fd0f5;stroke-width:1.5}.s20zC .pr circle,#s20zRead .co circle{fill:#8fd0f5;stroke:none}
+/* can't be used now: lower and darker, never gray (gray is Exhausted) */
+.s20zC.no:not(.rd) .pt{filter:brightness(.5) saturate(.95)}.s20zC.no:not(.rd) .nm{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(0,0,0,.12)),linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),var(--tint);color:#cdd5d2}.s20zC.no:not(.rd) .pr{color:#cdd5d2}.s20zC.no:not(.rd) .pr svg{stroke:#78aecb}
+.s20zC.mk .pt{filter:brightness(.62)}.s20zC.mk .nm{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(0,0,0,.12)),linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),var(--tint)}
+.s20zC .x{display:none!important;position:absolute;top:39.5px;width:21px;height:21px;background:#fff;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px))}.s20zC.mk .x{display:block!important}.s20zC .x svg{display:block;width:21px;height:21px;fill:none;stroke:#101416;stroke-width:3.2}
+html.s20z #s19cHand .r.s20zC:focus-visible .ed{background:#ffd27a}html.s20z #s19cHand .r.s20zC:focus-visible .in{inset:3px}
+/* ---- LIST and UNDO: squares of 44 by 44 */
+html.s20z:not(#q1):not(#q2):not(#q3) #prompt .btns button.s20zSq{--cut:9px;--p:0px;padding:0!important;min-width:44px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;font:700 14.5px/15px Rajdhani,sans-serif!important;letter-spacing:.5px;color:#e6eeea!important;text-align:center;white-space:nowrap}
+html.s20z:not(#q1):not(#q2):not(#q3) #prompt .btns button.s20zSq .w{display:block;font:inherit;padding:0;margin:0}
+html.s20z:not(#q1):not(#q2):not(#q3) #prompt .btns button.s20zSq i{display:block;font:700 17px/17px Rajdhani,sans-serif!important;font-style:normal;color:#f2cd78}
+.s20zSq svg{width:25px;height:25px;fill:none;stroke:#dfe8e4;stroke-width:2.3}
+html.s20z:not(#q1):not(#q2):not(#q3) #prompt .btns button.s20zSq[aria-disabled="true"]{opacity:.55}
+/* ---- the words of a card, above the finger */
+#s20zRead{position:fixed;z-index:60;pointer-events:none;color:#edf2ef;font-family:Barlow,sans-serif;filter:drop-shadow(0 -4px 9px rgba(0,0,0,.85));--z:14.5px}/* its shadow falls upward: the name of the card he reads stays white */
+#s20zRead[hidden]{display:none}
+#s20zRead .a,#s20zRead .b{position:absolute;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+#s20zRead .a{inset:0;background:#7fe9ff}#s20zRead .b{inset:2px;background:#0d171b}
+#s20zRead .pic{position:absolute;left:0;top:0;bottom:0;background-size:cover;background-repeat:no-repeat}
+#s20zRead .co{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;box-sizing:border-box;background:rgba(5,10,13,.9);color:#fff;font:700 16px/25px Rajdhani,sans-serif;padding:0 9px 0 7px;white-space:nowrap}#s20zRead .co svg{width:14px;height:14px}#s20zRead .iv{color:#ffd27a;font-size:15px;line-height:21px}
+#s20zRead .id{position:absolute;left:0;right:0;bottom:0;padding:2px 4px 3px 15px;background:linear-gradient(180deg,rgba(5,10,13,.55),rgba(5,10,13,.92));color:#d6dfdc;font:600 14px/15px Rajdhani,sans-serif;letter-spacing:0}
+#s20zRead .wd{position:absolute;right:12px;top:8px;bottom:0;overflow:hidden;display:flex;flex-direction:column}#s20zRead .wd>*{flex:none}
+#s20zRead h4{margin:0;font:700 max(19px,calc(var(--z)*1.3))/1.11 Rajdhani,sans-serif;color:#fff;letter-spacing:.4px;text-transform:uppercase}
+#s20zRead .ty{font:600 max(14px,calc(var(--z)*.966))/1.29 Barlow,sans-serif;color:#9fd3ec}
+#s20zRead .tx{font:400 var(--z)/1.276 Barlow,sans-serif;color:#edf2ef;margin-top:5px}#s20zRead .tx b{font-weight:600;color:#ffd27a}
+#s20zRead .tx u{display:inline-block;text-decoration:none;font:700 max(14px,calc(var(--z)*.966))/1.143 Rajdhani,sans-serif;letter-spacing:.4px;color:#0d171b;background:#b9c7cb;padding:0 4px;margin-right:5px}
+#s20zRead .qs{display:flex;flex-wrap:wrap;column-gap:16px}
+#s20zRead .st{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding:7px 0 8px}#s20zRead .st span{display:flex;align-items:center;gap:4px;height:26px;padding:0 6px 0 5px;color:#fff;font:700 17px/26px Rajdhani,sans-serif;background:#22343b;white-space:nowrap}
+#s20zRead .st small{font:600 14px/26px Barlow,sans-serif;opacity:.95}#s20zRead .st svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4}
+#s20zRead .st .a{position:static;clip-path:none;inset:auto;background:#74410f;color:#ffcf96}#s20zRead .st .d{color:#e6edea}#s20zRead .st .c{background:#134a34;color:#a9ecca}#s20zRead .st .h{background:#2b3a52;color:#cfe2ff}#s20zRead .st .o{background:#2c3330;color:#e9ddb8}
+#s20zRead .nub{position:absolute;bottom:-9px;width:0;height:0;border:9px solid transparent;border-bottom:0;border-top:10px solid #7fe9ff}
+#s20zRead.bare .pic{position:absolute;left:auto;right:12px;top:8px;bottom:auto;width:auto!important;display:flex;background:none!important;gap:6px;z-index:1}#s20zRead.bare .id{display:none}#s20zRead.bare h4{padding-right:250px}
+/* ---- a card taken up by a tap: its strip begins where the hand does, beside the counts and no longer on them */
+html.s20z #s20tUp{left:var(--s20z-l,245px)}
+html.s20z body.dragging #s20tSay:not(:empty){border-left:0;padding-left:3px}
+/* ---- put back, the card of the hand itself flies into its gap: no copy of it */
+html.s20z:not(#q1):not(#q2):not(#q3) .s20zFly{z-index:33!important}
+html.s20z:not(#q1):not(#q2):not(#q3) .s19sBack.s20zNo{display:none!important}
+/* ---- a pulled card wears one label; its words stand in the line at the top */
+html.s20z #dragGhost .dtip{display:none!important}
+html.s20z #dragGhost .s20tSw{display:flex;justify-content:center}
+html.s20z #dragGhost .s20tSw span{flex:none;min-width:0;border:0!important;border-radius:0;background:#1fb6dd!important;color:#041318!important;font:700 15px/24px Rajdhani,sans-serif!important;letter-spacing:.3px;padding:0 9px!important;height:auto;min-height:0;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+html.s20z #dragGhost .s20tSw span.hid{background:#f2cd78!important}html.s20z #dragGhost .s20tSw span.not{background:#33434a!important;color:#e6eeea!important}

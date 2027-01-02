@@ -94,7 +94,7 @@
   function keep(a) {
     var n = performance.now(), k = [a.x0, a.y0, a.x1, a.y1].map(Math.round).join(); if (k === KEEP.k && n - KEEP.t < 400) return KEEP.r; KEEP.k = k; KEEP.t = n;
     var P = Q.plan(), z = Q.sizes(), out = [], add = function (l, t, w, h) { out.push([l - 1, t - 1, w + 2, h + 2]); }; if (!P || !z) return KEEP.r = out;
-    P.units.forEach(function (q) { var m = z.val * 1.32; add(q.l, q.t, q.w, z.nm * 1.25); add(q.l, q.t + q.h - m, q.w, m); });
+    P.units.forEach(function (q) { var k = window.S45T && S45T.on() && S45T.kept(q.un.uid), m = z.val * 1.32; if (k) return k.no.concat(k.name || []).forEach(function (b) { add(b.l, b.t, b.w, b.h); }); add(q.l, q.t, q.w, z.nm * 1.25); add(q.l, q.t + q.h - m, q.w, m); });   // the redesign's pieces carry their words and numbers elsewhere
     Array.prototype.forEach.call(document.querySelectorAll("#tplates span, .qB .p, #s19sSel b, #s19dCues .s19dC.sup b"), function (e) { var r = e.getBoundingClientRect(); if (r.width) add(r.left, r.top, r.width, r.height); });
     return KEEP.r = out;
   }

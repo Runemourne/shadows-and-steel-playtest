@@ -71,7 +71,7 @@
   // battle.js asks every frame who aims at whom; while a unit is in the hand and over nothing, the arrow follows the hand
   function aim(a, b) {
     var dg = $("dragGhost"); if (dg) dg.classList.toggle("s19sLow", dg.getBoundingClientRect().top < 34);
-    chosen(a && G().sel === a.uid && a.side === "own" ? a : null);
+    chosen(a && G().sel === a.uid && a.side === "own" ? a : window.S21C && S21C.raised() || null);   /* M0-102 */
     var p = a && mid(a), q = b && plateMid(b); if (p && !q && HOLD && HOLD.kind === "unit" && HOLD.uid === a.uid && HOLD.x != null) q = { x: HOLD.x, y: HOLD.y - (HOLD.touch ? 56 : 0), loose: true };
     if (!p || !q || Math.hypot(p.x - q.x, p.y - q.y) < 40) { if (arrow) { arrow = null; run(); } return; }
     arrow = { x0: p.x, y0: p.y, x1: q.x, y1: q.y, col: q.loose ? "#ffd27a" : b.side === "foe" ? "#ff9478" : "#8fd0f5", hot: !q.loose }; run();
@@ -130,8 +130,8 @@
       var o = I().O()[d.uid], c = o && o.mesh.material.map && o.mesh.material.map.image, t = o && Q.rect(o);
       if (c && t) { var pad = o.mesh.userData.pad || 0, e = document.createElement("canvas"); e.width = c.width; e.height = c.height; e.getContext("2d").drawImage(c, 0, 0); e.style.cssText = "width:" + Math.round(t.r - t.l + 2 * pad) + "px;height:" + Math.round(t.b - t.t + 2 * pad) + "px"; e.className = "pc"; g.replaceChild(e, im); r = { x: (t.l + t.r) / 2, y: (t.t + t.b) / 2 }; o.mesh.material.opacity = .4; o.glow.visible = false; HOLD.dim = o; }
     } else {
-      var h = d.c && document.querySelector('#s19cHand [data-s19c="' + String(d.c.id).replace(/"/g, "") + '"]'), q = h && h.getClientRects().length ? h.getBoundingClientRect() : d.im && d.im.getBoundingClientRect ? d.im.getBoundingClientRect() : null;
-      if (q && q.width) r = { x: q.left + q.width / 2, y: q.top + q.height / 2 }; im.className = "pc"; gone(d.c && d.c.id);
+      var fan = window.S57 && S57.on(), h = d.c && (fan ? S57.card(d.c.id, d.ix) : document.querySelector('#s19cHand [data-s19c="' + String(d.c.id).replace(/"/g, "") + '"]')), q = h && h.getClientRects().length ? h.getBoundingClientRect() : d.im && d.im.getBoundingClientRect ? d.im.getBoundingClientRect() : null;
+      if (q && q.width) r = { x: q.left + q.width / 2, y: q.top + q.height / 2 }; im.className = "pc"; gone(fan ? null : d.c && d.c.id);   // M0-57: the open hand of a phone closes the gap itself
     }
     HOLD.from = r || { x: d.x, y: d.y }; g.classList.remove("s19sIn"); if (!calm()) { void g.offsetWidth; g.classList.add("s19sIn"); } snd("card_slide", .5); tilt0();
   }
@@ -148,7 +148,7 @@
   function letGo() {
     if (!HOLD || HOLD.kind === "marker") return; var h = HOLD, g = ghost(); HOLD = null; gone(""); if (h.dim && h.dim.mesh) { h.dim.mesh.material.opacity = 1; h.dim.glow.visible = true; } g.classList.remove("s19sIn"); if (g.style.display === "none" || calm() || G().skip) return;
     var pc = g.querySelector(".pc"); if (!pc) return; var r = pc.getBoundingClientRect(), copy, w = pc.offsetWidth; if (pc.tagName === "CANVAS") { copy = document.createElement("canvas"); copy.width = pc.width; copy.height = pc.height; copy.getContext("2d").drawImage(pc, 0, 0); } else copy = pc.cloneNode(true);
-    var n = G().pend && G().pend.n; copy.className = "s19sBack"; copy.style.cssText = "width:" + Math.round(w) + "px;left:" + Math.round(r.left + r.width / 2) + "px;top:" + Math.round(r.top + r.height / 2) + "px";
+    var n = G().pend && G().pend.n; copy.className = "s19sBack" + (h.kind === "card" && window.S57 && S57.on() ? " s20zNo" : ""); copy.style.cssText = "width:" + Math.round(w) + "px;left:" + Math.round(r.left + r.width / 2) + "px;top:" + Math.round(r.top + r.height / 2) + "px";
     document.body.appendChild(copy);   // at once, where he let go: a moment later there would be one picture without the card
     setTimeout(function () { var q = G(), up = $("preview"), took = q.busy || !q.pend || q.pend.n !== n || (up && getComputedStyle(up).display !== "none"); if (q.landing) return copy.remove(); void copy.offsetWidth;
       if (took) { copy.classList.add("down"); snd("card_place", .55); } else { copy.classList.add("home"); copy.style.left = Math.round(h.from.x) + "px"; copy.style.top = Math.round(h.from.y) + "px"; snd("card_slide", .35); } setTimeout(function () { copy.remove(); }, 260); }, 0);

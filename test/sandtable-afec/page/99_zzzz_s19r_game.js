@@ -147,7 +147,7 @@
     else if (g.sel) h = '<p class="tgh" role="status">Choose the target for <b>' + esc(selName()) + "</b>: press a ringed card.</p>" + '<div class="btns"><button class="ghost" id="pCancel">Cancel</button><button data-s45="ask" class="ghost">TARGET LIST</button></div>';
     else if (atFoot(p)) h = '<p class="instr">' + esc(advanceAsked(p)) + "</p>" + '<div class="btns">' + undoButton() + handButton() + (p.kind === "effect_choice" && !p.about ? '<button data-s45="ask" class="ghost">READ THE CARD</button>' : "") + p.options.map(function (o, k) { return '<button data-i="' + k + '" class="' + (p.kind === "maneuver" ? "ghost s45move" : "") + (o.length > 32 ? " s45long" : "") + '">' + esc(o) + "</button>"; }).join("") + "</div>";
     else h = '<p class="instr">' + esc(S45T.on() && S45T.respondLine(p) || S.asked(p)) + '</p><div class="btns">' + undoButton() + handButton() + (p.rate && p.rate.length ? '<button class="ghost" id="pHint" aria-label="Hint"><span class="ic">?</span><span class="tx">Hint</span></button>' : "") +
-      (rows(p).length ? '<button data-s45="ask" class="ghost">' + (i < 0 ? "CHOOSE" : "ALL CHOICES") + " \u00b7 " + rows(p).length + "</button>" : "") + (i < 0 ? "" : '<button data-i="' + i + '" class="ghost' + (liftLeft(p) ? " s20lEnds" : "") + '">' + esc(endWord(p, i)) + (liftLeft(p) ? '<small class="s20lLeft">' + liftLeft(p) + " LIFT LEFT</small>" : "") + "</button>") + "</div>";
+      (rows(p).length ? S.listButton(rows(p).length, null, i < 0 ? "CHOOSE" : "") : "") + (i < 0 ? "" : '<button data-i="' + i + '" class="ghost' + (liftLeft(p) ? " s20lEnds" : "") + '">' + esc(endWord(p, i)) + (liftLeft(p) ? '<small class="s20lLeft">' + liftLeft(p) + " LIFT LEFT</small>" : "") + "</button>") + "</div>";
     h = sayWhy(p, h);
     if (window.S45F && S45F.asks(p) !== p.prompt) h = h.replace(esc(p.prompt), esc(S45F.asks(p)));   // M0-30s: the Terrain Card that asks for a discard
     IN().setPrompt(el, h, true); ground(); if (!(window.S45W && S45W.laying())) S45T.draw();   // a row laid while the lines are still told marks no card yet
@@ -168,8 +168,8 @@
     if (!G().canUndo && !u.open) LOCK.why = MEND[u.lock] || (t.undo_new ? MEND.other : "");
   }
   if (window.SSHooks) SSHooks.on("start", function () { LOCK = { n: null, why: "" }; unsay(); if ($("s45Err")) $("s45Err").remove(); });
-  function undoButton() {
-    var w = G().canUndo ? "" : LOCK.why, a = "Undo" + (w ? ". " + w : ""); if (!G().canUndo && !w) return "";
+  function undoButton() {   /* b: the Supply he has laid on a Base is taken back first (99_zzzz_s21p_plates.js) */
+    var b = window.S21P ? S21P.back() : "", w = G().canUndo || b ? "" : LOCK.why, a = b || "Undo" + (w ? ". " + w : ""); if (!G().canUndo && !w && !b) return ""; if (open57()) return S57.undo('aria-label="' + esc(a) + '"' + (w ? ' aria-disabled="true" data-s45="why"' : ""));
     return '<button class="ghost" id="pUndo" aria-label="' + esc(a) + '"' + (w ? ' aria-disabled="true" data-s45="why"' : "") + '><span class="ic">\u21b6</span><span class="tx"> Undo</span></button>';
   }
   /* the reason stands in the question's own line for a few seconds (on a wide screen, under it), then the question's words are there again */
@@ -197,9 +197,12 @@
     var e = $("s19qSay"); if (!e || e.s45 || !window.MutationObserver) return; e.s45 = true;
     var wrap = function () { var t = e.firstChild; if (!S.on() || !t || t.nodeType !== 3) return; var s = document.createElement("span"); e.replaceChild(s, t); s.appendChild(t); }; new MutationObserver(wrap).observe(e, { childList: true }); wrap();
   }
+  /* M0-57: on the redesign's phone the hand lies open. There is no HAND; the list of all choices is a small square with its number, and so is Undo with a bent arrow */
+  function open57() { return !!(window.S57 && S57.on()); }
+  S.listButton = function (n, b, w) { return open57() ? S57.list(n) : b ? b('data-s45="ask"', "ALL CHOICES \u00b7 " + n, "ghost") : '<button data-s45="ask" class="ghost">' + (w || "ALL CHOICES") + " \u00b7 " + n + "</button>"; };
   /* a phone puts the answers in the hand's place when no card of the hand answers the question; this button raises the hand there */
   function handButton() {
-    var held = (G().view && G().view.you.hand) || [], can = true; try { can = !window.S19C || S19C.info().playable.length > 0; } catch (e) { }
+    if (open57()) return ""; var held = (G().view && G().view.you.hand) || [], can = true; try { can = !window.S19C || S19C.info().playable.length > 0; } catch (e) { }
     return innerHeight >= 520 || can || !held.length ? "" : '<button data-s45="hand" class="ghost" aria-label="Raise your hand to read its ' + plural(held.length, "card") + '">HAND \u00b7 ' + held.length + "</button>";
   }
   function over(el) { IN().setPrompt(el, '<p class="instr" id="pNote">' + esc(S.howItEnded()) + '</p><div class="btns"><button class="ghost" data-s45="log">BATTLE LOG</button><button data-s45="end">RESULT</button></div>', true); }

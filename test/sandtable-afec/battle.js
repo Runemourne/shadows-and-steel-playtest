@@ -861,6 +861,7 @@ function s19cCost(c) { var f = (G.faces || {})[c.name], u = f ? Object.assign({}
   var cs = String(u.cost || ""), n = u.costn != null ? u.costn : (cs.match(/(\d+)\s*Supply/) || [])[1]; return n == null ? "\u2013" : String(n); }
 /* the bands: the hand's slot at the column's foot, the action button just above it (one place for every question), the question between */
 function s19cLayout() {
+  if (window.S57) S57.seat();   /* M0-57: the redesign's phone has a hand of its own under this id */
   if (!S19C.on()) { if (S19C.was) s19cOff(); return; }
   S19C.was = true; s19cAct(); s19cParts();
   var B = S19A.bands(), k = B.k, g = Math.round(4 * k), R = B.right, F = B.field, de = document.documentElement, st = de.style, put = function (n, v) { st.setProperty("--s19c-" + n, Math.round(v) + "px"); };
@@ -886,7 +887,7 @@ function s19cParts() {
   if (!S19C.mo && window.MutationObserver) { S19C.mo = new MutationObserver(function () { try { if (S19C.on()) s19cPrompt(); } catch (e) { } }); S19C.mo.observe($("prompt"), { childList: true, subtree: true }); }   // the action button marked as soon as the page writes the question
 }
 function s19cRaise(up) {
-  S19C.up = !!up && S19C.on(); S19C.upN = G.pend ? G.pend.n : null; document.documentElement.classList.toggle("s19cUp", S19C.up);
+  S19C.up = !!up && S19C.on() && !(window.S57 && S57.on()); S19C.upN = G.pend ? G.pend.n : null; document.documentElement.classList.toggle("s19cUp", S19C.up);
   var b = $("s19cHand"); if (b) b.setAttribute("aria-expanded", S19C.up ? "true" : "false"); s19cHead();
   var st = $("hand").querySelector(".strip"); if (st) { st.scrollLeft = 0; requestAnimationFrame(function () { try { placeTabs(st); } catch (e) { } }); }
 }
@@ -950,6 +951,7 @@ function s19gPanel(bs, a) {
 }
 function s19cHead() {
   if (window.S45W && S45W.still()) return;   /* M0-52a */
+  if (window.S57 && S57.on()) return S57.draw();   /* M0-57: the cards lie open there (page/99_zzzz_s20z_hand.js) */
   var b = $("s19cHand"); if (!b) return; var hs = s19cHandList(), P = s19cPlay(), n = hs.filter(function (c) { return P[c.id]; }).length;
   var h = '<span class="hd"><b>' + s19fHeadWords(n, S19C.up) + '</b><i aria-hidden="true">' + (S19C.up ? "\u25BC" : "\u25B2") + "</i></span>";
   if (!S19C.up) { var e19 = s19eRest(hs.length); h += '<span class="ls s19eRow">' + hs.map(function (c, i) { var ok = !!P[c.id]; return '<span class="r' + (ok ? " ok" : "") + '" data-s19c="' + esc(c.id) + '" style="--s19eW:' + e19.w + "px;--s19eH:" + e19.h + "px;z-index:" + (i + 1) + (i ? ";margin-left:" + e19.m + "px" : "") + '"><img alt="" draggable="false" src="' + s19cFace(c, ok) + '"><em aria-hidden="true">' + (ok ? "\u25B6" : "") + '</em><b class="c">' + esc(s19cCost(c)) + '</b><span class="n">' + esc(String(c.name || "").toUpperCase()) + "</span></span>"; }).join("") + "</span>"; }   /* Sprint 19 S3c */
@@ -1015,7 +1017,7 @@ function s19jOn() { return !!(window.S19C && S19C.on()); }
 function s19jAct() { window.S19_ON = (window.S19_ON || 0) + 1; }
 /* 1a. the drag from the hand at rest */
 document.addEventListener("pointerdown", function (e) {
-  if (!s19jOn() || S19C.up) return; var r = e.target && e.target.closest ? e.target.closest("#s19cHand .r[data-s19c]") : null; if (!r) return;
+  if (!s19jOn() || S19C.up || window.S57 && S57.on()) return; var r = e.target && e.target.closest ? e.target.closest("#s19cHand .r[data-s19c]") : null; if (!r) return;
   if (!okPointer(e) || !liveDecision() || isMulti(G.pend)) return;
   var rows = Array.prototype.slice.call(document.querySelectorAll("#s19cHand .r[data-s19c]")), i = rows.indexOf(r), im = $("hand").querySelectorAll("img[data-card]")[i], c = s19cHandList()[i];
   if (!im || !c || im.dataset.card !== r.dataset.s19c || c.id !== r.dataset.s19c) return;
@@ -3102,7 +3104,7 @@ function frame(now) {
     if (M) { if (M.src[uid] && !(window.S20Y && S20Y.quiet(o))) on = .5 + Math.sin(T * 4 + o.tx) * .25;   /* M0-79 */ if (G.sel === uid || G.listHi === uid) { on = 1; col = 0xffffff; } if (M.sups[uid]) { on = .9; col = 0x6aa8ff; } if (M.dsts[uid]) { ring = 1; if (G.pvDst === uid) { on = 1; col = 0xff8a66; } } if (G.multi && G.multi.picked.some(function (x) { return x.id === uid; })) { on = 1; col = 0xffd27a; } }
     o.glow.material.color.set(col); o.glow.material.opacity += (on - o.glow.material.opacity) * .2; o.ring.material.opacity += (ring - o.ring.material.opacity) * .25; if (ring) { o.ring.rotation.z += raw * .9; }
     g.position.x += (o.tx - g.position.x) * lerp; g.position.z += (o.tz - g.position.z) * lerp;
-    var ty = .42 + (o.type === "contact" ? Math.sin(T * 2 + o.tx) * .04 : 0) + (G.sel === uid ? .25 : 0);
+    var ty = .42 + (o.type === "contact" ? Math.sin(T * 2 + o.tx) * .04 : 0) + (G.sel === uid || window.S21C && S21C.up(uid) ? .25 : 0);
     if (o.lift) { o.lift = Math.max(0, o.lift - raw * 1.6); ty += Math.sin(o.lift * Math.PI) * .5; }
     if (o.drop) { var sp = o.drop === 2 ? 1.6 : 2.6 + (o.dv = (o.dv || 0) + raw * 30); g.position.y = Math.max(ty, g.position.y - raw * sp); if (g.position.y <= ty + .001) { var hard = o.drop === 1; o.drop = 0; o.dv = 0; if (!G.skip) { groundFlash(o.tx, o.tz, hard ? 3.6 : 2.4, 0xd8c8a0, .35); if (hard) { shake = Math.max(shake, .1); SFX.thud(); } for (var q = 0; q < (hard ? 6 : 3); q++) { var an = Math.random() * 6.28; spawn({ p: new THREE.Vector3(o.tx, .5, o.tz), v: new THREE.Vector3(Math.cos(an) * 1.6, .5 + Math.random(), Math.sin(an) * 1.6), life: .9, s0: .3, s1: 1.6, a: .35, color: 0xb8a888, drag: 2.5 }); } } } } else g.position.y += (ty - g.position.y) * lerp;
     var sc = g.scale.x + (o.ts - g.scale.x) * lerp, sx = sc; if (o.y79) S20Y.step(o, raw);   /* M0-79 */
